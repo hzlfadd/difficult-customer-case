@@ -4,6 +4,8 @@
 
 Peserta berperan sebagai Customer Service atau Service Advisor di sebuah bengkel. Mereka belajar bersama empat karakter, berlatih memilih respons yang tepat, lalu menghadapi satu kasus pelanggan kecewa dari awal sampai akhir. Tampilannya bergaya *visual novel*: latar ilustrasi, karakter setengah badan, kartu materi, dan kotak dialog.
 
+**▶ Coba sekarang: [hzlfadd.github.io/difficult-customer-case](https://hzlfadd.github.io/difficult-customer-case/)**
+
 ![Layar pembuka The Difficult Customer Case](docs/screenshots/01-pembuka.jpg)
 
 ---
