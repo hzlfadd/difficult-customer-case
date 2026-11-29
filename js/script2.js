@@ -209,12 +209,8 @@ $('#helpX').addEventListener('click',()=>$('#help').close());
 
 $('#resetBtn').addEventListener('click',()=>{ try{localStorage.removeItem(LS); localStorage.removeItem('dcc.who')}catch(e){} location.reload(); });
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
-/* gulir dan geser di bagian vertikal diarahkan ke transisi memuat */
-let wheelT=0, ty0=null, tx0=null;
-const innerScroll=(t,dir)=>{ const sc=t.closest&&t.closest('.cbody,.scr,textarea'); if(!sc||sc.scrollHeight<=sc.clientHeight+2) return false; return dir>0?sc.scrollTop+sc.clientHeight<sc.scrollHeight-2:sc.scrollTop>0; };
-deck.addEventListener('wheel',e=>{ if(shellOf(current)||busy||$('#help').open||Math.abs(e.deltaY)<30||innerScroll(e.target,e.deltaY)) return; const n=Date.now(); if(n-wheelT<1300) return; wheelT=n; step(e.deltaY>0?1:-1); },{passive:true});
-deck.addEventListener('touchstart',e=>{ ty0=e.touches[0].clientY; tx0=e.touches[0].clientX; },{passive:true});
-deck.addEventListener('touchend',e=>{ if(ty0==null) return; const dy=ty0-e.changedTouches[0].clientY, dx=tx0-e.changedTouches[0].clientX; ty0=null; if(shellOf(current)||busy||Math.abs(dy)<70||Math.abs(dy)<Math.abs(dx)*1.5||innerScroll(e.target,dy)) return; step(dy>0?1:-1); },{passive:true});
+/* Pindah halaman hanya lewat tombol (dan panah keyboard). Gulir touchpad/mouse dan geser layar
+   tidak lagi memindahkan halaman; gulir hanya menggulir isi kartu yang panjang. */
 
 /* ---------- hero: karakter bergantian ---------- */
 const rots=$$('.rot'), hb=$('#hb');
