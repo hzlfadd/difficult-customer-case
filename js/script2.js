@@ -215,10 +215,27 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 /* ---------- hero: karakter bergantian ---------- */
 const rots=$$('.rot'), hb=$('#hb');
 const HB=[['Katanya selesai jam 12!',1],['Mohon maaf, Kak. Saya cek statusnya sekarang.',0],['Mobilnya sudah saya periksa. Ada temuan tambahan.',0],['Satu kalimat bisa mengubah suasana. Siap?',0]];
-let ri=0;
-function showRot(n){ ri=n; rots.forEach((r,k)=>r.classList.toggle('on',k===n)); hb.classList.remove('show');
-  setTimeout(()=>{hb.textContent=HB[n][0];hb.classList.toggle('hot',!!HB[n][1]);hb.classList.add('show')},reduce?0:500); }
-showRot(0); if(!reduce) setInterval(()=>{ if(current===0&&!document.hidden) showRot((ri+1)%rots.length) },4800);
+let ri=0, hbT=null;
+/* gelembung diletakkan di samping wajah karakter yang sedang tampil (kepala ada di tepi atas gambar) */
+function placeBubble(n){ const img=$('img',rots[n]), s=$('#s1').getBoundingClientRect(), r=img.getBoundingClientRect(); if(!r.height) return;
+  hb.style.right=Math.round(s.right-(r.left+r.width*.5-r.height*.065))+'px'; hb.style.top=Math.round(r.top-s.top+r.height*.088)+'px'; }
+function showRot(n){ ri=n; rots.forEach((r,k)=>r.classList.toggle('on',k===n)); hb.classList.remove('show'); clearTimeout(hbT);
+  hbT=setTimeout(()=>{ placeBubble(n); hb.classList.toggle('hot',!!HB[n][1]);
+    if(reduce){ hb.textContent=HB[n][0]; hb.classList.add('show'); return; }
+    hb.innerHTML='<span class="hb-dots" aria-hidden="true"><i></i><i></i><i></i></span>'; hb.classList.add('show');   /* sedang mengetik… */
+    hbT=setTimeout(()=>{ hb.textContent=HB[n][0]; },900); },reduce?0:450); }
+showRot(0); if(!reduce) setInterval(()=>{ if(current===0&&!document.hidden) showRot((ri+1)%rots.length) },5200);
+addEventListener('resize',()=>placeBubble(ri));
+
+/* judul beranda diketik sekali, lalu kalimat pengantar muncul */
+{ const h1=$('#s1 h1.hx'), lead=$('#s1 .hx-lead'), parts=$$('[data-t]',h1), chars=[];
+  parts.forEach(p=>{ [...p.dataset.t].forEach(ch=>{ const s=document.createElement('span'); s.className='ch'; s.textContent=ch; p.appendChild(s); chars.push({s,p}); }); });
+  const caret=document.createElement('span'); caret.className='caret';
+  if(reduce){ chars.forEach(c=>c.s.classList.add('on')); $$('.tag',h1).forEach(t=>t.classList.add('on')); lead.classList.add('on'); }
+  else { let k=0; chars[0].s.after(caret);
+    setTimeout(function tick(){ const c=chars[k]; c.s.classList.add('on'); if(c.p.classList.contains('tag')) c.p.classList.add('on'); c.s.after(caret);
+      if(++k<chars.length) setTimeout(tick, c.s.textContent===' '?90:55);
+      else { setTimeout(()=>lead.classList.add('on'),150); setTimeout(()=>caret.classList.add('off'),1800); } },350); } }
 
 /* ---------- dialog: karakter fly-in kiri/kanan ---------- */
 function stg(who){ [['#chHost','host','fly-l'],['#chLeia','leia','fly-r']].forEach(([q,w,c])=>{ const el=$(q);
