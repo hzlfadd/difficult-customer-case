@@ -14,8 +14,7 @@ Panduan untuk guru, dosen, atau pelatih yang memakai **The Difficult Customer Ca
 ## Cara peserta mengerjakan
 
 - Progres tersimpan di browser yang dipakai. Peserta yang berganti perangkat atau membuka mode penyamaran akan mulai dari awal.
-- Jawaban tertulis ikut tersimpan di browser, sehingga tetap terkirim setelah Kasus Akhir walau halaman sempat dimuat ulang. Peserta juga bisa memperbarui jawabannya dengan membuka slide itu lagi.
-- Bagikan tautan langsung ke tahap tertentu, misalnya `…/#/tahap/3` untuk Kasus Akhir. Tautan tahap akan membuka posisi terakhir peserta di tahap itu.
+- Jawaban tertulis disimpan sementara selama halaman terbuka, lalu ikut terkirim setelah Kasus Akhir. **Jika halaman di-refresh sebelum Kasus Akhir, jawaban tertulis yang sudah diisi tidak ikut terkirim.**
 - Di Kasus Akhir tidak ada kesempatan mencoba lagi di tengah jalan, tetapi kasus bisa diulang dari awal setelah skor muncul. Setiap pengulangan menambah angka `percobaan`.
 - Progres bisa dihapus lewat menu **Bantuan → Hapus progres**.
 
@@ -52,7 +51,7 @@ Hasil peserta dikirim ke Google Sheets melalui Google Apps Script. Langkah memas
    - *Execute as:* **Me**
    - *Who has access:* **Anyone**
 4. Klik **Deploy**, izinkan aksesnya, lalu salin **Web app URL** yang berakhiran `/exec`.
-5. Di [js/config.js](../js/config.js), ganti nilai `SHEET_URL` dengan URL tersebut, lalu commit dan push.
+5. Di [js/script1.js](../js/script1.js), ganti nilai `SHEET_URL` dengan URL tersebut, lalu commit dan push.
 
 > Halaman mengirim data dengan mode `no-cors`, sehingga browser tidak bisa membaca balasan dari server. Pesan "Hasilmu sudah dikirim" berarti permintaan sudah terkirim. Pastikan baris baru benar-benar muncul di Google Sheets saat uji coba pertama.
 
@@ -73,7 +72,7 @@ Sebelum mengirim, peserta melihat penjelasan data apa saja yang dikirim dan untu
 
 ## Mengatur tahap yang terbuka
 
-Secara bawaan, ketiga tahap bisa dibuka langsung. Jika ingin peserta mengerjakan tahap secara berurutan, ubah baris ini di [js/config.js](../js/config.js):
+Secara bawaan, ketiga tahap bisa dibuka langsung. Jika ingin peserta mengerjakan tahap secara berurutan, ubah baris ini di [js/script2.js](../js/script2.js):
 
 ```javascript
 const OPEN_STAGES=[2,3];   // semua tahap terbuka

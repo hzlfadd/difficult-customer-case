@@ -58,7 +58,7 @@ Pembuka ─► Kenali Karakter ─► Peta Belajar
           ▼                      ▼                      ▼
    Tahap 1                Tahap 2                 Tahap 3
    Kenali Dasarnya        Latih Responmu          Kasus Akhir
-   7 slide                63 slide, 9 sub-topik   7 slide, dinilai
+   5 slide                63 slide, 9 sub-topik   7 slide, dinilai
 ```
 
 Setiap tahap mengikuti pola yang sama: **penjelasan → contoh → latihan**.
@@ -67,7 +67,7 @@ Setiap tahap mengikuti pola yang sama: **penjelasan → contoh → latihan**.
 2. **Tahap 2 · Latih Responmu.** Sembilan sub-topik yang boleh dikerjakan dengan urutan bebas. Ringkasan tahap terbuka setelah semua sub-topik selesai.
 3. **Tahap 3 · Kasus Akhir.** Peserta menjadi Zoe dan menghadapi Leia yang kecewa karena janji selesai meleset. Ada empat keputusan, masing-masing bernilai 0–2, lalu skor akhir dan umpan balik.
 
-Semua tahap bisa dibuka langsung dari Peta Belajar. Untuk mengunci tahap lagi, ubah daftar `OPEN_STAGES` di [js/config.js](js/config.js).
+Semua tahap bisa dibuka langsung dari Peta Belajar. Untuk mengunci tahap lagi, ubah daftar `OPEN_STAGES` di [js/script2.js](js/script2.js).
 
 ## Karakter
 
@@ -82,15 +82,13 @@ Semua tahap bisa dibuka langsung dari Peta Belajar. Untuk mengunci tahap lagi, u
 
 - **Aktivitas beragam:** pilihan ganda, seret-dan-lepas untuk mencocokkan dan mengurutkan, kartu yang dibuka satu per satu, slider perbandingan, isian jawaban tertulis, dan simulasi telepon.
 - **Umpan balik langsung:** jawaban salah boleh dicoba lagi, dan Host menjelaskan alasannya. Di Kasus Akhir setiap keputusan dinilai dan memengaruhi indikator suasana hati Leia.
-- **Progres dan jawaban tersimpan otomatis** di browser (`localStorage`), termasuk jawaban tertulis, sehingga peserta bisa melanjutkan dari posisi terakhir walau halaman dimuat ulang. Progres bisa dihapus lewat menu Bantuan.
-- **Progres per sub-topik:** bar atas menunjukkan posisi di sub-topik yang sedang dikerjakan, misalnya "Sub-topik 3 · 4 / 16".
-- **Tautan langsung ke tahap dan slide**, misalnya `#/tahap/3`. Tombol Back browser berfungsi seperti tombol Kembali.
+- **Progres tersimpan otomatis** di browser (`localStorage`), sehingga peserta bisa melanjutkan dari posisi terakhir. Progres bisa dihapus lewat menu Bantuan.
 - **Kirim hasil ke pengajar** melalui Google Apps Script ke Google Sheets, atau **unduh hasil** sebagai file CSV.
 - **Efek suara** dibuat langsung di browser (Web Audio API), tanpa file audio. Bisa dimatikan.
-- **Navigasi** dengan tombol Kembali dan Lanjut, panah kiri dan kanan di keyboard, atau tombol Back browser.
-- **Responsif dan mobile-first:** kartu materi, dialog karakter, dan tombol navigasi berada di baris terpisah, sehingga tidak pernah saling menutupi di layar sekecil apa pun. Di ponsel, dialog bisa diciutkan.
-- **Aksesibel:** semua kontrol adalah tombol asli yang bisa dipakai dengan keyboard (termasuk latihan mencocokkan), target sentuh minimal 44px, fokus keyboard yang terlihat, pembaca layar menerima kalimat dialog utuh, dan dukungan *reduced motion*.
-- **Tanpa instalasi:** HTML, CSS, dan JavaScript (ES module) murni, tanpa framework atau proses build.
+- **Navigasi** dengan tombol, panah keyboard, gulir mouse, atau geser layar sentuh.
+- **Responsif** untuk laptop, tablet, dan ponsel.
+- **Aksesibel:** label ARIA, fokus keyboard yang terlihat, dan dukungan *reduced motion* untuk pengguna yang sensitif terhadap animasi.
+- **Tanpa instalasi:** cukup HTML, CSS, dan JavaScript murni, tanpa framework atau proses build.
 
 ## Tampilan
 
@@ -108,7 +106,7 @@ Semua tahap bisa dibuka langsung dari Peta Belajar. Untuk mengunci tahap lagi, u
 1. Buka halaman situs, lalu tekan **MULAI**.
 2. Ketuk keempat kartu karakter untuk berkenalan, lalu buka **Peta Belajar**.
 3. Pilih tahap. Di dalam tahap, gunakan tombol **Lanjut** dan **Kembali** di bagian bawah, atau panah kiri dan kanan di keyboard.
-4. Kembali ke daftar tahap kapan saja lewat tombol **Peta Belajar** di kiri atas.
+4. Kembali ke daftar tahap kapan saja lewat **Daftar Materi** di kiri bawah.
 5. Setelah Kasus Akhir, isi nama dan kelas atau NIM untuk mengirim hasil ke pengajar, atau pilih **Tidak kirim** lalu **Unduh hasil**.
 
 Panduan lengkap untuk guru dan dosen ada di [docs/PANDUAN-PENGAJAR.md](docs/PANDUAN-PENGAJAR.md).
@@ -126,32 +124,19 @@ Di akhir Kasus Akhir, hasil peserta dikirim ke Google Sheets milik pengajar mela
 | `percobaan` | Berapa kali Kasus Akhir dikerjakan |
 | `detail` | Skor per keputusan |
 
-Peserta diberi tahu data apa saja yang dikirim, dan boleh memilih untuk tidak mengirim. Alamat Apps Script diatur di konstanta `SHEET_URL` dalam [js/config.js](js/config.js). Contoh skrip penerima dan cara memasangnya ada di [docs/PANDUAN-PENGAJAR.md](docs/PANDUAN-PENGAJAR.md#menyiapkan-google-sheets).
+Peserta diberi tahu data apa saja yang dikirim, dan boleh memilih untuk tidak mengirim. Alamat Apps Script diatur di konstanta `SHEET_URL` dalam [js/script1.js](js/script1.js). Contoh skrip penerima dan cara memasangnya ada di [docs/PANDUAN-PENGAJAR.md](docs/PANDUAN-PENGAJAR.md#menyiapkan-google-sheets).
 
 ## Struktur proyek
 
 ```
 .
-├── index.html               Kerangka halaman: wadah aplikasi, dialog Bantuan dan Kirim hasil
+├── index.html            Kerangka halaman: navigasi, slide pembuka, menu tahap, dialog
 ├── css/
-│   ├── tokens.css           Design token: warna, huruf, jarak, sudut, bayangan, gerak
-│   ├── base.css             Reset, tipografi dasar, fokus, modal, toast
-│   ├── components.css       Tombol, bar atas, dialog karakter, kartu, elemen umum
-│   ├── screens.css          Tata letak Beranda, Karakter, Peta Belajar, dan layar tahap
-│   └── activities.css       Gaya tiap jenis aktivitas
+│   └── style.css         Seluruh tampilan, animasi, dan tata letak responsif
 ├── js/
-│   ├── main.js              Titik masuk dan router (#/, #/karakter, #/peta, #/tahap/…)
-│   ├── config.js            Pengaturan: alamat Google Sheets, tahap yang terbuka
-│   ├── course.js            ID slide, urutan maju/mundur, progres tahap
-│   ├── data/                Isi materi (tanpa logika)
-│   │   ├── cast.js          Karakter dan dialog pengantar
-│   │   ├── stage1.js        Tahap 1 · Kenali Dasarnya
-│   │   ├── stage2.js        Tahap 2 · Latih Responmu (9 sub-topik)
-│   │   └── stage3.js        Tahap 3 · Kasus Akhir
-│   ├── core/                Penyimpanan progres, audio, dialog, pengiriman hasil, utilitas
-│   ├── activities/          Satu modul per jenis aktivitas (pilihan ganda, kartu, cocokkan, …)
-│   └── screens/             Beranda, Karakter, Peta Belajar, layar tahap
-├── images/                  Latar dan ilustrasi karakter (.webp)
+│   ├── script1.js        Data materi Tahap 1–3, pembuat slide, pengiriman hasil
+│   └── script2.js        Navigasi, dialog karakter, kuis, progres, suara
+├── images/               Latar dan ilustrasi karakter (.webp)
 ├── docs/
 │   ├── MATERI.md         Rincian materi per tahap dan sub-topik
 │   ├── PANDUAN-PENGAJAR.md
@@ -163,8 +148,7 @@ Peserta diberi tahu data apa saja yang dikirim, dan boleh memilih untuk tidak me
 
 ## Teknologi
 
-- HTML5, CSS3 (custom properties, grid), dan JavaScript ES module murni, tanpa library
-- Desain dan audit UI/UX dengan panduan skill UI UX Pro Max
+- HTML5, CSS3, dan JavaScript (ES2020) murni, tanpa library
 - Web Audio API untuk efek suara
 - `localStorage` untuk menyimpan progres
 - Google Fonts: Barlow Condensed dan Plus Jakarta Sans
@@ -173,7 +157,7 @@ Peserta diberi tahu data apa saja yang dikirim, dan boleh memilih untuk tidak me
 
 ## Menjalankan di komputer sendiri
 
-Karena halaman memakai ES module dan memuat file CSS, JS, serta gambar terpisah, jalankan lewat server lokal, jangan dengan membuka `index.html` langsung dari folder. Pilih salah satu:
+Karena halaman memuat file CSS, JS, dan gambar terpisah, jalankan lewat server lokal, jangan dengan membuka `index.html` langsung dari folder. Pilih salah satu:
 
 ```bash
 # Python
