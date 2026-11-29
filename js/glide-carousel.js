@@ -27,7 +27,7 @@
   const cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d');
 
   /* ---------- pengaturan (setara props komponen aslinya) ---------- */
-  const P = { cardWidth: 210, cardHeight: 272, cardRadius: 20, waveStrength: 16, gap: 26, windStrength: 1, autoPlaySpeed: .35, parallax: true };
+  const P = { cardWidth: 250, cardHeight: 324, cardRadius: 22, waveStrength: 18, gap: 30, windStrength: 1, autoPlaySpeed: .35, parallax: true };
   const count = items.length, slotW = () => P.cardWidth + P.gap, loopW = () => count * slotW();
 
   let scroll = 0, target = 0, vel = 0, dragging = false, dragStart = 0, dragScroll = 0, lastDragX = 0, dragDist = 0;
