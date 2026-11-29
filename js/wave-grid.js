@@ -36,9 +36,9 @@
     u = { x: Math.cos(TH) * CELL, y: Math.sin(TH) * CELL * TILT };
     v = { x: -Math.sin(TH) * CELL, y: Math.cos(TH) * CELL * TILT };
     det = u.x * v.y - v.x * u.y;
-    ox = W * 0.34; oy = H * 0.42;
-    /* sel yang menutupi area kiri layar (sisi kanan dipudarkan oleh mask CSS) */
-    const xs = [-80, W * 0.8], ys = [-80, H + 160];
+    ox = W * 0.5; oy = H * 0.42;
+    /* sel yang menutupi seluruh layar beranda */
+    const xs = [-80, W + 80], ys = [-80, H + 160];
     const pts = [[xs[0], ys[0]], [xs[1], ys[0]], [xs[0], ys[1]], [xs[1], ys[1]]].map(p => toGrid(p[0], p[1]));
     const i0 = Math.floor(Math.min(...pts.map(p => p[0]))) - 1, i1 = Math.ceil(Math.max(...pts.map(p => p[0]))) + 1;
     const j0 = Math.floor(Math.min(...pts.map(p => p[1]))) - 1, j1 = Math.ceil(Math.max(...pts.map(p => p[1]))) + 1;
@@ -98,18 +98,22 @@
     kick();
   }
 
+  /* grid hanya terlihat saat kursor bergerak; memudar hilang setelah kursor diam sebentar */
+  let idleT = 0;
+  const wake = () => { cv.classList.add('is-on'); clearTimeout(idleT); idleT = setTimeout(() => cv.classList.remove('is-on'), 700); };
+
   s1.addEventListener('pointermove', e => {
+    wake();
     const r = s1.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, now = performance.now();
     if (Math.hypot(x - lastSpawn.x, y - lastSpawn.y) < 26 || now - lastSpawn.t < 70) return;
     lastSpawn = { x, y, t: now };
     spawn(x, y, 0.75);
   });
-  s1.addEventListener('pointerdown', e => { const r = s1.getBoundingClientRect(); spawn(e.clientX - r.left, e.clientY - r.top, 1.5); });
+  s1.addEventListener('pointerdown', e => { wake(); const r = s1.getBoundingClientRect(); spawn(e.clientX - r.left, e.clientY - r.top, 1.5); });
+  s1.addEventListener('pointerleave', () => { clearTimeout(idleT); cv.classList.remove('is-on'); });
 
   setup(); draw(performance.now());
   addEventListener('resize', () => { setup(); draw(performance.now()); });
-  /* sapaan awal: satu riak dari belakang judul supaya efeknya terlihat */
-  setTimeout(() => { const t = s1.querySelector('h1'); if (!t) return; const a = t.getBoundingClientRect(), r = s1.getBoundingClientRect(); spawn(a.left - r.left + a.width * .4, a.top - r.top + a.height * .5, 1.1); }, 900);
   /* saat kembali ke beranda, gambar ulang (ukuran bisa berubah) */
   new MutationObserver(() => { if (s1.classList.contains('active')) { setup(); draw(performance.now()); } }).observe(s1, { attributes: true, attributeFilter: ['class'] });
 })();
