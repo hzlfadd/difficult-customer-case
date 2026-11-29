@@ -1,6 +1,10 @@
+/* Tahap 2 · Latih Responmu — data materi.
+   Jenis slide (ty): brief, text, info, ch, key, match, cards, cmp, cf, qr, vs, phone.
+   bg: '#s1'..'#s6' memetakan ke gambar latar (lihat js/core/assets.js). */
+const brief=(o)=>Object.assign({ty:'brief',c:'host'},o);
 
-/* Topik 3: Mengenal Service Quality (dari storyboard). ty: text, info, ch, key, match, cards */
-window.T3=[
+/* Sub-topik 1: Mengenal Service Quality */
+const T3=[
 {t:'Sub-topik 1 · Mengenal Service Quality',bg:'#s5',c:'host',ty:'brief',lead:'Kamu sudah tahu peranmu. Sekarang kita pelajari cara pelanggan menilai pelayanan, yaitu service quality.',
  learn:['Arti service quality dan mengapa pelanggan menilainya','Harapan versus kenyataan: kapan pelanggan kecewa, puas, atau terkesan','Lima dimensi kualitas pelayanan beserta contohnya di bengkel'],flow:['Pertanyaan pemantik','Penjelasan','Latihan mencocokkan'],btn:'Lanjut',
  d:[['host','Sub-topik ini dimulai dengan satu pertanyaan pemantik. Setelah itu baru penjelasan, lalu latihan mencocokkan di akhir.']]},
@@ -26,7 +30,7 @@ window.T3=[
  h:'<p><b>DIMENSI: RESPONSIVENESS (Daya Tanggap)</b></p><p>Antrean panjang + respons cepat = solusi.</p><p>Komitmen waktu dan kepastian informasi.</p>',
  d:[['leia','Mbak Zoe, saya sudah booking jam 9, tapi antreannya panjang. Di aplikasi katanya 2 jam selesai. Bisa dijamin tepat waktu? Saya ada urusan penting.'],['zoe','Selamat pagi, Bu Leia. Mohon maaf atas antrean. Ini bentuk Responsiveness kami: pengerjaan mobil Ibu tetap dimulai jam 9 dan kami jamin selesai dalam 2 jam. Jika ada keterlambatan, kami konfirmasi lebih dulu.'],['host','Tindakan Zoe adalah contoh nyata service quality: layanan merespons harapan pelanggan.']]},
 {t:'Rumus Service Quality',bg:'#s2',c:'zoe',ty:'info',
- h:'<p><b>Rumus utama service quality</b></p><p>1. Layanan &lt; Harapan: 🔴 Kecewa (Dissatisfied)</p><p>2. Layanan = Harapan: 🟡 Puas (Satisfied)</p><p>3. Layanan &gt; Harapan: 🟢 Sangat terkesan (Delighted)</p><p><b>Kunci kemenangan kompetitif: berikan layanan melebihi harapan!</b></p>',
+ h:'<p><b>Rumus utama service quality</b></p><p>1. Layanan &lt; Harapan: <span class="dot dot-bad" aria-hidden="true"></span>Kecewa (Dissatisfied)</p><p>2. Layanan = Harapan: <span class="dot dot-mid" aria-hidden="true"></span>Puas (Satisfied)</p><p>3. Layanan &gt; Harapan: <span class="dot dot-good" aria-hidden="true"></span>Sangat terkesan (Delighted)</p><p><b>Kunci kemenangan kompetitif: berikan layanan melebihi harapan!</b></p>',
  d:[['zoe','Bu Leia, pengerjaan selesai tepat 2 jam sesuai janji, dan mobil sudah kami bersihkan kembali.'],['leia','Wah, tepat waktu, transparan, dan mobil saya bersih banget. Ini melebihi ekspektasi saya!'],['rian','Oh iya Bu, jadwal servis berkala berikutnya 3 bulan lagi ya, supaya performa mobil tetap prima!'],['leia','Terima kasih pengingatnya! Saya pasti kembali lagi ke sini!'],['host','Itulah mengapa bengkel AutoPrima selalu menang dari kompetitor: mereka memberi layanan yang melebihi harapan!']]},
 {t:'Kuis Interaktif',bg:'#s3',ty:'ch',q:'<p class="q">Seorang pelanggan datang dengan marah karena ban mobilnya yang baru diservis kemarin masih terasa oleng. Bengkel sedang sangat sibuk dan antrean penuh.</p><p class="q">Berdasarkan prinsip Responsiveness dan Empathy, apa tindakan paling tepat Service Advisor?</p>',
  o:['Menyuruh pelanggan mengantre dari nomor awal seperti pelanggan lainnya.','Segera mendengarkan keluhannya dengan tenang, memotong antrean untuk pengecekan darurat, dan meminta maaf atas ketidaknyamanan.','Mengatakan bahwa itu bukan kesalahan mekanik yang bertugas kemarin.'],a:1,
@@ -42,18 +46,43 @@ window.T3=[
  ok:'Yap, kamu benar sekali! Topik Mengenal Service Quality selesai.',no:'Hmm, masih ada yang belum tepat. Perhatikan lagi lima dimensi tadi.',d:[['host','Yuk jawab pertanyaan terakhir ini!']]}
 ];
 
-window.SPECS=[];
-const CKS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>', CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-const brief=(o)=>Object.assign({ty:'brief',c:'host'},o);
-/* Tahap 1: ringkasan pembuka dan rangkuman sebelum uji */
-const A0=brief({t:'Tahap 1 · Kenali Dasarnya',bg:'#s4',lead:'Sebelum ketemu pelanggan sungguhan, kita kenalan dulu dengan medannya: apa saja peranmu di meja layanan, dan apa yang bikin jualan jasa beda dari jualan barang.',
- learn:['Tiga peran Customer Service di meja layanan','Empat ciri khas layanan di dunia otomotif'],flow:['Penjelasan','Ringkasan','Uji pemahaman'],btn:'Mulai Belajar',
- d:[['host','Selamat datang di Tahap 1. Santai dulu, belum ada soal yang menekan.'],['host','Soalnya baru muncul setelah kamu baca penjelasan dan ringkasannya. Siap? Tekan Mulai Belajar.']]});
-const A3={t:'Tahap 1 · Ringkasan',bg:'#s3',c:'host',ty:'info',btn:'Mulai Uji Pemahaman',go:1,
- h:'<p><b>Ringkasan sebelum uji pemahaman</b></p><p><b>3 peran CS:</b> Penyambut (kesan pertama), Penghubung (menerjemahkan istilah teknis), Penyelesai (sampai tuntas).</p><p><b>4 karakteristik layanan:</b> Intangibility (tak berwujud), Inseparability (tak terpisahkan), Variability (bervariasi), Perishability (tak tahan lama).</p><p>Ingat contohnya di bengkel, bukan hanya istilahnya.</p>',
- d:[['host','Sebelum diuji, baca ringkasan ini sebentar. Tiga soal berikutnya berasal dari sini.']]};
-/* Tahap 2: latih responmu */
-window.G2=[
+/* Lima dimensi service quality (kartu "Lima Dimensi Kualitas") */
+const SQ=[
+ {n:'Tangibility',id:'Keterwujudan',ic:'<path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/>',
+  d:'Tampilan fisik gerai, peralatan, dan penampilan petugas.',e:'Ruang tunggu rapi dan petugas berseragam bersih.'},
+ {n:'Reliability',id:'Keandalan',ic:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  d:'Kemampuan memberi layanan sesuai yang dijanjikan.',e:'Mobil selesai tepat pada jam yang dijanjikan.'},
+ {n:'Responsiveness',id:'Daya tanggap',ic:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  d:'Kemauan membantu pelanggan dengan cepat dan tepat.',e:'Memberi kabar progres sebelum pelanggan bertanya.'},
+ {n:'Assurance',id:'Jaminan',ic:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+  d:'Pengetahuan, kesopanan, dan kemampuan petugas membangun kepercayaan.',e:'Menjelaskan penyebab kerusakan dengan paham dan sopan.'},
+ {n:'Empathy',id:'Empati',ic:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',
+  d:'Perhatian dan pemahaman pada kebutuhan pelanggan.',e:'"Saya paham Ibu kecewa," lalu langsung bertindak.'}
+];
+
+/* Praktik telepon */
+const OPTS=[
+ {k:'A',t:'Baik, Kak. Saya catat dulu keluhannya, lalu mekanik kami periksa langsung bersama Kakak.',ok:true,
+  fb:'Tepat! Kamu mencatat keluhan dan memberi kepastian langkah berikutnya. Pelanggan jadi merasa didengar.'},
+ {k:'B',t:'Antre dulu ya, Kak. Bengkel kami sedang ramai.',ok:false,
+  fb:'Kurang tepat. Menyuruh menunggu tanpa solusi membuat pelanggan merasa tidak dilayani. Coba lagi.'},
+ {k:'C',t:'Soal bunyi roda, tanya mekanik saja ya, Kak.',ok:false,
+  fb:'Belum tepat. Mengoper tanpa membantu menunjukkan kurangnya kemauan melayani. Coba lagi.'}
+];
+const QS=[
+ {q:'Leia baru menelepon soal AC dan bunyi roda. Apa yang kamu katakan?',o:OPTS},
+ {q:'Leia menyebut servis sudah terlambat tiga jam. Respons terbaik?',o:[
+  {t:'Mohon maaf atas keterlambatannya, Kak. Saya cek status mobilnya sekarang dan kabari estimasi barunya.',ok:true,fb:'Tepat! Kamu mengakui keterlambatan dan menawarkan tindakan nyata.'},
+  {t:'Itu bukan salah saya, Kak. Mekaniknya yang lama.',ok:false,fb:'Kurang tepat. Menyalahkan pihak lain tidak menyelesaikan masalah pelanggan. Coba lagi.'},
+  {t:'Sabar saja ya, Kak. Nanti juga selesai.',ok:false,fb:'Belum tepat. Tanpa kepastian, pelanggan merasa diabaikan. Coba lagi.'}]},
+ {q:'Ada biaya tambahan yang belum disetujui Leia. Apa yang kamu lakukan?',o:[
+  {t:'Saya jelaskan temuan dan biayanya dulu, lalu minta persetujuan Kakak sebelum dikerjakan.',ok:true,fb:'Tepat! Transparan soal biaya menjaga kepercayaan pelanggan.'},
+  {t:'Tetap dikerjakan saja, nanti dibayar sekalian.',ok:false,fb:'Kurang tepat. Biaya tanpa persetujuan memicu komplain. Coba lagi.'},
+  {t:'Biayanya sudah standar, Kak. Tidak perlu dibahas.',ok:false,fb:'Belum tepat. Pelanggan berhak tahu rincian biayanya. Coba lagi.'}]}
+];
+
+/* Sub-topik 5-9 (Bad Response sampai Praktik Telepon) dan ringkasan tahap */
+const G2=[
 {n:'Bad Response',d:'Empat respons yang harus dihindari',ic:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'},
 {n:'Good Response',d:'Dengar, Empati, Solusi, Tindak Lanjut',ic:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5 5-5.5"/>'},
 {n:'Perbaiki Kalimatmu',d:'Latihan mengubah Bad jadi Good',ic:'<path d="M4 20h4L19 9l-4-4L4 16z"/>'},
@@ -99,64 +128,14 @@ brief({t:'Tahap 2 · Latih Responmu',bg:'#s6',lead:'Respons pertamamu menentukan
 {g:3,t:'Studi Kasus · Keputusan 2',bg:'#s6',c:'leia',ty:'ch',q:'<p class="q">Leia: “Tapi kenapa saya tidak ditelepon dulu? Kalau tahu, mungkin saya pilih ganti nanti saja!” Pilih respons Zoe:</p>',
  o:['“Kalau rem tidak diganti, mobil Ibu bisa celaka. Harusnya Ibu berterima kasih, bukan marah.”','“Betul, Bu, seharusnya kami konfirmasi dulu. Rian akan menjelaskan temuannya dan menunjukkan komponen lamanya. Setelah itu saya cek opsi penyelesaian dengan supervisor dan kabari Ibu hari ini.”'],a:1,
  ok:'Tepat! Ada empati, penjelasan, solusi, dan tindak lanjut. Kamu meraih lencana Good Response Hero!',no:'Belum tepat. Menyuruh pelanggan berterima kasih tidak mengakui perasaannya. Coba lagi.',d:[['host','Leia masih ragu. Pilih respons Zoe berikutnya.']]},
-{ty:'static',id:'s5',g:4},
+{g:4,t:'Praktik Telepon',bg:'#s5',c:'leia',ty:'phone',qs:QS,
+ d:[['host','Saatnya praktik! Telepon berdering. Ingat rumusnya: Dengar, Empati, Solusi, Tindak Lanjut.']]},
 {t:'Ringkasan Tahap 2',bg:'#s5',c:'host',ty:'info',fin:1,btn:'Selesaikan Tahap 2',
  h:'<p><b>Yang sudah kamu pelajari dan latih</b></p><p><b>Service quality:</b> penilaian pelanggan terhadap pelayanan dibandingkan harapannya, dengan lima dimensi (Tangibility, Reliability, Responsiveness, Assurance, Empathy).</p><p><b>Responsiveness dan Competence:</b> Responsiveness adalah cepat dan tepat membantu (sapa, gali, catat). Competence adalah kemampuan memberi pelayanan (periksa dan simpulkan dengan tepat).</p><p><b>Identifikasi keluhan:</b> pelanggan sulit tampil sebagai ketidakpuasan, kemarahan, tuntutan, atau respons menantang. Terapkan lima langkah: sambut, dengarkan, catat dengan kata pelanggan, periksa bersama, konfirmasi lalu isi ILSR. PKB ditulis setelah diagnosis disetujui pelanggan.</p><p><b>Complaint handling:</b> pelanggan kesal perlu didengar dan dipahami, pelanggan bingung perlu informasi yang jelas dan jujur, pelanggan terburu-buru perlu solusi sesuai kebutuhan dan waktunya.</p><p><b>Hindari Bad Response:</b> mengabaikan, menyalahkan, berkelit, lempar tanggung jawab.</p><p><b>Good Response:</b> 1. Dengar, 2. Empati, 3. Solusi, 4. Tindak Lanjut. Cepat, tepat, dan sesuai kebutuhan pelanggan.</p><p>Respons petugas memengaruhi arah situasi pelayanan.</p>',
  d:[['host','Bagus! Kamu sudah berlatih menghadapi pelanggan sulit bersama Zoe, Leia, dan Rian.'],['host','Tahap berikutnya adalah Kasus Akhir. Tidak ada petunjuk lagi, dan setiap keputusanmu dinilai.']]}
 ];
-/* Tahap 3: kasus akhir */
-const T4=[
-brief({t:'Tahap 3 · Kasus Akhir',bg:'#s2',c:'leia',lead:'Tidak ada petunjuk lagi. Kamu berperan sebagai Zoe dan menghadapi Leia yang kecewa karena janji selesai meleset. Setiap keputusan mengubah suasana, dan di akhir kamu melihat skornya.',
- learn:['Satu kasus utuh: dengung roda belakang, kunjungan ke-2','Empat keputusan: masalah, respons, penanganan, service recovery','Skor dan umpan balik di akhir'],flow:['Baca berkas kasus','Ambil keputusan','Lihat skor'],btn:'Mulai Kasus',
- d:[['host','Hai, Sobat Otomotif! Ini kasus terakhirmu, yang menggabungkan semua materi.'],['host','Tidak ada coba lagi di tengah jalan, tetapi kamu boleh mengulang kasus dari awal setelah melihat skor.']]}),
-{t:'Berkas Kasus',bg:'#s2',c:'leia',ty:'info',btn:'Hadapi Leia',
- h:'<p>Kamu adalah <b>Zoe</b>, service advisor. Rian baru saja menemukan penyebab dengung, dan Leia sedang menuju bengkel.</p><div class="tk"><h4>Berkas kasus · 16.00</h4><dl><dt>Keluhan</dt><dd>Dengung roda belakang</dd><dt>Riwayat</dt><dd>Kunjungan ke-2 (hanya disetel)</dd><dt>Janji selesai</dt><dd>15.00, sudah lewat</dd><dt>Kebutuhan Leia</dt><dd>Berangkat besok 06.00</dd><dt>Temuan Rian</dt><dd>Bearing aus, part tiba besok 10.00</dd></dl><span class="late">Janji meleset</span></div>',
- d:[['host','Baca berkas kasusnya dulu. Kamu berperan sebagai Zoe.'],['rian','Zoe, ini bearing roda belakang yang aus. Part standar baru tiba besok jam sepuluh.']]},
-{t:'Keputusan 1 dari 4',bg:'#s2',c:'leia',ty:'dec',k:0,lb:'Identifikasi masalah',say:'“Kemarin kalian bilang hari ini beres jam tiga! Ini sudah jam empat, dan ini kunjungan kedua untuk masalah yang sama! Besok pagi saya harus berangkat!”',
- o:[{t:'Pelayanan tidak sesuai harapan: janji meleset, keluhan berulang, dan ia butuh mobil siap besok pagi.',sc:2,fb:'Tepat. Ini soal service quality: kenyataan tidak sesuai harapan Leia.'},
-    {t:'Leia hanya ingin mobilnya selesai lebih cepat.',sc:1,fb:'Sebagian benar, tetapi kamu melewatkan keluhan berulang dan kebutuhannya besok pagi.'},
-    {t:'Leia ingin potongan biaya servis.',sc:0,fb:'Belum tepat. Leia tidak membahas harga, ia ingin kepastian.'}],
- d:[['leia','Kemarin kalian bilang hari ini beres jam tiga! Ini sudah jam empat, dan ini kunjungan kedua untuk masalah yang sama! Besok pagi saya harus berangkat!']]},
-{t:'Keputusan 2 dari 4',bg:'#s2',c:'leia',ty:'dec',k:1,lb:'Pilih respons',say:'“Kalian niat benerin mobil saya atau tidak?!”',
- o:[{t:'“Saya mengerti, Bu, pasti sangat mengecewakan. Mohon maaf janjinya meleset dan ini kunjungan kedua. Boleh saya jelaskan temuan terbarunya dan carikan solusi supaya mobil siap untuk besok?”',sc:2,fb:'Responsif dan kompeten: mendengar, berempati, mengakui janji meleset, dan mengarah ke solusi.'},
-    {t:'“Mohon maaf, Bu. Ternyata ada kerusakan lain yang baru ketemu, jadi belum bisa selesai hari ini.”',sc:1,fb:'Sudah meminta maaf, tetapi belum berempati dan belum mengarah ke solusi.'},
-    {t:'“Tenang dulu, Bu. Jangan marah-marah, nanti saya tanya Rian.”',sc:0,fb:'Bad Response: menyuruh pelanggan tenang membuat emosinya naik.'}],
- d:[['leia','Kalian niat benerin mobil saya atau tidak?!']]},
-{t:'Keputusan 3 dari 4',bg:'#s2',c:'leia',ty:'dec',k:2,lb:'Complaint handling',say:'“Terus, kapan mobil saya bisa selesai? Yang penting besok jam enam saya sudah bisa jalan.”',
- o:[{t:'“Bu Leia, penyebab dengungnya bearing roda belakang yang aus, dan itu terlewat saat penyetelan lalu. Mohon maaf. Ada opsi express selesai sekitar 21.00, opsi standar besok siang, atau antar-jemput. Mana yang paling sesuai untuk Ibu?”',sc:2,fb:'Jujur soal penyebab, meminta maaf, memberi opsi, dan menanyakan kebutuhan Leia.'},
-    {t:'“Bu, bearing-nya aus dan part baru ada besok. Kalau mau lebih cepat bisa express, nanti saya cek.”',sc:1,fb:'Informasinya ada, tetapi belum ada permintaan maaf maupun pertanyaan tentang kebutuhan Leia.'},
-    {t:'“Bu, itu masalah baru yang berbeda dari kemarin. Ibu harus menunggu part-nya.”',sc:0,fb:'Mengelak dan tanpa solusi membuat Leia makin kecewa.'}],
- d:[['leia','Terus, kapan mobil saya bisa selesai? Yang penting besok jam enam saya sudah bisa jalan.']]},
-{t:'Keputusan 4 dari 4',bg:'#s2',c:'leia',ty:'dec',k:3,lb:'Service recovery',say:'“Baik, saya pilih express. Tapi tolong kabari saya terus ya.”',
- o:[{t:'Minta persetujuan supervisor dan pesan part bersama Rian, konfirmasi estimasi ±21.00 dengan kendaraan pengganti bila meleset, kabari berkala, serahkan dengan penjelasan, lalu hubungi setelah serah terima.',sc:2,fb:'Lengkap: solusi dipastikan, dikonfirmasi, dikabari, diserahkan, dan ditindaklanjuti.'},
-    {t:'Pesan part express dan kabari Leia saat mobil sudah siap.',sc:1,fb:'Cukup, tetapi belum ada kabar berkala dan tindak lanjut setelah serah terima.'},
-    {t:'Catat pesanan express, lalu tutup kasus setelah mobil diserahkan.',sc:0,fb:'Service recovery tidak berhenti saat mobil diserahkan.'}],
- d:[['leia','Baik, saya pilih express. Tapi tolong kabari saya terus ya.']]},
-{t:'Hasil Kasus Akhir',bg:'#s5',c:'host',ty:'result',fin:1,d:[['host','Ini hasil kasus akhirmu.']]}
-];
 
-function mk(s,id){ const e=document.createElement('section'); e.className='slide sq'; e.id=id; e.setAttribute('aria-label',s.t);
-  const w=s.ty==='ch'||s.ty==='key'||s.ty==='match'||s.ty==='sub', ok=(x,hid,hd)=>'<button class="btn" data-ok type="button" style="margin-top:12px"'+(hid?' hidden':'')+(hd?' data-hide':'')+'>'+x+'</button>'; let b='';
-  if(s.ty==='text') b=(s.pre||'')+'<p class="q">'+s.q+'</p><textarea aria-label="Jawabanmu" placeholder="Tulis jawabanmu di sini…"></textarea>'+ok('Periksa Jawaban');
-  if(s.ty==='info') b='<div class="scr">'+s.h+'</div>'+ok(s.btn||'Lanjut',false,!!s.fin);
-  if(s.ty==='ch') b=(s.mood?'<div class="mood"><span>Emosi Leia</span><div class="mbar"><i></i></div><em class="ml">Kesal</em></div>':'')+s.q+'<div class="ol"></div>';
-  if(s.ty==='cmp') b='<p class="q">'+s.q+'</p><div class="cmp"><div class="cmpv"><div class="cp new"><b>Kampas baru</b><span class="mm">10 mm</span><i class="bar" style="height:70px"></i><small>ketebalan normal</small></div><div class="cp old"><b>Kampas lama</b><span class="mm">2 mm</span><i class="bar" style="height:14px"></i><small>di bawah batas aman 3 mm</small></div></div><input type="range" min="0" max="100" value="50" aria-label="Geser untuk membandingkan"></div>';
-  if(s.ty==='cards') b='<p class="q">'+s.q+'</p><div class="pgrid '+(s.it?(s.it.length===4?'c4':'c3'):'c5')+'"></div><div class="info"><span class="empty">Ketuk satu kartu untuk membukanya.</span></div>';
-  if(s.ty==='key') b='<p class="q">'+s.q+'</p><div class="mt"><div><span class="chip" data-t="0">🔑 Kunci</span></div><div><div class="drop" data-t="0">Lubang kontak</div></div></div>'+ok('START',true);
-  if(s.ty==='match'){ const L=s.m.map((p,j)=>[p[0],j]).concat((s.decoy||[]).map(t=>[t,-1])).sort(()=>Math.random()-.5); b='<p class="q">'+s.q+'</p><div class="mt"><div>'+L.map(p=>'<span class="chip" data-t="'+p[1]+'">'+p[0]+'</span>').join('')+'</div><div>'+s.m.map((p,j)=>'<div class="drop" data-t="'+j+'">'+p[1]+'</div>').join('')+'</div></div>'; }
-  if(s.ty==='brief') b='<p class="lead">'+s.lead+'</p><div class="bl"><h5><span>Yang akan kamu pelajari</span></h5><ul class="learn">'+s.learn.map(x=>'<li>'+CKS+x+'</li>').join('')+'</ul></div><div class="bf"><div class="fw"><span class="fl">Alurnya</span><ol class="flow">'+s.flow.map((x,j)=>'<li><b>'+(j+1)+'</b>'+x+'</li>').join('')+'</ol></div><button class="btn" data-ok type="button">'+(s.btn||'Mulai')+' &rarr;</button></div>';
-  if(s.ty==='sub') b='<p class="q">'+s.q+'</p><div class="pgrid c3 sg"></div><p class="sgs" style="margin:10px 0 0;font:700 13px/1.3 var(--f-body);color:#4d6283"></p><button class="btn" data-sum type="button" style="margin-top:10px" disabled>Lihat Ringkasan Tahap</button>';
-  if(s.ty==='cf') b='<div class="scr" style="max-height:none;font-size:14px;line-height:1.5">'+s.h+'</div><div class="hact" style="margin-top:12px"><button class="btn" data-ok type="button">Setuju</button><button class="btn ghost" data-more type="button">Tanya lagi</button></div>';
-  if(s.ty==='qr') b='<div class="res"><div class="sc"></div><h3 class="rt"></h3><p class="rs"></p></div><div class="hact" style="margin-top:12px;justify-content:center"><button class="btn ghost" data-redo type="button" hidden>Ulangi</button><button class="btn" data-ok type="button" hidden>Selesai</button></div>';
-  if(s.ty==='vs') b='<p class="vsq"><span class="who">'+s.who+'</span>'+s.say+'</p><div class="vs"><div class="bad"><span class="lb">✗ Kurang tepat</span><p>'+s.bad[0]+'</p><ul>'+s.bad[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div><div class="good"><span class="lb">✓ Tepat</span><p>'+s.good[0]+'</p><ul>'+s.good[1].map(x=>'<li>'+x+'</li>').join('')+'</ul></div></div>'+ok('Lanjut');
-  if(s.ty==='dec') b='<div class="mood"><span>Suasana Leia</span><div class="mbar"><i></i></div><em class="ml">Marah</em></div><p class="q"><span class="who" style="font:800 11px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#B45A0E;display:block;margin-bottom:3px">Leia berkata</span>'+s.say+'</p><div class="ol"></div><div class="fb" hidden></div>';
-  if(s.ty==='result') b='<div class="res"><div class="stars"></div><h3 class="rt"></h3><div class="sc"></div><p class="rs"></p><ul class="rl"></ul></div><div class="hact" style="margin-top:12px;justify-content:center"><button class="btn ghost" data-redo type="button">Ulangi</button><button class="btn" data-fin type="button" hidden>Kembali ke menu tahap</button></div>';
-  e.innerHTML='<img class="bg" data-bg="'+s.bg+'" alt=""><div class="shade soft"></div>'+(w?'':'<div class="char"><img data-c="'+s.c+'" alt=""></div>')+'<div class="card '+(w?'choices':'pick')+'"'+(s.ty==='match'?' style="top:11%;--ct:.11"':s.ty==='cards'?' style="--ct:.05"':(s.ty==='dec'||s.ty==='result')?' style="top:7%;--ct:0"':'')+'><span class="tab ctab">'+s.t+'</span>'+b+(s.fin&&s.ty!=='result'?'<button class="btn" data-fin type="button" hidden style="margin-top:14px">Kembali ke menu tahap</button>':'')+'</div>';
-  return e; }
-function fill(M,list,pre,st){ list.forEach((s,k)=>{ if(s.ty==='static'){ M.appendChild(document.getElementById(s.id)); return; }
-  const e=mk(s,s.id||pre+(st+k)); s.el=e; M.appendChild(e); SPECS.push(s); }); }
-
-/* Topik 4 (Responsiveness dan Competence) = sub-topik kedua Tahap 2 */
+/* Sub-topik 2: Responsiveness dan Competence */
 const ICQ='<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>';
 const T5=[
 {t:'Sub-topik 2 · Responsiveness dan Competence',bg:'#s6',c:'host',ty:'brief',lead:'Setelah tahu cara pelanggan menilai pelayanan, sekarang kamu belajar dua kunci pelayanan saat menangani keluhan: cepat membantu dan tepat bekerja.',
@@ -199,8 +178,7 @@ const T5=[
  d:[['host','Sobat Otomotif, kamu sudah belajar bahwa mengidentifikasi keluhan butuh Responsiveness dan Competence.'],['zoe','Dengarkan dan tanggapi pelanggan dengan cepat.'],['rian','Periksa dengan tepat sesuai keahlian.'],['leia','Terima kasih, pelayanannya memuaskan!'],['host','Sampai jumpa di materi berikutnya ya, Sobat Otomotif!']]}
 ];
 
-/* Topik 5 (Identifikasi Masalah dan Keluhan) = sub-topik ketiga Tahap 2 */
-const QZ5={sc:{}};
+/* Sub-topik 3: Identifikasi Masalah dan Keluhan */
 const ICD='<circle cx="12" cy="12" r="9"/><path d="M8 15s1.5-2 4-2 4 2 4 2M9 9h.01M15 9h.01"/>';
 const QOK='Benar sekali! Pertahankan, ya.', QNO='Belum tepat. Jawaban yang benar ditandai hijau, yuk lanjut ke soal berikutnya.';
 const T6=[
@@ -255,7 +233,7 @@ const T6=[
 {t:'Hasil Kuis',bg:'#s5',c:'host',ty:'qr',d:[['host','Ini hasil kuismu.']]}
 ];
 
-/* Topik 6 (Complaint Handling) = sub-topik keempat Tahap 2 */
+/* Sub-topik 4: Complaint Handling */
 const T7=[
 {t:'Sub-topik 4 · Complaint Handling',bg:'#s6',c:'host',ty:'brief',lead:'Tiga pelanggan datang dengan keluhan berbeda: yang kesal, yang bingung, dan yang terburu-buru. Setiap kasus melatih satu langkah menangani keluhan.',
  learn:['Memahami permasalahan pelanggan yang kesal','Memberi informasi yang sesuai kepada pelanggan yang bingung','Menentukan solusi sesuai kebutuhan pelanggan yang terburu-buru'],flow:['Kasus 1: kesal','Kasus 2: bingung','Kasus 3: terburu-buru','Dua latihan'],btn:'Lanjut',
@@ -304,20 +282,19 @@ const T7=[
  h:'<p><b>Ringkasan</b></p><p><b>Kesal:</b> dengarkan dan pahami.<br><b>Bingung:</b> beri informasi yang jelas.<br><b>Terburu-buru:</b> solusi sesuai kebutuhan.</p><p>Menangani keluhan berarti memahami permasalahan, memberikan informasi yang sesuai, lalu menentukan solusi berdasarkan kebutuhan pelanggan.</p>',
  d:[['host','Sobat Otomotif, kamu sudah belajar bahwa setiap pelanggan punya keluhan dan kebutuhan yang berbeda.'],['zoe','Dengarkan dengan empati, jelaskan dengan jujur, dan tawarkan solusi yang cocok.'],['rian','Periksa dan sampaikan hasilnya dengan tepat.'],['leia','Terima kasih, apa pun keluhan saya, ditangani dengan baik!'],['host','Sampai jumpa di materi berikutnya ya, Sobat Otomotif!']]}
 ];
-T5[T5.length-1].grp=T5; T7[T7.length-1].grp=T7;
-/* Topik 3 (Service Quality) = sub-topik pertama Tahap 2. Id slide lama dipertahankan. */
-T2.forEach((x,k)=>{ if(x.ty!=='static') x.id='b'+k; if(x.g!=null) x.g+=4; });
-T3.forEach((x,k)=>{ x.id='s'+(10+k); x.g=0; delete x.fin; });
-G2.unshift({n:'Mengenal Service Quality',d:'Harapan, rumus, dan lima dimensi kualitas',ic:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'});
-T5.forEach((x,k)=>{ x.id='u'+k; x.g=1; });
-G2.splice(1,0,{n:'Responsiveness dan Competence',d:'Menggali, mencatat, dan merangkum keluhan',ic:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>'});
-T6.forEach((x,k)=>{ x.id='v'+k; x.g=2; });
-G2.splice(2,0,{n:'Identifikasi Masalah dan Keluhan',d:'Pelanggan sulit, lima langkah, ILSR, PKB, dan kuis',ic:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'});
-T7.forEach((x,k)=>{ x.id='w'+k; x.g=3; });
-G2.splice(3,0,{n:'Complaint Handling',d:'Tiga kasus: kesal, bingung, terburu-buru',ic:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'});
-T2.splice(2,0,...T3,...T5,...T6,...T7);
-fill(document.getElementById('hzC'),T2,'b',0);
-fill(document.getElementById('hzD'),T4,'d',0);
-{ const hz=document.querySelector('#mA .hzv'); const e0=mk(A0,'a0'); A0.el=e0; hz.insertBefore(e0,hz.firstChild); SPECS.push(A0);
-  const e3=mk(A3,'a3'); A3.el=e3; hz.insertBefore(e3,document.getElementById('s9')); SPECS.push(A3); }
-window.T4=T4;
+
+T3.find(x=>x.ty==='cards'&&!x.it).it=SQ;
+
+export default {
+  id:2, title:'Latih Responmu',
+  intro:[T2[0]],
+  picker:T2[1],
+  groups:[
+    {n:'Mengenal Service Quality',d:'Harapan, rumus, dan lima dimensi kualitas',ic:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',slides:T3},
+    {n:'Responsiveness dan Competence',d:'Menggali, mencatat, dan merangkum keluhan',ic:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',slides:T5},
+    {n:'Identifikasi Masalah dan Keluhan',d:'Pelanggan sulit, lima langkah, ILSR, PKB, dan kuis',ic:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',slides:T6},
+    {n:'Complaint Handling',d:'Tiga kasus: kesal, bingung, terburu-buru',ic:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',slides:T7},
+    ...G2.map((g,k)=>Object.assign({},g,{slides:T2.filter(x=>x.g===k)}))
+  ],
+  outro:[T2[T2.length-1]]
+};

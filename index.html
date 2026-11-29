@@ -1,198 +1,62 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Difficult Customer Case</title><meta name="description" content="Media pembelajaran interaktif untuk melatih Customer Service bengkel otomotif menghadapi pelanggan sulit."><link rel="stylesheet" href="css/style.css"></head><body>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The Difficult Customer Case</title>
+  <meta name="description" content="Media pembelajaran interaktif untuk melatih Customer Service bengkel otomotif menghadapi pelanggan sulit.">
+  <meta name="theme-color" content="#0A2A5A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+  <link rel="preload" as="image" href="images/background-1.webp">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/activities.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">Lewati ke konten</a>
 
+  <div id="app" class="app" tabindex="-1"></div>
 
-<header class="nav" id="nav">
-  <nav class="menu" id="menu" aria-label="Menu utama">
-    <button type="button" data-go="s3" data-k="tim"><i class="mi"><svg viewBox="0 0 24 24"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19"/><circle cx="10" cy="8" r="3.2"/><path d="M20 19v-1.2a3 3 0 0 0-2.2-2.9M15.5 5a3.2 3.2 0 0 1 0 6"/></svg></i><span>Karakter</span></button>
-    <button type="button" data-go="s6" data-k="tahap"><i class="mi"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v12.5"/></svg></i><span>Peta Belajar</span></button>
-    <button type="button" id="helpBtn"><i class="mi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 17h.01"/></svg></i><span>Bantuan</span></button>
-  </nav>
-  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Buka menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-</header>
-<main class="deck" id="deck">
+  <noscript><p class="noscript">Halaman ini membutuhkan JavaScript. Aktifkan JavaScript di browsermu, lalu muat ulang halaman.</p></noscript>
 
-  <!-- 1. PEMBUKA -->
-  <section class="slide hero" id="s1" aria-label="Pembuka">
-    <img class="bg hero-bg" src="images/background-1.webp" alt="">
-    <div class="shade l"></div>
-    <div class="char rot on"><img src="images/leia.webp" alt="Leia, pelanggan yang sedang kesal"></div>
-    <div class="char rot"><img src="images/zoe.webp" alt="Zoe, service advisor"></div>
-    <div class="char rot"><img src="images/rian.webp" alt="Rian, mekanik"></div>
-    <div class="char rot"><img src="images/host.webp" alt="Host, pemandu belajar"></div>
-    <div class="bub hb" id="hb" aria-hidden="true"></div>
-    <aside class="ticket" aria-label="Tiket servis">
-      <h4>Tiket servis #A-0412</h4>
-      <dl><dt>Janji selesai</dt><dd>12.00</dd><dt>Sekarang</dt><dd>15.00</dd><dt>Biaya tambahan</dt><dd>Belum konfirmasi</dd></dl>
-      <span class="late">TERLAMBAT 3 JAM</span>
-    </aside>
-    <div class="hero-copy">
-      <h1><span>The Difficult</span><span>Customer <mark><i>Case</i></mark></span></h1>
-      <button class="start" id="startBtn" type="button"><span class="pl"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></span>MULAI</button>
+  <dialog class="modal" id="help" aria-labelledby="help-title">
+    <h2 id="help-title">Bantuan</h2>
+    <ol>
+      <li>Tekan <b>Mulai</b>, kenali karakternya, lalu buka <b>Peta Belajar</b> dan pilih tahap.</li>
+      <li>Di dalam tahap, pakai tombol <b>Kembali</b> dan <b>Lanjut</b> di bawah, atau panah kiri dan kanan di keyboard. Tombol <b>Back</b> browser juga bisa dipakai.</li>
+      <li>Tombol <b>Lanjut</b> menyala setelah aktivitas di slide selesai.</li>
+      <li>Ketuk kotak dialog untuk menampilkan kalimat penuh. Di ponsel, dialog bisa diciutkan dengan tombol panah di pojoknya.</li>
+      <li>Jawaban salah boleh dicoba lagi, dan Host akan menjelaskan alasannya. Di Kasus Akhir, setiap keputusan dinilai.</li>
+      <li>Progres dan jawaban tersimpan otomatis di browser ini.</li>
+    </ol>
+    <div class="actions">
+      <button class="btn btn-primary" id="helpClose" type="button">Mengerti</button>
+      <button class="btn btn-ghost btn-danger" id="resetBtn" type="button">Hapus progres</button>
     </div>
-  </section>
+  </dialog>
 
-  <!-- 2. ALUR BELAJAR -->
-  <section class="slide" id="s2" aria-label="Alur belajar" hidden>
-    <img class="bg" src="images/background-2.webp" alt="">
-    <div class="shade soft"></div>
-    <div class="char"><img src="images/host.webp" alt="Host"></div>
-    <div class="card route">
-      <span class="tab ctab">Alur Belajarmu</span>
-      <p class="lead">Kamu tidak akan langsung diberi soal. Setiap tahap dimulai dari penjelasan, lalu contoh, baru latihan.</p>
-      <ol class="path">
-        <li class="here"><b>1</b><strong>Lihat alur</strong><span>Peta singkat perjalanan belajarmu.</span><em>Kamu di sini</em></li>
-        <li><b>2</b><strong>Kenali tim</strong><span>Bertemu Host, Zoe, Rian, dan Leia.</span></li>
-        <li><b>3</b><strong>Pilih tahap</strong><span>Ada tiga tahap, dibuka berurutan.</span></li>
-        <li><b>4</b><strong>Belajar dan berlatih</strong><span>Materi, uji pemahaman, praktik telepon.</span></li>
-        <li><b>5</b><strong>Lihat skormu</strong><span>Hadapi kasus akhir, lalu baca hasilnya.</span></li>
-      </ol>
-      <div class="pat"><strong>Pola tiap tahap</strong><span>1 · Penjelasan</span><i>&rsaquo;</i><span>2 · Contoh</span><i>&rsaquo;</i><span>3 · Latihan</span></div>
-    </div>
-  </section>
-
-  <!-- 3. KENALI TIM -->
-  <section class="slide" id="s3" aria-label="Kenali timmu" hidden>
-    <img class="bg" src="images/background-1.webp" alt="">
-    <div class="shade l"></div>
-    <div class="blob" id="timBlob"></div>
-    <div class="char"><img id="cSprite" src="images/host.webp" alt=""></div>
-    <div class="tim">
-      <div class="fan" id="castGrid"></div>
-      <div class="who">
-        <div class="nm"><h2 id="timName">Host</h2><p class="role" id="timRole">Pemandu belajar</p></div>
-        <div class="info" id="castInfo"></div>
+  <dialog class="modal" id="who" aria-labelledby="who-title">
+    <form id="whoForm">
+      <h2 id="who-title">Kirim hasil ke pengajar</h2>
+      <p class="modal-sub">Isi namamu supaya hasilmu bisa diterima pengajar.</p>
+      <p class="privacy"><b>Data yang dikirim:</b> nama, kelas/NIM (jika diisi), jawaban tertulis, skor, dan jumlah percobaan. Data ini hanya untuk penilaian oleh pengajar dan disimpan di lembar kerja pengajar (Google Sheets). Kalau tidak mau mengirim, pilih &ldquo;Tidak kirim&rdquo; lalu simpan hasilmu lewat Unduh hasil.</p>
+      <label for="whoNama">Nama</label>
+      <input id="whoNama" name="nama" autocomplete="name" required minlength="2" maxlength="60">
+      <label for="whoKelas">Kelas / NIM <span class="optional">(boleh dikosongkan)</span></label>
+      <input id="whoKelas" name="kelas" maxlength="30">
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Kirim hasil</button>
+        <button class="btn btn-ghost" id="whoNo" type="button">Tidak kirim</button>
       </div>
-    </div>
-  </section>
+    </form>
+  </dialog>
 
-  <!-- 6. MENU -->
-  <section class="slide" id="s6" aria-label="Menu tahap belajar" hidden>
-    <img class="bg" src="images/background-2.webp" alt="">
-    <div class="shade soft"></div>
-    <div class="char left"><img src="images/host.webp" alt="Host"></div>
-    <div class="card hub">
-      <span class="tab ctab">Tahap Belajar</span>
-      <div class="row">
-        <button class="stage" type="button" data-k="1"><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5C5 4.5 8.5 4.5 12 6.5c3.5-2 7-2 9-1V19c-2-1-5.5-1-9 1-3.5-2-7-2-9-1z"/><path d="M12 6.5V20"/></svg></span><span class="n">1</span><h4>Kenali Dasarnya</h4><p>Peran Customer Service dan karakteristik pelayanan otomotif.</p><span class="st"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Terbuka</span></button>
-        <button class="stage" type="button" data-k="2"><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></span><span class="n">2</span><h4>Latih Responmu</h4><p>Service quality, lalu latihan memilih respons dan menangani keluhan.</p><span class="st"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Terbuka</span></button>
-        <button class="stage" type="button" data-k="3"><span class="si" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8.5 20h7M10 17h4"/></svg></span><span class="n">3</span><h4>Kasus Akhir</h4><p>Hadapi satu pelanggan sulit dari awal sampai akhir, lalu lihat skormu.</p><span class="st"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Terbuka</span></button>
-      </div>
-    </div>
-  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- MATERI 1: slide bergeser horizontal (7-9) -->
-  <section class="hz" id="mA" data-title="Tahap 1 · Kenali Dasarnya" data-final="1" data-stage="1" aria-label="Tahap 1: Peran dan karakteristik layanan" hidden><div class="hzv">
-
-  <!-- 7. TAHAP 1: PERAN CS -->
-  <section class="slide sq" id="s7" aria-label="Peran Customer Service">
-    <img class="bg" alt=""><div class="shade soft"></div>
-    <div class="char"><img class="hostimg" alt="Host"></div>
-    <div class="card pick" style="width:min(640px,60%)">
-      <span class="tab ctab">Tahap 1 · Peran Customer Service</span>
-      <p class="lead">Di meja layanan, kamu sebenarnya memegang tiga peran sekaligus.</p>
-      <div class="pgrid c3" id="roleGrid"></div>
-      <div class="info" id="roleInfo"><span class="empty">Ketuk satu peran untuk lihat artinya dan contohnya di bengkel.</span></div>
-    </div>
-  </section>
-
-  <!-- 8. TAHAP 1: KARAKTERISTIK PELAYANAN -->
-  <section class="slide sq" id="s8" aria-label="Karakteristik pelayanan otomotif">
-    <img class="bg" alt=""><div class="shade soft"></div>
-    <div class="char"><img class="hostimg" alt="Host"></div>
-    <div class="card pick" style="width:min(700px,64%)">
-      <span class="tab ctab">Tahap 1 · Karakteristik Pelayanan</span>
-      <p class="lead">Jualan jasa itu beda dengan jualan barang. Ada empat ciri khas yang perlu kamu kenal.</p>
-      <div class="pgrid c4" id="charGrid"></div>
-      <div class="info" id="charInfo"><span class="empty">Ketuk satu karakteristik untuk lihat artinya dan contohnya.</span></div>
-    </div>
-  </section>
-
-  <!-- 9. TAHAP 1: UJI PEMAHAMAN -->
-  <section class="slide" id="s9" aria-label="Uji pemahaman">
-    <img class="bg" alt=""><div class="shade soft"></div>
-    <div class="card choices">
-      <span class="tab ctab" id="qTab">Uji Pemahaman</span>
-      <h3 id="qText"></h3>
-      <div id="qList"></div>
-    </div>
-  </section>
-  </div></section>
-
-  <!-- Topik 3 (Mengenal Service Quality) kini menjadi sub-topik pertama Tahap 2 (shell mC, dibuat oleh skrip T3) -->
-
-  <!-- TAHAP 2: LATIH RESPONMU -->
-  <section class="hz" id="mC" data-title="Tahap 2 · Latih Responmu" data-final="1" data-stage="2" aria-label="Tahap 2: Latih Responmu" hidden><div class="hzv" id="hzC">
-  <section class="slide" id="s5" aria-label="Telepon pertama">
-    <img class="bg" src="images/background-3.webp" alt="">
-    <div class="shade soft"></div>
-    <div class="char left" id="chHost" hidden><img src="images/host.webp" alt="Host"></div>
-    <div class="char" id="chLeia" hidden><img src="images/leia.webp" alt="Leia"></div>
-    <div class="phone" id="phoneBox">
-      <div class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></div>
-      <h3>Telepon masuk</h3>
-      <p>Pelanggan pertamamu menelepon ke meja layanan.</p>
-      <button class="btn" id="answerBtn" type="button">Angkat telepon</button>
-    </div>
-    <div class="caller" id="caller" hidden><span class="hd"><img src="images/leia.webp" alt=""></span><div>Leia · Pelanggan<small id="callTime">Tersambung 00:00</small></div></div>
-    <div class="card choices" id="choices" hidden>
-      <span class="tab ctab">Latihan · Menyapa Pelanggan</span>
-      <div class="sl" id="sl"><div class="strk" id="slTrack"></div></div>
-      <div class="slbar" aria-hidden="true"><i id="slFill"></i></div>
-      <div class="slnav"><button class="btn ghost" id="slBack" type="button">&larr; Kembali</button><div class="sldots" id="slDots"></div><span class="slcnt" id="slCnt"></span><button class="btn" id="slNext" type="button">Lanjut &rarr;</button></div>
-    </div>
-  </section>
-  </div></section>
-
-  <!-- TAHAP 3: KASUS AKHIR -->
-  <section class="hz" id="mD" data-title="Tahap 3 · Kasus Akhir" data-final="1" data-stage="3" aria-label="Tahap 3: Kasus Akhir" hidden><div class="hzv" id="hzD"></div></section>
-</main>
-<div id="bgbank" hidden><section id="s4"><img class="bg" src="images/background-2.webp" alt=""></section></div>
-<div id="wipe" aria-hidden="true"><i class="p t"></i><i class="p b"></i></div>
-<script src="js/script1.js"></script>
-
-
-<nav class="dots" id="dots" aria-label="Daftar slide"></nav>
-<footer class="bar">
-  <button class="bk" id="toMenu" type="button" aria-label="Kembali ke daftar materi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="tx">Daftar Materi</span></button>
-  <span class="mod" id="mod"></span>
-  <div class="trk" aria-hidden="true"><div class="fill" id="fill"></div></div>
-  <span class="cnt" id="cnt" role="status">1 / 6</span>
-  <button class="ib wide" id="prev" type="button" aria-label="Bagian sebelumnya"><svg class="v" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="tx">Kembali</span></button>
-  <button class="ib wide" id="next" type="button" aria-label="Bagian berikutnya"><span class="tx"><span class="lg" id="nxL">Lanjut</span><span class="sm" id="nxS">Lanjut</span></span><svg class="v" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><svg class="h" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-  <button class="ib" id="snd" type="button" aria-label="Suara" aria-pressed="true"><svg viewBox="0 0 24 24" id="sndIc"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>
-</footer>
-<dialog class="help" id="help"><h3>Bantuan</h3><ol><li>Tekan Mulai, kenali karakternya, lalu buka Peta Belajar. Pakai tombol panah di bawah, panah keyboard, atau gulir.</li><li>Tab di bagian atas (Karakter, Peta Belajar, Bantuan) tersedia di layar pengantar dan Peta Belajar. Di dalam tahap belajar, pakai panah kiri dan kanan di bagian bawah untuk mundur dan maju; kembali ke pilihan tahap kapan saja lewat tombol Daftar Materi di kiri bawah.</li><li>Setiap tahap dimulai dari ringkasan, lalu penjelasan, contoh, dan terakhir latihan.</li><li>Ketuk karakter, kartu, atau pilihan jawaban untuk berinteraksi.</li><li>Jawaban salah boleh dicoba lagi. Host akan menjelaskan alasannya. Di Kasus Akhir, setiap keputusan dinilai.</li><li>Tombol speaker di bawah mengatur suara.</li></ol><div class="hact"><button class="btn" id="helpX" type="button">Mengerti</button><button class="btn ghost" id="resetBtn" type="button">Hapus progres</button></div></dialog>
-<dialog class="help" id="who" aria-labelledby="whoT"><form id="whoForm"><h3 id="whoT">Kirim hasil ke pengajar</h3><p class="sub">Isi namamu supaya hasilmu bisa diterima pengajar.</p><p class="priv"><b>Data yang dikirim:</b> nama, kelas/NIM (jika diisi), jawaban tertulis, skor, dan jumlah percobaan. Data ini hanya untuk penilaian oleh pengajar dan disimpan di lembar kerja pengajar (Google Sheets). Kalau tidak mau mengirim, pilih &ldquo;Tidak kirim&rdquo; lalu simpan hasilmu lewat Unduh hasil.</p><label for="whoNama">Nama</label><input id="whoNama" name="nama" autocomplete="name" required minlength="2" maxlength="60"><label for="whoKelas">Kelas / NIM (boleh dikosongkan)</label><input id="whoKelas" name="kelas" maxlength="30"><div class="hact"><button class="btn" type="submit">Kirim hasil</button><button class="btn ghost" id="whoNo" type="button">Tidak kirim</button></div></form></dialog>
-<div class="toast" id="toast" role="status"></div>
-<div id="flash"></div>
-
-<script src="js/script2.js"></script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-</body></html>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

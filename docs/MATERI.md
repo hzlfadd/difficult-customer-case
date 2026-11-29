@@ -1,6 +1,6 @@
 # Rincian Materi
 
-Ringkasan isi setiap tahap dan sub-topik dalam **The Difficult Customer Case**. Teks lengkap setiap slide, dialog, soal, dan kunci jawaban ada di [js/script1.js](../js/script1.js) (Tahap 2 dan 3) serta [js/script2.js](../js/script2.js) (Tahap 1).
+Ringkasan isi setiap tahap dan sub-topik dalam **The Difficult Customer Case**. Teks lengkap setiap slide, dialog, soal, dan kunci jawaban ada di folder [js/data/](../js/data/): `stage1.js`, `stage2.js`, dan `stage3.js`. File-file itu hanya berisi materi, tanpa logika, sehingga teks bisa diubah tanpa menyentuh kode aplikasi.
 
 ---
 
@@ -14,7 +14,7 @@ Ringkasan isi setiap tahap dan sub-topik dalam **The Difficult Customer Case**. 
 
 ---
 
-## Tahap 1 · Kenali Dasarnya (5 slide)
+## Tahap 1 · Kenali Dasarnya (7 slide)
 
 **Tujuan:** memahami peran Customer Service dan ciri khas layanan jasa otomotif.
 
@@ -26,7 +26,7 @@ Ringkasan isi setiap tahap dan sub-topik dalam **The Difficult Customer Case**. 
 3. **Karakteristik pelayanan:** empat kartu, masing-masing dengan contoh di bengkel.
    - *Intangibility* (tidak berwujud), *Inseparability* (tak terpisahkan), *Variability* (bervariasi), *Perishability* (tidak tahan lama).
 4. **Ringkasan** sebelum uji.
-5. **Uji pemahaman:** tiga soal pilihan ganda. Jawaban salah boleh dicoba lagi.
+5–7. **Uji pemahaman:** tiga soal pilihan ganda, satu soal per slide. Jawaban salah boleh dicoba lagi.
 
 ---
 
