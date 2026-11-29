@@ -65,7 +65,7 @@ function Dlg(slide){
 const dlg=[]; slides.forEach((s,k)=>{ if(k>0) dlg[k]=Dlg(s); });
 
 /* ---------- navigasi: bagian vertikal + slide materi horizontal ---------- */
-const LS='dcc.progress.v7';
+const LS='dcc.progress.v8';
 const shells=$$('.hz',deck);
 const shellOf=i=>slides[i].closest('.hz');
 shells.forEach(sh=>{ sh._sc=$$('.hzv>.slide',sh).map(x=>slides.indexOf(x)); sh.dataset.cur=sh._sc[0]; });
@@ -352,9 +352,9 @@ const CHARS=[
  {n:'Perishability',id:'Tidak tahan lama',ic:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
   d:'Layanan tidak bisa disimpan sebagai stok. Kapasitas yang tidak terpakai langsung hilang begitu saja.',e:'Slot servis jam 10 yang kosong tidak bisa dijual lagi besok.'}
 ];
-const PAL=[['#38A6FF','#0B6CC2'],['#2BD1B3','#0A8F7A'],['#FFB547','#D96A06'],['#B58CFF','#6F45D1']];
+const PAL={base:['#1688E6','#0A2A5A'],bad:['#E0574F','#A3231D'],good:['#2BB673','#157A47']};
 function pickList(gid,iid,items,si,fin){ const seen=new Set(), g=$(gid);
-  items.forEach((d,k)=>{ const b=document.createElement('button'); b.type='button'; b.className='pc'; const P=PAL[k%PAL.length]; b.style.setProperty('--a1',P[0]); b.style.setProperty('--a2',P[1]);
+  items.forEach((d,k)=>{ const b=document.createElement('button'); b.type='button'; b.className='pc'; const P=PAL[(g.closest('[data-tone]')||{dataset:{}}).dataset.tone]||PAL.base; b.style.setProperty('--a1',P[0]); b.style.setProperty('--a2',P[1]);
     b.innerHTML='<span class="ic"><svg viewBox="0 0 24 24">'+d.ic+'</svg></span><span><strong>'+d.n+'</strong><small>'+d.id+'</small></span><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
     b.addEventListener('click',()=>{ $$('.pc',g).forEach(x=>x.classList.remove('sel')); b.classList.add('sel','seen'); sfx.click();
       $(iid).classList.remove('sw');void $(iid).offsetWidth;$(iid).classList.add('sw');$(iid).style.setProperty('--a1',P[0]); $(iid).style.setProperty('--a2',P[1]); $(iid).innerHTML='<div class="it"><strong>'+d.n+'</strong><em>'+d.id+'</em></div><p class="ds">'+d.d+'</p><div class="ex"><span>Contoh di bengkel</span><p>'+d.e+'</p></div>';

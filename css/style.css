@@ -1256,3 +1256,48 @@ body[data-ctx=hz] #next.off{opacity:.6}
    tidak ada fade, geser, atau tirai; animasi masuk kartu, pilihan, dan karakter juga dimatikan di dalam materi */
 .hzv>.slide,.hzv>.slide.pos-prev,.hzv>.slide.pos-next,.hzv>.slide.pos-active{transform:none!important;transition:none!important}
 .hz .slide.active :is(.card,.pc,.opt,.chip,.drop,.stage,.goals li,.path li),.hz .slide.active .char img{animation:none!important}
+
+
+/* ===== v30: kartu penjelasan baru — satu kalimat kunci, poin singkat, contoh; warna navy + biru, lime hanya penanda ===== */
+.hz .is-note .card.pick{width:min(700px,56%)!important}
+.nt{text-align:left;color:var(--ink)}
+.nt-k{margin:0 0 clamp(12px,1.8vh,18px);font:700 clamp(18px,1.55vw,23px)/1.45 var(--f-body);color:var(--navy);letter-spacing:-.005em}
+.nt-k mark{color:inherit;padding:0 3px;border-radius:3px;background:linear-gradient(transparent 56%,color-mix(in srgb,var(--lime) 90%,#fff) 56%) no-repeat;background-size:100% 100%}
+.nt-p{list-style:none;margin:0;padding:0;display:grid;gap:clamp(6px,1vh,9px)}
+.nt-p li{display:flex;align-items:flex-start;gap:14px;padding:clamp(9px,1.3vh,12px) 14px;border-radius:14px;background:#fff;border:1px solid #DCE6F3;box-shadow:0 2px 0 rgba(10,42,90,.04)}
+.nt-p li>b{flex:none;display:grid;place-items:center;width:28px;height:28px;margin-top:1px;border-radius:50%;background:var(--navy);color:#fff;font:800 13px/1 var(--f-body)}
+.nt-p li>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.nt-p strong{font:700 var(--fs-body)/1.35 var(--f-body);color:var(--navy)}
+.nt-p span{font:500 clamp(14px,1.08vw,16px)/1.5 var(--f-body);color:#4A5D7E}
+.nt-p li.bad>b{background:var(--bad)} .nt-p li.good>b{background:var(--good)}
+.nt-p:has(li:nth-child(5)) li{padding-top:7px;padding-bottom:7px}
+.nt-p:has(li:nth-child(5)) span{font-size:clamp(13px,1vw,15px)}
+.nt-x{margin-top:clamp(10px,1.6vh,14px);padding:10px 16px 11px;border-left:4px solid var(--blue);border-radius:4px 12px 12px 4px;background:#EEF5FF}
+.nt-x span{display:block;margin-bottom:3px;font:800 11px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.nt-x p{margin:0;font:500 clamp(14px,1.08vw,16px)/1.5 var(--f-body);color:#27406a}
+.nt-h .tk{margin:clamp(10px,1.6vh,14px) 0 0}
+.nt-r{margin:clamp(10px,1.6vh,14px) 0 0;font:600 var(--fs-small)/1.4 var(--f-body);color:#4A5D7E}
+.nt-r b{display:inline-block;margin-left:4px;padding:3px 10px;border-radius:99px;background:var(--navy);color:var(--lime);font-weight:800}
+.hz .is-note .card [data-ok]{margin-top:clamp(12px,1.8vh,16px)!important}
+@keyframes ntIn{from{opacity:0;transform:translateY(6px)}}
+@keyframes ntMark{from{background-size:0% 100%}}
+@media (prefers-reduced-motion:no-preference){
+ .hz .slide.active .nt-p li{animation:ntIn .36s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.06s + var(--i,0)*.07s)}
+ .hz .slide.active .nt-k mark{animation:ntMark .6s .12s ease-out both}
+}
+
+/* kartu ketuk (cards): satu warna; merah/hijau hanya untuk Bad/Good Response */
+.hz .sq .pc.seen .ok{background:var(--good)}
+
+/* soal dan latihan: latar diburamkan supaya fokus ke pertanyaan */
+.hz .slide.focus>.bg{filter:blur(6px) saturate(.85) brightness(.92);scale:1.06}
+
+/* umpan balik jawaban: benar = membal + cincin hijau, salah = goyang merah */
+@keyframes okPop{0%{transform:scale(.98)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes okRing{0%{box-shadow:0 0 0 0 rgba(30,158,90,.45)}100%{box-shadow:0 0 0 12px rgba(30,158,90,0)}}
+.hz .slide.active .opt.good{animation:okPop .45s cubic-bezier(.2,.9,.3,1.3),okRing .7s ease-out!important}
+.hz .slide.active .opt.bad{animation:shk .4s!important}
+.hz .opt.good b{background:var(--good)} .hz .opt.bad b{background:var(--bad)}
+.hz .slide.active .chip.placed{animation:okPop .4s cubic-bezier(.2,.9,.3,1.3)!important}
+.hz .pc.seen .ok{animation:okPop .4s cubic-bezier(.2,.9,.3,1.3)}
+@media (prefers-reduced-motion:reduce){.hz .slide.active .opt.good,.hz .slide.active .opt.bad,.hz .slide.active .chip.placed{animation:none!important}}
