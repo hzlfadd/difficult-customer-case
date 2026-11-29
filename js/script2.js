@@ -215,27 +215,49 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 /* ---------- hero: karakter bergantian ---------- */
 const rots=$$('.rot'), hb=$('#hb');
 const HB=[['Katanya selesai jam 12!',1],['Mohon maaf, Kak. Saya cek statusnya sekarang.',0],['Mobilnya sudah saya periksa. Ada temuan tambahan.',0],['Satu kalimat bisa mengubah suasana. Siap?',0]];
-let ri=0, hbT=null;
-/* gelembung diletakkan di samping wajah karakter yang sedang tampil (kepala ada di tepi atas gambar) */
+let ri=0, hbT=null, hbLast=-1;
+/* gelembung muncul di posisi acak di sekitar kepala karakter, tetapi tidak menutupi wajah, judul, tombol suara, atau keluar layar */
 function placeBubble(n){ const img=$('img',rots[n]), s=$('#s1').getBoundingClientRect(), r=img.getBoundingClientRect(); if(!r.height) return;
-  hb.style.right=Math.round(s.right-(r.left+r.width*.5-r.height*.065))+'px'; hb.style.top=Math.round(r.top-s.top+r.height*.088)+'px'; }
+  const H=r.height, cx=r.left+r.width*.5-s.left, top=r.top-s.top, bw=hb.offsetWidth, bh=hb.offsetHeight, gap=18;
+  const face={x0:cx-H*.058,x1:cx+H*.058,y0:top,y1:top+H*.15};
+  /* batas judul dan tombol Mulai yang sebenarnya (bukan kotak penampungnya yang lebih lebar) */
+  const parts=[...$$('#s1 h1.hx .ch'), $('#s1 .tag'), $('#startBtn')].map(e=>e.getBoundingClientRect()).filter(b=>b.width);
+  const copy={x0:Math.min(...parts.map(b=>b.left))-s.left-24, x1:Math.max(...parts.map(b=>b.right))-s.left+24, y0:Math.min(...parts.map(b=>b.top))-s.top-24, y1:Math.max(...parts.map(b=>b.bottom))-s.top+24};
+  const snd={x0:s.width-90,x1:s.width,y0:0,y1:80};
+  const hit=(a,b)=>a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0;
+  const cands=[
+    {tail:'r',x:face.x0-gap-bw,y:top+H*.085-bh/2},
+    {tail:'r',x:face.x0-gap-bw-H*.02,y:top+H*.025-bh/2},
+    {tail:'r',x:face.x0-gap-bw-H*.035,y:top+H*.145-bh/2},
+    {tail:'l',x:face.x1+gap,y:top+H*.085-bh/2},
+    {tail:'l',x:face.x1+gap,y:top+H*.03-bh/2},
+    {tail:'l',x:face.x1+gap+H*.02,y:top+H*.14-bh/2}];
+  const area=(a,b)=>Math.max(0,Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0))*Math.max(0,Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0));
+  const cost=p=>{ const box={x0:p.x,x1:p.x+bw,y0:p.y,y1:p.y+bh}, out=Math.max(0,16-box.x0)+Math.max(0,box.x1-(s.width-16))+Math.max(0,16-box.y0)+Math.max(0,box.y1-(s.height-16));
+    return area(box,face)+area(box,copy)+area(box,snd)+out*1000; };
+  /* acak urutan, ambil yang benar-benar aman (bukan posisi sebelumnya); bila tidak ada, ambil yang paling sedikit menimpa */
+  const order=cands.map((_,k)=>k).sort(()=>Math.random()-.5);
+  const safe=order.filter(k=>cost(cands[k])===0), fresh=safe.filter(k=>k!==hbLast);
+  const pick=fresh.length?fresh[0]:safe.length?safe[0]:order.reduce((a,k)=>cost(cands[k])<cost(cands[a])?k:a,order[0]);
+  hbLast=pick; const p=cands[pick];
+  hb.classList.toggle('tl',p.tail==='l'); hb.style.left=Math.round(p.x)+'px'; hb.style.top=Math.round(p.y)+'px'; }
 function showRot(n){ ri=n; rots.forEach((r,k)=>r.classList.toggle('on',k===n)); hb.classList.remove('show'); clearTimeout(hbT);
-  hbT=setTimeout(()=>{ placeBubble(n); hb.classList.toggle('hot',!!HB[n][1]);
-    if(reduce){ hb.textContent=HB[n][0]; hb.classList.add('show'); return; }
-    hb.innerHTML='<span class="hb-dots" aria-hidden="true"><i></i><i></i><i></i></span>'; hb.classList.add('show');   /* sedang mengetik… */
-    hbT=setTimeout(()=>{ hb.textContent=HB[n][0]; },900); },reduce?0:450); }
+  hbT=setTimeout(()=>{ hb.textContent=HB[n][0]; hb.classList.toggle('hot',!!HB[n][1]); placeBubble(n); hb.classList.add('show'); },reduce?0:450); }
 showRot(0); if(!reduce) setInterval(()=>{ if(current===0&&!document.hidden) showRot((ri+1)%rots.length) },5200);
 addEventListener('resize',()=>placeBubble(ri));
 
-/* judul beranda diketik sekali, lalu kalimat pengantar muncul */
-{ const h1=$('#s1 h1.hx'), lead=$('#s1 .hx-lead'), parts=$$('[data-t]',h1), chars=[];
+/* judul beranda diketik berulang: ketik, diam sebentar, hapus, ketik lagi */
+{ const h1=$('#s1 h1.hx'), parts=$$('[data-t]',h1), chars=[];
   parts.forEach(p=>{ [...p.dataset.t].forEach(ch=>{ const s=document.createElement('span'); s.className='ch'; s.textContent=ch; p.appendChild(s); chars.push({s,p}); }); });
-  const caret=document.createElement('span'); caret.className='caret';
-  if(reduce){ chars.forEach(c=>c.s.classList.add('on')); $$('.tag',h1).forEach(t=>t.classList.add('on')); lead.classList.add('on'); }
-  else { let k=0; chars[0].s.after(caret);
-    setTimeout(function tick(){ const c=chars[k]; c.s.classList.add('on'); if(c.p.classList.contains('tag')) c.p.classList.add('on'); c.s.after(caret);
-      if(++k<chars.length) setTimeout(tick, c.s.textContent===' '?90:55);
-      else { setTimeout(()=>lead.classList.add('on'),150); setTimeout(()=>caret.classList.add('off'),1800); } },350); } }
+  const tags=$$('.tag',h1), caret=document.createElement('span'); caret.className='caret';
+  const syncTags=()=>tags.forEach(t=>t.classList.toggle('on',!!t.querySelector('.ch.on')));
+  if(reduce){ chars.forEach(c=>c.s.classList.add('on')); syncTags(); }
+  else { let k=0; chars[0].s.before(caret);
+    const type=()=>{ const c=chars[k]; c.s.classList.add('on'); c.s.after(caret); syncTags();
+      if(++k<chars.length) setTimeout(type, c.s.textContent===' '?90:60); else setTimeout(erase,3200); };
+    const erase=()=>{ const c=chars[--k]; c.s.classList.remove('on'); syncTags();
+      if(k>0){ chars[k-1].s.after(caret); setTimeout(erase,30); } else { chars[0].s.before(caret); setTimeout(type,700); } };
+    setTimeout(type,350); } }
 
 /* ---------- dialog: karakter fly-in kiri/kanan ---------- */
 function stg(who){ [['#chHost','host','fly-l'],['#chLeia','leia','fly-r']].forEach(([q,w,c])=>{ const el=$(q);
