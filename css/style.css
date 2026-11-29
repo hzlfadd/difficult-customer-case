@@ -1251,3 +1251,8 @@ body[data-ctx=hz] #prev .tx,body[data-ctx=hz] #next .tx{display:none!important}
 body[data-ctx=hz] #prev svg.h,body[data-ctx=hz] #next svg.h{display:block!important;width:34px!important;height:34px!important;stroke-width:2.6}
 body[data-ctx=hz] #next.ready{background:var(--lime)!important;color:var(--navy)!important;border-color:#fff!important}
 body[data-ctx=hz] #next.off{opacity:.6}
+
+/* ===== Materi: berganti slide dengan fade layar penuh (tanpa geser, tanpa tirai) =====
+   slide lama memudar keluar dulu, slide baru memudar masuk sesudahnya */
+.hzv>.slide,.hzv>.slide.pos-prev,.hzv>.slide.pos-next{transform:none!important;transition:opacity .35s ease,visibility 0s linear .35s!important}
+.hzv>.slide.pos-active{transform:none!important;transition:opacity .5s ease .28s,visibility 0s!important}
