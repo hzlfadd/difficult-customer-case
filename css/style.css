@@ -1198,3 +1198,10 @@ body[data-ctx=hz] #next.ready:active{transform:translateY(3px);box-shadow:0 1px 
 #s1 .hb::before{left:auto;right:-10px;top:50%;width:14px;height:18px;margin-top:-9px;background:inherit;transform:none;border-radius:0;clip-path:polygon(0 0,100% 50%,0 100%)}
 @media (prefers-reduced-motion:reduce){#s1 h1.hx .ch{opacity:1}#s1 h1.hx .tag{background:var(--lime)}}
 #s1 .hb.tl::before{left:-10px;right:auto;clip-path:polygon(100% 0,0 50%,100% 100%)}
+
+/* cahaya lembut yang mengikuti kursor di beranda (di belakang judul dan karakter) */
+#s1 .hx-glow{position:absolute;z-index:0;left:0;top:0;width:620px;height:620px;margin:-310px 0 0 -310px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(120,225,245,.72) 0%,rgba(23,179,212,.48) 22%,rgba(23,179,212,.22) 40%,rgba(232,244,60,.14) 55%,rgba(232,244,60,0) 70%);
+ mix-blend-mode:screen;opacity:0;transition:opacity .8s ease;will-change:transform}
+#s1 .hx-glow.on{opacity:1}
+#s1 .hx-glow.is-idle{opacity:.7}

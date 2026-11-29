@@ -259,6 +259,18 @@ addEventListener('resize',()=>placeBubble(ri));
       if(k>0){ chars[k-1].s.after(caret); setTimeout(erase,30); } else { chars[0].s.before(caret); setTimeout(type,700); } };
     setTimeout(type,350); } }
 
+/* cahaya mengikuti kursor di beranda: bergerak halus mengejar mouse, kembali ke belakang judul saat kursor keluar */
+{ const s1=$('#s1'), glow=$('#s1 .hx-glow'), title=$('#s1 h1.hx');
+  const rest=()=>{ const r=s1.getBoundingClientRect(), t=title.getBoundingClientRect(); return [t.left-r.left+t.width*.42, t.top-r.top+t.height*.5]; };
+  let [x,y]=rest(), [tx,ty]=[x,y];
+  const put=()=>{ glow.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; };
+  put(); glow.classList.add('on','is-idle');
+  if(!reduce&&matchMedia('(pointer:fine)').matches){
+    s1.addEventListener('pointermove',e=>{ const r=s1.getBoundingClientRect(); tx=e.clientX-r.left; ty=e.clientY-r.top; glow.classList.remove('is-idle'); });
+    s1.addEventListener('pointerleave',()=>{ [tx,ty]=rest(); glow.classList.add('is-idle'); });
+    addEventListener('resize',()=>{ if(glow.classList.contains('is-idle')) [tx,ty]=rest(); });
+    (function loop(){ if(current===0&&!document.hidden&&(Math.abs(tx-x)>.3||Math.abs(ty-y)>.3)){ x+=(tx-x)*.1; y+=(ty-y)*.1; put(); } requestAnimationFrame(loop); })(); } }
+
 /* ---------- dialog: karakter fly-in kiri/kanan ---------- */
 function stg(who){ [['#chHost','host','fly-l'],['#chLeia','leia','fly-r']].forEach(([q,w,c])=>{ const el=$(q);
   if(who===w){ el.hidden=false; el.classList.remove('dim','fly-l','fly-r'); void el.offsetWidth; el.classList.add(c); } else el.classList.add('dim'); }); }
