@@ -1136,3 +1136,38 @@ dialog.help input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3
 :where(.pgrid>.pc):nth-child(5n+3){background:#D6F1DC}
 :where(.pgrid>.pc):nth-child(5n+4){background:#FBE3CE}
 :where(.pgrid>.pc):nth-child(5n+5){background:#D9E9FF}
+
+
+/* ===== Navigasi tahap (laptop): bar atas + tombol Kembali/Lanjut berlabel ===== */
+.sbar{display:none}
+body[data-ctx=hz] .sbar{position:fixed;z-index:36;top:0;left:0;right:0;height:64px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(200px,320px) auto;align-items:center;gap:20px;padding:0 24px;
+ background:linear-gradient(180deg,rgba(6,24,56,.95),rgba(6,24,56,.78));color:#fff;box-shadow:0 4px 18px rgba(4,16,40,.3)}
+.sb-menu{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;font:700 15px/1 var(--f-body);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);transition:background .15s}
+.sb-menu:hover,.sb-ib:hover{background:rgba(255,255,255,.26)}
+.sb-menu svg,.sb-ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sb-titles{min-width:0}
+.sb-crumb{margin:0;font:800 12px/1.3 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:#CFE0F6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-where{margin:2px 0 0;font:700 16px/1.3 var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-prog{display:flex;align-items:center;gap:12px}
+.sb-trk{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.sb-trk i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .4s}
+.sb-cnt{min-width:3.5em;text-align:right;font:800 15px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.sb-act{display:flex;gap:8px}
+.sb-ib{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;transition:background .15s}
+
+/* kartu materi turun sedikit supaya judulnya tidak tertutup bar atas */
+body[data-ctx=hz] .hz .card[style*="top:7%"]{top:96px!important}
+body[data-ctx=hz] .hz .card[style*="top:11%"]{top:max(11%,96px)!important}
+
+/* bar bawah di dalam tahap: hanya tombol Kembali dan Lanjut berlabel di kanan bawah */
+body[data-ctx=hz] .bar{background:none!important;pointer-events:none;justify-content:flex-end;gap:12px;padding-right:28px}
+body[data-ctx=hz] .bar .bk,body[data-ctx=hz] .bar .mod,body[data-ctx=hz] .bar .trk,body[data-ctx=hz] .bar .cnt,body[data-ctx=hz] #snd{display:none!important}
+body[data-ctx=hz] .ib.wide,body[data-ctx=hz] .ib.wide.ready{pointer-events:auto;width:auto!important;height:48px!important;padding:0 20px!important;gap:8px!important;display:inline-flex!important;align-items:center;justify-content:center;border-radius:14px;
+ font:800 16px/1 var(--f-body);color:#fff;background:rgba(10,42,90,.92);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35),0 6px 16px rgba(4,16,40,.35);animation:none}
+body[data-ctx=hz] .ib.wide .tx,body[data-ctx=hz] .ib.wide .tx .lg{display:inline!important}
+body[data-ctx=hz] .ib.wide .tx .sm{display:none!important}
+body[data-ctx=hz] .ib.wide svg.h{display:block!important;width:22px!important;height:22px!important}
+body[data-ctx=hz] #next{min-width:150px}
+body[data-ctx=hz] #next.off{opacity:.6}
+body[data-ctx=hz] #next.ready{background:linear-gradient(180deg,#F6FF8A,var(--lime));color:var(--navy);box-shadow:0 4px 0 #98A317,0 6px 16px rgba(4,16,40,.35)}
+body[data-ctx=hz] #next.ready:active{transform:translateY(3px);box-shadow:0 1px 0 #98A317}

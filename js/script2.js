@@ -108,7 +108,7 @@ function jump(i){ const sh=shellOf(i), sm={behavior:'instant'};
   activate(i); }
 function goto(i,force){ if(force){ for(let k=0;k<=i;k++) reveal(k); unlocked=Math.max(unlocked,i); }
   if(i<0||i>Math.min(unlocked,N-1)||i===current) return;
-  const sh=shellOf(i); transit(()=>jump(i),!!sh&&sh===shellOf(current)); }
+  const sh=shellOf(i); return transit(()=>jump(i),!!sh&&sh===shellOf(current)); }
 function canNext(){ if(window.GS&&shellOf(current)===document.getElementById('mC')) return done.has(current); return done.has(current)||current<unlocked; }
 function step(d){ const sh=shellOf(current);
   if(d>0&&!canNext()){ sfx.bad(); toast(sh?'Selesaikan aktivitas di slide ini dulu, lalu lanjut.':'Selesaikan bagian ini dulu untuk melanjutkan.'); return; }
@@ -125,7 +125,14 @@ function step(d){ const sh=shellOf(current);
   sfx.click(); goto(current+1); }
 function complete(i){ if(done.has(i)) return; done.add(i); slides[i].classList.add('done'); sfx.good(); if(i===unlocked&&i<N-1){ unlocked++; reveal(unlocked); } save(); ui(); }
 const onEnter={};
-function activate(i){ current=i; if(i!==PH) clearInterval(ringT); ui(); if(!entered.has(i)){ entered.add(i); hooks[i]&&hooks[i](); } onEnter[i]&&onEnter[i](); }
+/* tinggi isi kartu dibatasi supaya kartu selalu berhenti di atas kotak dialog (isi panjang bisa di-scroll) */
+function fitCard(){ const sl=slides[current]; if(!sl||!shellOf(current)) return; const card=$('.card',sl), cb=card&&$('.cbody',card), d=$('.dlg',sl);
+  if(!cb) return; if(!d||d.hidden){ cb.style.maxHeight=''; return; }
+  const dTop=Math.min($('.av',d).getBoundingClientRect().top,$('.lab',d).getBoundingClientRect().top), cTop=card.getBoundingClientRect().top;
+  const head=cb.getBoundingClientRect().top-cTop, pb=parseFloat(getComputedStyle(card).paddingBottom)||0;
+  cb.style.maxHeight=Math.max(160,Math.floor(dTop-16-cTop-head-pb))+'px'; }
+const fitObs=new ResizeObserver(()=>fitCard()); $$('.hz .dlg').forEach(d=>fitObs.observe(d)); addEventListener('resize',fitCard);
+function activate(i){ current=i; if(i!==PH) clearInterval(ringT); syncHash(i); routing=false; ui(); requestAnimationFrame(()=>requestAnimationFrame(fitCard)); if(!entered.has(i)){ entered.add(i); hooks[i]&&hooks[i](); } onEnter[i]&&onEnter[i](); }
 function ui(){
   const sh=shellOf(current); document.body.dataset.ctx=sh?'hz':'v'; document.body.dataset.first=(sh&&sh._sc.indexOf(current)===0)?'1':'0';
   $$('button',dots).forEach(b=>{ const k=+b.dataset.i; b.classList.toggle('on',k===current); b.classList.toggle('lock',k>unlocked); });
@@ -143,7 +150,37 @@ function ui(){
   slides.forEach((x,k)=>x.classList.toggle('active',k===current));
   $$('#menu [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===keyOf(current)));
   updateStage();
+  stageBar();
 }
+/* ---------- bar atas tahap: judul, sub-topik, progres per sub-topik ---------- */
+function stageBar(){ const sh=shellOf(current); if(!sh) return;
+  let where='', p=null, t=null;
+  if(window.GS&&sh.id==='mC'){ const g=GS.findIndex(a=>a.includes(current)); if(g>=0){ where='Sub-topik '+(g+1)+' · '+window.G2[g].n; p=GS[g].indexOf(current)+1; t=GS[g].length; } }
+  else { p=sh._sc.indexOf(current)+1; t=sh._sc.length; }
+  $('#sbCrumb').textContent=sh.dataset.title; $('#sbWhere').textContent=where; $('#sbWhere').hidden=!where;
+  let pct;
+  if(p){ pct=Math.round(p/t*100); $('#sbCnt').textContent=p+' / '+t; $('#sbTrk').setAttribute('aria-label','Slide '+p+' dari '+t); }
+  else { const all=sh._sc, d=all.filter(j=>done.has(j)).length; pct=Math.round(d/all.length*100); $('#sbCnt').textContent=pct+'%'; $('#sbTrk').setAttribute('aria-label','Progres tahap '+pct+' persen'); }
+  $('#sbFill').style.width=pct+'%'; $('#sbTrk').setAttribute('aria-valuenow',pct);
+  $('#prev .tx').textContent='Kembali'; }
+$('#sbMenu').addEventListener('click',()=>{ sfx.click(); goto(MENU); });
+$('#sbHelp').addEventListener('click',()=>$('#help').showModal());
+$('#sbSnd').addEventListener('click',()=>{ $('#snd').click(); $('#sbSnd').setAttribute('aria-pressed',soundOn); $('#sbSndIc').innerHTML=$('#sndIc').innerHTML; });
+
+/* ---------- URL per slide: #/  #/karakter  #/peta  #/tahap/2/<id slide> ---------- */
+let routing=false, booted=false;
+function hashOf(i){ if(i===0) return '#/'; if(i===1) return '#/karakter'; if(i===MENU) return '#/peta';
+  const sh=shellOf(i); return sh?'#/tahap/'+sh.dataset.stage+'/'+slides[i].id:'#/'; }
+function parseHash(h){ const p=(h||'').replace(/^#\/?/,'').split('/').filter(Boolean);
+  if(!p.length) return 0; if(p[0]==='karakter') return 1; if(p[0]==='peta') return MENU;
+  if(p[0]==='tahap'){ if(p[2]){ const i=slides.findIndex(x=>x.id===p[2]); if(i>=0) return i; } return {stage:+p[1]}; }
+  return 0; }
+function syncHash(i){ const hh=hashOf(i); if(location.hash===hh) return;
+  if(routing||!booted){ history.replaceState(null,'',hh); } else history.pushState(null,'',hh); }
+function routeTo(target){ if(target==null) return;
+  if(typeof target==='object'){ if(target.stage>=1&&target.stage<=3) stageGo(target.stage); return; }
+  if(target===current) return; routing=true; if(goto(target,true)===false) routing=false; }
+addEventListener('popstate',()=>routeTo(parseHash(location.hash)));
 $('#prev').addEventListener('click',()=>step(-1)); $('#next').addEventListener('click',()=>step(1));
 $('#toMenu').addEventListener('click',()=>{ sfx.click(); goto(MENU); });
 addEventListener('keydown',e=>{
@@ -427,5 +464,7 @@ SPECS.forEach(s=>{ const sl=s.el, i=slides.indexOf(sl), say=t=>dlg[i].say('host'
 /* menjodohkan: tandai .mt dengan .few bila kalimat yang belum dipasang tinggal 1-2 (dipakai tampilan ponsel) */
 $$('.mt').forEach(mt=>{ const left=mt.firstElementChild; const upd=()=>{ const n=$$('.chip:not(.placed)',left).length; mt.classList.toggle('few',n>0&&n<=2); }; upd(); new MutationObserver(upd).observe(mt,{childList:true,subtree:true}); });
 restore(); ui();
+/* buka slide dari URL (tautan langsung atau muat ulang) */
+{ const t=parseHash(location.hash); if(t!==0&&t!=null){ routing=true; routeTo(t); } setTimeout(()=>{ booted=true; },1500); }
 window.deckApi={complete,goto,unlockAll(){for(let i=0;i<N-1;i++)complete(i)}};
 })();
