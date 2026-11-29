@@ -63,7 +63,7 @@
     const scale = Math.max(.68, 1 - Math.abs(normX) * .22) * swayScale;
     return {
       normX, x: baseX + P.cardWidth / 2, y: cy - Math.sin(normX * Math.PI * .85) * P.waveStrength + swayY,
-      rotZ: swayZ, rotY: normX * 22 + swayX, scale, alpha: Math.max(.25, 1 - Math.abs(normX) * .55),
+      rotZ: swayZ, rotY: normX * 22 + swayX, scale, alpha: Math.max(0, 1 - Math.abs(normX) * .62),
       w: P.cardWidth * scale, h: P.cardHeight * scale
     };
   }
