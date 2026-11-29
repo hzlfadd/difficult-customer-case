@@ -182,6 +182,15 @@ function routeTo(target){ if(target==null) return;
   if(target===current) return; routing=true; if(goto(target,true)===false) routing=false; }
 addEventListener('popstate',()=>routeTo(parseHash(location.hash)));
 $('#prev').addEventListener('click',()=>step(-1)); $('#next').addEventListener('click',()=>step(1));
+/* efek tombol Kembali/Lanjut: riak dari titik klik, panah melesat; Lanjut yang belum boleh ditekan bergoyang */
+[$('#prev'),$('#next')].forEach(b=>b.addEventListener('pointerdown',e=>{
+  if(b.disabled) return;
+  const r=b.getBoundingClientRect(), s=Math.max(r.width,r.height)*2.2, rp=document.createElement('span');
+  rp.className='nb-ripple'; rp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
+  b.appendChild(rp); setTimeout(()=>rp.remove(),650);
+  const blocked=b.id==='next'&&b.classList.contains('off');
+  b.classList.remove('nb-go','nb-no'); void b.offsetWidth; b.classList.add(blocked?'nb-no':'nb-go');
+  setTimeout(()=>b.classList.remove('nb-go','nb-no'),520); }));
 $('#toMenu').addEventListener('click',()=>{ sfx.click(); goto(MENU); });
 addEventListener('keydown',e=>{
   if(e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable=true]')) return;
