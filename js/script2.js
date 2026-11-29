@@ -109,8 +109,8 @@ function jump(i){ const sh=shellOf(i), sm={behavior:'instant'};
 function goto(i,force){ if(force){ for(let k=0;k<=i;k++) reveal(k); unlocked=Math.max(unlocked,i); }
   if(i<0||i>Math.min(unlocked,N-1)||i===current) return;
   const sh=shellOf(i);
-  /* di dalam materi (tahap yang sama): fade layar penuh lewat CSS, tanpa tirai */
-  if(sh&&sh===shellOf(current)){ if(busy) return false; busy=true; jump(i); setTimeout(()=>{ busy=false; },reduce?0:650); return true; }
+  /* di dalam materi (tahap yang sama): ganti slide langsung, tanpa tirai atau transisi */
+  if(sh&&sh===shellOf(current)){ if(busy) return false; busy=true; jump(i); setTimeout(()=>{ busy=false; },200); return true; }
   /* pindah bagian (beranda, karakter, peta, masuk/keluar tahap): tirai atas-bawah */
   return transit(()=>jump(i),false); }
 function canNext(){ if(window.GS&&shellOf(current)===document.getElementById('mC')) return done.has(current); return done.has(current)||current<unlocked; }
