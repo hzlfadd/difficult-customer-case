@@ -1,0 +1,17 @@
+# Sistem operasi
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Konfigurasi lokal
+.claude/
+.env
+*.local
+
+# Hasil unduhan peserta saat uji coba
+hasil-*.csv
