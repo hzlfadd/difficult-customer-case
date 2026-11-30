@@ -78,7 +78,8 @@ function result(s){ view='res'; top(QS.length,QS.length);
   $('[data-start]',dlg).addEventListener('click',()=>{ snd('click'); close(); });
   setTimeout(()=>$('[data-start]',dlg).focus(),30); }
 
-function close(){ const end=()=>{ dlg.classList.remove('closing'); byUs=true; dlg.close(); const f=onDone; onDone=null; if(f) f(); };
+function close(){ const f=onDone; onDone=null; if(f) f(); // pindah halaman dulu di balik pretest, baru pretest memudar
+  const end=()=>{ dlg.classList.remove('closing'); byUs=true; dlg.close(); };
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ end(); return; } dlg.classList.add('closing'); setTimeout(end,220); }
 let sfxRef=null; function snd(k){ try{ sfxRef&&sfxRef[k]&&sfxRef[k](); }catch(e){} }
 
