@@ -27,50 +27,58 @@ const esc=t=>t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 /* ---------- ilustrasi latar 1600x900: dinding, jendela, rak, poster, lampu, meja, properti ---------- */
 const SCENE=`<svg class="ty-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
- <linearGradient id="tyWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B4A8C"/><stop offset="1" stop-color="#0E2F63"/></linearGradient>
- <linearGradient id="tyDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A56E"/><stop offset=".08" stop-color="#C98F57"/><stop offset="1" stop-color="#9E6638"/></linearGradient>
- <linearGradient id="tyWin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FD3FF"/><stop offset="1" stop-color="#D8EEFF"/></linearGradient>
- <radialGradient id="tyLamp" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
- <radialGradient id="tyVig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#020A1A" stop-opacity=".45"/></radialGradient>
+ <linearGradient id="tyWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4ECDF"/><stop offset="1" stop-color="#E9DECB"/></linearGradient>
+ <linearGradient id="tySide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4D8C4"/><stop offset="1" stop-color="#EDE3D2"/></linearGradient>
+ <linearGradient id="tyBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AEBACA"/><stop offset="1" stop-color="#9AA8BA"/></linearGradient>
+ <linearGradient id="tyDesk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1E8D9"/><stop offset=".5" stop-color="#E8DCC8"/><stop offset="1" stop-color="#DACAB1"/></linearGradient>
+ <linearGradient id="tyGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D8E6"/><stop offset="1" stop-color="#9FB2C4"/></linearGradient>
+ <linearGradient id="tySun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6E2" stop-opacity=".75"/><stop offset="1" stop-color="#FFF6E2" stop-opacity="0"/></linearGradient>
+ <radialGradient id="tyVig" cx=".5" cy=".45" r=".8"><stop offset=".65" stop-color="#3B2A14" stop-opacity="0"/><stop offset="1" stop-color="#3B2A14" stop-opacity=".22"/></radialGradient>
 </defs>
 <rect width="1600" height="900" fill="url(#tyWall)"/>
-<g opacity=".18" stroke="#9CC4F2" stroke-width="2"><path d="M0 120H1600M0 250H1600M0 380H1600"/></g>
-<!-- jendela dengan kerai -->
-<g transform="translate(1180 70)"><rect width="330" height="300" rx="10" fill="#0B2550"/><rect x="14" y="14" width="302" height="272" rx="4" fill="url(#tyWin)"/>
- <g fill="#5F9FD9" opacity=".55"><circle cx="70" cy="230" r="60"/><circle cx="150" cy="250" r="50"/><circle cx="250" cy="225" r="64"/></g>
- <g stroke="#EAF5FF" stroke-width="7" opacity=".9"><path d="M14 40H316M14 72H316M14 104H316M14 136H316M14 168H316"/></g>
- <rect x="10" y="286" width="310" height="14" rx="4" fill="#0B2550"/></g>
-<!-- rak dengan map, kotak, piala -->
-<g transform="translate(90 150)"><rect y="150" width="470" height="16" rx="3" fill="#8A5A33"/><rect y="166" width="470" height="8" fill="#5E3B1F" opacity=".6"/>
- <rect x="20" y="40" width="34" height="110" rx="3" fill="#0B6CC2"/><rect x="58" y="52" width="30" height="98" rx="3" fill="#E8F43C"/><rect x="92" y="34" width="36" height="116" rx="3" fill="#0A2A5A"/><rect x="132" y="60" width="28" height="90" rx="3" fill="#5FA8EE"/>
- <g transform="rotate(12 190 150)"><rect x="168" y="58" width="30" height="94" rx="3" fill="#E0332D"/></g>
- <rect x="250" y="96" width="110" height="54" rx="4" fill="#E9EEF6"/><rect x="262" y="108" width="86" height="10" rx="3" fill="#B8C6DA"/>
- <g transform="translate(395 70)"><path d="M10 0h36l-4 30a14 14 0 0 1-28 0z" fill="#F2C744"/><rect x="22" y="44" width="12" height="20" fill="#D9A92E"/><rect x="10" y="64" width="36" height="14" rx="3" fill="#0A2A5A"/></g></g>
-<!-- poster Shop & Drive -->
-<g transform="translate(120 74) scale(.72)"><rect width="230" height="130" rx="10" fill="#0A2A5A" stroke="#E8F43C" stroke-width="4"/>
- <text x="115" y="58" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="40" fill="#fff" letter-spacing="2">SHOP &amp; DRIVE</text>
- <text x="115" y="94" text-anchor="middle" font-family="Plus Jakarta Sans,Segoe UI,sans-serif" font-weight="700" font-size="17" fill="#E8F43C">Dengar · Empati · Solusi</text></g>
-<!-- lampu meja + cahaya -->
-<ellipse cx="300" cy="560" rx="360" ry="170" fill="url(#tyLamp)"/>
-<g transform="translate(250 330)"><path d="M10 40 L90 0" stroke="#0A2A5A" stroke-width="12" stroke-linecap="round"/><path d="M90 0 L60 140" stroke="#0A2A5A" stroke-width="12" stroke-linecap="round"/>
- <path d="M-40 40 a50 34 0 0 1 100 0z" fill="#E0332D"/><ellipse cx="60" cy="152" rx="46" ry="12" fill="#0A2A5A"/></g>
-<!-- tanaman -->
-<g transform="translate(1390 400)"><path d="M40 120h80l-12 70H52z" fill="#E9EEF6"/><g fill="#3FA06A"><ellipse cx="80" cy="60" rx="22" ry="62"/><ellipse cx="44" cy="80" rx="18" ry="50" transform="rotate(-30 44 80)"/><ellipse cx="116" cy="80" rx="18" ry="50" transform="rotate(30 116 80)"/></g></g>
-<!-- meja -->
-<path d="M70 500 H1530 L1600 900 H0 Z" fill="url(#tyDesk)"/>
-<path d="M70 500 H1530 L1534 516 H66 Z" fill="#E7B985"/>
-<g opacity=".12" stroke="#5E3B1F" stroke-width="3" fill="none"><path d="M120 600 C 500 590, 900 620, 1480 600"/><path d="M60 720 C 520 700, 1000 740, 1560 710"/><path d="M30 830 C 500 820, 1100 850, 1580 820"/></g>
-<!-- penyangga monitor -->
-<path d="M770 440 h60 l12 90 h-84z" fill="#0F1B2E"/><ellipse cx="800" cy="534" rx="120" ry="18" fill="#0F1B2E"/><ellipse cx="800" cy="529" rx="108" ry="12" fill="#1B2A44"/>
-<!-- mug -->
-<g transform="translate(150 610)"><path d="M70 30 a34 26 0 1 1 0 52" stroke="#fff" stroke-width="14" fill="none"/><path d="M0 0h80v100a14 14 0 0 1-14 14H14A14 14 0 0 1 0 100z" fill="#fff"/><ellipse cx="40" cy="0" rx="40" ry="10" fill="#6B3E1E"/>
- <text x="40" y="70" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="30" fill="#0B6CC2">S&amp;D</text></g>
-<!-- ponsel -->
-<g transform="translate(1290 600) rotate(8)"><rect width="120" height="210" rx="18" fill="#0F1B2E"/><rect x="9" y="12" width="102" height="180" rx="10" fill="#1E5FAE"/>
- <rect x="22" y="34" width="76" height="12" rx="6" fill="#E8F43C"/><rect x="22" y="58" width="60" height="10" rx="5" fill="#9FC6F0"/><rect x="22" y="78" width="70" height="10" rx="5" fill="#9FC6F0"/></g>
-<!-- buku catatan -->
-<g transform="translate(1110 640) rotate(-10)"><rect width="150" height="110" rx="6" fill="#F4F7FB"/><rect width="16" height="110" fill="#0B6CC2"/>
- <g fill="#B8C6DA"><rect x="30" y="24" width="96" height="6" rx="3"/><rect x="30" y="44" width="80" height="6" rx="3"/><rect x="30" y="64" width="92" height="6" rx="3"/></g></g>
+<path d="M0 0 H360 V500 H0 Z" fill="url(#tySide)"/>
+<rect x="356" y="0" width="6" height="500" fill="#D9CCB6"/>
+<rect x="362" y="318" width="1238" height="190" fill="url(#tyBand)"/><rect x="362" y="314" width="1238" height="6" fill="#8E9DB0"/>
+<path d="M0 330 H360 V500 H0 Z" fill="#A3B0C1"/><rect x="0" y="326" width="360" height="6" fill="#8E9DB0"/>
+<g transform="translate(24 46)">
+ <rect width="318" height="268" fill="#C9332A"/><rect x="12" y="12" width="294" height="244" fill="url(#tyGlass)"/>
+ <g transform="translate(12 12)">
+  <rect width="294" height="92" fill="#DCE4EC"/><g fill="#FFFFFF" opacity=".95"><rect x="22" y="22" width="90" height="8" rx="3"/><rect x="160" y="30" width="96" height="8" rx="3"/></g>
+  <rect y="92" width="294" height="110" fill="#B9C6D3"/><g fill="#E9EFF5" opacity=".8"><rect x="150" y="104" width="54" height="40"/><rect x="214" y="104" width="54" height="40"/></g>
+  <g fill="#D33A2E"><rect x="96" y="70" width="12" height="150"/><rect x="200" y="70" width="12" height="150"/><rect x="96" y="70" width="116" height="10"/></g>
+  <path d="M10 196 q10 -38 54 -42 h66 q34 4 52 40 v20 h-172z" fill="#3A4250"/><circle cx="46" cy="214" r="17" fill="#22272F"/><circle cx="150" cy="214" r="17" fill="#22272F"/><path d="M62 160 h50 l22 24 h-86z" fill="#9DB3C8"/>
+  <rect y="226" width="294" height="18" fill="#8E9AA6"/>
+ </g>
+ <path d="M12 12 L120 12 L40 256 L12 256 Z" fill="#fff" opacity=".18"/>
+</g>
+<path d="M362 40 L600 40 L930 500 L620 500 Z" fill="url(#tySun)" opacity=".55"/>
+<path d="M650 40 L760 40 L1080 500 L960 500 Z" fill="url(#tySun)" opacity=".4"/>
+<g transform="translate(1262 62)"><rect width="150" height="190" fill="#4A4C52"/><rect x="10" y="10" width="130" height="170" fill="#F7F7F5"/>
+ <rect x="22" y="26" width="76" height="12" fill="#8D9097"/><g fill="#C9CCD2"><rect x="22" y="56" width="104" height="6"/><rect x="22" y="72" width="96" height="6"/><rect x="22" y="88" width="104" height="6"/><rect x="22" y="104" width="70" height="6"/></g></g>
+<g transform="translate(1440 52)"><rect width="170" height="200" fill="#4A4C52"/><rect x="10" y="10" width="150" height="180" fill="#F7F7F5"/>
+ <rect x="22" y="26" width="110" height="26" fill="#8D9097"/><g fill="#C9CCD2"><rect x="22" y="70" width="120" height="6"/><rect x="22" y="86" width="110" height="6"/><rect x="22" y="102" width="120" height="6"/><rect x="22" y="118" width="90" height="6"/></g></g>
+<rect x="1240" y="452" width="370" height="60" fill="#E2D6C2"/><rect x="1240" y="446" width="370" height="10" fill="#EFE5D5"/>
+<g transform="translate(1250 386)"><g fill="#3E444C"><path d="M0 18 h120 l-8 14 h-104z"/><path d="M0 40 h120 l-8 14 h-104z"/></g><g fill="#F6F6F4"><rect x="10" y="10" width="100" height="8"/><rect x="10" y="32" width="100" height="8"/></g></g>
+<g transform="translate(1390 316)">
+ <rect width="44" height="132" rx="3" fill="#4C5560"/><rect x="48" width="44" height="132" rx="3" fill="#D9433A"/><rect x="96" width="44" height="132" rx="3" fill="#3F8FC4"/><rect x="144" width="44" height="132" rx="3" fill="#2D4A6E"/>
+ <g fill="#F4F1EA"><rect x="9" y="14" width="26" height="40" rx="2"/><rect x="57" y="14" width="26" height="40" rx="2"/><rect x="105" y="14" width="26" height="40" rx="2"/><rect x="153" y="14" width="26" height="40" rx="2"/></g>
+ <g fill="#22262C"><circle cx="22" cy="104" r="7"/><circle cx="70" cy="104" r="7"/><circle cx="118" cy="104" r="7"/><circle cx="166" cy="104" r="7"/></g></g>
+<path d="M0 500 H1600 V900 H0 Z" fill="url(#tyDesk)"/>
+<rect x="0" y="500" width="1600" height="12" fill="#F7F0E4"/><rect x="0" y="512" width="1600" height="4" fill="#D8C9B1" opacity=".7"/>
+<g transform="translate(40 392)"><rect width="60" height="140" rx="4" fill="#5A626C"/><rect x="66" y="8" width="60" height="132" rx="4" fill="#6B737D"/>
+ <g fill="#F4F1EA"><rect x="12" y="16" width="36" height="50" rx="2"/><rect x="78" y="22" width="36" height="46" rx="2"/></g><g fill="#D9433A"><rect x="12" y="16" width="36" height="8"/><rect x="78" y="22" width="36" height="8"/></g>
+ <g fill="#2A2F36"><circle cx="30" cy="114" r="8"/><circle cx="96" cy="114" r="8"/></g></g>
+<g transform="translate(176 470)"><rect width="74" height="64" rx="6" fill="#E9EDF2" stroke="#C3CAD3" stroke-width="2"/>
+ <g stroke-width="7" stroke-linecap="round"><path d="M18 2 L10 -46" stroke="#D9433A"/><path d="M32 0 L34 -54" stroke="#2D4A6E"/><path d="M46 2 L58 -42" stroke="#3F8FC4"/><path d="M58 4 L70 -30" stroke="#C99A3A"/></g></g>
+<ellipse cx="800" cy="556" rx="150" ry="20" fill="#C8B79C" opacity=".6"/>
+<path d="M772 470 h56 l10 78 h-76z" fill="#232A36"/><ellipse cx="800" cy="550" rx="126" ry="17" fill="#232A36"/><ellipse cx="800" cy="545" rx="112" ry="11" fill="#323B4A"/>
+<g transform="translate(130 640)"><path d="M70 30 a34 26 0 1 1 0 52" stroke="#fff" stroke-width="14" fill="none"/><path d="M0 0h80v100a14 14 0 0 1-14 14H14A14 14 0 0 1 0 100z" fill="#fff"/><ellipse cx="40" cy="0" rx="40" ry="10" fill="#6B3E1E"/>
+ <rect x="0" y="40" width="80" height="16" fill="#0B6CC2"/></g>
+<g transform="translate(1270 600)"><path d="M10 40 q-6 70 40 74 h110 q46 -4 40 -74z" fill="#F2F2F0" stroke="#C9CCD0" stroke-width="2"/>
+ <path d="M0 26 q100 -46 210 0 v16 q-104 -30 -210 0z" fill="#E6E7E5" stroke="#C9CCD0" stroke-width="2"/>
+ <rect x="110" y="56" width="70" height="40" rx="6" fill="#DADCDE"/><g fill="#9AA0A8"><circle cx="124" cy="66" r="4"/><circle cx="144" cy="66" r="4"/><circle cx="164" cy="66" r="4"/><circle cx="124" cy="84" r="4"/><circle cx="144" cy="84" r="4"/><circle cx="164" cy="84" r="4"/></g>
+ <rect x="30" y="58" width="60" height="22" rx="4" fill="#9FB7A6"/></g>
+<g transform="translate(1400 760)"><rect width="190" height="20" fill="#E9E9E6"/><rect y="-14" width="190" height="16" fill="#F4F4F2"/><rect y="-28" width="190" height="16" fill="#FBFBFA"/><g fill="#C5C8CD"><rect x="20" y="-22" width="110" height="5"/></g></g>
 <rect width="1600" height="900" fill="url(#tyVig)"/>
 </svg>`;
 
@@ -88,7 +96,7 @@ const HAND=`<svg class="ty-hsvg" viewBox="0 0 240 320" aria-hidden="true">
 
 function build(root,spec){
   root.innerHTML=`<div class="ty-stage">${SCENE}
-   <div class="ty-mon"><div class="ty-scr" aria-live="polite"></div><span class="ty-led"></span><i class="ty-note a" aria-hidden="true">Dengar<br>Empati<br>Solusi</i><i class="ty-note b" aria-hidden="true">Kabari<br>pelanggan</i></div>
+   <div class="ty-mon"><div class="ty-scr" aria-live="polite"></div><span class="ty-led"></span></div>
    <div class="ty-kbw"><div class="ty-kb">${ROWS.map(r=>'<div class="ty-row">'+r.map(([c,l,w])=>'<span class="ty-k" data-c="'+c+'"'+(w?' style="--w:'+w+'"':'')+'><i>'+esc(l)+'</i></span>').join('')+'</div>').join('')}</div></div>
    <div class="ty-hw L"><div class="ty-hi">${HAND}</div></div>
    <div class="ty-hw R"><div class="ty-hi">${HAND}</div></div>

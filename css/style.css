@@ -1679,3 +1679,16 @@ dialog.pre::after{content:"";position:absolute;inset:0;z-index:-1;background:lin
 .ty-q span{display:block;margin-bottom:2px;font:800 .7em/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
 .ty-type.ty-free{max-height:30%;min-height:3.4em}
 .ty.fin .ty-start{display:none}
+/* v60c: ruang kantor, monitor lebih dekat, teks layar lebih besar */
+.ty{background:#EDE3D2}
+.ty-mon{left:22.5%;top:8.6%;width:55%;height:45.6%;padding:.8% .8% 1.4%;box-shadow:0 22px 46px rgba(40,28,10,.35),inset 0 0 0 2px #2E394C}
+.ty-app header{font-size:clamp(14px,1.15vw,20px);padding:.5em .9em}
+.ty-chat{font-size:clamp(14px,1.12vw,19px);gap:8px}
+.ty-msg{max-width:84%}
+.ty-q{font-size:clamp(16px,1.32vw,23px)}
+.ty-txt{font-size:clamp(19px,1.7vw,29px)}
+.ty-free .ty-txt{font-size:clamp(17px,1.42vw,25px)}
+.ty-lab{font-size:clamp(11px,.82vw,14px)}
+.ty-app footer{font-size:clamp(13px,1vw,17px)}
+.ty-done{font-size:clamp(14px,1.15vw,19px)}
+.ty-start{top:69%}
