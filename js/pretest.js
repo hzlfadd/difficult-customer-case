@@ -3,7 +3,6 @@
    ikut tercantum di kolom detail saat siswa memilih mengirim hasil Kasus Akhir. */
 (function(){
 const PRE_KEY='dcc.pre';
-const LV={1:'Mudah',2:'Sedang',3:'Sulit'};
 const QS=[
  {lv:1,tp:'Peran CS',q:'Seorang pelanggan baru masuk ke bengkel dan terlihat bingung harus ke mana. Apa yang paling tepat dilakukan Customer Service?',
   o:['Menunggu sampai pelanggan datang sendiri ke meja','Menyapa lebih dulu dan menanyakan apa yang bisa dibantu','Memintanya langsung menemui mekanik di area servis','Memberikan nomor antrean tanpa bertanya apa-apa'],a:1},
@@ -51,33 +50,30 @@ function top(p,t){ $('.pr-prog i',dlg).style.width=(t?p/t*100:0)+'%'; $('.pr-cnt
 function card(cls,html){ const c=$('.pr-card',dlg); c.className='pr-card '+cls; c.innerHTML=html; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); }
 
 function intro(){ view='intro'; top(0,0);
-  card('is-intro','<div class="pr-copy"><span class="pr-badge">Pretest</span><h2 id="preT">Cek titik awalmu</h2><p class="pr-lead">Sebelum belajar, coba jawab 10 soal singkat. Ini bukan ujian, jadi jawab saja sesuai yang kamu tahu sekarang. Hasilnya untuk melihat seberapa jauh kamu berkembang nanti.</p>'
-   +'<ul class="pr-meta"><li><b>10</b><span>soal pilihan ganda</span></li><li><b>±5</b><span>menit</span></li><li><b>3</b><span>tingkat: mudah, sedang, sulit</span></li></ul>'
-   +'<button class="pr-btn" type="button" data-go><span>Mulai Pretest</span><i>'+ARR+'</i></button></div><div class="pr-hero" aria-hidden="true"><img src="images/zoe.webp" alt=""></div>');
+  card('is-intro','<div class="pr-copy"><span class="pr-badge">Pretest</span><h2 id="preT">Cek titik awalmu</h2><p class="pr-lead">Jawab 10 soal singkat sesuai yang kamu tahu sekarang. Ini bukan ujian. Hasilnya untuk melihat seberapa jauh kamu berkembang nanti.</p>'
+   +'<button class="pr-btn shine" type="button" data-go><span>Mulai Pretest</span><i>'+ARR+'</i></button></div><div class="pr-hero" aria-hidden="true"><img src="images/zoe.webp" alt=""></div>');
   $('[data-go]',dlg).addEventListener('click',()=>{ snd('click'); show(0); }); setTimeout(()=>$('[data-go]',dlg).focus(),30); }
 
 function show(i){ view='q'; qi=i; const q=QS[i]; top(i+1,QS.length);
-  card('is-q','<div class="pr-qhd"><span class="pr-lv lv'+q.lv+'">'+LV[q.lv]+'</span><span class="pr-tp">'+q.tp+'</span><span class="pr-no">Soal '+(i+1)+' dari '+QS.length+'</span></div>'
+  card('is-q','<p class="pr-no">Soal '+(i+1)+' <span>dari '+QS.length+'</span></p>'
    +'<h2 class="pr-q" id="preT">'+q.q+'</h2><div class="pr-opts" role="radiogroup" aria-labelledby="preT">'
-   +q.o.map((t,j)=>'<button type="button" class="pr-opt'+(ans[i]===j?' on':'')+'" role="radio" aria-checked="'+(ans[i]===j)+'" data-j="'+j+'"><b>'+'ABCD'[j]+'</b><span>'+t+'</span></button>').join('')+'</div>'
-   +'<div class="pr-foot"><button type="button" class="pr-nav ghost" data-prev'+(i===0?' disabled':'')+'>'+BACK+'<span>Sebelumnya</span></button><ol class="pr-dots" aria-hidden="true">'+QS.map((x,k)=>'<li class="'+(k===i?'cur':ans[k]!=null?'ans':'')+'"></li>').join('')+'</ol><button type="button" class="pr-nav pr-btn" data-next'+(ans[i]==null?' disabled':'')+'><span>'+(i===QS.length-1?'Lihat Hasil':'Berikutnya')+'</span><i>'+ARR+'</i></button></div>'
-   +'<p class="pr-hint">Ketuk jawabanmu, atau tekan A–D di keyboard.</p>');
+   +q.o.map((t,j)=>'<button type="button" class="pr-opt'+(ans[i]===j?' on':'')+'" role="radio" aria-checked="'+(ans[i]===j)+'" data-j="'+j+'" style="--i:'+j+'"><b>'+'ABCD'[j]+'</b><span>'+t+'</span><em class="pr-ck">'+OK+'</em></button>').join('')+'</div>'
+   +'<div class="pr-foot"><button type="button" class="pr-nav ghost" data-prev'+(i===0?' disabled':'')+'>'+BACK+'<span>Sebelumnya</span></button><ol class="pr-dots" aria-hidden="true">'+QS.map((x,k)=>'<li class="'+(k===i?'cur':ans[k]!=null?'ans':'')+'"></li>').join('')+'</ol><button type="button" class="pr-nav pr-btn" data-next'+(ans[i]==null?' disabled':'')+'><span>'+(i===QS.length-1?'Lihat Hasil':'Berikutnya')+'</span><i>'+ARR+'</i></button></div>');
   dlg.querySelectorAll('.pr-opt').forEach(b=>b.addEventListener('click',()=>pick(+b.dataset.j)));
   $('[data-prev]',dlg).addEventListener('click',()=>{ snd('click'); show(qi-1); });
   $('[data-next]',dlg).addEventListener('click',next);
-  setTimeout(()=>{ const f=$('.pr-opt.on',dlg)||$('.pr-opt',dlg); f.focus(); },30); }
+  setTimeout(()=>{ const f=$('.pr-opt.on',dlg)||$('.pr-opt',dlg); f.focus({preventScroll:true}); },30); }
 function pick(j){ ans[qi]=j; snd('click'); dlg.querySelectorAll('.pr-opt').forEach(b=>{ const on=+b.dataset.j===j; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); if(on){ b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); if(document.activeElement&&document.activeElement.classList.contains('pr-opt')) b.focus(); } });
-  const n=$('[data-next]',dlg); n.disabled=false; const d=dlg.querySelectorAll('.pr-dots li')[qi]; if(d) d.classList.add('ans'); }
+  const n=$('[data-next]',dlg); if(n.disabled){ n.disabled=false; n.classList.remove('ready'); void n.offsetWidth; n.classList.add('ready'); }
+  const d=dlg.querySelectorAll('.pr-dots li')[qi]; if(d) d.classList.add('ans'); }
 function next(){ if(ans[qi]==null) return; snd('click'); if(qi<QS.length-1) show(qi+1); else finish(); }
 
 function finish(){ const s=score(ans); try{ localStorage.setItem(PRE_KEY,JSON.stringify({v:1,ans:ans.slice(),skor:s,maks:QS.length,t:Date.now()})); }catch(e){} result(s); }
 function result(s){ view='res'; top(QS.length,QS.length);
-  const by=[1,2,3].map(l=>{ const it=QS.map((q,i)=>[q,i]).filter(([q])=>q.lv===l); return [l,it.filter(([q,i])=>ans[i]===q.a).length,it.length]; });
-  const msg=s>=8?'Dasarmu sudah kuat. Materi nanti akan mempertajam caramu merespons pelanggan sulit.':s>=5?'Awal yang bagus. Beberapa konsep masih baru, dan itu yang akan kita pelajari bersama.':'Tidak apa-apa, justru ini titik awal yang jujur. Semua soal ini akan dibahas di materi.';
-  card('is-res','<div class="pr-res"><span class="pr-badge">Hasil Pretest</span><h2 id="preT">Skormu <em>'+s+'</em><small>/ '+QS.length+'</small></h2><p class="pr-lead">'+msg+'</p>'
-   +'<ul class="pr-lvls">'+by.map(([l,c,t])=>'<li><span>'+LV[l]+'</span><div class="pr-bar"><i style="width:'+(c/t*100)+'%"></i></div><b>'+c+'/'+t+'</b></li>').join('')+'</ul>'
-   +'<button class="pr-btn" type="button" data-start><span>Mulai Belajar</span><i>'+ARR+'</i></button></div>'
-   +'<ol class="pr-rev" aria-label="Rincian jawaban">'+QS.map((q,i)=>{ const ok=ans[i]===q.a; return '<li class="'+(ok?'ok':'no')+'"><b>'+(ok?OK:NO)+'</b><div><strong>'+(i+1)+'. '+q.tp+'</strong>'+(ok?'<span>Benar</span>':'<span>Jawaban tepat: '+q.o[q.a].replace(/[“”]/g,'')+'</span>')+'</div></li>'; }).join('')+'</ol>');
+  const msg=s>=8?'Dasarmu sudah kuat. Materi nanti akan mempertajam caramu merespons pelanggan sulit.':s>=5?'Awal yang bagus. Beberapa hal masih baru, dan itu yang akan kita pelajari bersama.':'Tidak apa-apa, justru ini titik awal yang jujur. Semua soal ini akan dibahas di materi.';
+  card('is-res','<div class="pr-res"><span class="pr-badge">Hasil Pretest</span><h2 id="preT">Skormu <em>'+s+'</em><small>/ '+QS.length+'</small></h2><div class="pr-meter" aria-hidden="true"><i style="width:'+(s/QS.length*100)+'%"></i></div><p class="pr-lead">'+msg+'</p>'
+   +'<button class="pr-btn shine" type="button" data-start><span>Mulai Belajar</span><i>'+ARR+'</i></button></div>'
+   +'<ol class="pr-rev" aria-label="Rincian jawaban">'+QS.map((q,i)=>{ const ok=ans[i]===q.a; return '<li class="'+(ok?'ok':'no')+'" style="--i:'+i+'"><b>'+(ok?OK:NO)+'</b><div><strong>Soal '+(i+1)+'</strong>'+(ok?'<span>Benar</span>':'<span>Jawaban tepat: '+q.o[q.a].replace(/[“”]/g,'')+'</span>')+'</div></li>'; }).join('')+'</ol>');
   snd(s>=5?'good':'click');
   $('[data-start]',dlg).addEventListener('click',()=>{ snd('click'); close(); });
   setTimeout(()=>$('[data-start]',dlg).focus(),30); }
