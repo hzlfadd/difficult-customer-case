@@ -386,13 +386,25 @@ const CHARS=[
   d:'Layanan tidak bisa disimpan sebagai stok. Kapasitas yang tidak terpakai langsung hilang begitu saja.',e:'Slot servis jam 10 yang kosong tidak bisa dijual lagi besok.'}
 ];
 const PAL={base:['#1688E6','#0A2A5A'],bad:['#E0574F','#A3231D'],good:['#2BB673','#157A47']};
-function pickList(gid,iid,items,si,fin){ const seen=new Set(), g=$(gid);
-  items.forEach((d,k)=>{ const b=document.createElement('button'); b.type='button'; b.className='pc'; const P=PAL[(g.closest('[data-tone]')||{dataset:{}}).dataset.tone]||PAL.base; b.style.setProperty('--a1',P[0]); b.style.setProperty('--a2',P[1]);
+/* kartu interaktif: kiri daftar kartu, kanan panel detail, atas penunjuk progres */
+const PK_TAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1.2a5 5 0 0 1-3.9-1.9L4.6 15a1.5 1.5 0 0 1 2.3-1.9L9 15"/></svg>';
+function pickList(gid,iid,items,si,fin){ const seen=new Set(), g=$(gid), info=$(iid);
+  const P0=PAL[(g.closest('[data-tone]')||{dataset:{}}).dataset.tone]||PAL.base;
+  const wrap=document.createElement('div'); wrap.className='pk-wrap'+(items.length>=5?' many':''); g.parentNode.insertBefore(wrap,g); wrap.append(g,info);
+  const prog=document.createElement('div'); prog.className='pk-prog'; prog.innerHTML='<span><b>0</b> dari '+items.length+' dibuka</span><i><em></em></i>'; wrap.parentNode.insertBefore(prog,wrap);
+  const em=$('.empty',info); if(em) em.innerHTML='<span class="pk-tap">'+PK_TAP+'</span><span>'+em.textContent+'</span>';
+  const btns=[];
+  items.forEach((d,k)=>{ const b=document.createElement('button'); b.type='button'; b.className='pc'; const P=P0; b.style.setProperty('--a1',P[0]); b.style.setProperty('--a2',P[1]);
     b.innerHTML='<span class="ic"><svg viewBox="0 0 24 24">'+d.ic+'</svg></span><span><strong>'+d.n+'</strong><small>'+d.id+'</small></span><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
-    b.addEventListener('click',()=>{ $$('.pc',g).forEach(x=>x.classList.remove('sel')); b.classList.add('sel','seen'); sfx.click();
-      $(iid).classList.remove('sw');void $(iid).offsetWidth;$(iid).classList.add('sw');$(iid).style.setProperty('--a1',P[0]); $(iid).style.setProperty('--a2',P[1]); $(iid).innerHTML='<div class="it"><strong>'+d.n+'</strong><em>'+d.id+'</em></div><p class="ds">'+d.d+'</p><div class="ex"><span>Contoh di bengkel</span><p>'+d.e+'</p></div>';
-      seen.add(k); if(seen.size===items.length){ dlg[si].say('host',fin); complete(si); } });
-    g.appendChild(b); }); }
+    b.addEventListener('click',()=>{ btns.forEach(x=>{ x.classList.remove('sel'); x.setAttribute('aria-pressed','false'); }); b.classList.add('sel','seen'); b.setAttribute('aria-pressed','true'); sfx.click();
+      info.classList.remove('sw'); void info.offsetWidth; info.classList.add('sw'); info.style.setProperty('--a1',P[0]); info.style.setProperty('--a2',P[1]);
+      seen.add(k); const left=items.length-seen.size;
+      const nxt=left?'<button type="button" class="pk-next" aria-label="Kartu berikutnya">Berikutnya <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.4h10.3l-3.7-3.7 2.3-2.3L20.5 12l-7.6 7.6-2.3-2.3 3.7-3.7H4z"/></svg></i></button>':'';
+      info.innerHTML='<div class="pk-hd"><span class="pk-ic"><svg viewBox="0 0 24 24">'+d.ic+'</svg></span><div class="it"><strong>'+d.n+'</strong><em>'+d.id+'</em></div>'+nxt+'</div><p class="ds">'+d.d+'</p><div class="ex"><span>Contoh di bengkel</span><p>'+d.e+'</p></div>';
+      const nx=$('.pk-next',info); if(nx) nx.addEventListener('click',()=>{ const n=btns.find((x,j)=>!seen.has(j)); if(n){ n.click(); n.focus({preventScroll:true}); } });
+      $('b',prog).textContent=seen.size; $('em',prog).style.width=(seen.size/items.length*100)+'%'; prog.classList.toggle('full',!left);
+      if(!left){ dlg[si].say('host',fin); complete(si); } });
+    btns.push(b); g.appendChild(b); }); }
 pickList('#roleGrid','#roleInfo',ROLES,IDX('s7'),'Tiga peran sudah kamu kenal. Sekarang kita lihat empat ciri khas layanan di bengkel.');
 pickList('#charGrid','#charInfo',CHARS,IDX('s8'),'Empat ciri khasnya sudah kamu pegang. Yuk, coba uji pemahamanmu.');
 
