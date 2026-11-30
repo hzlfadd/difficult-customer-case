@@ -60,38 +60,87 @@ const SCENE=`<svg class="ty-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMid
 <rect x="1240" y="452" width="370" height="60" fill="#E2D6C2"/><rect x="1240" y="446" width="370" height="10" fill="#EFE5D5"/>
 <g transform="translate(1250 386)"><g fill="#3E444C"><path d="M0 18 h120 l-8 14 h-104z"/><path d="M0 40 h120 l-8 14 h-104z"/></g><g fill="#F6F6F4"><rect x="10" y="10" width="100" height="8"/><rect x="10" y="32" width="100" height="8"/></g></g>
 <g transform="translate(1390 316)">
- <rect width="44" height="132" rx="3" fill="#4C5560"/><rect x="48" width="44" height="132" rx="3" fill="#D9433A"/><rect x="96" width="44" height="132" rx="3" fill="#3F8FC4"/><rect x="144" width="44" height="132" rx="3" fill="#2D4A6E"/>
+ <rect width="44" height="132" rx="3" fill="#4C5560"/><rect x="48" width="44" height="132" rx="3" fill="#D9433A"/><rect x="96" width="44" height="132" rx="3" fill="#3F8FC4"/><rect x="144" width="44" height="132" rx="3" fill="#2D4A6E"/><g fill="url(#tySpine)"><rect width="44" height="132" rx="3"/><rect x="48" width="44" height="132" rx="3"/><rect x="96" width="44" height="132" rx="3"/><rect x="144" width="44" height="132" rx="3"/></g>
  <g fill="#F4F1EA"><rect x="9" y="14" width="26" height="40" rx="2"/><rect x="57" y="14" width="26" height="40" rx="2"/><rect x="105" y="14" width="26" height="40" rx="2"/><rect x="153" y="14" width="26" height="40" rx="2"/></g>
  <g fill="#22262C"><circle cx="22" cy="104" r="7"/><circle cx="70" cy="104" r="7"/><circle cx="118" cy="104" r="7"/><circle cx="166" cy="104" r="7"/></g></g>
 <path d="M0 500 H1600 V900 H0 Z" fill="url(#tyDesk)"/>
 <rect x="0" y="500" width="1600" height="12" fill="#F7F0E4"/><rect x="0" y="512" width="1600" height="4" fill="#D8C9B1" opacity=".7"/>
-<g transform="translate(40 392)"><rect width="60" height="140" rx="4" fill="#5A626C"/><rect x="66" y="8" width="60" height="132" rx="4" fill="#6B737D"/>
+<g transform="translate(40 392)"><rect width="60" height="140" rx="4" fill="#5A626C"/><rect x="66" y="8" width="60" height="132" rx="4" fill="#6B737D"/><g fill="url(#tySpine)"><rect width="60" height="140" rx="4"/><rect x="66" y="8" width="60" height="132" rx="4"/></g>
  <g fill="#F4F1EA"><rect x="12" y="16" width="36" height="50" rx="2"/><rect x="78" y="22" width="36" height="46" rx="2"/></g><g fill="#D9433A"><rect x="12" y="16" width="36" height="8"/><rect x="78" y="22" width="36" height="8"/></g>
  <g fill="#2A2F36"><circle cx="30" cy="114" r="8"/><circle cx="96" cy="114" r="8"/></g></g>
-<g transform="translate(176 470)"><rect width="74" height="64" rx="6" fill="#E9EDF2" stroke="#C3CAD3" stroke-width="2"/>
- <g stroke-width="7" stroke-linecap="round"><path d="M18 2 L10 -46" stroke="#D9433A"/><path d="M32 0 L34 -54" stroke="#2D4A6E"/><path d="M46 2 L58 -42" stroke="#3F8FC4"/><path d="M58 4 L70 -30" stroke="#C99A3A"/></g></g>
-<ellipse cx="800" cy="556" rx="150" ry="20" fill="#C8B79C" opacity=".6"/>
-<path d="M772 470 h56 l10 78 h-76z" fill="#232A36"/><ellipse cx="800" cy="550" rx="126" ry="17" fill="#232A36"/><ellipse cx="800" cy="545" rx="112" ry="11" fill="#323B4A"/>
-<g transform="translate(130 640)"><path d="M70 30 a34 26 0 1 1 0 52" stroke="#fff" stroke-width="14" fill="none"/><path d="M0 0h80v100a14 14 0 0 1-14 14H14A14 14 0 0 1 0 100z" fill="#fff"/><ellipse cx="40" cy="0" rx="40" ry="10" fill="#6B3E1E"/>
- <rect x="0" y="40" width="80" height="16" fill="#0B6CC2"/></g>
-<g transform="translate(1270 600)"><path d="M10 40 q-6 70 40 74 h110 q46 -4 40 -74z" fill="#F2F2F0" stroke="#C9CCD0" stroke-width="2"/>
- <path d="M0 26 q100 -46 210 0 v16 q-104 -30 -210 0z" fill="#E6E7E5" stroke="#C9CCD0" stroke-width="2"/>
- <rect x="110" y="56" width="70" height="40" rx="6" fill="#DADCDE"/><g fill="#9AA0A8"><circle cx="124" cy="66" r="4"/><circle cx="144" cy="66" r="4"/><circle cx="164" cy="66" r="4"/><circle cx="124" cy="84" r="4"/><circle cx="144" cy="84" r="4"/><circle cx="164" cy="84" r="4"/></g>
- <rect x="30" y="58" width="60" height="22" rx="4" fill="#9FB7A6"/></g>
-<g transform="translate(1400 760)"><rect width="190" height="20" fill="#E9E9E6"/><rect y="-14" width="190" height="16" fill="#F4F4F2"/><rect y="-28" width="190" height="16" fill="#FBFBFA"/><g fill="#C5C8CD"><rect x="20" y="-22" width="110" height="5"/></g></g>
+<defs>
+ <filter id="tySh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+ <filter id="tySh2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+ <linearGradient id="tyCer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCDFE4"/><stop offset=".22" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F3F4F6"/><stop offset="1" stop-color="#B9BEC6"/></linearGradient>
+ <radialGradient id="tyCof" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#8A5530"/><stop offset=".6" stop-color="#5A3218"/><stop offset="1" stop-color="#3A1E0C"/></radialGradient>
+ <linearGradient id="tyBand2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0A57A3"/><stop offset=".3" stop-color="#2F8CE8"/><stop offset="1" stop-color="#084C8B"/></linearGradient>
+ <linearGradient id="tyPh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAFAF8"/><stop offset=".6" stop-color="#E8E9E6"/><stop offset="1" stop-color="#C9CCCF"/></linearGradient>
+ <linearGradient id="tyHs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#ECEDEB"/><stop offset="1" stop-color="#BFC3C8"/></linearGradient>
+ <linearGradient id="tyCup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AA4B1"/><stop offset=".3" stop-color="#E9EDF2"/><stop offset=".7" stop-color="#D3D9E0"/><stop offset="1" stop-color="#8C96A3"/></linearGradient>
+ <linearGradient id="tyStand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#151B25"/><stop offset=".45" stop-color="#3A4558"/><stop offset="1" stop-color="#151B25"/></linearGradient>
+ <linearGradient id="tySpine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset=".25" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+</defs>
+<!-- penyangga monitor: bayangan kontak + logam -->
+<ellipse cx="800" cy="560" rx="170" ry="22" fill="#5A4426" opacity=".28" filter="url(#tySh)"/>
+<path d="M772 470 h56 l10 78 h-76z" fill="url(#tyStand)"/>
+<ellipse cx="800" cy="551" rx="128" ry="18" fill="#1B222E"/><ellipse cx="800" cy="545" rx="114" ry="12" fill="#3A4558"/><ellipse cx="770" cy="542" rx="60" ry="4" fill="#fff" opacity=".18"/>
+<!-- tempat pena silinder -->
+<g transform="translate(176 450)">
+ <ellipse cx="38" cy="86" rx="46" ry="10" fill="#5A4426" opacity=".3" filter="url(#tySh2)"/>
+ <g stroke-linecap="round"><path d="M22 14 L12 -40" stroke="#B4322A" stroke-width="8"/><path d="M22 14 L12 -40" stroke="#E86A60" stroke-width="3"/>
+  <path d="M36 12 L38 -52" stroke="#1E3556" stroke-width="8"/><path d="M36 12 L38 -52" stroke="#4E72A6" stroke-width="3"/>
+  <path d="M50 14 L62 -38" stroke="#2C74AE" stroke-width="8"/><path d="M50 14 L62 -38" stroke="#7DB9E8" stroke-width="3"/>
+  <path d="M60 16 L74 -24" stroke="#B88A2C" stroke-width="7"/></g>
+ <path d="M0 10 v66 a38 10 0 0 0 76 0 v-66z" fill="url(#tyCup)"/><ellipse cx="38" cy="10" rx="38" ry="10" fill="#7F8995"/><ellipse cx="38" cy="10" rx="33" ry="7" fill="#4A535E"/>
+ <rect x="10" y="22" width="6" height="50" rx="3" fill="#fff" opacity=".55"/></g>
+<!-- mug kopi keramik + uap -->
+<g transform="translate(120 630)">
+ <ellipse cx="50" cy="124" rx="70" ry="14" fill="#5A4426" opacity=".32" filter="url(#tySh)"/>
+ <path d="M78 34 c40 -6 44 54 4 58" stroke="#C3C8CF" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M78 34 c40 -6 44 54 4 58" stroke="url(#tyCer)" stroke-width="12" fill="none" stroke-linecap="round"/>
+ <path d="M0 6 v100 a16 16 0 0 0 16 16 h56 a16 16 0 0 0 16 -16 v-100z" fill="url(#tyCer)"/>
+ <rect x="0" y="44" width="88" height="20" fill="url(#tyBand2)"/>
+ <ellipse cx="44" cy="6" rx="44" ry="11" fill="#E9EBEE"/><ellipse cx="44" cy="7" rx="38" ry="8" fill="url(#tyCof)"/><ellipse cx="34" cy="5" rx="12" ry="2.5" fill="#fff" opacity=".35"/>
+ <rect x="10" y="16" width="7" height="90" rx="3.5" fill="#fff" opacity=".7"/>
+ <g class="ty-steam" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"><path d="M30 -8 c-10 -16 10 -24 0 -42"/><path d="M52 -10 c-10 -16 10 -24 0 -44"/></g></g>
+<!-- telepon meja bervolume -->
+<g transform="translate(1262 586)">
+ <ellipse cx="110" cy="128" rx="130" ry="16" fill="#5A4426" opacity=".3" filter="url(#tySh)"/>
+ <path d="M14 48 q-8 70 44 76 h104 q52 -6 44 -76z" fill="url(#tyPh)" stroke="#B8BCC1" stroke-width="2"/>
+ <path d="M30 60 q80 -10 160 0" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>
+ <rect x="112" y="66" width="74" height="44" rx="8" fill="#D2D5D8"/>
+ <g><circle cx="128" cy="78" r="5" fill="#9AA0A8"/><circle cx="149" cy="78" r="5" fill="#9AA0A8"/><circle cx="170" cy="78" r="5" fill="#9AA0A8"/><circle cx="128" cy="97" r="5" fill="#9AA0A8"/><circle cx="149" cy="97" r="5" fill="#9AA0A8"/><circle cx="170" cy="97" r="5" fill="#9AA0A8"/></g>
+ <g fill="#fff" opacity=".7"><circle cx="126.5" cy="76.5" r="1.6"/><circle cx="147.5" cy="76.5" r="1.6"/><circle cx="168.5" cy="76.5" r="1.6"/></g>
+ <rect x="30" y="68" width="66" height="26" rx="5" fill="#7FA08A"/><rect x="34" y="72" width="58" height="8" rx="3" fill="#A9C6B2"/>
+ <path d="M-4 30 q112 -58 228 0 q8 6 0 16 q-114 -36 -228 0 q-8 -10 0 -16z" fill="url(#tyHs)" stroke="#B3B8BE" stroke-width="2"/>
+ <path d="M20 22 q90 -34 180 0" stroke="#fff" stroke-width="5" fill="none" opacity=".9" stroke-linecap="round"/>
+ <path d="M6 44 c-30 10 -10 24 -30 30 c-20 8 0 22 -22 30 c-20 8 2 22 -18 30" stroke="#C9CCD0" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<!-- tumpukan kertas -->
+<g transform="translate(1396 762)">
+ <ellipse cx="96" cy="26" rx="110" ry="10" fill="#5A4426" opacity=".25" filter="url(#tySh2)"/>
+ <rect width="194" height="22" fill="#E2E2DE"/><g fill="#CFCFCA"><rect y="6" width="194" height="2"/><rect y="13" width="194" height="2"/></g>
+ <rect x="3" y="-16" width="190" height="18" fill="#F0F0EC"/><rect x="-2" y="-30" width="192" height="16" fill="#FBFBF9"/>
+ <g fill="#C5C8CD"><rect x="18" y="-25" width="110" height="5" rx="2"/></g></g>
 <rect width="1600" height="900" fill="url(#tyVig)"/>
 </svg>`;
 
 /* tangan kiri (tampak punggung tangan, jari ke atas). Tangan kanan = cermin. */
 const HAND=`<svg class="ty-hsvg" viewBox="0 0 240 320" aria-hidden="true">
- <g class="ty-arm"><path d="M58 228 L182 228 L200 320 L40 320 Z" fill="#E0332D"/><path d="M58 228 L182 228 L184 242 L56 242 Z" fill="#B42520"/><path d="M118 246 L126 246 L136 320 L112 320 Z" fill="#fff" opacity=".9"/></g>
- <path class="ty-palm" d="M54 150 C 50 118, 70 104, 120 104 C 172 104, 192 118, 188 152 L 180 214 C 176 232, 160 238, 120 238 C 82 238, 64 232, 60 214 Z" fill="#F2C4A0" stroke="#C98B65" stroke-width="2"/>
- <g class="ty-f f0"><rect x="46" y="62" width="30" height="86" rx="15" fill="#F2C4A0" stroke="#C98B65" stroke-width="2"/><rect x="52" y="66" width="18" height="16" rx="8" fill="#FBE3D2"/><circle class="tip" cx="61" cy="66" r="1" fill="none"/></g>
- <g class="ty-f f1"><rect x="80" y="36" width="31" height="100" rx="15.5" fill="#F2C4A0" stroke="#C98B65" stroke-width="2"/><rect x="86" y="40" width="19" height="17" rx="8.5" fill="#FBE3D2"/><circle class="tip" cx="95.5" cy="40" r="1" fill="none"/></g>
- <g class="ty-f f2"><rect x="115" y="28" width="32" height="108" rx="16" fill="#F2C4A0" stroke="#C98B65" stroke-width="2"/><rect x="121" y="32" width="20" height="18" rx="9" fill="#FBE3D2"/><circle class="tip" cx="131" cy="32" r="1" fill="none"/></g>
- <g class="ty-f f3"><rect x="151" y="44" width="31" height="98" rx="15.5" fill="#F2C4A0" stroke="#C98B65" stroke-width="2"/><rect x="157" y="48" width="19" height="17" rx="8.5" fill="#FBE3D2"/><circle class="tip" cx="166.5" cy="48" r="1" fill="none"/></g>
- <g class="ty-f f4"><rect x="176" y="118" width="30" height="84" rx="15" fill="#F2C4A0" stroke="#C98B65" stroke-width="2" transform="rotate(38 191 160)"/><circle class="tip" cx="220" cy="130" r="1" fill="none"/></g>
- <path d="M86 150 q 34 10 68 0" stroke="#D99A74" stroke-width="3" fill="none" opacity=".6"/>
+ <defs>
+  <linearGradient id="tySk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7CFAE"/><stop offset=".55" stop-color="#EDBB94"/><stop offset="1" stop-color="#D99C74"/></linearGradient>
+  <linearGradient id="tySkF" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E2A983"/><stop offset=".35" stop-color="#F8D3B4"/><stop offset=".7" stop-color="#F0C19C"/><stop offset="1" stop-color="#D99C74"/></linearGradient>
+  <linearGradient id="tySl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9221C"/><stop offset=".35" stop-color="#E0332D"/><stop offset=".7" stop-color="#D02C26"/><stop offset="1" stop-color="#8F1C17"/></linearGradient>
+ </defs>
+ <g class="ty-arm"><path d="M56 226 L184 226 L204 320 L36 320 Z" fill="url(#tySl)"/><path d="M56 226 L184 226 L186 244 L54 244 Z" fill="#9E201B"/>
+  <path d="M117 248 L127 248 L138 320 L110 320 Z" fill="#F4F4F2" opacity=".92"/><path d="M70 262 q10 30 6 58" stroke="#8F1C17" stroke-width="3" fill="none" opacity=".5"/><path d="M168 262 q-8 30 -4 58" stroke="#8F1C17" stroke-width="3" fill="none" opacity=".5"/></g>
+ <path class="ty-palm" d="M54 150 C 50 118, 70 104, 120 104 C 172 104, 192 118, 188 152 L 180 214 C 176 232, 160 238, 120 238 C 82 238, 64 232, 60 214 Z" fill="url(#tySk)" stroke="#C08460" stroke-width="2"/>
+ <path d="M70 120 q50 -14 100 0" stroke="#fff" stroke-width="6" fill="none" opacity=".18" stroke-linecap="round"/>
+ <g class="ty-f f0"><rect x="46" y="62" width="30" height="86" rx="15" fill="url(#tySkF)" stroke="#C08460" stroke-width="2"/><rect x="52" y="66" width="18" height="17" rx="8" fill="#FBE6D7"/><rect x="55" y="68" width="5" height="9" rx="2.5" fill="#fff" opacity=".8"/><path d="M50 110 q11 4 22 0" stroke="#C88E6A" stroke-width="2" fill="none" opacity=".7"/><circle class="tip" cx="61" cy="66" r="1" fill="none"/></g>
+ <g class="ty-f f1"><rect x="80" y="36" width="31" height="100" rx="15.5" fill="url(#tySkF)" stroke="#C08460" stroke-width="2"/><rect x="86" y="40" width="19" height="18" rx="8.5" fill="#FBE6D7"/><rect x="89" y="42" width="5" height="10" rx="2.5" fill="#fff" opacity=".8"/><path d="M84 92 q11 4 23 0" stroke="#C88E6A" stroke-width="2" fill="none" opacity=".7"/><circle class="tip" cx="95.5" cy="40" r="1" fill="none"/></g>
+ <g class="ty-f f2"><rect x="115" y="28" width="32" height="108" rx="16" fill="url(#tySkF)" stroke="#C08460" stroke-width="2"/><rect x="121" y="32" width="20" height="19" rx="9" fill="#FBE6D7"/><rect x="124" y="34" width="5" height="10" rx="2.5" fill="#fff" opacity=".8"/><path d="M119 88 q12 4 24 0" stroke="#C88E6A" stroke-width="2" fill="none" opacity=".7"/><circle class="tip" cx="131" cy="32" r="1" fill="none"/></g>
+ <g class="ty-f f3"><rect x="151" y="44" width="31" height="98" rx="15.5" fill="url(#tySkF)" stroke="#C08460" stroke-width="2"/><rect x="157" y="48" width="19" height="18" rx="8.5" fill="#FBE6D7"/><rect x="160" y="50" width="5" height="10" rx="2.5" fill="#fff" opacity=".8"/><path d="M155 100 q11 4 23 0" stroke="#C88E6A" stroke-width="2" fill="none" opacity=".7"/><circle class="tip" cx="166.5" cy="48" r="1" fill="none"/></g>
+ <g class="ty-f f4"><rect x="176" y="118" width="30" height="84" rx="15" fill="url(#tySkF)" stroke="#C08460" stroke-width="2" transform="rotate(38 191 160)"/><circle class="tip" cx="220" cy="130" r="1" fill="none"/></g>
+ <g stroke="#C88E6A" stroke-width="3" fill="none" opacity=".55" stroke-linecap="round"><path d="M56 150 q6 -4 14 0"/><path d="M90 140 q6 -4 14 0"/><path d="M125 140 q6 -4 14 0"/><path d="M160 146 q6 -4 14 0"/></g>
+ <path d="M86 186 q34 10 68 0" stroke="#C88E6A" stroke-width="3" fill="none" opacity=".45"/>
 </svg>`;
 
 function build(root,spec){
@@ -135,15 +184,15 @@ function mount(sl,spec,opt){
     return {wpm:S.t0?Math.round((S.good/5)/min):0, acc:S.keys?Math.round(S.good/S.keys*100):100, time:S.t0?ms:0}; }
   const mmss=ms=>{ const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
   function render(){ root.classList.toggle('fin',S.fin); if(free) return renderFree(); const T=tgt(), n=S.typed.length, st=stats();
-    if(S.fin){ scr.innerHTML=`<div class="ty-app"><header><b>Shop &amp; Drive</b><span>Layanan Pelanggan</span></header><div class="ty-done">
+    if(S.fin){ scr.innerHTML=`<div class="ty-app"><header><i class="ty-dots"><b></b><b></b><b></b></i><span>Chat · Bu Leia</span></header><div class="ty-done">
       <span class="ty-badge">Latihan selesai</span><h3>Chat Bu Leia terbalas!</h3><div class="ty-big"><div><b>${st.wpm}</b><span>WPM</span></div><div><b>${st.acc}%</b><span>Akurasi</span></div><div><b>${mmss(st.time)}</b><span>Waktu</span></div></div>
       <div class="ty-acts"><button type="button" class="ty-btn" data-next>Lanjut</button><button type="button" class="ty-btn ghost" data-again>Ulangi</button></div></div></div>`;
       $('[data-next]',scr).onclick=()=>{ const nx=document.getElementById('next'); if(nx) nx.click(); };
       $('[data-again]',scr).onclick=()=>{ reset(); inp.focus({preventScroll:true}); }; return; }
     const chat=spec.lines.slice(0,S.li+1).map(([q,a],j)=>'<p class="ty-msg in"><span>Bu Leia</span>'+esc(q)+'</p>'+(j<S.li?'<p class="ty-msg out"><span>Zoe (kamu)</span>'+esc(a)+'</p>':'')).join('');
-    const chars=[...T].map((c,j)=>{ let cls=j<n?(same(S.typed[j],c)?'ok':'no'):(j===n?'cur':''); const show=j<n&&!same(S.typed[j],c)?(c===' '?'·':esc(c)):(c===' '?' ':esc(c)); return '<span class="'+cls+'">'+show+'</span>'; }).join('');
+    const chars=[...T].map((c,j)=>{ let cls=(j<n?(same(S.typed[j],c)?'ok':'no'):(j===n?'cur':''))+(j===n-1?' nw':''); const show=j<n&&!same(S.typed[j],c)?(c===' '?'·':esc(c)):(c===' '?' ':esc(c)); return '<span class="'+cls+'">'+show+'</span>'; }).join('');
     const prog=((S.li+n/T.length)/spec.lines.length*100).toFixed(1);
-    scr.innerHTML=`<div class="ty-app"><header><b>Shop &amp; Drive</b><span>Chat · Bu Leia</span><em>${mmss(st.time)}</em></header>
+    scr.innerHTML=`<div class="ty-app"><header><i class="ty-dots"><b></b><b></b><b></b></i><span>Chat · Bu Leia</span><em>${mmss(st.time)}</em></header>
      <div class="ty-chat">${chat}</div>
      <div class="ty-type"><span class="ty-lab">Ketik balasan ${S.li+1} dari ${spec.lines.length}</span><p class="ty-txt">${chars}</p></div>
      <footer><div class="ty-pg"><i style="width:${prog}%"></i></div><span><b>${st.wpm}</b> WPM</span><span><b>${st.acc}%</b> Akurasi</span></footer></div>`;
@@ -152,20 +201,21 @@ function mount(sl,spec,opt){
 
   /* mode jawaban bebas (pertanyaan terbuka): tanpa teks target, jawaban siswa tampil langsung di monitor */
   const words=t=>t.trim()?t.trim().split(/\s+/).length:0;
-  function renderFree(){ const st=stats(), txt=S.typed.join(''), w=words(txt);
-    if(S.fin){ scr.innerHTML=`<div class="ty-app"><header><b>Shop &amp; Drive</b><span>Catatan Belajar</span></header><div class="ty-done">
-      <span class="ty-badge">Jawaban tersimpan</span><h3>Terima kasih!</h3><p class="ty-quote">${esc(txt.trim())}</p>
-      <p class="ty-note2">Jawabanmu ikut dikirim ke pengajar setelah Kasus Akhir selesai.</p>
-      <div class="ty-acts"><button type="button" class="ty-btn" data-next>Lanjut</button></div></div></div>`;
+  function renderFree(){ const st=stats(), txt=S.typed.join(''), w=words(txt), ok3=txt.trim().length>=3;
+    const bar='<header><i class="ty-dots"><b></b><b></b><b></b></i><em>'+mmss(st.time)+'</em></header>';
+    if(S.fin){ scr.innerHTML='<div class="ty-app">'+bar.replace(/<em>.*<\/em>/,'')+'<div class="ty-done">'
+      +'<svg class="ty-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg>'
+      +'<h3>Jawaban tersimpan</h3><p class="ty-quote">'+esc(txt.trim())+'</p><p class="ty-note2">Jawabanmu ikut dikirim ke pengajar setelah Kasus Akhir selesai.</p>'
+      +'<div class="ty-acts"><button type="button" class="ty-btn" data-next>Lanjut <i>&rarr;</i></button></div></div></div>';
       $('[data-next]',scr).onclick=()=>{ const nx=document.getElementById('next'); if(nx) nx.click(); }; return; }
-    const intro=(spec.d||[]).map(([who,t])=>'<p class="ty-msg in"><span>'+(WHO[who]||who)+'</span>'+esc(t)+'</p>').join('');
-    const pre=spec.pre?'<div class="ty-msg in ty-ctx"><span>Konteks</span>'+spec.pre+'</div>':'';
-    scr.innerHTML=`<div class="ty-app"><header><b>Shop &amp; Drive</b><span>Catatan Belajar</span><em>${mmss(st.time)}</em></header>
-     <div class="ty-chat">${intro}${pre}</div>
-     <p class="ty-q"><span>Pertanyaan</span>${esc(spec.q)}</p>
-     <div class="ty-type ty-free"><span class="ty-lab">Jawabanmu</span><p class="ty-txt">${txt?'<span class="ok">'+esc(txt)+'</span>':'<span class="ty-ph">Mulai ketik jawabanmu…</span>'}<span class="cur"> </span></p></div>
-     <footer><span><b>${w}</b> kata</span><span><b>${st.wpm}</b> WPM</span><span class="ty-msgx">${S.msg||''}</span><button type="button" class="ty-btn ty-send" data-send${txt.trim().length<3?' disabled':''}>Kirim Jawaban</button></footer></div>`;
-    const ch=$('.ty-chat',scr); ch.scrollTop=ch.scrollHeight; const tb=$('.ty-free',scr); tb.scrollTop=tb.scrollHeight;
+    const pre=spec.pre?'<div class="ty-ctx2"><span>Konteks</span>'+spec.pre+'</div>':'';
+    const body=txt?esc(txt.slice(0,-1))+'<span class="nw">'+esc(txt.slice(-1))+'</span>':'<span class="ty-ph">Mulai ketik jawabanmu…</span>';
+    scr.innerHTML='<div class="ty-app ty-fm">'+bar
+     +'<div class="ty-qb"><span>Pertanyaan</span><p>'+esc(spec.q)+'</p></div>'+pre
+     +'<div class="ty-type ty-free"><span class="ty-lab">Jawabanmu</span><p class="ty-txt">'+body+'<span class="cur"> </span></p></div>'
+     +'<footer><span class="ty-wc"><b>'+w+'</b> kata</span><span class="ty-msgx">'+(S.msg||'')+'</span>'
+     +'<button type="button" class="ty-btn ty-send'+(ok3?' ready'+(S.wasReady?'':' wake'):'')+'" data-send'+(ok3?'':' disabled')+'>Kirim Jawaban <i>&rarr;</i></button></footer></div>';
+    S.wasReady=ok3; const tb=$('.ty-free',scr); tb.scrollTop=tb.scrollHeight;
     $('[data-send]',scr).onclick=submit; }
   function submit(){ const txt=S.typed.join('').trim(); if(txt.length<3){ S.msg='Tulis jawabanmu dulu, ya.'; render(); return; }
     S.msg=''; S.fin=true; S.tEnd=performance.now(); clearInterval(S.tick); if(opt.sfx&&opt.sfx.good) opt.sfx.good(); render(); if(opt.submit) opt.submit(txt); }
