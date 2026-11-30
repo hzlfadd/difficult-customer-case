@@ -114,7 +114,7 @@ function goto(i,force){ if(force){ for(let k=0;k<=i;k++) reveal(k); unlocked=Mat
   /* pindah bagian (beranda, karakter, peta, masuk/keluar tahap): tirai atas-bawah */
   return transit(()=>jump(i),false); }
 function canNext(){ if(window.GS&&shellOf(current)===document.getElementById('mC')) return done.has(current); return done.has(current)||current<unlocked; }
-function step(d){ const sh=shellOf(current);
+function step(d){ const sh=shellOf(current); if(d>0&&current===1&&typeof preCta!=="undefined"&&!preCta.hidden){ openPretest(); return; }
   if(d>0&&!canNext()){ sfx.bad(); toast(sh?'Selesaikan aktivitas di slide ini dulu, lalu lanjut.':'Selesaikan bagian ini dulu untuk melanjutkan.'); return; }
   if(window.GS&&sh&&sh.id==='mC'){ const g=GS.findIndex(a=>a.includes(current)), P=window.PKI, SM=window.SUMI;
     if(d>0){ if(current===sh._sc[0]){ sfx.click(); goto(P,true); return; } if(current===P){ if(GS.every(a=>a.every(x=>done.has(x)))){ sfx.click(); goto(SM,true); } else toast('Selesaikan semua sub-topik dulu.'); return; }
@@ -297,12 +297,20 @@ const seenCast=new Set(), cg=$('#castGrid');
 const FN={host:'Mengarahkan dan menjelaskan materi.',zoe:'Memperagakan tindakan Customer Service.',rian:'Menjelaskan pemeriksaan teknis kendaraan.',leia:'Menunjukkan kebutuhan dan emosi pelanggan.'};
 function showInfo(k){ const c=CAST[k]; $('#castInfo').innerHTML='<strong>Peran dalam kasus</strong><p>'+FN[k]+'</p><div class="tags">'+c.tags.map(t=>'<span>'+t+'</span>').join('')+'</div>'; }
 showInfo('host');
+/* tombol Mulai Pretest di Kenali Tim: muncul setelah keempat karakter dikenal (atau saat kembali ke sini dan pretest belum dikerjakan) */
+const preCta=document.createElement('div'); preCta.className='pre-cta'; preCta.hidden=true;
+preCta.innerHTML='<button class="pr-btn shine" type="button"><span>Mulai Pretest</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button><small>10 soal singkat sebelum belajar</small>';
+$('#s3').appendChild(preCta);
+function showPreCta(){ if(!window.Pretest||Pretest.done()) return; preCta.hidden=false; }
+function openPretest(){ if(!window.Pretest) return; sfx.click(); Pretest.open(()=>{ preCta.hidden=true; complete(1); jump(MENU); },sfx); }
+$('button',preCta).addEventListener('click',openPretest);
+onEnter[1]=()=>{ if(done.has(1)) showPreCta(); };
 Object.keys(CAST).forEach(k=>{ const c=CAST[k]; const b=document.createElement('button'); b.type='button'; b.className='pc'; b.style.setProperty('--c',COL[k]);
   b.innerHTML='<span class="hd"><img src="'+c.img+'" alt=""></span><span><strong>'+c.name+'</strong></span><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
   b.addEventListener('click',()=>{ $$('.pc',cg).forEach(x=>x.classList.remove('sel')); b.classList.add('sel','seen'); sfx.click();
     $('#s3').style.setProperty('--c',COL[k]); $('#timName').textContent=c.name; $('#timRole').textContent=c.role; const sp=$('#cSprite'); sp.style.opacity=0; setTimeout(()=>{sp.src=c.img;sp.alt=c.name;sp.style.opacity=1},reduce?0:180);
     showInfo(k);
-    dlg[1].say(k,c.intro); seenCast.add(k); if(seenCast.size===4&&window.Pretest&&!Pretest.done()){ setTimeout(()=>{ if(!Pretest.done()&&current===1) Pretest.open(()=>{ complete(1); jump(MENU); },sfx); },reduce?200:1100); }
+    dlg[1].say(k,c.intro); seenCast.add(k); if(seenCast.size===4&&window.Pretest&&!Pretest.done()){ if(preCta.hidden) setTimeout(()=>{ showPreCta(); dlg[1].say('host','Semua sudah kamu kenal. Sebelum belajar, tekan Mulai Pretest untuk mengerjakan 10 soal singkat.'); },reduce?200:1400); }
     else if(seenCast.size===4&&!done.has(1)){ setTimeout(()=>{ dlg[1].say('host','Semua sudah kamu kenal. Sekarang buka Peta Belajar.'); complete(1); },2600); } });
   cg.appendChild(b); });
 
