@@ -37,7 +37,7 @@ function score(a){ return QS.reduce((n,q,i)=>n+(a[i]===q.a?1:0),0); }
 
 function build(){
   dlg=document.createElement('dialog'); dlg.className='pre'; dlg.id='pre'; dlg.setAttribute('aria-labelledby','preT');
-  dlg.innerHTML='<header class="pr-top"><span class="pr-home" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-5h-6v5H4z"/></svg></span><p class="pr-crumb"><b>Pretest</b><span>Sebelum belajar</span></p><div class="pr-prog" aria-hidden="true"><i></i></div><span class="pr-cnt"></span></header><div class="pr-stage"><div class="pr-card"></div></div>';
+  dlg.innerHTML='<header class="pr-top"><span class="pr-home" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-5h-6v5H4z"/></svg></span><p class="pr-crumb"><b>Pre-Test</b><span>Sebelum belajar</span></p><div class="pr-prog" aria-hidden="true"><i></i></div><span class="pr-cnt"></span></header><div class="pr-stage"><div class="pr-card"></div></div>';
   document.body.appendChild(dlg);
   dlg.addEventListener('cancel',e=>e.preventDefault()); // pretest wajib diselesaikan
   dlg.addEventListener('close',()=>{ if(!byUs) setTimeout(()=>{ if(!dlg.open) dlg.showModal(); },0); byUs=false; }); // bila browser tetap menutup lewat Esc, buka lagi di tempat yang sama
@@ -50,8 +50,8 @@ function top(p,t){ $('.pr-prog i',dlg).style.width=(t?p/t*100:0)+'%'; $('.pr-cnt
 function card(cls,html){ const c=$('.pr-card',dlg); c.className='pr-card '+cls; c.innerHTML=html; c.classList.remove('in'); void c.offsetWidth; c.classList.add('in'); }
 
 function intro(){ view='intro'; top(0,0);
-  card('is-intro','<div class="pr-copy"><span class="pr-badge">Pretest</span><h2 id="preT">Cek titik awalmu</h2><p class="pr-lead">Jawab 10 soal singkat sesuai yang kamu tahu sekarang. Ini bukan ujian. Hasilnya untuk melihat seberapa jauh kamu berkembang nanti.</p>'
-   +'<button class="pr-btn shine" type="button" data-go><span>Mulai Pretest</span><i>'+ARR+'</i></button></div><div class="pr-hero" aria-hidden="true"><img src="images/zoe.webp" alt=""></div>');
+  card('is-intro','<div class="pr-copy"><span class="pr-badge">Pre-Test</span><h2 id="preT">Cek titik awalmu</h2><p class="pr-lead">Jawab 10 soal singkat sesuai yang kamu tahu sekarang. Ini bukan ujian. Hasilnya untuk melihat seberapa jauh kamu berkembang nanti.</p>'
+   +'<button class="pr-btn shine" type="button" data-go><span>Mulai Pre-Test</span><i>'+ARR+'</i></button></div><div class="pr-hero" aria-hidden="true"><img src="images/zoe.webp" alt=""></div>');
   $('[data-go]',dlg).addEventListener('click',()=>{ snd('click'); show(0); }); setTimeout(()=>$('[data-go]',dlg).focus(),30); }
 
 function show(i){ view='q'; qi=i; const q=QS[i]; top(i+1,QS.length);
@@ -71,7 +71,7 @@ function next(){ if(ans[qi]==null) return; snd('click'); if(qi<QS.length-1) show
 function finish(){ const s=score(ans); try{ localStorage.setItem(PRE_KEY,JSON.stringify({v:1,ans:ans.slice(),skor:s,maks:QS.length,t:Date.now()})); }catch(e){} result(s); }
 function result(s){ view='res'; top(QS.length,QS.length);
   const msg=s>=8?'Dasarmu sudah kuat. Materi nanti akan mempertajam caramu merespons pelanggan sulit.':s>=5?'Awal yang bagus. Beberapa hal masih baru, dan itu yang akan kita pelajari bersama.':'Tidak apa-apa, justru ini titik awal yang jujur. Semua soal ini akan dibahas di materi.';
-  card('is-res','<div class="pr-res"><span class="pr-badge">Hasil Pretest</span><h2 id="preT">Skormu <em>'+s+'</em><small>/ '+QS.length+'</small></h2><div class="pr-meter" aria-hidden="true"><i style="width:'+(s/QS.length*100)+'%"></i></div><p class="pr-lead">'+msg+'</p>'
+  card('is-res','<div class="pr-res"><span class="pr-badge">Hasil Pre-Test</span><h2 id="preT">Skormu <em>'+s+'</em><small>/ '+QS.length+'</small></h2><div class="pr-meter" aria-hidden="true"><i style="width:'+(s/QS.length*100)+'%"></i></div><p class="pr-lead">'+msg+'</p>'
    +'<button class="pr-btn shine" type="button" data-start><span>Mulai Belajar</span><i>'+ARR+'</i></button></div>'
    +'<ol class="pr-rev" aria-label="Rincian jawaban">'+QS.map((q,i)=>{ const ok=ans[i]===q.a; return '<li class="'+(ok?'ok':'no')+'" style="--i:'+i+'"><b>'+(ok?OK:NO)+'</b><div><strong>Soal '+(i+1)+'</strong>'+(ok?'<span>Benar</span>':'<span>Jawaban tepat: '+q.o[q.a].replace(/[“”]/g,'')+'</span>')+'</div></li>'; }).join('')+'</ol>');
   snd(s>=5?'good':'click');

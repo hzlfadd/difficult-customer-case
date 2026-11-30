@@ -305,9 +305,9 @@ $('#s3').appendChild(preCta);
 function placePreCta(){ if(preCta.hidden) return; const s=$('#s3').getBoundingClientRect(), d=$('#s3 .dlg'), bx=d&&!d.hidden?$('.box',d).getBoundingClientRect():null;
   const cx=bx?bx.left+bx.width/2-s.left:s.width*.4, top=bx?Math.min($('.av',d).getBoundingClientRect().top,bx.top)-s.top:s.height*.7;
   preCta.style.left=cx+'px'; preCta.style.bottom=(s.height-top+16)+'px'; }
-function showPreCta(){ const pend=window.Pretest&&!Pretest.done(); $('span',preCta).textContent=pend?'Mulai pretest dulu, yuk!':'Lanjut ke Peta Belajar'; preCta.dataset.mode=pend?'pre':'map';
+function showPreCta(){ if(!window.Pretest) return; $('span',preCta).textContent='Mulai Pre-Test';
   if(preCta.hidden){ preCta.hidden=false; preCta.classList.remove('up'); void preCta.offsetWidth; preCta.classList.add('up'); } placePreCta(); }
-function openPretest(){ if(preCta.dataset.mode!=='pre'){ sfx.click(); complete(1); goto(MENU); return; } sfx.click(); Pretest.open(()=>{ preCta.hidden=true; complete(1); jump(MENU); },sfx); }
+function openPretest(){ if(!window.Pretest) return; sfx.click(); Pretest.open(()=>{ preCta.hidden=true; complete(1); jump(MENU); },sfx); }
 $('button',preCta).addEventListener('click',openPretest);
 addEventListener('resize',placePreCta); new ResizeObserver(placePreCta).observe($('#s3 .dlg'));
 onEnter[1]=()=>{ if(done.has(1)&&window.Pretest&&!Pretest.done()) showPreCta(); else if(!preCta.hidden) showPreCta(); };
@@ -316,7 +316,7 @@ Object.keys(CAST).forEach(k=>{ const c=CAST[k]; const b=document.createElement('
   b.addEventListener('click',()=>{ $$('.pc',cg).forEach(x=>x.classList.remove('sel')); b.classList.add('sel','seen'); sfx.click();
     $('#s3').style.setProperty('--c',COL[k]); $('#timName').textContent=c.name; $('#timRole').textContent=c.role; const sp=$('#cSprite'); sp.style.opacity=0; setTimeout(()=>{sp.src=c.img;sp.alt=c.name;sp.style.opacity=1},reduce?0:180);
     showInfo(k);
-    dlg[1].say(k,c.intro); seenCast.add(k); if(seenCast.size===4&&preCta.hidden){ setTimeout(()=>{ const pend=window.Pretest&&!Pretest.done(); dlg[1].say('host',pend?'Semua sudah kamu kenal. Sebelum belajar, kerjakan pretest singkat dulu, ya.':'Semua sudah kamu kenal. Sekarang buka Peta Belajar.'); if(!pend) complete(1); showPreCta(); },reduce?200:1200); } });
+    dlg[1].say(k,c.intro); seenCast.add(k); if(seenCast.size===4&&preCta.hidden){ setTimeout(()=>{ dlg[1].say('host','Semua sudah kamu kenal. Sebelum belajar, kerjakan pre-test singkat dulu, ya.'); showPreCta(); },reduce?200:1200); } });
   cg.appendChild(b); });
 
 /* ---------- 5. telepon ---------- */
