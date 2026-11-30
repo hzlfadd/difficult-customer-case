@@ -1303,3 +1303,16 @@ body[data-ctx=hz] #next.off{opacity:.6}
 .nt-p:has(li:nth-child(4)){grid-template-columns:1fr 1fr}
 .nt-p:has(li:nth-child(5)) li:last-child:nth-child(odd){grid-column:1/-1}
 .hz .is-note:has(.nt-p li:nth-child(4)) .card.pick{width:min(780px,60%)!important}
+/* v30c: jarak lebih rapat supaya kartu tetap muat di atas kotak dialog (layar 768px) */
+.nt-k{margin-bottom:clamp(8px,1.2vh,14px)}
+.nt-p li{padding:clamp(7px,1vh,11px) 14px}
+.nt-x,.nt-h .tk,.nt-r{margin-top:clamp(8px,1.2vh,12px)}
+.hz .is-note .card [data-ok]{margin-top:clamp(10px,1.4vh,14px)!important}
+/* peran (Kamu berperan sebagai Zoe) sejajar dengan tombol, bukan baris sendiri */
+.hz .is-note .cbody{position:relative}
+.hz .is-note .nt-r{position:absolute;right:0;bottom:13px;margin:0}
+/* kartu yang memuat tiket: dua poin berdampingan */
+.nt:has(.nt-h) .nt-p{grid-template-columns:1fr 1fr}
+/* cocokkan: kalimat yang sudah benar tetap di kolom kiri (hijau + ✓), kotak tidak memanjang */
+.mt>div:first-child .chip.placed{margin-top:0;color:#13703B;cursor:default}
+.mt>div:first-child .chip.placed::before{content:"✓ ";font-weight:800}

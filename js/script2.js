@@ -490,7 +490,7 @@ SPECS.forEach(s=>{ const sl=s.el, i=slides.indexOf(sl), say=t=>dlg[i].say('host'
       if(n===DECS.length){ ANS.push({scene:'Kasus Akhir',skor:t}); done3(i); submitResult(t,rs); } else showSent(rs,''); };
     $('[data-redo]',sl).addEventListener('click',()=>{ sfx.click(); ATT++; resetCase(); }); }
   if(s.ty==='match'||s.ty==='key'){ let n=0; const tot=s.ty==='key'?1:s.m.length;
-    mkDrag(sl,(c,d)=>{ if(c.dataset.t===d.dataset.t){ d.appendChild(c); c.classList.add('placed'); c.classList.remove('sel'); sl.sel=null; sfx.click(); c.classList.remove('no'); d.classList.add('ok'); if(!reduce){ for(let q=0;q<8;q++){ const sp=document.createElement('i'); sp.className='spk'; const an=q/8*6.283; sp.style.setProperty('--dx',Math.cos(an)*46+'px'); sp.style.setProperty('--dy',Math.sin(an)*30+'px'); d.appendChild(sp); setTimeout(()=>sp.remove(),700); } }
+    mkDrag(sl,(c,d)=>{ if(c.dataset.t===d.dataset.t){ if(s.ty==='key') d.appendChild(c); c.classList.add('placed'); c.classList.remove('sel'); sl.sel=null; sfx.click(); c.classList.remove('no'); d.classList.add('ok'); if(!reduce){ for(let q=0;q<8;q++){ const sp=document.createElement('i'); sp.className='spk'; const an=q/8*6.283; sp.style.setProperty('--dx',Math.cos(an)*46+'px'); sp.style.setProperty('--dy',Math.sin(an)*30+'px'); d.appendChild(sp); setTimeout(()=>sp.remove(),700); } }
         if(++n===tot){ if(s.ty==='key'){ ok.hidden=false; say('Kunci terpasang! Tekan START.'); } else { say(s.ok); done3(i); } } }
       else { c.classList.remove('no'); void c.offsetWidth; c.classList.add('no'); sfx.bad(); say(s.no); } });
     if(s.ty==='key') ok.addEventListener('click',()=>{ sfx.good(); say('Mesin menyala! Yuk mulai belajar.'); done3(i); }); }
