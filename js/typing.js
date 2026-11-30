@@ -202,7 +202,7 @@ function mount(sl,spec,opt){
   /* mode jawaban bebas (pertanyaan terbuka): tanpa teks target, jawaban siswa tampil langsung di monitor */
   const words=t=>t.trim()?t.trim().split(/\s+/).length:0;
   function renderFree(){ const st=stats(), txt=S.typed.join(''), w=words(txt), ok3=txt.trim().length>=3;
-    const bar='<header><i class="ty-dots"><b></b><b></b><b></b></i><em>'+mmss(st.time)+'</em></header>';
+    const bar='<header><i class="ty-dots"><b></b><b></b><b></b></i></header>';
     if(S.fin){ scr.innerHTML='<div class="ty-app">'+bar.replace(/<em>.*<\/em>/,'')+'<div class="ty-done">'
       +'<svg class="ty-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg>'
       +'<h3>Jawaban tersimpan</h3><p class="ty-quote">'+esc(txt.trim())+'</p><p class="ty-note2">Jawabanmu ikut dikirim ke pengajar setelah Kasus Akhir selesai.</p>'
@@ -211,9 +211,9 @@ function mount(sl,spec,opt){
     const pre=spec.pre?'<div class="ty-ctx2"><span>Konteks</span>'+spec.pre+'</div>':'';
     const body=txt?esc(txt.slice(0,-1))+'<span class="nw">'+esc(txt.slice(-1))+'</span>':'<span class="ty-ph">Mulai ketik jawabanmu…</span>';
     scr.innerHTML='<div class="ty-app ty-fm">'+bar
-     +'<div class="ty-qb"><span>Pertanyaan</span><p>'+esc(spec.q)+'</p></div>'+pre
+     +'<div class="ty-qb"><span>Pertanyaan</span><p>'+esc(spec.q)+'</p></div>'
      +'<div class="ty-type ty-free"><span class="ty-lab">Jawabanmu</span><p class="ty-txt">'+body+'<span class="cur"> </span></p></div>'
-     +'<footer><span class="ty-wc"><b>'+w+'</b> kata</span><span class="ty-msgx">'+(S.msg||'')+'</span>'
+     +'<footer><span class="ty-msgx">'+(S.msg||'')+'</span>'
      +'<button type="button" class="ty-btn ty-send'+(ok3?' ready'+(S.wasReady?'':' wake'):'')+'" data-send'+(ok3?'':' disabled')+'>Kirim Jawaban <i>&rarr;</i></button></footer></div>';
     S.wasReady=ok3; const tb=$('.ty-free',scr); tb.scrollTop=tb.scrollHeight;
     $('[data-send]',scr).onclick=submit; }
