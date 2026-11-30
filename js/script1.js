@@ -1,7 +1,7 @@
 
 /* Topik 3: Mengenal Service Quality (dari storyboard). ty: text, info, ch, key, match, cards */
 window.T3=[
-{t:'Sub-topik 1 · Mengenal Service Quality',bg:'#s5',c:'host',ty:'brief',lead:'Sekarang kita pelajari cara pelanggan menilai pelayanan: service quality.',
+{t:'Sub-topik 1 · Mengenal Service Quality',bg:'#s5',c:'host',ty:'brief',lead:'Kamu sudah tahu peranmu. Sekarang kita pelajari cara pelanggan menilai pelayanan, yaitu service quality.',
  learn:['Arti service quality dan mengapa pelanggan menilainya','Harapan versus kenyataan: kapan pelanggan kecewa, puas, atau terkesan','Lima dimensi kualitas pelayanan beserta contohnya di bengkel'],flow:['Pertanyaan pemantik','Penjelasan','Latihan mencocokkan'],btn:'Lanjut',
  d:[['host','Sub-topik ini dimulai dengan satu pertanyaan pemantik. Setelah itu baru penjelasan, lalu latihan mencocokkan di akhir.']]},
 {t:'Mengenal Service Quality',bg:'#s2',c:'host',ty:'text',q:'Sebelum mulai, apa yang kamu ketahui terkait service quality dalam menangani pelanggan?',
@@ -50,7 +50,7 @@ window.SPECS=[];
 const CKS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>', CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
 const brief=(o)=>Object.assign({ty:'brief',c:'host'},o);
 /* Tahap 1: ringkasan pembuka dan rangkuman sebelum uji */
-const A0=brief({t:'Tahap 1 · Kenali Dasarnya',bg:'#s4',lead:'Kenali dulu peranmu di meja layanan dan apa yang membuat jasa berbeda dari barang.',
+const A0=brief({t:'Tahap 1 · Kenali Dasarnya',bg:'#s4',lead:'Sebelum ketemu pelanggan sungguhan, kita kenalan dulu dengan medannya: apa saja peranmu di meja layanan, dan apa yang bikin jualan jasa beda dari jualan barang.',
  learn:['Tiga peran Customer Service di meja layanan','Empat ciri khas layanan di dunia otomotif'],flow:['Penjelasan','Ringkasan','Uji pemahaman'],btn:'Mulai Belajar',
  d:[['host','Selamat datang di Tahap 1. Santai dulu, belum ada soal yang menekan.'],['host','Soalnya baru muncul setelah kamu baca penjelasan dan ringkasannya. Siap? Tekan Mulai Belajar.']]});
 const A3={t:'Tahap 1 · Ringkasan',bg:'#s3',c:'host',ty:'info',btn:'Mulai Uji Pemahaman',go:1,
@@ -62,7 +62,7 @@ window.G2=[
 {n:'Good and Bad Response',d:'Bedanya, latihan, dan studi kasus tagihan',ic:'<path d="M4 6h9v7H8l-4 3z"/><path d="M13 9h7v7l-3-2h-4z"/>'},
 {n:'Praktik Telepon',d:'Menjawab telepon pelanggan',ic:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1z"/>'}];
 const T2=[
-brief({t:'Tahap 2 · Latih Responmu',bg:'#s6',lead:'Respons pertamamu menentukan arah situasi. Kita mulai dari contoh, lalu berlatih.',
+brief({t:'Tahap 2 · Latih Responmu',bg:'#s6',lead:'Respons pertamamu menentukan arah situasi. Kita mulai dari contoh Bad dan Good Response, lalu kamu berlatih bersama Zoe, Leia, dan Rian.',
  learn:['Enam sub-topik, urutannya bebas kamu pilih','Service quality, Responsiveness, dan Competence','Identifikasi keluhan dan complaint handling','Good and Bad Response, lalu praktik telepon'],flow:['Pilih sub-topik','Pelajari dan latihan','Ringkasan'],btn:'Mulai Latihan',
  d:[['host','Hai, Sobat Otomotif! Di Tahap 2 kamu berlatih merespons pelanggan sulit.'],['host','Pertama kita lihat dua respons untuk keluhan yang sama, lalu kamu mencoba sendiri.']]}),
 {t:'Pilih Sub-topik',bg:'#s6',c:'host',ty:'sub',q:'Pilih sub-topik yang ingin kamu pelajari. Urutannya bebas, tetapi selesaikan semuanya untuk membuka ringkasan.',
@@ -70,7 +70,7 @@ brief({t:'Tahap 2 · Latih Responmu',bg:'#s6',lead:'Respons pertamamu menentukan
 {g:0,t:'Sub-topik 5 · Good and Bad Response',bg:'#s6',c:'host',ty:'brief',lead:'Kalimat yang sama bisa menenangkan pelanggan, atau malah bikin makin kesal. Yuk, belajar membedakannya.',
  learn:['Empat respons yang bikin pelanggan makin kesal','Empat langkah respons yang menenangkan','Latihan, lalu studi kasus tagihan'],flow:['Bad','Good','Latihan','Kasus'],btn:'Mulai',
  d:[['host','Pernah dibalas ketus waktu mengeluh? Rasanya pasti nggak enak.'],['host','Di sub-topik ini kita bedah kenapa, dan bagaimana membalas dengan cara yang benar.']]},
-{g:0,t:'Bad vs Good Response',bg:'#s5',c:'zoe',ty:'vs',who:'Leia · pelanggan',say:'“Mobil saya baru diservis kemarin, tapi AC-nya malah mati! Saya sudah bayar mahal!”',
+{g:0,t:'Pemantik: Bad vs Good Response',bg:'#s5',c:'zoe',ty:'vs',who:'Leia · pelanggan',say:'“Mobil saya baru diservis kemarin, tapi AC-nya malah mati! Saya sudah bayar mahal!”',
  bad:['“Itu bukan bagian yang kami servis, Bu. Mungkin Ibu salah pakai. Antre dulu ya.”',['Menyalahkan pelanggan','Emosi Leia naik, ia minta atasan']],
  good:['“Saya mengerti, Bu Leia. Boleh saya catat detailnya, lalu saya minta Rian memeriksanya segera?”',['Mengakui dan mendengarkan','Leia lega: “Oke, tolong ya”']],
  d:[['host','Situasi dan pelanggannya sama, tetapi respons Zoe berbeda.'],['host','Itulah kekuatan sebuah respons. Yuk pelajari apa yang membedakannya.']]},
@@ -121,7 +121,7 @@ brief({t:'Tahap 2 · Latih Responmu',bg:'#s6',lead:'Respons pertamamu menentukan
 ];
 /* Tahap 3: kasus akhir */
 const T4=[
-brief({t:'Tahap 3 · Kasus Akhir',bg:'#s2',c:'leia',lead:'Kamu jadi Zoe menghadapi Leia yang kecewa. Tiap keputusan mengubah suasananya.',
+brief({t:'Tahap 3 · Kasus Akhir',bg:'#s2',c:'leia',lead:'Tidak ada petunjuk lagi. Kamu berperan sebagai Zoe dan menghadapi Leia yang kecewa karena janji selesai meleset. Setiap keputusan mengubah suasana, dan di akhir kamu melihat skornya.',
  learn:['Satu kasus utuh: dengung roda belakang, kunjungan ke-2','Empat keputusan: masalah, respons, penanganan, service recovery','Skor dan umpan balik di akhir'],flow:['Baca berkas kasus','Ambil keputusan','Lihat skor'],btn:'Mulai Kasus',
  d:[['host','Hai, Sobat Otomotif! Ini kasus terakhirmu, yang menggabungkan semua materi.'],['host','Tidak ada coba lagi di tengah jalan, tetapi kamu boleh mengulang kasus dari awal setelah melihat skor.']]}),
 {t:'Berkas Kasus',bg:'#s2',c:'leia',ty:'info',btn:'Hadapi Leia',
@@ -185,7 +185,7 @@ function fill(M,list,pre,st){ list.forEach((s,k)=>{ if(s.ty==='static'){ M.appen
 /* Topik 4 (Responsiveness dan Competence) = sub-topik kedua Tahap 2 */
 const ICQ='<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>';
 const T5=[
-{t:'Sub-topik 2 · Responsiveness dan Competence',bg:'#s6',c:'host',ty:'brief',lead:'Dua kunci saat menangani keluhan: cepat membantu dan tepat bekerja.',
+{t:'Sub-topik 2 · Responsiveness dan Competence',bg:'#s6',c:'host',ty:'brief',lead:'Setelah tahu cara pelanggan menilai pelayanan, sekarang kamu belajar dua kunci pelayanan saat menangani keluhan: cepat membantu dan tepat bekerja.',
  learn:['Arti Responsiveness (cepat dan tepat membantu) dan Competence (kemampuan memberi pelayanan)','Cara menggali dan mencatat keluhan pelanggan','Cara merangkum dan mengonfirmasi keluhan agar tidak ada salah paham'],flow:['Pertanyaan pemantik','Mengikuti Zoe, Leia, dan Rian','Kuis'],btn:'Lanjut',
  d:[['host','Sub-topik ini mengikuti satu keluhan Leia dari meja layanan sampai ke bengkel.']]},
 {t:'Responsiveness dan Competence',bg:'#s2',c:'host',ty:'text',q:'Menurutmu, mengapa Service Advisor perlu menggali keluhan sebelum mekanik bekerja?',
@@ -232,7 +232,7 @@ const QZ5={sc:{}};
 const ICD='<circle cx="12" cy="12" r="9"/><path d="M8 15s1.5-2 4-2 4 2 4 2M9 9h.01M15 9h.01"/>';
 const QOK='Benar sekali! Pertahankan, ya.', QNO='Belum tepat. Jawaban yang benar ditandai hijau, yuk lanjut ke soal berikutnya.';
 const T6=[
-{t:'Sub-topik 3 · Identifikasi Masalah dan Keluhan',bg:'#s6',c:'host',ty:'brief',lead:'Belajar menerima keluhan, mencatatnya, dan menemukan masalah yang sebenarnya.',
+{t:'Sub-topik 3 · Identifikasi Masalah dan Keluhan',bg:'#s6',c:'host',ty:'brief',lead:'Pelanggan yang datang dengan keluhan sering sedang kesal. Di sini kamu belajar menerima keluhan, mencatatnya, dan mengidentifikasi masalahnya dengan benar.',
  learn:['Difficult customer dan empat bentuknya, beserta fokus penanganannya','Lima langkah Zoe menerima keluhan','Alur mengidentifikasi masalah, termasuk ILSR dan PKB','Latihan mencocokkan, menyusun urutan, dan kuis 5 soal'],flow:['Pemantik','Penjelasan','Latihan','Kuis'],btn:'Mulai Belajar',
  d:[['host','Siap untuk belajar? Sobat Otomotif, yuk klik tombol di bawah ini!']]},
 {t:'Pengalamanmu',bg:'#s2',c:'host',ty:'text',q:'Ceritakan pengalamanmu saat punya keluhan terhadap suatu pelayanan. Sebagai customer, bagaimana perasaanmu terhadap sikap customer service tersebut?',
@@ -289,7 +289,7 @@ const T6=[
 
 /* Topik 6 (Complaint Handling) = sub-topik keempat Tahap 2 */
 const T7=[
-{t:'Sub-topik 4 · Complaint Handling',bg:'#s6',c:'host',ty:'brief',lead:'Tiga pelanggan, tiga keluhan: yang kesal, yang bingung, dan yang terburu-buru.',
+{t:'Sub-topik 4 · Complaint Handling',bg:'#s6',c:'host',ty:'brief',lead:'Tiga pelanggan datang dengan keluhan berbeda: yang kesal, yang bingung, dan yang terburu-buru. Setiap kasus melatih satu langkah menangani keluhan.',
  learn:['Memahami permasalahan pelanggan yang kesal','Memberi informasi yang sesuai kepada pelanggan yang bingung','Menentukan solusi sesuai kebutuhan pelanggan yang terburu-buru'],flow:['Kasus 1: kesal','Kasus 2: bingung','Kasus 3: terburu-buru','Dua latihan'],btn:'Lanjut',
  d:[['host','Kita akan menangani tiga kasus dengan tiga jenis pelanggan. Siap?']]},
 {t:'Complaint Handling',bg:'#s2',c:'host',ty:'text',q:'Menurutmu, apa yang dirasakan pelanggan saat keluhannya tidak ditanggapi dengan baik?',
