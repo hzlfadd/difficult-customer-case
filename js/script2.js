@@ -220,7 +220,7 @@ $$('[data-go]',$('#nav')).forEach(b=>b.addEventListener('click',()=>{ closeMenu(
 $('#helpBtn').addEventListener('click',()=>{closeMenu();$('#help').showModal()});
 $('#helpX').addEventListener('click',()=>$('#help').close());
 
-$('#resetBtn').addEventListener('click',()=>{ try{localStorage.removeItem(LS); localStorage.removeItem('dcc.who'); localStorage.removeItem('dcc.name')}catch(e){} location.reload(); });
+$('#resetBtn').addEventListener('click',()=>{ try{localStorage.removeItem(LS); localStorage.removeItem('dcc.who'); localStorage.removeItem('dcc.name'); localStorage.removeItem('dcc.pre')}catch(e){} location.reload(); });
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 /* Pindah halaman hanya lewat tombol (dan panah keyboard). Gulir touchpad/mouse dan geser layar
    tidak lagi memindahkan halaman; gulir hanya menggulir isi kartu yang panjang. */
@@ -302,7 +302,7 @@ Object.keys(CAST).forEach(k=>{ const c=CAST[k]; const b=document.createElement('
   b.addEventListener('click',()=>{ $$('.pc',cg).forEach(x=>x.classList.remove('sel')); b.classList.add('sel','seen'); sfx.click();
     $('#s3').style.setProperty('--c',COL[k]); $('#timName').textContent=c.name; $('#timRole').textContent=c.role; const sp=$('#cSprite'); sp.style.opacity=0; setTimeout(()=>{sp.src=c.img;sp.alt=c.name;sp.style.opacity=1},reduce?0:180);
     showInfo(k);
-    dlg[1].say(k,c.intro); seenCast.add(k); if(seenCast.size===4){ setTimeout(()=>{ dlg[1].say('host','Semua sudah kamu kenal. Sekarang buka Peta Belajar.'); complete(1); },2600); } });
+    dlg[1].say(k,c.intro); seenCast.add(k); if(seenCast.size===4&&!done.has(1)){ setTimeout(()=>{ if(window.Pretest&&!Pretest.done()){ dlg[1].say('host','Semua sudah kamu kenal. Sebelum belajar, coba pretest singkat dulu, ya.'); setTimeout(()=>Pretest.open(()=>{ complete(1); dlg[1].say('host','Terima kasih sudah mengerjakan pretest! Sekarang buka Peta Belajar.'); },sfx),1600); } else { dlg[1].say('host','Semua sudah kamu kenal. Sekarang buka Peta Belajar.'); complete(1); } },2600); } });
   cg.appendChild(b); });
 
 /* ---------- 5. telepon ---------- */
@@ -422,7 +422,7 @@ $('#whoNo').addEventListener('click',()=>{ const d=$('#who'), f=d._no; d._cb=nul
 $('#whoForm').addEventListener('submit',e=>{ e.preventDefault(); const n=$('#whoNama').value.trim(); if(n.length<2) return; WHO={nama:n,kelas:$('#whoKelas').value.trim()}; try{ localStorage.setItem(WK,JSON.stringify(WHO)); }catch(x){} const d=$('#who'), cb=d._cb; d._cb=null; d.close(); if(cb) cb(); });
 function buildPayload(t){ const m={}; ANS.forEach(a=>{ if(a.jawaban!=null) m[a.scene]=a.jawaban; }); const tx=Object.values(m);
   return {nama:WHO.nama,kelas:WHO.kelas,jawaban1:tx[0]||'',jawaban2:tx[1]||'',skor:t,maks:DECS.length*2,percobaan:ATT,
-    detail:DECS.map(x=>x.lb+': '+(CASE.log[x.k]?CASE.log[x.k].sc:'-')).join('; ')}; }
+    detail:[window.Pretest?Pretest.summary():''].concat(DECS.map(x=>x.lb+': '+(CASE.log[x.k]?CASE.log[x.k].sc:'-'))).filter(Boolean).join('; ')}; }
 function showSent(rs,msg,cls){ const sn=$('.sent',rs); if(!sn) return; sn.textContent=msg; sn.className='sent '+(cls||''); sn.hidden=!msg; if(rs._rb) rs._rb.hidden=cls!=='err'; }
 function downloadResult(p){ if(!p) return; const keys=['waktu','nama','kelas','jawaban1','jawaban2','skor','maks','percobaan','detail'], row=Object.assign({waktu:new Date().toLocaleString('id-ID')},p);
   const esc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"', csv='﻿'+keys.join(',')+'\r\n'+keys.map(k=>esc(row[k])).join(',');
