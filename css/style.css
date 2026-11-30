@@ -1752,3 +1752,4 @@ dialog.pre::after{content:"";position:absolute;inset:0;z-index:-1;background:lin
 .ty-hw{width:25%;bottom:-27%}
 .ty-hw.L{left:17.5%} .ty-hw.R{left:57.5%}
 .ty-hsvg{overflow:visible}
+.ty-f.p>path:first-child{fill:none} .ty-f.p>path:nth-child(2){fill:#EDB792}
