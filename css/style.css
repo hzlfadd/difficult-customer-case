@@ -1747,3 +1747,4 @@ dialog.pre::after{content:"";position:absolute;inset:0;z-index:-1;background:lin
 @keyframes tyRise{from{opacity:0;transform:translateY(8px)}}
 @keyframes tySteam{0%{opacity:0;transform:translateY(6px)}30%{opacity:.6}100%{opacity:0;transform:translateY(-26px)}}
 @keyframes tyBreath{50%{box-shadow:0 0 0 7px rgba(11,108,194,.08)}}
+.ty-f.p>path:first-child{fill:#E9B28C}
