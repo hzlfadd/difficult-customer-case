@@ -68,7 +68,7 @@ brief({t:'Tahap 2 · Latih Responmu',bg:'#s6',lead:'Respons pertamamu menentukan
 {t:'Pilih Sub-topik',bg:'#s6',c:'host',ty:'sub',q:'Pilih sub-topik yang ingin kamu pelajari. Urutannya bebas, tetapi selesaikan semuanya untuk membuka ringkasan.',
  d:[['host','Pilih sub-topik yang kamu mau. Tanda centang muncul setelah sub-topik selesai.']]},
 {g:0,t:'Sub-topik 5 · Good and Bad Response',bg:'#s6',c:'host',ty:'brief',lead:'Kalimat yang sama bisa menenangkan pelanggan, atau malah membuatnya makin kesal. Di sini kamu belajar membedakannya, lalu memakainya di satu kasus nyata.',
- learn:['Empat respons yang bikin pelanggan makin kesal','Empat langkah respons yang menenangkan','Latihan memilih dan memperbaiki kalimat','Studi kasus: tagihan naik dua kali lipat'],flow:['Bad Response','Good Response','Latihan','Studi kasus'],btn:'Mulai',
+ learn:['Empat respons yang bikin pelanggan makin kesal','Empat langkah respons yang menenangkan','Latihan, lalu studi kasus tagihan yang naik dua kali lipat'],flow:['Bad Response','Good Response','Latihan','Studi kasus'],btn:'Mulai',
  d:[['host','Pernah dibalas ketus waktu mengeluh? Rasanya pasti nggak enak.'],['host','Di sub-topik ini kita bedah kenapa, dan bagaimana membalas dengan cara yang benar.']]},
 {g:0,t:'Pemantik: Bad vs Good Response',bg:'#s5',c:'zoe',ty:'vs',who:'Leia · pelanggan',say:'“Mobil saya baru diservis kemarin, tapi AC-nya malah mati! Saya sudah bayar mahal!”',
  bad:['“Itu bukan bagian yang kami servis, Bu. Mungkin Ibu salah pakai. Antre dulu ya.”',['Menyalahkan pelanggan','Emosi Leia naik, ia minta atasan']],
