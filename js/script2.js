@@ -114,7 +114,7 @@ function goto(i,force){ if(force){ for(let k=0;k<=i;k++) reveal(k); unlocked=Mat
   /* pindah bagian (beranda, karakter, peta, masuk/keluar tahap): tirai atas-bawah */
   return transit(()=>jump(i),false); }
 function canNext(){ if(window.GS&&shellOf(current)===document.getElementById('mC')) return done.has(current); return done.has(current)||current<unlocked; }
-function step(d){ const sh=shellOf(current); if(d>0&&current===1&&typeof preCta!=="undefined"&&!preCta.hidden){ openPretest(); return; }
+function step(d){ const sh=shellOf(current); if(d>0&&current===1&&typeof preCta!=="undefined"&&!preCta.hidden&&window.Pretest&&!Pretest.done()){ openPretest(); return; }
   if(d>0&&!canNext()){ sfx.bad(); toast(sh?'Selesaikan aktivitas di slide ini dulu, lalu lanjut.':'Selesaikan bagian ini dulu untuk melanjutkan.'); return; }
   if(window.GS&&sh&&sh.id==='mC'){ const g=GS.findIndex(a=>a.includes(current)), P=window.PKI, SM=window.SUMI;
     if(d>0){ if(current===sh._sc[0]){ sfx.click(); goto(P,true); return; } if(current===P){ if(GS.every(a=>a.every(x=>done.has(x)))){ sfx.click(); goto(SM,true); } else toast('Selesaikan semua sub-topik dulu.'); return; }
@@ -305,21 +305,21 @@ $('#s3').appendChild(preCta);
 function placePreCta(){ if(preCta.hidden) return; const s=$('#s3').getBoundingClientRect(), d=$('#s3 .dlg'), bx=d&&!d.hidden?$('.box',d).getBoundingClientRect():null;
   const cx=bx?bx.left+bx.width/2-s.left:s.width*.4, top=bx?Math.min($('.av',d).getBoundingClientRect().top,bx.top)-s.top:s.height*.7;
   preCta.style.left=cx+'px'; preCta.style.bottom=(s.height-top+16)+'px'; }
-function showPreCta(){ if(!window.Pretest) return; $('span',preCta).textContent='Mulai Pre-Test';
+function showPreCta(){ if(!window.Pretest) return; $('span',preCta).textContent=Pretest.done()?'Cek Pre Test':'Mulai Pre-Test';
   if(preCta.hidden){ preCta.hidden=false; preCta.classList.remove('up'); void preCta.offsetWidth; preCta.classList.add('up'); } placePreCta(); }
-function openPretest(){ if(!window.Pretest) return; sfx.click(); Pretest.open((hide,box)=>{ preCta.hidden=true; complete(1); curtainFrom(box,()=>{ jump(MENU); hide(); }); },sfx); }
+function openPretest(){ if(!window.Pretest) return; sfx.click(); (Pretest.done()?Pretest.review:Pretest.open).call(Pretest,(hide,box)=>{ preCta.hidden=true; complete(1); curtainFrom(box,()=>{ jump(MENU); hide(); }); },sfx); }
 /* tirai atas-bawah yang sama dengan pindah bagian, dimainkan di atas pretest (top layer) lalu dibuka di atas Peta Belajar */
 function curtainFrom(box,swap){ const w=$('#wipe'); if(reduce){ swap(); return; } busy=true; w.className=''; box.appendChild(w); void w.offsetWidth; w.classList.add('close');
   setTimeout(()=>{ document.body.appendChild(w); swap(); },460); setTimeout(()=>w.classList.remove('close'),780); setTimeout(()=>{ w.className=''; busy=false; },1260); }
 $('button',preCta).addEventListener('click',openPretest);
 addEventListener('resize',placePreCta); new ResizeObserver(placePreCta).observe($('#s3 .dlg'));
-onEnter[1]=()=>{ if(done.has(1)&&window.Pretest&&!Pretest.done()) showPreCta(); else if(!preCta.hidden) showPreCta(); };
+onEnter[1]=()=>{ if(window.Pretest&&(Pretest.done()||done.has(1))) showPreCta(); else if(!preCta.hidden) showPreCta(); };
 Object.keys(CAST).forEach(k=>{ const c=CAST[k]; const b=document.createElement('button'); b.type='button'; b.className='pc'; b.style.setProperty('--c',COL[k]);
   b.innerHTML='<span class="hd"><img src="'+c.img+'" alt=""></span><span><strong>'+c.name+'</strong></span><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
   b.addEventListener('click',()=>{ $$('.pc',cg).forEach(x=>x.classList.remove('sel')); b.classList.add('sel','seen'); sfx.click();
     $('#s3').style.setProperty('--c',COL[k]); $('#timName').textContent=c.name; $('#timRole').textContent=c.role; const sp=$('#cSprite'); sp.style.opacity=0; setTimeout(()=>{sp.src=c.img;sp.alt=c.name;sp.style.opacity=1},reduce?0:180);
     showInfo(k);
-    dlg[1].say(k,c.intro); seenCast.add(k); if(seenCast.size===4&&preCta.hidden){ setTimeout(()=>{ dlg[1].say('host','Semua sudah kamu kenal. Sebelum belajar, kerjakan pre-test singkat dulu, ya.'); showPreCta(); },reduce?200:1200); } });
+    dlg[1].say(k,c.intro); seenCast.add(k); if(seenCast.size===4&&preCta.hidden){ setTimeout(showPreCta,reduce?200:1200); } });
   cg.appendChild(b); });
 
 /* ---------- 5. telepon ---------- */

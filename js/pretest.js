@@ -69,14 +69,18 @@ function pick(j){ ans[qi]=j; snd('click'); dlg.querySelectorAll('.pr-opt').forEa
 function next(){ if(ans[qi]==null) return; snd('click'); if(qi<QS.length-1) show(qi+1); else finish(); }
 
 function finish(){ const s=score(ans); try{ localStorage.setItem(PRE_KEY,JSON.stringify({v:1,ans:ans.slice(),skor:s,maks:QS.length,t:Date.now()})); }catch(e){} result(s); }
-function result(s){ view='res'; top(QS.length,QS.length);
+function result(s,rev){ view='res'; top(QS.length,QS.length);
   const msg=s>=8?'Dasarmu sudah kuat. Materi nanti akan mempertajam caramu merespons pelanggan sulit.':s>=5?'Awal yang bagus. Beberapa hal masih baru, dan itu yang akan kita pelajari bersama.':'Tidak apa-apa, justru ini titik awal yang jujur. Semua soal ini akan dibahas di materi.';
   card('is-res','<div class="pr-res"><span class="pr-badge">Hasil Pre-Test</span><h2 id="preT">Skormu <em>'+s+'</em><small>/ '+QS.length+'</small></h2><div class="pr-meter" aria-hidden="true"><i style="width:'+(s/QS.length*100)+'%"></i></div><p class="pr-lead">'+msg+'</p>'
-   +'<button class="pr-btn shine" type="button" data-start><span>Mulai Belajar</span><i>'+ARR+'</i></button></div>'
+   +(rev?'<div class="pr-acts"><button class="pr-btn" type="button" data-back><span>Selesai</span><i>'+OK+'</i></button><button class="pr-nav ghost" type="button" data-again><span>Ulangi Pre-Test</span></button></div></div>'
+        :'<button class="pr-btn shine" type="button" data-start><span>Mulai Belajar</span><i>'+ARR+'</i></button></div>')
    +'<ol class="pr-rev" aria-label="Rincian jawaban">'+QS.map((q,i)=>{ const ok=ans[i]===q.a; return '<li class="'+(ok?'ok':'no')+'" style="--i:'+i+'"><b>'+(ok?OK:NO)+'</b><div><strong>Soal '+(i+1)+'</strong>'+(ok?'<span>Benar</span>':'<span>Jawaban tepat: '+q.o[q.a].replace(/[“”]/g,'')+'</span>')+'</div></li>'; }).join('')+'</ol>');
+  if(rev){ $('[data-back]',dlg).addEventListener('click',()=>{ snd('click'); fadeOut(); }); $('[data-again]',dlg).addEventListener('click',()=>{ snd('click'); ans=[]; show(0); }); setTimeout(()=>$('[data-back]',dlg).focus(),30); return; }
   snd(s>=5?'good':'click');
   $('[data-start]',dlg).addEventListener('click',()=>{ snd('click'); close(); });
   setTimeout(()=>$('[data-start]',dlg).focus(),30); }
+function fadeOut(){ onDone=null; const hide=()=>{ dlg.classList.remove('closing'); byUs=true; dlg.close(); };
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ hide(); return; } dlg.classList.add('closing'); setTimeout(hide,220); }
 
 function close(){ const f=onDone; onDone=null; const hide=()=>{ dlg.classList.remove('closing'); byUs=true; dlg.close(); };
   if(f&&f.length){ f(hide,dlg); return; } // pemanggil mengatur transisinya sendiri (tirai atas-bawah)
@@ -88,6 +92,7 @@ window.Pretest={
   done(){ return !!load(); },
   summary(){ const d=load(); return d?('Pretest: '+d.skor+'/'+d.maks):''; },
   open(cb,sfx){ if(!dlg) build(); if(dlg.open) return; sfxRef=sfx||null; onDone=cb||null; ans=[]; qi=0; dlg.classList.remove('closing'); if(!dlg.open) dlg.showModal(); intro(); },
+  review(cb,sfx){ const d=load(); if(!d) return this.open(cb,sfx); if(!dlg) build(); if(dlg.open) return; sfxRef=sfx||null; onDone=cb||null; ans=d.ans.slice(); qi=0; dlg.classList.remove('closing'); dlg.showModal(); result(score(ans),true); },
   reset(){ try{ localStorage.removeItem(PRE_KEY); }catch(e){} }
 };
 })();
