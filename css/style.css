@@ -1658,3 +1658,24 @@ dialog.pre::after{content:"";position:absolute;inset:0;z-index:-1;background:lin
 .ty-note.b{left:-3%;bottom:6%;background:#9FD3FF;transform:rotate(-7deg)}
 .ty-note.b{left:-4.5%;bottom:-7%}
 .ty-note.a{right:-6%;top:10%}
+/* v60b: mode jawaban bebas (pertanyaan terbuka) */
+.ty-msg.ty-ask{max-width:88%;background:#E6F1FC;border-color:#BFD8F5;color:var(--navy);font-weight:700}
+.ty-msg.ty-ask span{color:var(--blue);opacity:1}
+.ty-msg.ty-ctx{max-width:88%}
+.ty-msg.ty-ctx .scr,.ty-msg.ty-ctx p{margin:0;padding:0;border:0;background:none;font-size:inherit;line-height:1.4}
+.ty-type.ty-free{max-height:34%;overflow:auto;scrollbar-width:thin}
+.ty-free .ty-txt{font-size:clamp(14px,1.15vw,19px);color:var(--navy)}
+.ty-free .ty-txt .ty-ph{color:#9AA8BD;font-weight:500}
+.ty-free .ty-txt .cur{display:inline-block;width:2px;margin-left:1px;background:var(--blue);box-shadow:none;border-radius:1px}
+@media (prefers-reduced-motion:no-preference){ .ty.on .ty-free .ty-txt .cur{animation:tyBlink 1s steps(1) infinite} }
+@keyframes tyBlink{50%{opacity:0}}
+.ty:not(.on) .ty-free .ty-txt .cur{opacity:0}
+.ty-msgx{flex:1;color:var(--bad);font-weight:700}
+.ty-btn.ty-send{margin-left:auto;padding:.6em 1.1em;font-size:1em}
+.ty-btn.ty-send:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.ty-quote{max-width:86%;margin:.2em 0;color:#16294A;font-weight:600;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ty-note2{margin:0;color:#5A6E90;font-size:.85em}
+.ty-q{flex:none;margin:0 .9em .45em;padding:.5em .8em;border-radius:10px;background:#E6F1FC;color:var(--navy);font:700 clamp(13px,1.02vw,17px)/1.4 var(--f-body)}
+.ty-q span{display:block;margin-bottom:2px;font:800 .7em/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.ty-type.ty-free{max-height:30%;min-height:3.4em}
+.ty.fin .ty-start{display:none}

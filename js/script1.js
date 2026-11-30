@@ -160,7 +160,7 @@ function note(s){ return '<div class="nt"><p class="nt-k">'+s.kx+'</p>'
 /* latar mengikuti materi: mekanik di bengkel, soal di latar yang diburamkan supaya fokus */
 function bgFor(s){ if(s.c==='rian') return '#s3'; return s.bg; }
 function mk(s,id){ const e=document.createElement('section'); e.className='slide sq'; e.id=id; e.setAttribute('aria-label',s.t);
-  if(s.ty==='type'){ e.classList.add('ty-slide'); e.innerHTML='<div class="ty"></div>'; return e; }
+  if(s.ty==='type'||s.ty==='text'){ e.classList.add('ty-slide'); e.innerHTML='<div class="ty"></div>'; return e; }
   const w=s.ty==='ch'||s.ty==='key'||s.ty==='match'||s.ty==='sub', ok=(x,hid,hd)=>'<button class="btn" data-ok type="button" style="margin-top:12px"'+(hid?' hidden':'')+(hd?' data-hide':'')+'>'+x+'</button>'; let b='';
   if(s.ty==='text') b=(s.pre||'')+'<p class="q">'+s.q+'</p><textarea aria-label="Jawabanmu" placeholder="Tulis jawabanmu di sini…"></textarea>'+ok('Periksa Jawaban');
   if(s.ty==='info') b=(s.kx?note(s):'<div class="scr">'+s.h+'</div>')+ok(s.btn||'Lanjut',false,!!s.fin);

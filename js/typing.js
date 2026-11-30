@@ -102,7 +102,8 @@ function mount(sl,spec,opt){
   const H={L:{el:$('.ty-hw.L',root),rx:0,ry:0,mx:0,my:0,t:0},R:{el:$('.ty-hw.R',root),rx:0,ry:0,mx:0,my:0,t:0}};
   const S={li:0,typed:[],keys:0,good:0,t0:0,tEnd:0,lock:false,fin:false,tick:null,last:[]};
   const key=c=>$('.ty-k[data-c="'+c+'"]',kb);
-  const tgt=()=>spec.lines[S.li][1];
+  const free=spec.ty==='text', tgt=()=>free?'':spec.lines[S.li][1];
+  const WHO={host:'Host',zoe:'Zoe',rian:'Rian',leia:'Bu Leia'};
 
   function setHand(h,quick){ const o=H[h]; o.el.classList.toggle('back',!quick);
     o.el.style.transform='translate('+(o.rx+o.mx)+'px,'+(o.ry+o.my)+'px) rotate('+(o.rot||0)+'deg)'; }
@@ -125,7 +126,7 @@ function mount(sl,spec,opt){
   function stats(){ const ms=(S.tEnd||performance.now())-(S.t0||performance.now()), min=Math.max(ms/60000,1/60);
     return {wpm:S.t0?Math.round((S.good/5)/min):0, acc:S.keys?Math.round(S.good/S.keys*100):100, time:S.t0?ms:0}; }
   const mmss=ms=>{ const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
-  function render(){ const T=tgt(), n=S.typed.length, st=stats();
+  function render(){ root.classList.toggle('fin',S.fin); if(free) return renderFree(); const T=tgt(), n=S.typed.length, st=stats();
     if(S.fin){ scr.innerHTML=`<div class="ty-app"><header><b>Shop &amp; Drive</b><span>Layanan Pelanggan</span></header><div class="ty-done">
       <span class="ty-badge">Latihan selesai</span><h3>Chat Bu Leia terbalas!</h3><div class="ty-big"><div><b>${st.wpm}</b><span>WPM</span></div><div><b>${st.acc}%</b><span>Akurasi</span></div><div><b>${mmss(st.time)}</b><span>Waktu</span></div></div>
       <div class="ty-acts"><button type="button" class="ty-btn" data-next>Lanjut</button><button type="button" class="ty-btn ghost" data-again>Ulangi</button></div></div></div>`;
@@ -141,13 +142,33 @@ function mount(sl,spec,opt){
     const ch=$('.ty-chat',scr); ch.scrollTop=ch.scrollHeight;
     $$('.ty-k.nx',kb).forEach(k=>k.classList.remove('nx')); const nk=key(codeOf(T[n]||'')); if(nk) nk.classList.add('nx'); }
 
+  /* mode jawaban bebas (pertanyaan terbuka): tanpa teks target, jawaban siswa tampil langsung di monitor */
+  const words=t=>t.trim()?t.trim().split(/\s+/).length:0;
+  function renderFree(){ const st=stats(), txt=S.typed.join(''), w=words(txt);
+    if(S.fin){ scr.innerHTML=`<div class="ty-app"><header><b>Shop &amp; Drive</b><span>Catatan Belajar</span></header><div class="ty-done">
+      <span class="ty-badge">Jawaban tersimpan</span><h3>Terima kasih!</h3><p class="ty-quote">${esc(txt.trim())}</p>
+      <p class="ty-note2">Jawabanmu ikut dikirim ke pengajar setelah Kasus Akhir selesai.</p>
+      <div class="ty-acts"><button type="button" class="ty-btn" data-next>Lanjut</button></div></div></div>`;
+      $('[data-next]',scr).onclick=()=>{ const nx=document.getElementById('next'); if(nx) nx.click(); }; return; }
+    const intro=(spec.d||[]).map(([who,t])=>'<p class="ty-msg in"><span>'+(WHO[who]||who)+'</span>'+esc(t)+'</p>').join('');
+    const pre=spec.pre?'<div class="ty-msg in ty-ctx"><span>Konteks</span>'+spec.pre+'</div>':'';
+    scr.innerHTML=`<div class="ty-app"><header><b>Shop &amp; Drive</b><span>Catatan Belajar</span><em>${mmss(st.time)}</em></header>
+     <div class="ty-chat">${intro}${pre}</div>
+     <p class="ty-q"><span>Pertanyaan</span>${esc(spec.q)}</p>
+     <div class="ty-type ty-free"><span class="ty-lab">Jawabanmu</span><p class="ty-txt">${txt?'<span class="ok">'+esc(txt)+'</span>':'<span class="ty-ph">Mulai ketik jawabanmu…</span>'}<span class="cur"> </span></p></div>
+     <footer><span><b>${w}</b> kata</span><span><b>${st.wpm}</b> WPM</span><span class="ty-msgx">${S.msg||''}</span><button type="button" class="ty-btn ty-send" data-send${txt.trim().length<3?' disabled':''}>Kirim Jawaban</button></footer></div>`;
+    const ch=$('.ty-chat',scr); ch.scrollTop=ch.scrollHeight; const tb=$('.ty-free',scr); tb.scrollTop=tb.scrollHeight;
+    $('[data-send]',scr).onclick=submit; }
+  function submit(){ const txt=S.typed.join('').trim(); if(txt.length<3){ S.msg='Tulis jawabanmu dulu, ya.'; render(); return; }
+    S.msg=''; S.fin=true; S.tEnd=performance.now(); clearInterval(S.tick); if(opt.sfx&&opt.sfx.good) opt.sfx.good(); render(); if(opt.submit) opt.submit(txt); }
   function reset(){ S.li=0; S.typed=[]; S.keys=0; S.good=0; S.t0=0; S.tEnd=0; S.fin=false; S.lock=false; clearInterval(S.tick); S.tick=null; render(); }
   function lineDone(){ S.lock=true; if(opt.sfx&&opt.sfx.good) opt.sfx.good(); scr.classList.add('sent');
     setTimeout(()=>{ scr.classList.remove('sent'); S.lock=false; if(S.li<spec.lines.length-1){ S.li++; S.typed=[]; render(); }
       else { S.fin=true; S.tEnd=performance.now(); clearInterval(S.tick); $$('.ty-k.nx',kb).forEach(k=>k.classList.remove('nx')); render(); if(opt.done) opt.done(); } },650); }
 
-  function typeChar(ch,code){ if(S.fin||S.lock) return; const T=tgt(); if(S.typed.length>=T.length) return;
+  function typeChar(ch,code){ if(S.fin||S.lock) return; const T=tgt(); if(!free&&S.typed.length>=T.length) return;
     if(!S.t0){ S.t0=performance.now(); S.tick=setInterval(()=>{ if(!S.fin) render(); },1000); }
+    if(free){ if(S.typed.length>=600) return; S.typed.push(ch); S.keys++; S.good++; S.msg=''; press(code||codeOf(ch)); render(); return; }
     const ok=same(ch,T[S.typed.length]); S.typed.push(ch); S.keys++; if(ok) S.good++;
     press(code||codeOf(ch)); render(); if(S.typed.length===T.length) lineDone(); }
   function back(){ if(S.fin||S.lock) return; press('Backspace'); if(S.typed.length){ S.typed.pop(); render(); } }
@@ -156,6 +177,7 @@ function mount(sl,spec,opt){
     if(e.key==='Tab'||e.key==='Unidentified'||e.key==='Process') return;
     if(S.fin){ if(e.key==='Enter'){ e.preventDefault(); const nx=document.getElementById('next'); if(nx) nx.click(); } return; }
     if(e.key==='Backspace'){ e.preventDefault(); back(); return; }
+    if(free&&e.key==='Enter'){ e.preventDefault(); press('Enter'); submit(); return; }
     if(e.key.length!==1) return;
     e.preventDefault(); typeChar(e.key,code); });
   /* cadangan: keyboard ponsel/IME atau teks yang disisipkan tanpa keydown */
@@ -164,11 +186,11 @@ function mount(sl,spec,opt){
 
   const focus=()=>{ inp.focus({preventScroll:true}); };
   inp.addEventListener('focus',()=>root.classList.add('on')); inp.addEventListener('blur',()=>root.classList.remove('on'));
-  stage.addEventListener('pointerdown',e=>{ if(e.target.closest('button[data-next],button[data-again]')) return; e.preventDefault(); focus(); });
+  stage.addEventListener('pointerdown',e=>{ if(e.target.closest('button[data-next],button[data-again],button[data-send]')) return; e.preventDefault(); focus(); });
   $('.ty-start',root).addEventListener('click',focus);
   addEventListener('resize',()=>{ if(sl.classList.contains('active')) calibrate(); });
   render();
-  return { enter(){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ calibrate(); focus(); })); } };
+  return { enter(){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ calibrate(); render(); focus(); })); } };
 }
 window.TypingSim={mount};
 })();
