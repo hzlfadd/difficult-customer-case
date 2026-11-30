@@ -86,7 +86,7 @@ let sfxRef=null; function snd(k){ try{ sfxRef&&sfxRef[k]&&sfxRef[k](); }catch(e)
 window.Pretest={
   done(){ return !!load(); },
   summary(){ const d=load(); return d?('Pretest: '+d.skor+'/'+d.maks):''; },
-  open(cb,sfx){ if(!dlg) build(); sfxRef=sfx||null; onDone=cb||null; ans=[]; qi=0; dlg.classList.remove('closing'); if(!dlg.open) dlg.showModal(); intro(); },
+  open(cb,sfx){ if(!dlg) build(); if(dlg.open) return; sfxRef=sfx||null; onDone=cb||null; ans=[]; qi=0; dlg.classList.remove('closing'); if(!dlg.open) dlg.showModal(); intro(); },
   reset(){ try{ localStorage.removeItem(PRE_KEY); }catch(e){} }
 };
 })();
