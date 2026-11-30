@@ -65,7 +65,7 @@ function Dlg(slide){
 const dlg=[]; slides.forEach((s,k)=>{ if(k>0) dlg[k]=Dlg(s); });
 
 /* ---------- navigasi: bagian vertikal + slide materi horizontal ---------- */
-const LS='dcc.progress.v8';
+const LS='dcc.progress.v9', LS_OLD='dcc.progress.v8';
 const shells=$$('.hz',deck);
 const shellOf=i=>slides[i].closest('.hz');
 shells.forEach(sh=>{ sh._sc=$$('.hzv>.slide',sh).map(x=>slides.indexOf(x)); sh.dataset.cur=sh._sc[0]; });
@@ -78,7 +78,10 @@ const MENU=IDX('s6'), PH=IDX('s5');
 
 
 function save(){ try{ localStorage.setItem(LS,JSON.stringify({v:1,done:[...done],t:Date.now()})); }catch(e){} }
-function restore(){ let d=null; try{ d=JSON.parse(localStorage.getItem(LS)||'null'); }catch(e){}
+function migrate(){ /* v8 -> v9: slide latihan mengetik disisipkan; geser nomor slide sesudahnya */
+  try{ if(localStorage.getItem(LS)) return; const o=JSON.parse(localStorage.getItem(LS_OLD)||'null'); if(!o||!Array.isArray(o.done)) return;
+    const P=slides.findIndex(x=>x.classList.contains('ty-slide')); if(P<0) return; o.done=o.done.map(n=>n>=P?n+1:n); localStorage.setItem(LS,JSON.stringify(o)); localStorage.removeItem(LS_OLD); }catch(e){} }
+function restore(){ migrate(); let d=null; try{ d=JSON.parse(localStorage.getItem(LS)||'null'); }catch(e){}
   if(!d||d.v!==1||!Array.isArray(d.done)) return;
   const st=new Set(d.done.filter(n=>Number.isInteger(n)&&n>=0&&n<N)); let u=0; while(u<N-1&&st.has(u)) u++;
   [...st].forEach(n=>{ if(n<u||(n===u&&u===N-1)||slides[n].closest('#mC,#mD')){ done.add(n); slides[n].classList.add('done'); entered.add(n); } });
@@ -220,7 +223,7 @@ $$('[data-go]',$('#nav')).forEach(b=>b.addEventListener('click',()=>{ closeMenu(
 $('#helpBtn').addEventListener('click',()=>{closeMenu();$('#help').showModal()});
 $('#helpX').addEventListener('click',()=>$('#help').close());
 
-$('#resetBtn').addEventListener('click',()=>{ try{localStorage.removeItem(LS); localStorage.removeItem('dcc.who'); localStorage.removeItem('dcc.name'); localStorage.removeItem('dcc.pre')}catch(e){} location.reload(); });
+$('#resetBtn').addEventListener('click',()=>{ try{localStorage.removeItem(LS); localStorage.removeItem(LS_OLD); localStorage.removeItem('dcc.who'); localStorage.removeItem('dcc.name'); localStorage.removeItem('dcc.pre')}catch(e){} location.reload(); });
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 /* Pindah halaman hanya lewat tombol (dan panah keyboard). Gulir touchpad/mouse dan geser layar
    tidak lagi memindahkan halaman; gulir hanya menggulir isi kartu yang panjang. */
@@ -477,6 +480,7 @@ function resetCase(){ CASE.score=0; CASE.mood=20; CASE.pick={}; CASE.log={};
   DECS.forEach(x=>{ const sl=x.el,i=slides.indexOf(sl); $$('.opt',sl).forEach(o=>{ o.disabled=false; o.className='opt'; }); $('.fb',sl).hidden=true; done.delete(i); sl.classList.remove('done'); setMood(sl,20); });
   const ri=slides.indexOf(RES.el); done.delete(ri); slides[ri].classList.remove('done'); $('[data-fin]',RES.el).hidden=true; save(); ui(); goto(slides.indexOf(DECS[0].el)); }
 SPECS.forEach(s=>{ const sl=s.el, i=slides.indexOf(sl), say=t=>dlg[i].say('host',t), ok=$('[data-ok]',sl);
+  if(s.ty==='type'&&window.TypingSim){ const sim=TypingSim.mount(sl,s,{sfx,done:()=>complete(i)}); onEnter[i]=()=>sim.enter(); }
   hooks[i]=()=>{ dlg[i].play(s.d); };
   if(s.ty==='brief') ok.addEventListener('click',()=>{ sfx.click(); done3(i); setTimeout(()=>step(1),200); });
   if(s.ty==='vs') ok.addEventListener('click',()=>{ sfx.click(); done3(i); });

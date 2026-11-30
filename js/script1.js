@@ -86,6 +86,11 @@ brief({t:'Tahap 2 · Latih Responmu',bg:'#s6',lead:'Respons pertamamu menentukan
  {n:'3 · Solusi',id:'Langkah nyata',ic:'<path d="M5 12h14M13 6l6 6-6 6"/>',d:'Tawarkan penanganan yang jelas dan realistis, melibatkan tim, dengan estimasi waktu.',e:'“Saya minta Rian periksa sekarang, estimasi 30 menit.”'},
  {n:'4 · Tindak lanjut',id:'Pastikan tuntas',ic:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5 5-5.5"/>',d:'Pastikan pelayanan tuntas: pelanggan tahu kapan dan lewat apa ia dihubungi lagi.',e:'“Setelah selesai, saya kabari Ibu langsung.”'}],fn:'Ingat urutannya: Dengar, Empati, Solusi, Tindak Lanjut.',
  d:[['host','Ingat tiga kata kunci: cepat, tepat, dan sesuai kebutuhan pelanggan.']]},
+{g:0,t:'Latihan Mengetik · Balas Chat',ty:'type',c:'zoe',
+ lines:[['Mobil saya belum selesai juga? Sudah dua jam lho!','Mohon maaf atas lamanya, Bu. Saya cek progresnya sekarang.'],
+        ['Kira-kira berapa lama lagi?','Saya tanyakan ke mekanik dan kabari Ibu dalam 10 menit.'],
+        ['Oke, saya tunggu kabarnya ya.','Terima kasih sudah menunggu, Bu. Kami segera kabari.']],
+ d:[['host','Sekarang kamu jadi Zoe di meja CS. Balas chat Bu Leia dengan mengetik kalimat di monitor.']]},
 {g:0,t:'Latihan 1 · Pilih Respons',bg:'#s6',c:'leia',ty:'ch',q:'<p class="q">Leia: “Sudah dua jam saya menunggu, mobil belum selesai juga! Kalian niat kerja nggak sih?” Kalau kamu jadi Zoe, apa yang kamu katakan?</p>',
  o:['“Mohon maaf Bu, antrean kami sedang banyak. Ibu harus bersabar ya.”','“Saya mengerti Ibu sudah menunggu lama, mohon maaf. Saya cek ke Rian sekarang dan kabari Ibu dalam 5 menit.”','“Bukan saya yang mengerjakan, Bu. Tanya langsung ke mekanik saja.”'],a:1,
  ok:'Yap, kamu benar sekali! Zoe mengakui keluhan, meminta maaf, dan memberi kepastian waktu.',no:'Hmm, masih ada yang belum tepat. Pelanggan butuh pengakuan dan kepastian, bukan disuruh bersabar atau dioper. Coba lagi ya.',
@@ -155,6 +160,7 @@ function note(s){ return '<div class="nt"><p class="nt-k">'+s.kx+'</p>'
 /* latar mengikuti materi: mekanik di bengkel, soal di latar yang diburamkan supaya fokus */
 function bgFor(s){ if(s.c==='rian') return '#s3'; return s.bg; }
 function mk(s,id){ const e=document.createElement('section'); e.className='slide sq'; e.id=id; e.setAttribute('aria-label',s.t);
+  if(s.ty==='type'){ e.classList.add('ty-slide'); e.innerHTML='<div class="ty"></div>'; return e; }
   const w=s.ty==='ch'||s.ty==='key'||s.ty==='match'||s.ty==='sub', ok=(x,hid,hd)=>'<button class="btn" data-ok type="button" style="margin-top:12px"'+(hid?' hidden':'')+(hd?' data-hide':'')+'>'+x+'</button>'; let b='';
   if(s.ty==='text') b=(s.pre||'')+'<p class="q">'+s.q+'</p><textarea aria-label="Jawabanmu" placeholder="Tulis jawabanmu di sini…"></textarea>'+ok('Periksa Jawaban');
   if(s.ty==='info') b=(s.kx?note(s):'<div class="scr">'+s.h+'</div>')+ok(s.btn||'Lanjut',false,!!s.fin);
