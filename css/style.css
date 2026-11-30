@@ -1922,3 +1922,69 @@ dialog.pre::after{content:"";position:absolute;inset:0;z-index:-1;background:lin
 .hz .card .pk-wrap .info .ex p{font-size:clamp(12.5px,.98vw,14px)}
 .hz .card .pk-wrap.many:has(.pc) .pc{padding:5px 10px!important}
 .hz .card .pk-wrap.many:has(.pc) .pc .ic{width:28px!important;height:28px!important;border-radius:8px!important}
+
+/* ===================================================================
+   v70 BINGKAI MATERI: satu panel besar (isi kiri, visual kanan), hierarki jelas,
+   dialog jadi gelembung bicara di atas karakter. Hanya slide materi (.hz .slide.fr).
+   =================================================================== */
+.hz .slide.fr{--fT:84px;--fB:90px;--fX:3%;--vis:39%;
+  background:radial-gradient(1100px 620px at 85% -10%,#D9E8FA 0%,transparent 60%),radial-gradient(800px 500px at 0% 110%,#E1ECF9 0%,transparent 60%),#EEF3FA}
+/* panel putih */
+.hz .slide.fr>.shade{position:absolute!important;inset:var(--fT) var(--fX) var(--fB) var(--fX)!important;z-index:0!important;border-radius:30px;opacity:1!important;
+  background:linear-gradient(180deg,#FFFFFF 0%,#FAFCFF 60%,#F3F7FD 100%)!important;box-shadow:0 2px 0 rgba(10,42,90,.04),0 28px 70px rgba(10,42,90,.16);animation:none!important}
+.hz .slide.fr>.shade::before{content:"";position:absolute;left:28px;bottom:22px;width:84px;height:56px;opacity:.5;
+  background:conic-gradient(#DCE8F7 25%,transparent 0 50%,#DCE8F7 0 75%,transparent 0) 0 0/28px 28px}
+/* visual kanan: foto latar + lapisan biru dalam bidang berlengkung */
+.hz .slide.fr>.bg{position:absolute!important;top:var(--fT)!important;bottom:var(--fB)!important;right:var(--fX)!important;left:auto!important;width:var(--vis)!important;height:auto!important;
+  z-index:1!important;object-fit:cover;border-radius:0 30px 30px 0;clip-path:ellipse(88% 125% at 100% 50%);filter:saturate(.8) brightness(1.02)!important;transform:none!important;scale:1!important}
+.hz .slide.fr>.char{position:absolute!important;top:var(--fT)!important;bottom:var(--fB)!important;right:var(--fX)!important;left:auto!important;width:var(--vis)!important;height:auto!important;
+  z-index:2!important;overflow:hidden;border-radius:0 30px 30px 0;clip-path:ellipse(88% 125% at 100% 50%);transform:none!important;animation:none!important;opacity:1!important}
+.hz .slide.fr>.char::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 58% 66%,rgba(255,255,255,.30) 0 31%,rgba(255,255,255,0) 31.5%),linear-gradient(160deg,rgba(32,128,224,.80) 0%,rgba(11,90,180,.82) 45%,rgba(10,42,90,.92) 100%)}
+.hz .slide.fr>.char::after{content:"";position:absolute;right:-26px;bottom:-26px;width:150px;height:150px;transform:rotate(-14deg);
+  background:conic-gradient(var(--navy) 25%,var(--lime) 0 50%,var(--navy) 0 75%,var(--lime) 0) 0 0/30px 30px}
+.hz .slide.fr>.char img{position:absolute!important;left:56%!important;bottom:0!important;top:auto!important;right:auto!important;transform:translateX(-50%)!important;height:74%!important;width:auto!important;max-width:none!important;z-index:1;
+  object-fit:contain;object-position:top;filter:drop-shadow(0 18px 24px rgba(4,16,40,.35))!important;animation:none!important;margin:0!important}
+/* kilau lime di tepi visual */
+.hz .slide.fr:not(.fr-solo)>.shade::after{content:"";position:absolute;left:calc(58.5% - 34px);top:26px;width:54px;height:54px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Cg stroke='%23E8F43C' stroke-width='6' stroke-linecap='round'%3E%3Cpath d='M18 8l4 14'/%3E%3Cpath d='M34 6l-2 15'/%3E%3Cpath d='M44 20l-11 7'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;z-index:5}
+/* isi kiri */
+.hz .slide.fr>.card{position:absolute!important;left:calc(var(--fX) + 46px)!important;top:calc(var(--fT) + 34px)!important;right:auto!important;bottom:auto!important;transform:none!important;
+  width:calc(100% - var(--vis) - 2*var(--fX) - 92px)!important;max-width:none!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;z-index:3!important;animation:none!important}
+.hz .slide.fr.fr-solo>.card{width:calc(100% - 2*var(--fX) - 92px)!important}
+.hz .slide.fr.fr-solo>.bg,.hz .slide.fr.fr-solo>.char{display:none!important}
+/* judul: chip label + judul besar + garis lime */
+.hz .slide.fr>.card>.ctab{position:static!important;transform:none!important;display:block!important;width:auto!important;max-width:none!important;height:auto!important;margin:0 0 18px!important;padding:0!important;
+  background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;text-align:left!important;white-space:normal!important;
+  font:800 clamp(26px,2.55vw,38px)/1.08 var(--f-body)!important;letter-spacing:-.015em!important;text-transform:none!important;color:var(--navy)!important}
+.hz .slide.fr>.card>.ctab::before{display:none!important}
+.hz .slide.fr>.card>.ctab::after{content:"";display:block;width:68px;height:5px;margin-top:12px;border-radius:99px;background:var(--lime)}
+.hz .slide.fr>.card>.ctab .eb{display:table;margin:0 0 10px;padding:5px 12px;border-radius:99px;background:var(--lime);color:var(--navy);font:800 13px/1.2 var(--f-body);letter-spacing:.01em;font-style:normal}
+.hz .slide.fr.fr-solo>.card>.ctab{font-size:clamp(22px,2vw,30px)!important;margin-bottom:14px!important}
+/* gelembung dialog di atas karakter */
+.hz .slide.fr:not(.fr-solo)>.dlg{position:absolute!important;left:auto!important;bottom:auto!important;transform:none!important;top:calc(var(--fT) + 18px)!important;right:calc(var(--fX) + 22px)!important;
+  width:calc(var(--vis) - 70px)!important;max-width:none!important;z-index:6!important}
+.hz .slide.fr>.dlg .box{border-radius:20px!important;background:#fff!important;border:0!important;box-shadow:0 14px 34px rgba(4,16,40,.28)!important;padding:14px 18px 14px 64px!important;min-height:0!important}
+.hz .slide.fr:not(.fr-solo)>.dlg .box::after{content:"";position:absolute;left:58%;bottom:-11px;width:22px;height:22px;background:#fff;transform:rotate(45deg);border-radius:0 0 5px 0;box-shadow:6px 6px 10px rgba(4,16,40,.12)}
+.hz .slide.fr>.dlg .av{position:absolute!important;left:12px!important;top:12px!important;bottom:auto!important;width:42px!important;height:42px!important;border-width:2px!important;transform:none!important}
+.hz .slide.fr>.dlg .lab{position:static!important;display:block!important;margin:0 0 3px!important;padding:0!important;background:none!important;color:var(--blue)!important;font:800 11px/1 var(--f-body)!important;letter-spacing:.12em!important;transform:none!important;clip-path:none!important;height:auto!important;width:auto!important}
+.hz .slide.fr>.dlg .lab::before,.hz .slide.fr>.dlg .lab::after{display:none!important}
+.hz .slide.fr>.dlg .txt{color:#16294A!important;font:600 clamp(14px,1.08vw,16.5px)/1.5 var(--f-body)!important;margin:0!important;padding:0!important;min-height:0!important}
+.hz .slide.fr>.dlg .nx{position:static!important;margin:8px 0 0 auto!important;display:block;transform:none!important}
+.hz .slide.fr>.dlg .nx[hidden]{display:none!important}
+/* slide tanpa karakter: dialog jadi bilah ringkas di dasar panel */
+.hz .slide.fr.fr-solo>.dlg{position:absolute!important;top:auto!important;left:calc(var(--fX) + 26px)!important;right:calc(var(--fX) + 26px)!important;bottom:calc(var(--fB) + 18px)!important;width:auto!important;max-width:none!important;transform:none!important;z-index:6!important}
+.hz .slide.fr.fr-solo>.dlg .box{background:#0A2A5A!important;box-shadow:0 10px 26px rgba(4,16,40,.25)!important;display:flex;align-items:center;gap:14px;padding:10px 16px 10px 64px!important}
+.hz .slide.fr.fr-solo>.dlg .txt{color:#fff!important;flex:1}
+.hz .slide.fr.fr-solo>.dlg .lab{color:var(--lime)!important;margin:0!important}
+.hz .slide.fr.fr-solo>.dlg .nx{margin:0!important}
+@media (prefers-reduced-motion:no-preference){
+ .hz .slide.fr.active>.dlg:not([hidden]) .box{animation:frPop .32s cubic-bezier(.2,1.3,.4,1)}
+ .hz .slide.fr.active>.card>.ctab,.hz .slide.fr.active>.card .cbody{animation:frRise .4s cubic-bezier(.2,.8,.2,1) both}
+ .hz .slide.fr.active>.card .cbody{animation-delay:.06s}
+}
+@keyframes frPop{from{opacity:0;transform:translateY(6px) scale(.97)}}
+@keyframes frRise{from{opacity:0;transform:translateY(10px)}}
+/* v70b: karakter setengah badan lebih besar, gelembung di bawah */
+.hz .slide.fr>.char img{height:178%!important;top:9%!important;bottom:auto!important}
+.hz .slide.fr:not(.fr-solo)>.dlg{top:auto!important;bottom:calc(var(--fB) + 20px)!important}
+.hz .slide.fr:not(.fr-solo)>.dlg .box::after{bottom:auto;top:-10px;left:54%;border-radius:5px 0 0 0;box-shadow:-4px -4px 8px rgba(4,16,40,.06)}

@@ -134,7 +134,10 @@ function complete(i){ if(done.has(i)) return; done.add(i); slides[i].classList.a
 const onEnter={};
 /* tinggi isi kartu dibatasi supaya kartu selalu berhenti di atas kotak dialog (isi panjang bisa di-scroll) */
 function fitCard(){ const sl=slides[current]; if(!sl||!shellOf(current)) return; const card=$('.card',sl), cb=card&&$('.cbody',card), d=$('.dlg',sl);
-  if(!cb) return; if(!d||d.hidden){ cb.style.maxHeight=''; return; }
+  if(!cb) return;
+  if(sl.classList.contains('fr')){ let lim=$('.shade',sl).getBoundingClientRect().bottom-30; if(sl.classList.contains('fr-solo')&&d&&!d.hidden) lim=Math.min(lim,d.getBoundingClientRect().top-14);
+    const cT=card.getBoundingClientRect().top, hd=cb.getBoundingClientRect().top-cT; cb.style.maxHeight=Math.max(160,Math.floor(lim-cT-hd))+'px'; return; }
+  if(!d||d.hidden){ cb.style.maxHeight=''; return; }
   const dTop=Math.min($('.av',d).getBoundingClientRect().top,$('.lab',d).getBoundingClientRect().top), cTop=card.getBoundingClientRect().top;
   const head=cb.getBoundingClientRect().top-cTop, pb=parseFloat(getComputedStyle(card).paddingBottom)||0;
   cb.style.maxHeight=Math.max(160,Math.floor(dTop-16-cTop-head-pb))+'px'; }
@@ -414,7 +417,7 @@ const QZ=[
  {q:'Pelanggan dilayani dengan sabar oleh petugas A, tapi terburu-buru oleh petugas B, jadi kesannya beda tiap kali datang. Ini karakteristik layanan yang mana?',o:['Intangibility','Perishability','Variability'],a:2,fb:'Betul! Itu Variability: kualitas layanan bergantung pada siapa, kapan, dan di mana layanan diberikan.'}
 ];
 let qi=0;
-function qShow(){ const d=QZ[qi], l=$('#qList'); $('#qTab').textContent='Uji Pemahaman '+(qi+1)+' / '+QZ.length; $('#qText').textContent=d.q; l.innerHTML='';
+function qShow(){ const d=QZ[qi], l=$('#qList'); ($('#qTab .ti')||$('#qTab')).textContent='Uji Pemahaman '+(qi+1)+' / '+QZ.length; $('#qText').textContent=d.q; l.innerHTML='';
   d.o.forEach((t,k)=>{ const b=document.createElement('button'); b.type='button'; b.className='opt'; b.innerHTML='<b>'+'ABC'[k]+'</b>'+t;
     b.addEventListener('click',()=>{ if(b.disabled) return;
       if(k===d.a){ b.classList.add('good'); $$('.opt',l).forEach(x=>{x.disabled=true}); dlg[IDX('s9')].say('host',d.fb);
@@ -558,6 +561,13 @@ SPECS.forEach(s=>{ const sl=s.el, i=slides.indexOf(sl), say=t=>dlg[i].say('host'
   const c=$('.cue.h',PK.el); if(c) c.innerHTML='Lihat Ringkasan '+ARR; }
 /* menjodohkan: tandai .mt dengan .few bila kalimat yang belum dipasang tinggal 1-2 (dipakai tampilan ponsel) */
 $$('.mt').forEach(mt=>{ const left=mt.firstElementChild; const upd=()=>{ const n=$$('.chip:not(.placed)',left).length; mt.classList.toggle('few',n>0&&n<=2); }; upd(); new MutationObserver(upd).observe(mt,{childList:true,subtree:true}); });
+/* bingkai materi: tandai slide, pecah judul jadi label + judul besar */
+$$('.hz .slide').forEach(sl=>{ if(sl.id==='s5'||sl.classList.contains('ty-slide')||!$(':scope>.card',sl)) return; sl.classList.add('fr');
+  if(!$('.char',sl)||sl.classList.contains('focus')) sl.classList.add('fr-solo');
+  const t=$('.card>.ctab',sl); if(!t||$('.eb',t)) return; const raw=t.textContent.trim(), k=raw.indexOf('·');
+  let eb, ti; if(k>0){ eb=raw.slice(0,k).trim(); ti=raw.slice(k+1).trim(); }
+  else { ti=raw; eb=(sl.classList.contains('focus')||$('.card.choices',sl))?'Latihan':$('.pgrid',sl)?'Eksplorasi':$('.vs',sl)?'Bandingkan':$('.learn',sl)?'Pengantar':$('.mood',sl)?'Kasus':'Materi'; }
+  t.innerHTML='<em class="eb"></em><span class="ti"></span>'; $('.eb',t).textContent=eb; $('.ti',t).textContent=ti; });
 restore(); ui();
 /* buka slide dari URL (tautan langsung atau muat ulang) */
 { const t=parseHash(location.hash); if(t!==0&&t!=null){ routing=true; routeTo(t); } setTimeout(()=>{ booted=true; },1500); }
