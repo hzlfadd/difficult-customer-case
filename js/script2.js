@@ -307,7 +307,10 @@ function placePreCta(){ if(preCta.hidden) return; const s=$('#s3').getBoundingCl
   preCta.style.left=cx+'px'; preCta.style.bottom=(s.height-top+16)+'px'; }
 function showPreCta(){ if(!window.Pretest) return; $('span',preCta).textContent='Mulai Pre-Test';
   if(preCta.hidden){ preCta.hidden=false; preCta.classList.remove('up'); void preCta.offsetWidth; preCta.classList.add('up'); } placePreCta(); }
-function openPretest(){ if(!window.Pretest) return; sfx.click(); Pretest.open(()=>{ preCta.hidden=true; complete(1); jump(MENU); },sfx); }
+function openPretest(){ if(!window.Pretest) return; sfx.click(); Pretest.open((hide,box)=>{ preCta.hidden=true; complete(1); curtainFrom(box,()=>{ jump(MENU); hide(); }); },sfx); }
+/* tirai atas-bawah yang sama dengan pindah bagian, dimainkan di atas pretest (top layer) lalu dibuka di atas Peta Belajar */
+function curtainFrom(box,swap){ const w=$('#wipe'); if(reduce){ swap(); return; } busy=true; w.className=''; box.appendChild(w); void w.offsetWidth; w.classList.add('close');
+  setTimeout(()=>{ document.body.appendChild(w); swap(); },460); setTimeout(()=>w.classList.remove('close'),780); setTimeout(()=>{ w.className=''; busy=false; },1260); }
 $('button',preCta).addEventListener('click',openPretest);
 addEventListener('resize',placePreCta); new ResizeObserver(placePreCta).observe($('#s3 .dlg'));
 onEnter[1]=()=>{ if(done.has(1)&&window.Pretest&&!Pretest.done()) showPreCta(); else if(!preCta.hidden) showPreCta(); };
