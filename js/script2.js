@@ -281,14 +281,16 @@ function stg(who){ [['#chHost','host','fly-l'],['#chLeia','leia','fly-r']].forEa
 const NK='dcc.name', welc=$('#welc'), welIn=$('#welNama'), welErr=$('#welErr');
 const getName=()=>{ try{ return localStorage.getItem(NK)||''; }catch(e){ return ''; } };
 function welBad(m){ welErr.textContent=m; const w=welIn.parentNode; w.classList.remove('bad'); void w.offsetWidth; w.classList.add('bad'); sfx.bad(); welIn.focus(); }
-function welGo(name){ try{ localStorage.setItem(NK,name); }catch(e){} welc.close(); sfx.start(); complete(0); const again=entered.has(1); goto(1); if(again) hooks[1](); }
-$('#startBtn').addEventListener('click',()=>{ initAudio(); sfx.click(); if(welc.open) return; welIn.value=getName(); welErr.textContent=''; welIn.parentNode.classList.remove('bad'); welc.showModal(); setTimeout(()=>welIn.focus(),60); });
+function welClose(cb){ if(!welc.open||welc.classList.contains('closing')) return; const end=()=>{ welc.classList.remove('closing'); welc.close(); if(cb) cb(); }; if(reduce){ end(); return; } welc.classList.add('closing'); setTimeout(end,200); }
+function welGo(name){ if(welc.classList.contains('closing')) return; try{ localStorage.setItem(NK,name); }catch(e){} sfx.start(); welClose(()=>{ complete(0); const again=entered.has(1); goto(1); if(again) hooks[1](); }); }
+$('#startBtn').addEventListener('click',()=>{ initAudio(); sfx.click(); if(welc.open) return; welc.classList.remove('closing'); welIn.value=getName(); welErr.textContent=''; welIn.parentNode.classList.remove('bad'); welc.showModal(); setTimeout(()=>welIn.focus(),60); });
 $('#welForm').addEventListener('submit',e=>{ e.preventDefault(); const n=welIn.value.replace(/\s+/g,' ').trim(); if(!n) return welBad('Tulis namamu dulu, atau pilih masuk sebagai Tamu.'); if(n.length<2) return welBad('Nama minimal 2 huruf.'); welGo(n); });
 welIn.addEventListener('input',()=>{ if(welErr.textContent){ welErr.textContent=''; welIn.parentNode.classList.remove('bad'); } });
 $('#welGuest').addEventListener('click',()=>welGo(''));
-$('#welX').addEventListener('click',()=>welc.close());
-welc.addEventListener('click',e=>{ if(e.target===welc) welc.close(); });
-welc.addEventListener('close',()=>{ if(current===0) $('#startBtn').focus(); });
+$('#welX').addEventListener('click',()=>{ sfx.click(); welClose(); });
+welc.addEventListener('cancel',e=>{ e.preventDefault(); welClose(); });
+welc.addEventListener('click',e=>{ if(e.target===welc) welClose(); });
+welc.addEventListener('close',()=>{ welc.classList.remove('closing'); if(current===0) $('#startBtn').focus(); });
 
 /* ---------- 3. kenali tim ---------- */
 const seenCast=new Set(), cg=$('#castGrid');
