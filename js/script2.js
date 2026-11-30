@@ -204,7 +204,7 @@ addEventListener('keydown',e=>{
 $('#snd').addEventListener('click',()=>{ soundOn=!soundOn; $('#snd').setAttribute('aria-pressed',soundOn); $('#sndIc').innerHTML=soundOn?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'; });
 
 const hooks={};
-hooks[1]=()=>dlg[1].play([['host','Selamat datang di Shop & Drive! Hari ini kamu berperan sebagai Customer Service.'],['host','Kenalan dulu dengan timmu. Ketuk tiap kartu karakter untuk mendengar perkenalannya.'],['host','Salah itu boleh. Aku akan menjelaskan alasannya.']]);
+hooks[1]=()=>dlg[1].play([['host','Selamat datang di Shop & Drive'+(getName()?', '+getName().split(' ')[0]:'')+'! Hari ini kamu berperan sebagai Customer Service.'],['host','Kenalan dulu dengan timmu. Ketuk tiap kartu karakter untuk mendengar perkenalannya.'],['host','Salah itu boleh. Aku akan menjelaskan alasannya.']]);
 hooks[MENU]=()=>dlg[MENU].play([['host','Kamu sudah mengenal timmu. Sekarang pilih tahap belajarmu.'],['host','Mulai dari Tahap 1. Tahap berikutnya terbuka setelah tahap sebelumnya selesai.']]);
 hooks[PH]=()=>{ dlg[PH].play([['host','Saatnya praktik! Telepon berdering. Ingat rumusnya: Dengar, Empati, Solusi, Tindak Lanjut.']]); startRing(); };
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&e.intersectionRatio>.55){ const i=e.target.classList.contains('hz')?+e.target.dataset.cur:slides.indexOf(e.target); if(i!==current||!entered.has(i)) activate(i); } }),{root:deck,threshold:[.55,.8]});
@@ -220,7 +220,7 @@ $$('[data-go]',$('#nav')).forEach(b=>b.addEventListener('click',()=>{ closeMenu(
 $('#helpBtn').addEventListener('click',()=>{closeMenu();$('#help').showModal()});
 $('#helpX').addEventListener('click',()=>$('#help').close());
 
-$('#resetBtn').addEventListener('click',()=>{ try{localStorage.removeItem(LS); localStorage.removeItem('dcc.who')}catch(e){} location.reload(); });
+$('#resetBtn').addEventListener('click',()=>{ try{localStorage.removeItem(LS); localStorage.removeItem('dcc.who'); localStorage.removeItem('dcc.name')}catch(e){} location.reload(); });
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 /* Pindah halaman hanya lewat tombol (dan panah keyboard). Gulir touchpad/mouse dan geser layar
    tidak lagi memindahkan halaman; gulir hanya menggulir isi kartu yang panjang. */
@@ -277,7 +277,18 @@ function stg(who){ [['#chHost','host','fly-l'],['#chLeia','leia','fly-r']].forEa
   if(who===w){ el.hidden=false; el.classList.remove('dim','fly-l','fly-r'); void el.offsetWidth; el.classList.add(c); } else el.classList.add('dim'); }); }
 
 /* ---------- 1. mulai ---------- */
-$('#startBtn').addEventListener('click',()=>{ initAudio(); sfx.start(); complete(0); goto(1); });
+/* pop-up Selamat Datang: nama hanya disimpan di perangkat ini (dcc.name) untuk sapaan; tidak dikirim ke mana pun */
+const NK='dcc.name', welc=$('#welc'), welIn=$('#welNama'), welErr=$('#welErr');
+const getName=()=>{ try{ return localStorage.getItem(NK)||''; }catch(e){ return ''; } };
+function welBad(m){ welErr.textContent=m; const w=welIn.parentNode; w.classList.remove('bad'); void w.offsetWidth; w.classList.add('bad'); sfx.bad(); welIn.focus(); }
+function welGo(name){ try{ localStorage.setItem(NK,name); }catch(e){} welc.close(); sfx.start(); complete(0); const again=entered.has(1); goto(1); if(again) hooks[1](); }
+$('#startBtn').addEventListener('click',()=>{ initAudio(); sfx.click(); if(welc.open) return; welIn.value=getName(); welErr.textContent=''; welIn.parentNode.classList.remove('bad'); welc.showModal(); setTimeout(()=>welIn.focus(),60); });
+$('#welForm').addEventListener('submit',e=>{ e.preventDefault(); const n=welIn.value.replace(/\s+/g,' ').trim(); if(!n) return welBad('Tulis namamu dulu, atau pilih masuk sebagai Tamu.'); if(n.length<2) return welBad('Nama minimal 2 huruf.'); welGo(n); });
+welIn.addEventListener('input',()=>{ if(welErr.textContent){ welErr.textContent=''; welIn.parentNode.classList.remove('bad'); } });
+$('#welGuest').addEventListener('click',()=>welGo(''));
+$('#welX').addEventListener('click',()=>welc.close());
+welc.addEventListener('click',e=>{ if(e.target===welc) welc.close(); });
+welc.addEventListener('close',()=>{ if(current===0) $('#startBtn').focus(); });
 
 /* ---------- 3. kenali tim ---------- */
 const seenCast=new Set(), cg=$('#castGrid');
@@ -404,7 +415,7 @@ const ANS=[]; window.answers=ANS;
 const SHEET_URL='https://script.google.com/macros/s/AKfycbzdSRv3p6DHfVFEcAgyzKUAhwZxVVxPGmXKlMRYq8Mmf2tB9_fP_9NrlGjEaPvFflwF-g/exec';
 const WK='dcc.who'; let WHO={nama:'',kelas:''}; try{ const w=JSON.parse(localStorage.getItem(WK)||'null'); if(w&&w.nama) WHO=w; }catch(e){}
 let ATT=1, lastSig='', lastPayload=null, lastT=0;
-function askWho(cb,no){ const d=$('#who'); d._no=no||null; $('#whoNama').value=WHO.nama; $('#whoKelas').value=WHO.kelas; d._cb=cb; d.showModal(); setTimeout(()=>$('#whoNama').focus(),50); }
+function askWho(cb,no){ const d=$('#who'); d._no=no||null; $('#whoNama').value=WHO.nama||getName(); $('#whoKelas').value=WHO.kelas; d._cb=cb; d.showModal(); setTimeout(()=>$('#whoNama').focus(),50); }
 $('#whoNo').addEventListener('click',()=>{ const d=$('#who'), f=d._no; d._cb=null; d._no=null; d.close(); if(f) f(); });
 $('#whoForm').addEventListener('submit',e=>{ e.preventDefault(); const n=$('#whoNama').value.trim(); if(n.length<2) return; WHO={nama:n,kelas:$('#whoKelas').value.trim()}; try{ localStorage.setItem(WK,JSON.stringify(WHO)); }catch(x){} const d=$('#who'), cb=d._cb; d._cb=null; d.close(); if(cb) cb(); });
 function buildPayload(t){ const m={}; ANS.forEach(a=>{ if(a.jawaban!=null) m[a.scene]=a.jawaban; }); const tx=Object.values(m);

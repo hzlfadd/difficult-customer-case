@@ -1316,3 +1316,67 @@ body[data-ctx=hz] #next.off{opacity:.6}
 /* cocokkan: kalimat yang sudah benar tetap di kolom kiri (hijau + ✓), kotak tidak memanjang */
 .mt>div:first-child .chip.placed{margin-top:0;color:#13703B;cursor:default}
 .mt>div:first-child .chip.placed::before{content:"✓ ";font-weight:800}
+
+/* ===== v41: pop-up Selamat Datang saat menekan MULAI ===== */
+dialog.welc{position:fixed;inset:0;margin:auto;width:min(880px,calc(100vw - 48px));height:min(440px,calc(100vh - 120px));padding:0;border:0;border-radius:28px;overflow:visible;background:transparent;color:var(--ink);font-family:var(--f-body)}
+dialog.welc::backdrop{background:rgba(6,24,56,.55);backdrop-filter:blur(3px)}
+.welc .wl-art{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background:var(--navy);border:3px solid #fff;box-shadow:0 30px 70px rgba(4,16,40,.5)}
+.welc .wl-bg{position:absolute;left:0;top:0;width:62%;height:100%;object-fit:cover;object-position:30% 40%;filter:saturate(1.05)}
+.welc .wl-art::before{content:"";position:absolute;left:0;top:0;width:62%;height:100%;background:linear-gradient(120deg,rgba(11,108,194,.85) 0%,rgba(11,108,194,.35) 45%,rgba(11,108,194,0) 70%)}
+.welc .wl-art::after{content:"";position:absolute;top:-30%;bottom:-30%;left:47%;right:-10%;border-radius:50% 0 0 50%/50% 0 0 50%;background:#fff;box-shadow:-10px 0 0 rgba(255,255,255,.35)}
+.welc .wl-ck{position:absolute;z-index:1;width:84px;height:84px;background:conic-gradient(var(--lime) 25%,transparent 0 50%,var(--lime) 0 75%,transparent 0) 0 0/28px 28px}
+.welc .wl-ck.a{left:14px;top:14px}
+.welc .wl-ck.b{right:14px;bottom:14px;width:56px;height:56px;background-size:19px 19px;z-index:2}
+.welc .wl-tag{position:absolute;z-index:1;left:44%;top:46%;width:44px;height:30px;background:linear-gradient(110deg,transparent 0 20%,var(--lime) 20% 42%,transparent 42% 58%,var(--lime) 58% 80%,transparent 80%);transform:rotate(-18deg)}
+.welc .wl-char{position:absolute;left:4%;bottom:3px;width:38%;height:calc(100% + 34px);overflow:hidden;border-radius:0 0 0 25px;pointer-events:none}
+.welc .wl-char img{display:block;width:100%;height:auto;margin-top:0;filter:drop-shadow(0 10px 18px rgba(4,16,40,.35))}
+.welc .wl-form{position:absolute;right:0;top:0;bottom:0;width:48%;display:flex;flex-direction:column;justify-content:center;padding:28px 48px 28px 16px;z-index:3}
+.welc .wl-x{position:absolute;top:18px;right:20px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--navy);cursor:pointer;transition:background .15s}
+.welc .wl-x:hover{background:var(--mist)}
+.welc svg{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.welc .wl-x svg{width:24px;height:24px;stroke-width:3}
+.welc h2{position:relative;margin:0 0 18px;font:800 clamp(40px,4.4vw,58px)/1 var(--f-display);color:var(--navy);letter-spacing:.005em}
+.welc .wl-ul{position:absolute;left:24%;bottom:-12px;width:72%;height:16px;stroke:var(--lime);stroke-width:5;stroke-dasharray:420;stroke-dashoffset:0}
+.welc label{margin:0 0 10px;font:800 17px/1.3 var(--f-body);color:var(--navy)}
+.welc .wl-in{position:relative}
+.welc .wl-in svg{position:absolute;left:18px;top:50%;width:22px;height:22px;margin-top:-11px;color:var(--navy)}
+.welc input{display:block;width:100%;height:54px;padding:0 18px 0 52px;border:2px solid #A9C6EA;border-radius:99px;background:#fff;font:600 16px/1 var(--f-body);color:var(--ink);transition:border-color .15s,box-shadow .15s}
+.welc input::placeholder{color:#7C8BA3;font-weight:500}
+.welc input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,108,194,.15)}
+.welc .wl-in.bad input{border-color:var(--bad);box-shadow:0 0 0 4px rgba(214,54,47,.12)}
+.welc .wl-err{min-height:20px;margin:6px 0 4px 18px;font:600 13px/1.4 var(--f-body);color:var(--bad)}
+.welc .wl-go{display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border:0;border-radius:99px;background:var(--navy);color:#fff;font:800 20px/1 var(--f-display);letter-spacing:.03em;cursor:pointer;box-shadow:0 5px 0 var(--lime);transition:transform .12s,box-shadow .12s,background .15s}
+.welc .wl-go:hover{background:#0E3A78}
+.welc .wl-go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--lime)}
+.welc .wl-go svg,.welc .wl-guest svg{width:20px;height:20px}
+.welc .wl-go:focus-visible,.welc .wl-guest:focus-visible,.welc .wl-x:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.welc .wl-or{display:flex;align-items:center;gap:14px;margin:22px 0 10px;font:600 14px/1 var(--f-body);color:var(--navy)}
+.welc .wl-or::before,.welc .wl-or::after{content:"";flex:1;height:1.5px;background:#A9C6EA}
+.welc .wl-guest{align-self:center;display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--blue);font:700 15px/1.2 var(--f-body);cursor:pointer}
+.welc .wl-guest:hover{background:var(--mist)}
+/* animasi halus: kartu muncul, Zoe naik sedikit, garis bawah judul tergambar, kotak kuning berkedip */
+@media (prefers-reduced-motion:no-preference){
+ dialog.welc[open]{animation:wlIn .32s cubic-bezier(.2,.9,.3,1.15)}
+ dialog.welc[open]::backdrop{animation:wlFade .25s ease-out}
+ .welc[open] .wl-char img{animation:wlUp .5s .08s cubic-bezier(.2,.8,.2,1) both}
+ .welc[open] .wl-ul{animation:wlDraw .6s .3s ease-out both}
+ .welc[open] .wl-ck{animation:wlBlink 2.4s 1s ease-in-out infinite}
+ .welc[open] .wl-ck.b{animation-delay:1.8s}
+ .welc .wl-go:hover svg,.welc .wl-guest:hover svg{transform:translateX(3px);transition:transform .15s}
+ .welc .wl-in.bad{animation:shk .4s}
+}
+@keyframes wlIn{from{opacity:0;transform:scale(.94) translateY(10px)}}
+@keyframes wlFade{from{opacity:0}}
+@keyframes wlUp{from{transform:translateY(24px);opacity:0}}
+@keyframes wlDraw{from{stroke-dashoffset:420}}
+@keyframes wlBlink{0%,100%{opacity:1}50%{opacity:.55}}
+@media (max-width:760px){
+ dialog.welc{height:auto;max-height:calc(100vh - 40px)}
+ .welc .wl-char,.welc .wl-tag,.welc .wl-ck.a{display:none}
+ .welc .wl-art::after{left:-10%;border-radius:0}
+ .welc .wl-form{position:relative;width:100%;padding:56px 24px 28px}
+}
+.welc .wl-form{width:51%;padding:28px 44px 28px 10px}
+.welc h2{font-size:clamp(36px,3.6vw,52px);white-space:nowrap}
+.welc .wl-ul{left:46%;width:54%}
+@media (max-width:760px){.welc h2{white-space:normal}.welc .wl-form{width:100%;padding:56px 24px 28px}}
