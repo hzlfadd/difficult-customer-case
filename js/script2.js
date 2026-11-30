@@ -153,7 +153,7 @@ function ui(){
   nb.setAttribute('aria-label',sh?ni[0]:'Bagian berikutnya'); nb.title=sh?ni[0]:'Bagian berikutnya'; pv.title=sh?'Slide sebelumnya':'Bagian sebelumnya'; $('#nxL').textContent=ni[0]; $('#nxS').textContent=ni[1];
   slides.forEach((x,k)=>x.classList.toggle('active',k===current));
   $$('#menu [data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===keyOf(current)));
-  updateStage();
+  updateStage(); if(window.sideRender) window.sideRender();
   stageBar();
 }
 /* ---------- bar atas tahap: judul, sub-topik, progres per sub-topik ---------- */
@@ -511,6 +511,52 @@ SPECS.forEach(s=>{ const sl=s.el, i=slides.indexOf(sl), say=t=>dlg[i].say('host'
   const c=$('.cue.h',PK.el); if(c) c.innerHTML='Lihat Ringkasan '+ARR; }
 /* menjodohkan: tandai .mt dengan .few bila kalimat yang belum dipasang tinggal 1-2 (dipakai tampilan ponsel) */
 $$('.mt').forEach(mt=>{ const left=mt.firstElementChild; const upd=()=>{ const n=$$('.chip:not(.placed)',left).length; mt.classList.toggle('few',n>0&&n<=2); }; upd(); new MutationObserver(upd).observe(mt,{childList:true,subtree:true}); });
+/* ---------- sidebar Daftar Materi (kiri): semua bagian tersusun per tahap ---------- */
+{ const I={home:'<path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/>',team:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19v-1a4 4 0 0 1 4-4h3a4 4 0 0 1 4 4v1"/><path d="M16 5.2a3 3 0 0 1 0 5.6M20.5 19v-.8a3.4 3.4 0 0 0-2.4-3.2"/>',
+    map:'<path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5v-13L15 7z"/><path d="M9 4v13M15 7v12.5"/>',flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',role:'<rect x="4" y="5" width="16" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    list:'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',file:'<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>',case:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',
+    help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.2.9-1.2 1.8M12 17h.01"/>',snd:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',
+    lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',ok:'<path d="M5 12l5 5 9-10"/>',back:'<path d="M19 12H5M11 6l-6 6 6 6"/>'};
+  const svg=p=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>';
+  const one=id=>[IDX(id)], T3=stSlides(3);
+  const SEC=[
+    {h:'Mulai',it:[{n:'Beranda',ic:I.home,l:[0]},{n:'Kenali Tim',ic:I.team,l:[1]},{n:'Peta Belajar',ic:I.map,l:[MENU]}]},
+    {h:'Tahap 1 · Kenali Dasarnya',k:1,it:[{n:'Pengantar',ic:I.flag,l:one('a0')},{n:'Tiga peran CS',ic:I.role,l:one('s7')},{n:'Karakteristik layanan',ic:I.list,l:one('s8')},{n:'Ringkasan',ic:I.file,l:one('a3')},{n:'Uji pemahaman',ic:I.check,l:one('s9')}]},
+    {h:'Tahap 2 · Latih Responmu',k:2,it:[{n:'Pengantar',ic:I.flag,l:[stSlides(2)[0]]}].concat(G2.map((g,k)=>({n:g.n,ic:g.ic,l:GS[k]})),[{n:'Ringkasan tahap',ic:I.file,l:[SUMI],sum:1}])},
+    {h:'Tahap 3 · Kasus Akhir',k:3,it:[{n:'Pengantar',ic:I.flag,l:[T3[0]]},{n:'Kasus dan keputusan',ic:I.case,l:T3.slice(1,-1)},{n:'Skor akhir',ic:I.star,l:[T3[T3.length-1]]}]}];
+  const locked=(s,it)=>{ if(!s.k||s.k===1) return it.l[0]>unlocked; if(stLocked(s.k)) return true; return !!it.sum&&!GS.every(a=>a.every(x=>done.has(x))); };
+  const side=document.createElement('aside'); side.className='side'; side.id='side'; side.hidden=true; side.setAttribute('aria-label','Daftar materi');
+  side.innerHTML='<div class="sd-hd"><span class="sd-logo">'+svg(I.case)+'</span><div class="sd-ttl"><b>Difficult Customer</b><small>Layanan bengkel otomotif</small></div><button class="sd-x" type="button" aria-label="Tutup daftar materi">'+svg(I.back)+'</button></div>'
+    +'<nav class="sd-nav">'+SEC.map((s,si)=>'<p class="sd-h"><span>'+s.h+'</span>'+(s.k?'<em data-sc="'+si+'"></em>':'')+'</p><ul>'+s.it.map((it,j)=>'<li><button type="button" class="sd-it" data-s="'+si+'" data-j="'+j+'"><span class="sd-ic">'+svg(it.ic)+'</span><span class="sd-n">'+it.n+'</span><span class="sd-b"></span></button></li>').join('')+'</ul>').join('')
+    +'<p class="sd-h"><span>Bantuan</span></p><ul><li><button type="button" class="sd-it" data-act="help"><span class="sd-ic">'+svg(I.help)+'</span><span class="sd-n">Petunjuk</span></button></li><li><button type="button" class="sd-it" data-act="snd"><span class="sd-ic">'+svg(I.snd)+'</span><span class="sd-n">Suara</span><span class="sd-b sd-tg"></span></button></li></ul></nav>'
+    +'<div class="sd-ft"><div class="sd-pg"><span>Progres</span><b></b></div><div class="sd-trk"><i></i></div><div class="sd-me"><span class="sd-av"></span><div><b></b><small></small></div></div></div>';
+  const bd=document.createElement('div'); bd.className='side-bd'; bd.hidden=true;
+  document.body.append(bd,side);
+  let back=null;
+  function render(){ $$('.sd-it[data-s]',side).forEach(b=>{ const s=SEC[+b.dataset.s], it=s.it[+b.dataset.j], n=it.l.filter(x=>done.has(x)).length, all=n===it.l.length, lk=locked(s,it), on=it.l.includes(current);
+      b.classList.toggle('on',on); b.classList.toggle('lk',lk); b.classList.toggle('dn',all&&!on); b.setAttribute('aria-current',on?'page':'false');
+      const bg=$('.sd-b',b); bg.innerHTML=lk?svg(I.lock):all?svg(I.ok):it.l.length>1?n+'/'+it.l.length:'';
+      b.setAttribute('aria-label',it.n+(lk?', terkunci':all?', selesai':it.l.length>1?', '+n+' dari '+it.l.length:'')); });
+    $$('[data-sc]',side).forEach(e=>{ const s=SEC[+e.dataset.sc], l=s.it.flatMap(x=>x.l), n=l.filter(x=>done.has(x)).length; e.textContent=Math.round(n/l.length*100)+'%'; });
+    const pc=Math.round(done.size/N*100); $('.sd-pg b',side).textContent=pc+'%'; $('.sd-trk i',side).style.width=pc+'%';
+    $('.sd-tg',side).textContent=soundOn?'Nyala':'Mati';
+    $('.sd-av',side).textContent=(WHO.nama||'Tamu').trim()[0].toUpperCase(); $('.sd-me b',side).textContent=WHO.nama||'Tamu'; $('.sd-me small',side).textContent=WHO.kelas||(WHO.nama?'Siswa':'Nama diisi di akhir kasus'); }
+  function openSide(){ render(); back=document.activeElement; side.hidden=false; bd.hidden=false; document.body.classList.add('side-open'); ($('.sd-it.on',side)||$('.sd-x',side)).focus(); const a=$('.sd-it.on',side); if(a) a.scrollIntoView({block:'nearest'}); }
+  function closeSide(){ if(side.hidden) return; side.hidden=true; bd.hidden=true; document.body.classList.remove('side-open'); if(back&&back.focus) back.focus(); }
+  window.sideRender=()=>{ if(!side.hidden) render(); };
+  side.addEventListener('click',e=>{ const b=e.target.closest('.sd-it'); if(!b) return;
+    if(b.dataset.act==='help'){ closeSide(); $('#help').showModal(); return; }
+    if(b.dataset.act==='snd'){ $('#snd').click(); render(); return; }
+    const s=SEC[+b.dataset.s], it=s.it[+b.dataset.j];
+    if(locked(s,it)){ sfx.bad(); toast(s.k&&s.k>1?'Selesaikan semua sub-topik dulu, lalu buka ringkasannya.':'Bagian ini terbuka setelah bagian sebelumnya selesai.'); return; }
+    const t=it.l.find(x=>!done.has(x)); closeSide(); if(s.k) complete(MENU); sfx.click(); goto(t===undefined?it.l[0]:t,true); });
+  $('.sd-x',side).addEventListener('click',closeSide); bd.addEventListener('click',closeSide);
+  addEventListener('keydown',e=>{ if(e.key==='Escape'&&!side.hidden){ e.stopPropagation(); closeSide(); } },true);
+  const ob=b=>{ const c=b.cloneNode(true); b.replaceWith(c); c.addEventListener('click',()=>{ sfx.click(); openSide(); }); return c; };
+  ob($('#sbMenu')).querySelector('span').textContent='Daftar Materi'; $('#sbMenu').setAttribute('aria-label','Buka daftar materi'); $('#sbMenu').setAttribute('aria-controls','side');
+  ob($('#toMenu')).setAttribute('aria-controls','side');
+  const mb=document.createElement('button'); mb.type='button'; mb.innerHTML='<i class="mi">'+svg(I.list)+'</i><span>Daftar Materi</span>'; mb.addEventListener('click',()=>{ closeMenu(); sfx.click(); openSide(); }); $('#menu').insertBefore(mb,$('#menu').firstChild); }
 restore(); ui();
 /* buka slide dari URL (tautan langsung atau muat ulang) */
 { const t=parseHash(location.hash); if(t!==0&&t!=null){ routing=true; routeTo(t); } setTimeout(()=>{ booted=true; },1500); }
