@@ -208,7 +208,7 @@ function mount(sl,spec,opt){
     if(S.fin){ scr.innerHTML='<div class="ty-app">'+bar.replace(/<em>.*<\/em>/,'')+'<div class="ty-done">'
       +'<svg class="ty-check" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l7 7 15-16"/></svg>'
       +'<h3>Jawaban tersimpan</h3><p class="ty-quote">'+esc(txt.trim())+'</p><p class="ty-note2">Jawabanmu ikut dikirim ke pengajar setelah Kasus Akhir selesai.</p>'
-      +'<div class="ty-acts"><button type="button" class="ty-btn" data-next>Lanjut <i>&rarr;</i></button></div></div></div>';
+      +'<div class="ty-acts"><button type="button" class="ty-btn" data-next>Lanjut <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.4h10.3l-3.7-3.7 2.3-2.3L20.5 12l-7.6 7.6-2.3-2.3 3.7-3.7H4z"/></svg></i></button></div></div></div>';
       $('[data-next]',scr).onclick=()=>{ const nx=document.getElementById('next'); if(nx) nx.click(); }; return; }
     const pre=spec.pre?'<div class="ty-ctx2"><span>Konteks</span>'+spec.pre+'</div>':'';
     const body=txt?esc(txt.slice(0,-1))+'<span class="nw">'+esc(txt.slice(-1))+'</span>':'<span class="ty-ph">Mulai ketik jawabanmu…</span>';
@@ -216,7 +216,7 @@ function mount(sl,spec,opt){
      +'<div class="ty-qb"><span>Pertanyaan</span><p>'+esc(spec.q)+'</p></div>'
      +'<div class="ty-type ty-free"><span class="ty-lab">Jawabanmu</span><p class="ty-txt">'+body+'<span class="cur"> </span></p></div>'
      +'<footer><span class="ty-msgx">'+(S.msg||'')+'</span>'
-     +'<button type="button" class="ty-btn ty-send'+(ok3?' ready'+(S.wasReady?'':' wake'):'')+'" data-send'+(ok3?'':' disabled')+'>Kirim Jawaban <i>&rarr;</i></button></footer></div>';
+     +'<button type="button" class="ty-btn ty-send'+(ok3?' ready'+(S.wasReady?'':' wake'):'')+'" data-send'+(ok3?'':' disabled')+'>Kirim Jawaban <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.4h10.3l-3.7-3.7 2.3-2.3L20.5 12l-7.6 7.6-2.3-2.3 3.7-3.7H4z"/></svg></i></button></footer></div>';
     S.wasReady=ok3; const tb=$('.ty-free',scr); tb.scrollTop=tb.scrollHeight;
     $('[data-send]',scr).onclick=submit; }
   function submit(){ const txt=S.typed.join('').trim(); if(txt.length<3){ S.msg='Tulis jawabanmu dulu, ya.'; render(); return; }

@@ -1753,3 +1753,7 @@ dialog.pre::after{content:"";position:absolute;inset:0;z-index:-1;background:lin
 .ty-hw.L{left:17.5%} .ty-hw.R{left:57.5%}
 .ty-hsvg{overflow:visible}
 .ty-f.p>path:first-child{fill:none} .ty-f.p>path:nth-child(2){fill:#EDB792}
+/* v60f: panah tombol: ikon padat, tepat di tengah lingkaran */
+.ty-btn{display:inline-flex;align-items:center;justify-content:center}
+.ty-btn i{display:grid;place-items:center;width:1.6em;height:1.6em;margin-left:.55em;line-height:0;flex:none}
+.ty-btn i svg{display:block;width:62%;height:62%;fill:currentColor;stroke:none}
