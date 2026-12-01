@@ -11,6 +11,10 @@ const IC={
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  heart:'<path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/>',
  wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+ users:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M15 14c3 0 6 1.5 6 4"/>',
+ list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+ up:'<path d="M12 19V5M5 12l7-7 7 7"/>',
+ phone:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1z"/>',
  repeat:'<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>'
 };
 
@@ -19,17 +23,61 @@ window.T1={
  stage:3, title:'Kasus Akhir', key:'dcc.v2.t3',
  sheet:'https://script.google.com/macros/s/AKfycbzdSRv3p6DHfVFEcAgyzKUAhwZxVVxPGmXKlMRYq8Mmf2tB9_fP_9NrlGjEaPvFflwF-g/exec',
  parts:[
-  {id:'mutu', n:'Hari kerja', ic:IC.car},
-  {id:'respons', n:'Pesan penutup', ic:IC.chat},
+  {id:'mutu', n:'Pengantar', ic:IC.doc},
+  {id:'respons', n:'Latihan mengetik', ic:IC.chat},
+  {id:'keluhan', n:'Hari kerja', ic:IC.car},
   {id:'uji', n:'Hasil & kirim', ic:IC.award}
  ],
  screens:[
   {ty:'stage', bg:'depan', who:'host',
    say:'Ini tahap terakhir. Kamu bekerja satu hari penuh sebagai Zoe, dan setiap keputusan dinilai.',
-   lead:'Jelajahi bengkel dari 08.00 sampai 17.00 dan layani empat pelanggan berbeda. Setelah itu tulis pesan penutup dan kirim hasilmu ke pengajar.'},
+   lead:'Pelajari dulu lima materi lanjutan, berlatih membalas WhatsApp pelanggan, lalu jalani satu hari kerja di bengkel dan kirim hasilmu.'},
 
-  /* ===== 1. HARI KERJA DI PETA BENGKEL (semua praktik, dinilai) ===== */
-  {ty:'map', wide:1, part:'mutu', bg:'ruang', who:'host', tag:'Hari kerja', emo:82,
+  /* ===== 1. PENGANTAR (memahami materi lanjutan) ===== */
+  {ty:'cards', wide:1, part:'mutu', bg:'ruang', who:'host', tag:'Pengantar',
+   t:'Lima bekal sebelum hari kerja',
+   lead:'Buka kelima kartu. Semua ini akan kamu praktikkan di bengkel nanti.', okT:'Bekal lengkap. Sekarang latihan mengetik dulu!',
+   say:'Sebelum bekerja seharian, kenali dulu lima hal yang akan kamu hadapi.',
+   items:[
+    {n:'Persona pelanggan', s:'Kenali sifatnya', ic:IC.users,
+     d:'Tiap pelanggan beda sifat: **terburu-buru, cemas & awam, perfeksionis, pemarah**. Gaya bicaramu menyesuaikan.',
+     ex:'Pelanggan terburu-buru butuh jam yang pasti, bukan "sebentar lagi".',
+     say:'Cara bicara yang sama tidak cocok untuk semua orang.'},
+    {n:'Prioritas antrean', s:'Siapa dulu?', ic:IC.list,
+     d:'Urutannya: **keselamatan dulu**, lalu pelanggan yang **sudah janji**, lalu walk-in. Yang menunggu tetap dikabari.',
+     ex:'Rem bermasalah didahulukan dari ganti oli biasa.',
+     say:'Keselamatan selalu nomor satu.'},
+    {n:'Biaya tambahan', s:'Izin dulu', ic:IC.doc,
+     d:'Temuan baru harus dijelaskan dan **disetujui pelanggan sebelum dikerjakan**. Cek estimasi sebelum dikirim.',
+     ex:'"Kampasnya habis, cakram masih bagus. Totalnya Rp550 ribu. Apakah Ibu setuju?"',
+     say:'Jangan mengerjakan apa pun tanpa persetujuan pelanggan.'},
+    {n:'Eskalasi', s:'Lapor ke atasan', ic:IC.up,
+     d:'Bila butuh keputusan atasan, laporkan **singkat dan lengkap**: siapa, masalahnya, yang sudah dilakukan, dan yang diminta.',
+     ex:'Supaya pelanggan tidak perlu bercerita ulang dari awal.',
+     say:'Laporan yang lengkap membuat atasan cepat memutuskan.'},
+    {n:'Tindak lanjut', s:'Setelah selesai', ic:IC.phone,
+     d:'Layanan belum selesai saat mobil diserahkan. **Kabari, jelaskan hasil, dan tanyakan kepuasan** setelahnya.',
+     ex:'"Mobil Ibu sudah selesai. Kalau masih ada bunyi, hubungi saya ya."',
+     say:'Tindak lanjut membuat pelanggan merasa diperhatikan.'}
+   ]},
+
+  /* ===== 2. LATIHAN MENGETIK (menerapkan, dinilai) ===== */
+  {ty:'wa', wide:1, part:'respons', bg:'meja', who:'host', tag:'Latihan mengetik',
+   t:'Balas WhatsApp Pak Darto',
+   lead:'Pukul 07.30, sebelum bengkel buka. Balas pesan Pak Darto dengan kalimatmu sendiri.',
+   who2:'Pak Darto', chat:'WhatsApp · Pak Darto', badge:'Sebelum shift', lb:'Balas WhatsApp', nextT:'Lanjut ke hari kerja',
+   prev:'Mbak, saya booking jam 8 ya, servis berkala. Tapi jam 11 mobil harus sudah siap, saya jemput rombongan. Bisa?',
+   sys:['07.30','Catatan admin: servis berkala sekitar 2 jam, slot jam 8 kosong'],
+   facts:[['🕗','Jam 08.00','Slot servis untuk Pak Darto masih kosong'],['🔧','Servis berkala','Biasanya selesai sekitar 2 jam'],['🚐','Jam 11.00','Mobil harus siap untuk jemput rombongan']],
+   crit:[['sapa','Sapa & sebut nama','(selamat (pagi|siang|malam)|halo|hai|assalamualaikum|permisi)','(pak|bapak|darto)'],
+    ['jadwal','Konfirmasi jadwal','(jam 8|jam delapan|08[.:]?00|pukul 8|pukul delapan|terjadwal|booking|dicatat|kami catat|saya catat|konfirmasi|bisa)'],
+    ['waktu','Kepastian waktu selesai','(jam 10|jam 11|jam sepuluh|pukul 10|pukul 11|sebelum jam|selesai sekitar|selesai jam|perkiraan|estimasi|2 jam|dua jam|siap jam|siap sebelum)'],
+    ['sopan','Terima kasih atau maaf','(terima kasih|makasih|mohon maaf|maaf)'],
+    ['lanjut','Tindak lanjut','(kabari|kabarin|hubungi|info|telepon|telpon|kalau ada|jika ada|ditunggu|sampai jumpa)']],
+   replies:['Hmm, jadi bisa atau nggak, Mbak? Saya butuh kepastian.','Oke, makasih. Tapi beneran jam 11 sudah siap ya?','Siap, jelas. Saya datang jam 8. Makasih, Mbak!']},
+
+  /* ===== 3. HARI KERJA DI PETA BENGKEL (semua praktik, dinilai) ===== */
+  {ty:'map', wide:1, part:'keluhan', bg:'ruang', who:'host', tag:'Hari kerja', emo:82,
    lead:'Pilih satu jawaban di tiap keputusan. Tidak ada coba lagi, setiap pilihan dinilai.',
    ds:[
     {lb:'Identifikasi masalah', q:'Apa inti masalah yang dirasakan Leia?',
@@ -54,14 +102,7 @@ window.T1={
         {t:'Catat pesanan express, lalu tutup kasus setelah mobil diserahkan.',sc:0,fb:'Service recovery tidak berhenti saat mobil diserahkan.',r:'Ya sudah, terserah.'}]}
    ]},
 
-  /* ===== 2. PESAN PENUTUP (mencipta, dinilai) ===== */
-  {ty:'wa', wide:1, part:'respons', bg:'meja', who:'leia', tag:'Pesan penutup',
-   t:'Kabari Leia lewat WhatsApp',
-   lead:'Pukul 20.45 mobil Leia selesai. Tulis pesan untuknya dengan kalimatmu sendiri.',
-   prev:'Mbak, tolong kabari terus ya. Besok jam enam saya sudah harus jalan.',
-   facts:[['🕘','20.45','Mobil selesai, lebih cepat dari estimasi 21.00'],['🔧','Bearing diganti','Part express, dengung sudah hilang saat tes jalan'],['🚗','Besok 06.00','Leia berangkat ke luar kota']]},
-
-  /* ===== 3. HASIL & KIRIM ===== */
+  /* ===== 4. HASIL & KIRIM ===== */
   {ty:'final', wide:1, part:'uji', bg:'meja', who:'host', tag:'Hasil Kasus Akhir'},
 
   {ty:'done', bg:'depan', who:'host',

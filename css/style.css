@@ -1996,3 +1996,13 @@ dialog.dev{width:min(620px,92vw)}
 .dev-c b{display:block;font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:#5B6B85;margin-bottom:4px}.dev-c span{font-weight:700;color:#12233F;line-height:1.45}
 .mus-wrap{display:inline-flex}.mainau button{width:44px;height:44px}
 @media (max-width:700px){.dev-grid{grid-template-columns:1fr}}
+
+/* v103 pengembang: Kelompok 5 */
+.dev-by{margin:4px 0 10px;font-weight:600;color:#3A4E70}.dev-by b{color:#0A2A5A}
+.dev-team{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dev-p{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:#F3F6FB;box-shadow:inset 4px 0 0 var(--c)}
+.dev-p>span{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;background:var(--c)}
+.dev-p b{display:block;color:#12233F;line-height:1.25}.dev-p small{display:block;margin-top:2px;color:#5B6B85;font-weight:700;letter-spacing:.04em}
+.dev-meta{margin:14px 0 0;font-size:13px;line-height:1.55;color:#5B6B85}
+.dev-btn{background:#fff!important;box-shadow:0 4px 12px -6px rgba(10,42,90,.45)}
+@media (max-width:700px){.dev-team{grid-template-columns:1fr}}

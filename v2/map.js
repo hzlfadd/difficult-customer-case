@@ -383,8 +383,8 @@ function map(s){ const i=A.st.i;
     A.panel.innerHTML='<div class="mp-rev"><div class="rv-l"><span class="tag">Akhir hari · 17.00</span><h2 class="h">Ulasan pelanggan hari ini</h2>'
       +'<div class="rv-big"><b>'+avg.toFixed(1).replace('.',',')+'</b><span>'+'★'.repeat(Math.round(avg))+'<s>'+'★'.repeat(5-Math.round(avg))+'</s><br>rata-rata dari '+rows.length+' ulasan</span></div>'
       +'<div class="rv-st"><div><b>'+M.rep+'</b><span>Reputasi</span></div><div><b>'+M.list.filter(x=>x.sc===2).length+'/'+M.list.length+'</b><span>Sangat tepat</span></div></div>'
-      +'<p class="lead">Satu tugas lagi: kirim pesan penutup untuk Bu Leia setelah mobilnya selesai.</p>'
-      +'<div class="acts" style="justify-content:flex-start"><button class="btn y" id="rvgo" type="button">Lanjut: pesan penutup<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="btn ghost" id="rvre" type="button">Ulangi hari kerja</button></div></div>'
+      +'<p class="lead">Hari kerja selesai! Lihat skormu dan kirim hasilnya ke pengajar.</p>'
+      +'<div class="acts" style="justify-content:flex-start"><button class="btn y" id="rvgo" type="button">Lanjut: lihat hasil<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><button class="btn ghost" id="rvre" type="button">Ulangi hari kerja</button></div></div>'
       +'<div class="rv-r">'+rows.map((r,k)=>'<div class="rv" style="--c:'+r.c+';--d:'+(k*.1+.2)+'s"><span class="av">'+r.n.split(' ').map(w=>w[0]).join('').slice(0,2)+'</span><div><b>'+r.n+'</b><span class="s">'+'★'.repeat(r.st)+'<s>'+'★'.repeat(5-r.st)+'</s></span><p>'+esc(r.q)+'</p></div></div>').join('')+'</div></div>';
     $('#rvgo',A.panel).addEventListener('click',()=>A.go(i+1));
     $('#rvre',A.panel).addEventListener('click',()=>{ A.st.map=null; A.st.case=null; A.done.delete(i); A.save(); A.drawParts(); map(s); }); }

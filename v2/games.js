@@ -350,6 +350,7 @@ const WCRIT=[
 ];
 const waScore=n=>n>=4?2:n>=2?1:0;
 function wa(s){ const i=A.st.i; let sim=null, box=null, txt=null, busy=false;
+  const WC=s.crit?s.crit.map(c=>({id:c[0],n:c[1],f:t=>new RegExp(c[2]).test(t)&&(!c[3]||new RegExp(c[3]).test(t))})):WCRIT, WHO2=s.who2||'Bu Leia';
   const W=A.st.wa||null;
   const DOTS='<em class="ty-tdots" aria-hidden="true"><i></i><i></i><i></i></em>';
   const hold=A.deskOn(i);
@@ -358,31 +359,31 @@ function wa(s){ const i=A.st.i; let sim=null, box=null, txt=null, busy=false;
    +'<div class="wa-file">'+s.facts.map(f=>'<div><i>'+f[0]+'</i><span><b>'+esc(f[1])+'</b>'+esc(f[2])+'</span></div>').join('')+'</div>'
    +'<p class="cx-how1">Ketik pesanmu, lalu tekan <kbd>Enter</kbd> untuk kirim</p></aside>'
    +'<aside class="cxs cxr crub"><h3>Yang dinilai</h3><p>Menyala setelah pesanmu dikirim. Hanya satu kali kirim.</p>'
-   +WCRIT.map(c=>'<div class="cr2" data-c="'+c.id+'"><span class="ck"></span>'+c.n+'</div>').join('')
+   +WC.map(c=>'<div class="cr2" data-c="'+c.id+'"><span class="ck"></span>'+c.n+'</div>').join('')
    +'<div class="wa-res" id="wares" hidden></div></aside>';
   const live=()=>A.st.i===i&&hold.isConnected&&!hold.hidden;
   const screen=(scr,typed)=>{ if(!box||!scr.contains(box)){
-      scr.innerHTML='<div class="ty-app cx wa"><header><i class="ty-dots"><b></b><b></b><b></b></i><span>WhatsApp · Bu Leia</span><em>Pesan penutup</em></header>'
+      scr.innerHTML='<div class="ty-app cx wa"><header><i class="ty-dots"><b></b><b></b><b></b></i><span>'+esc(s.chat||'WhatsApp · Bu Leia')+'</span><em>'+esc(s.badge||'Pesan penutup')+'</em></header>'
        +'<div class="ty-chat cx-chat"></div><div class="ty-type ty-free cx-in"><span class="ty-lab">Pesanmu sebagai Zoe · Enter untuk kirim</span><p class="ty-txt"></p></div></div>';
       box=$('.cx-chat',scr); txt=$('.cx-in .ty-txt',scr); }
-    txt.innerHTML=(typed?esc(typed):'<span class="ty-ph">'+(busy||A.st.wa?'Pesan sudah terkirim.':'Ketik pesan WhatsApp untuk Leia…')+'</span>')+'<span class="cur"> </span>'; };
+    txt.innerHTML=(typed?esc(typed):'<span class="ty-ph">'+(busy||A.st.wa?'Pesan sudah terkirim.':'Ketik pesan WhatsApp untuk '+WHO2+'…')+'</span>')+'<span class="cur"> </span>'; };
   const add=(w,t2,anim)=>{ const p=document.createElement('p');
     if(w==='me'){ p.className='ty-msg out'+(anim?' ty-new':''); p.innerHTML='<span>Zoe (kamu)</span>'+esc(t2); }
     else if(w==='sys'){ p.className='cx-sys'; p.textContent=t2; }
-    else { p.className='ty-msg in'+(anim?' ty-new':''); p.innerHTML=(anim?DOTS:'')+'<span class="tx"><span>Bu Leia</span>'+esc(t2)+'</span>'; }
+    else { p.className='ty-msg in'+(anim?' ty-new':''); p.innerHTML=(anim?DOTS:'')+'<span class="tx"><span>'+esc(WHO2)+'</span>'+esc(t2)+'</span>'; }
     box.appendChild(p); box.scrollTop=box.scrollHeight; setTimeout(()=>{ if(box) box.scrollTop=box.scrollHeight; },900); };
-  const reply=sc=>sc===2?'Wah, terima kasih banyak, Mbak! Penjelasannya jelas. Saya ambil sekarang ya.':sc===1?'Oke, makasih. Jadi sudah bisa diambil ya, Mbak?':'Hmm, maksudnya gimana, Mbak? Mobil saya sudah bisa diambil belum?';
-  const waRes=(R,anim)=>{ WCRIT.forEach(c=>{ const el=$('[data-c="'+c.id+'"]',hold); el.classList.toggle('ok',!!R.met[c.id]); if(anim&&R.met[c.id]){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } });
+  const reply=sc=>s.replies?s.replies[sc]:sc===2?'Wah, terima kasih banyak, Mbak! Penjelasannya jelas. Saya ambil sekarang ya.':sc===1?'Oke, makasih. Jadi sudah bisa diambil ya, Mbak?':'Hmm, maksudnya gimana, Mbak? Mobil saya sudah bisa diambil belum?';
+  const waRes=(R,anim)=>{ WC.forEach(c=>{ const el=$('[data-c="'+c.id+'"]',hold); el.classList.toggle('ok',!!R.met[c.id]); if(anim&&R.met[c.id]){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } });
     const r=$('#wares',hold); r.hidden=false;
-    r.innerHTML='<div class="wa-sc s'+R.sc+'"><b>'+R.sc+'</b><span>dari 2 poin · '+SCL[R.sc]+'</span></div><button class="btn y" id="wago" type="button">Lanjut ke hasil<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';
+    r.innerHTML='<div class="wa-sc s'+R.sc+'"><b>'+R.sc+'</b><span>dari 2 poin · '+SCL[R.sc]+'</span></div><button class="btn y" id="wago" type="button">'+esc(s.nextT||'Lanjut ke hasil')+'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';
     $('#wago',hold).addEventListener('click',()=>A.go(i+1)); };
   sim=TypingSim.mount(hold,{ty:'ext'},{screen,send:raw=>{ if(busy||A.st.wa) return false; const v=raw.replace(/\s+/g,' ').trim();
     if(v.length<15){ A.toast('Tulis pesan yang lengkap dulu, ya',true); return false; }
-    const low=v.toLowerCase(), met={}; WCRIT.forEach(c=>{ if(c.f(low)) met[c.id]=1; }); const sc=waScore(Object.keys(met).length);
+    const low=v.toLowerCase(), met={}; WC.forEach(c=>{ if(c.f(low)) met[c.id]=1; }); const sc=waScore(Object.keys(met).length);
     busy=true; sim.lock(true); add('me',v,true); A.st.wa={text:v,met,sc,t:Date.now()}; A.save();
-    setTimeout(()=>{ if(!live()) return; add('leia',reply(sc),true); A.speak('leia',reply(sc),true); waRes(A.st.wa,true); A.markDone(i); A.drawParts(); A.foot(); },900);
+    setTimeout(()=>{ if(!live()) return; add('leia',reply(sc),true); if(!s.who2) A.speak('leia',reply(sc),true); waRes(A.st.wa,true); A.markDone(i); A.drawParts(); A.foot(); },900);
     return true; }});
-  add('sys','17.10'); add('leia',s.prev,false); add('sys','20.45 · Rian: mobil Bu Leia selesai, bearing sudah diganti');
+  const SY=s.sys||['17.10','20.45 · Rian: mobil Bu Leia selesai, bearing sudah diganti']; add('sys',SY[0]); add('leia',s.prev,false); if(SY[1]) add('sys',SY[1]);
   if(W){ add('me',W.text,false); add('leia',reply(W.sc),false); busy=true; sim.lock(true); waRes(W,false); }
   sim.enter(); }
 
@@ -409,7 +410,7 @@ function payload(w){ const W=A.st.wa, t1=readJ('dcc.v2.t1'), t2=readJ('dcc.v2.t2
   const ch=t2&&t2.chat?'Chat Bebas Tahap 2: '+t2.chat.score+'/6':'';
   const M=A.st.map, rep=M?'Reputasi akhir: '+M.rep+'/100':'';
   return {nama:w.nama,kelas:w.kelas,jawaban1:a1||'',jawaban2:W?W.text:'',skor:L.reduce((s,x)=>s+x.sc,0),maks:L.length*2,percobaan:A.st.att||1,
-    detail:[pre?'Pretest: '+pre.skor+'/'+pre.maks:'',ch,rep].concat(L.map(x=>x.lb+': '+x.sc)).concat([W?'Pesan penutup: '+W.sc+'/2':'']).filter(Boolean).join('; ')}; }
+    detail:[pre?'Pretest: '+pre.skor+'/'+pre.maks:'',ch,rep].concat(L.map(x=>x.lb+': '+x.sc)).concat([W?((A.S.find(x=>x.ty==='wa')||{}).lb||'Pesan penutup')+': '+W.sc+'/2':'']).filter(Boolean).join('; ')}; }
 function downloadCSV(p){ const keys=['waktu','nama','kelas','jawaban1','jawaban2','skor','maks','percobaan','detail'], row=Object.assign({waktu:new Date().toLocaleString('id-ID')},p);
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"', csv='﻿'+keys.join(',')+'\r\n'+keys.map(k=>q(row[k])).join(',');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='hasil-'+(p.nama||'siswa').replace(/[^\w-]+/g,'_')+'.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1500); }
@@ -422,14 +423,14 @@ function final(s){ const i=A.st.i, mi=A.S.findIndex(x=>x.ty==='map'||x.ty==='cas
   if(!dayDone||!W){
     panel.innerHTML='<div class="fin-miss"><span class="tag">'+esc(s.tag)+'</span><h2 class="h">Hari kerja belum selesai</h2><p class="lead">Selesaikan dulu bagian yang belum, lalu kembali ke sini untuk melihat skor dan mengirim hasil.</p>'
      +'<div class="fin-todo"><button type="button" class="'+(dayDone?'ok':'')+'" data-go="'+mi+'"><i>'+(dayDone?'✓':'1')+'</i>Hari kerja di bengkel<em>'+(dayDone?'Selesai':'Belum selesai')+'</em></button>'
-     +'<button type="button" class="'+(W?'ok':'')+'" data-go="'+wi+'"><i>'+(W?'✓':'2')+'</i>Pesan penutup<em>'+(W?'Terkirim':'Belum')+'</em></button></div></div>';
+     +'<button type="button" class="'+(W?'ok':'')+'" data-go="'+wi+'"><i>'+(W?'✓':'2')+'</i>'+((A.S.find(x=>x.ty==='wa')||{}).lb||'Pesan penutup')+'<em>'+(W?'Terkirim':'Belum')+'</em></button></div></div>';
     $$('[data-go]',panel).forEach(b=>b.addEventListener('click',()=>A.go(+b.dataset.go))); return; }
   const t=L.reduce((a,x)=>a+x.sc,0), mx=L.length*2, pct=t/mx, st3=pct>=.75?3:pct>=.5?2:1, fresh=!A.st.finSeen; A.st.finSeen=1; A.st.att=A.st.att||1; A.save();
   const R={pass:true,tag:s.tag,v:t,of:mx,unit:'dari '+mx+' poin',stars:st3,
     title:pct>=.75?'Service Advisor teladan':pct>=.5?'Hari kerja yang baik':'Masih perlu latihan',
     sub:pct>=.75?'Pelanggan puas dan reputasi bengkel naik. Kamu siap menghadapi pelanggan sulit.':pct>=.5?'Sebagian besar pelanggan terlayani dengan baik. Perhatikan catatan yang masih kurang.':'Ulangi hari kerja dan pakai rumus Dengar, Empati, Solusi, Tindak Lanjut.',
-    stats:[[t+'/'+mx,'Keputusan',pct>=.75?'g':pct>=.5?'o':'r'],[W.sc+'/2','Pesan penutup',W.sc===2?'g':W.sc===1?'o':'r'],[M?M.rep:A.st.att,M?'Reputasi':'Percobaan','o']],
-    nh:'Rincian per pelanggan',ni:'📋',notes:groups().concat([{ok:W.sc===2,q:'Pesan penutup · '+W.sc+'/2'}]),
+    stats:[[t+'/'+mx,'Keputusan',pct>=.75?'g':pct>=.5?'o':'r'],[W.sc+'/2',(A.S.find(x=>x.ty==='wa')||{}).lb||'Pesan penutup',W.sc===2?'g':W.sc===1?'o':'r'],[M?M.rep:A.st.att,M?'Reputasi':'Percobaan','o']],
+    nh:'Rincian per pelanggan',ni:'📋',notes:groups().concat([{ok:W.sc===2,q:(A.S.find(x=>x.ty==='wa')||{}).lb?(A.S.find(x=>x.ty==='wa').lb+' · '+W.sc+'/2'):'Pesan penutup · '+W.sc+'/2'}]),
     extra:'<div class="snd" id="snd"><div class="snd-st" id="sndst"></div><div class="snd-acts"><button class="btn y" id="sndgo" type="button">Kirim ke pengajar</button><button class="btn ghost" id="sndl" type="button">Unduh hasil</button></div></div>',
     again:'Ulangi hari kerja'};
   A.markDone(i); A.drawParts(); A.foot();
