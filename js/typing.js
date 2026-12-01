@@ -168,7 +168,8 @@ function mount(sl,spec,opt){
   const nw=()=>{ const e=performance.now()-S.at; return e<1600?' ty-new" style="--t:-'+Math.round(e)+'ms':''; };
   const DOTS='<em class="ty-tdots" aria-hidden="true"><i></i><i></i><i></i></em>';
   const key=c=>$('.ty-k[data-c="'+c+'"]',kb);
-  const free=spec.ty==='text', tgt=()=>free?'':spec.lines[S.li][1];
+  /* ext = layar monitor diisi dari luar (Chat Bebas): ketikan bebas, Enter mengirim lewat opt.send */
+  const free=spec.ty==='text', ext=spec.ty==='ext', tgt=()=>free||ext?'':spec.lines[S.li][1];
   const WHO={host:'Host',zoe:'Zoe',rian:'Rian',leia:'Bu Leia'};
 
   function setHand(h,quick){ const o=H[h]; o.el.classList.toggle('back',!quick);
@@ -192,7 +193,7 @@ function mount(sl,spec,opt){
   function stats(){ const ms=(S.tEnd||performance.now())-(S.t0||performance.now()), min=Math.max(ms/60000,1/60);
     return {wpm:S.t0?Math.round((S.good/5)/min):0, acc:S.keys?Math.round(S.good/S.keys*100):100, time:S.t0?ms:0}; }
   const mmss=ms=>{ const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
-  function render(){ root.classList.toggle('fin',S.fin); if(free) return renderFree(); const T=tgt(), n=S.typed.length, st=stats();
+  function render(){ root.classList.toggle('fin',S.fin); if(ext){ if(opt.screen) opt.screen(scr,S.typed.join(''),S); return; } if(free) return renderFree(); const T=tgt(), n=S.typed.length, st=stats();
     if(S.fin){ scr.innerHTML=`<div class="ty-app"><header><i class="ty-dots"><b></b><b></b><b></b></i><span>Chat · Bu Leia</span></header><div class="ty-done">
       <span class="ty-badge">Latihan selesai</span><h3>Chat Bu Leia terbalas!</h3><div class="ty-big"><div><b>${st.wpm}</b><span>WPM</span></div><div><b>${st.acc}%</b><span>Akurasi</span></div><div><b>${mmss(st.time)}</b><span>Waktu</span></div></div>
       <div class="ty-acts"><button type="button" class="ty-btn" data-next>Lanjut</button><button type="button" class="ty-btn ghost" data-again>Ulangi</button></div></div></div>`;
@@ -234,7 +235,9 @@ function mount(sl,spec,opt){
     setTimeout(()=>{ scr.classList.remove('sent'); S.lock=false; if(S.li<spec.lines.length-1){ S.li++; S.typed=[]; S.at=performance.now(); render(); }
       else { S.fin=true; S.tEnd=performance.now(); clearInterval(S.tick); $$('.ty-k.nx',kb).forEach(k=>k.classList.remove('nx')); render(); if(opt.done) opt.done(); } },650); }
 
-  function typeChar(ch,code){ if(S.fin||S.lock) return; const T=tgt(); if(!free&&S.typed.length>=T.length) return;
+  function typeChar(ch,code){ if(S.fin||S.lock) return;
+    if(ext){ if(S.typed.length>=400) return; S.typed.push(ch); S.keys++; press(code||codeOf(ch)); render(); return; }
+    const T=tgt(); if(!free&&S.typed.length>=T.length) return;
     if(!S.t0){ S.t0=performance.now(); S.tick=setInterval(()=>{ if(!S.fin) render(); },1000); }
     if(free){ if(S.typed.length>=600) return; S.typed.push(ch); S.keys++; S.good++; S.msg=''; press(code||codeOf(ch)); render(); return; }
     const ok=same(ch,T[S.typed.length]); S.typed.push(ch); S.keys++; if(ok) S.good++;
@@ -245,6 +248,7 @@ function mount(sl,spec,opt){
     if(e.key==='Tab'||e.key==='Unidentified'||e.key==='Process') return;
     if(S.fin){ if(e.key==='Enter'){ e.preventDefault(); const nx=document.getElementById('next'); if(nx) nx.click(); } return; }
     if(e.key==='Backspace'){ e.preventDefault(); back(); return; }
+    if(ext&&e.key==='Enter'){ e.preventDefault(); press('Enter'); if(!S.lock&&opt.send&&opt.send(S.typed.join(''))!==false){ S.typed=[]; render(); } return; }
     if(free&&e.key==='Enter'){ e.preventDefault(); press('Enter'); submit(); return; }
     if(e.key.length!==1) return;
     e.preventDefault(); typeChar(e.key,code); });
@@ -258,7 +262,8 @@ function mount(sl,spec,opt){
   $('.ty-start',root).addEventListener('click',focus);
   addEventListener('resize',()=>{ if(sl.classList.contains('active')) calibrate(); });
   render();
-  return { enter(){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(!S.fin&&!S.typed.length&&!S.t0) S.at=performance.now(); calibrate(); render(); focus(); })); } };
+  return { lock(v){ S.lock=!!v; root.classList.toggle('lock',S.lock); render(); }, refresh(){ render(); }, focus,
+    enter(){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(!S.fin&&!S.typed.length&&!S.t0) S.at=performance.now(); calibrate(); render(); focus(); })); } };
 }
 window.TypingSim={mount};
 })();

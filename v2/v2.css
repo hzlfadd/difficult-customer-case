@@ -1673,3 +1673,37 @@ body.wide .fbd small{font-size:14.5px!important}
 body.wide .fk{padding:22px 22px!important;gap:10px!important}
 body.wide .fk b{font-size:20px!important}
 body.wide .fk .fd{font-size:17px!important;line-height:1.55!important;-webkit-line-clamp:unset!important;display:block!important;overflow:visible!important}
+
+/* =====================================================================
+   v2-34 CHAT BEBAS DI MEJA SA: monitor = grup chat, kartu kiri = cara main,
+   kartu kanan = lembar nilai
+   ===================================================================== */
+.cxs{position:absolute;top:18px;z-index:5;width:clamp(240px,20vw,290px);padding:18px 18px 16px;border-radius:22px;
+ background:rgba(255,255,255,.95);box-shadow:0 6px 0 rgba(10,42,90,.08),0 22px 40px -20px rgba(10,42,90,.6);animation:rise .5s cubic-bezier(.2,.8,.2,1) .15s both}
+.cxl{left:18px}.cxr{right:18px;max-height:calc(100% - 36px)}
+.cxs h3{margin:8px 0 6px;font:800 21px/1.2 var(--f);color:var(--navy)}
+.cxs>p{margin:0 0 12px;font:600 14.5px/1.5 var(--f);color:#4C5D78}
+.cxl .tag{display:inline-block}
+.cx-how{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+.cx-how li{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:13px;background:#F1F6FD;font:700 14px/1.35 var(--f);color:#25406B}
+.cx-how li i{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font:800 13px/1 var(--f);font-style:normal;color:#fff;background:linear-gradient(180deg,#4B8FF0,#1F5FBF)}
+.cx-how li:nth-child(2) i{background:linear-gradient(180deg,#FFA45C,#E8611A)}.cx-how li:nth-child(3) i{background:linear-gradient(180deg,#3CC983,#178A51)}
+.cx-how kbd{padding:2px 7px;border-radius:6px;background:var(--navy);color:#fff;font:800 12px/1 var(--f);box-shadow:0 2px 0 #061a3a}
+.cx-turn{display:flex;align-items:baseline;gap:8px;padding:12px 14px;border-radius:16px;color:#fff;background:linear-gradient(160deg,#FF6B5E,#D6362F);box-shadow:0 5px 0 #A3231D}
+.cx-turn b{font:800 34px/1 var(--f)}.cx-turn span{font:700 14px/1.2 var(--f);opacity:.95}
+.cxr .cr2{font-size:14px;padding:8px 10px}
+.cxr h3{margin-top:0}
+/* pesan Rian berwarna biru, Leia oranye, Zoe merah */
+.cx .ty-chat .ty-msg.in.rn{background:linear-gradient(180deg,#EEF6FF,#DCEBFF);border-color:#BFD7F7;color:#0F2A55}
+.cx .ty-chat .ty-msg.in.rn::before{content:"R";background:linear-gradient(160deg,#4BA3F5,#1F6FD1);box-shadow:0 0 0 2px #fff,0 4px 8px -3px rgba(31,111,209,.6)}
+.cx .ty-msg.in.rn .tx>span{color:#1F6FD1}
+.cx .ty-msg.in.rn .ty-tdots i{background:#1F6FD1}
+.cx-sys{align-self:center;margin:4px 0;padding:6px 14px;border-radius:99px;background:#16294A;color:#fff;font:700 .8em/1.3 var(--f)}
+.cx header em{margin-left:auto;font-style:normal;font-weight:800;color:var(--lime,#E8F43C)}
+/* saat menunggu balasan: kolom ketik redup */
+.cx-dk.busy .cx-in{opacity:.6}
+.cx-dk.busy .ty-start{display:none}
+@media (max-width:1100px){.cxs{width:210px;padding:14px}.cx-how{display:none}}
+.cx-dk .cxs{z-index:40!important;top:84px!important}
+.cx-dk .cxr{max-height:calc(100% - 190px)!important;overflow:auto}
+.cx-dk .cxs{width:min(280px,calc(21vw - 30px))!important}

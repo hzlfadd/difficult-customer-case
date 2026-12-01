@@ -92,7 +92,7 @@ function render(){ const s=S[st.i];
 
 /* jenis layar: bawaan + permainan dari games.js */
 let RR=null; function renderers(){ if(RR) return RR; RR={stage,cards,flip,check,summary,quiz,done:fin};
-  if(window.V2X) Object.assign(RR,window.V2X({panel,$,$$,get st(){ return st; },done,markDone,speak,cmd,cmdOk,showCmd,hideCmd,drawParts,foot,save,toast,esc,hl,CK,STAR,bump,go,CAST,D,S}));
+  if(window.V2X) Object.assign(RR,window.V2X({panel,$,$$,get st(){ return st; },done,markDone,speak,cmd,cmdOk,showCmd,hideCmd,drawParts,foot,save,toast,esc,hl,CK,STAR,bump,go,CAST,D,S,deskOn,deskOff}));
   return RR; }
 const ART=(it,k)=>it.art==='sched'?'<div class="sched"><div><span>08.00</span><span>09.00</span><span class="x">10.00</span><span>11.00</span></div></div>'
   :'<div class="art a'+(k%4)+'"><svg viewBox="0 0 24 24">'+it.ic+'</svg>'+(it.big?'<b>'+it.big+'</b>':'')+'</div>';
@@ -156,6 +156,11 @@ function check(s){ panel.innerHTML='<span class="tag">'+s.tag+'</span><p class="
 /* ---------- adegan meja SA (latihan mengetik) ---------- */
 const desk=$('#desk'), sims={};
 const sfx={good(){}};
+/* permainan lain (Chat Bebas) bisa memakai adegan meja: wadah baru tiap kali dibuka, panel disembunyikan */
+function deskOn(i){ document.body.classList.add('desk-on'); desk.classList.add('active'); hideCmd();
+  let h=$('.dk[data-c="'+i+'"]',desk); if(h) h.remove(); h=document.createElement('div'); h.className='dk cx-dk'; h.dataset.c=i; desk.appendChild(h);
+  $$('.dk',desk).forEach(d=>{ const on=d===h; d.hidden=!on; d.classList.toggle('active',on); }); return h; }
+function deskOff(){ document.body.classList.remove('desk-on'); desk.classList.remove('active'); }
 /* tiap layar mengetik punya adegannya sendiri (div.dk > div.ty); hanya yang aktif yang tampil */
 function deskScreen(s){ const i=st.i;
   let holder=$('.dk[data-i="'+i+'"]',desk);

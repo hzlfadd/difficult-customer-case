@@ -230,43 +230,54 @@ const CHAT=[
 ];
 function chat(s){ const i=A.st.i;
   if(A.done.has(i)&&A.st.chat){ report(A.st.chat,false); return; }
-  let t=0, emo=70, met={}, badHit=null, log=[], mine=[], busy=false;
-  const AV={leia:'../images/leia.webp',rian:'../images/rian.webp'}, NM={leia:'Bu Leia',rian:'Rian · Mekanik'};
-  panel.innerHTML='<div class="cg">'
-   +'<div class="cmon"><header><span class="dt"><i></i><i></i><i></i></span>Grup · Servis AC Bu Leia<em id="cturn">Balasan 1 dari '+CHAT.length+'</em></header><div class="cchat" id="cchat"></div>'
-   +'<div class="cin"><textarea id="cin" rows="2" placeholder="Ketik balasanmu sebagai Zoe…" aria-label="Balasanmu sebagai Zoe"></textarea><button class="btn" id="csend" type="button">Kirim</button></div></div>'
-   +'<aside class="crub"><span class="tag">'+s.tag+'</span><h3>Lembar nilai</h3><p>Kriteria menyala setelah balasanmu dikirim.</p>'+meter(emo)
+  /* Chat Bebas di meja SA: monitor menampilkan grup chat, keyboard + tangan bergerak saat siswa mengetik, Enter mengirim */
+  let t=0, emo=70, met={}, badHit=null, log=[], mine=[], busy=true, sim=null, box=null, txt=null, turnEl=null;
+  const NM={leia:'Bu Leia',rian:'Rian · Mekanik'};
+  const DOTS='<em class="ty-tdots" aria-hidden="true"><i></i><i></i><i></i></em>';
+  const hold=A.deskOn(i);
+  hold.innerHTML='<div class="ty"></div>'
+   +'<aside class="cxs cxl"><span class="tag">'+esc(s.tag)+'</span><h3>Balas grup chat</h3><p>'+esc(s.lead)+'</p>'
+   +'<ol class="cx-how"><li><i>1</i>Klik layar, lalu ketik balasanmu</li><li><i>2</i>Tekan <kbd>Enter</kbd> untuk kirim</li><li><i>3</i>Lihat reaksi Leia dan lembar nilai</li></ol>'
+   +'<div class="cx-turn"><b id="cxt">1</b><span>dari '+CHAT.length+' balasan</span></div></aside>'
+   +'<aside class="cxs cxr crub"><h3>Lembar nilai</h3><p>Kriteria menyala setelah balasanmu dikirim.</p>'+meter(emo)
    +CRIT.map(c=>'<div class="cr2" data-c="'+c.id+'"><span class="ck"></span>'+c.n+'</div>').join('')
-   +'<div class="cr2 av" data-c="bad"><span class="ck"></span>Hindari menyalahkan & janji kosong</div></aside></div>';
-  const root=$('.cg',panel), box=$('#cchat',root), inp=$('#cin',root), send=$('#csend',root);
-  A.cmd(s.lead);
-  const add=(w,txt,cls)=>{ const p=document.createElement('div'); p.className='cm '+(w==='me'?'me':w)+(cls?' '+cls:'');
-    p.innerHTML=w==='me'?'<span>Zoe (kamu)</span>'+esc(txt):w==='sys'?esc(txt):'<i class="cav" style="background-image:url('+AV[w]+')"></i><span>'+NM[w]+'</span>'+esc(txt);
-    box.appendChild(p); box.scrollTop=box.scrollHeight; return p; };
-  const typing=w=>{ const p=document.createElement('div'); p.className='cm '+w+' typ'; p.innerHTML='<i class="cav" style="background-image:url('+AV[w]+')"></i><span>'+NM[w]+'</span><em><i></i><i></i><i></i></em>'; box.appendChild(p); box.scrollTop=box.scrollHeight; return p; };
-  const say=(arr,done)=>{ let k=0; const nx=()=>{ if(!alive(i,root)) return; if(k>=arr.length){ done&&done(); return; } const [w,txt]=arr[k++]; const tp=typing(w);
-      setTimeout(()=>{ if(!alive(i,root)) return; tp.remove(); add(w,txt); log.push([w,txt]); if(w==='leia') A.speak('leia',txt,true); nx(); },700+Math.min(1200,txt.length*14)); }; nx(); };
-  const lockIn=on=>{ busy=on; inp.disabled=on; send.disabled=on; if(!on) inp.focus({preventScroll:true}); };
-  const paint=(hit)=>{ CRIT.forEach(c=>{ const el=$('[data-c="'+c.id+'"]',root); el.classList.toggle('ok',!!met[c.id]); if(hit&&hit[c.id]){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } });
-    const b=$('[data-c="bad"]',root); b.classList.toggle('warn',!!badHit); b.classList.toggle('ok',!badHit&&mine.length>0); };
-  lockIn(true); say(CHAT[0].pre,()=>lockIn(false));
-  const submit=()=>{ if(busy) return; const txt=inp.value.replace(/\s+/g,' ').trim(); if(txt.length<8){ A.toast('Tulis balasan yang lengkap dulu, ya',true); inp.focus(); return; }
-    inp.value=''; add('me',txt); mine.push(txt); log.push(['zoe',txt]); A.hideCmd();
-    const low=txt.toLowerCase(), hit={}; CRIT.forEach(c=>{ if((c.turn==null||t===c.turn)&&c.f(low)){ if(!met[c.id]) hit[c.id]=1; met[c.id]=1; } });
+   +'<div class="cr2 av" data-c="bad"><span class="ck"></span>Hindari menyalahkan & janji kosong</div></aside>';
+  const live=()=>A.st.i===i&&hold.isConnected&&!hold.hidden&&document.body.classList.contains('desk-on');
+  /* isi monitor: kerangka dibuat sekali, baris ketikan diperbarui tiap tombol */
+  const screen=(scr,typed)=>{ if(!box||!scr.contains(box)){
+      scr.innerHTML='<div class="ty-app cx"><header><i class="ty-dots"><b></b><b></b><b></b></i><span>Grup · Servis AC Bu Leia</span><em id="cxturn">Balasan 1 dari '+CHAT.length+'</em></header>'
+       +'<div class="ty-chat cx-chat"></div><div class="ty-type ty-free cx-in"><span class="ty-lab">Balasanmu sebagai Zoe · Enter untuk kirim</span><p class="ty-txt"></p></div></div>';
+      box=$('.cx-chat',scr); txt=$('.cx-in .ty-txt',scr); turnEl=$('#cxturn',scr); }
+    txt.innerHTML=(typed?esc(typed):'<span class="ty-ph">'+(busy?'Tunggu balasan dulu…':'Ketik balasanmu di sini…')+'</span>')+'<span class="cur"> </span>';
+    const ib=txt.parentNode; ib.scrollTop=ib.scrollHeight; };
+  const add=(w,t2)=>{ const p=document.createElement('p');
+    if(w==='me'){ p.className='ty-msg out ty-new'; p.innerHTML='<span>Zoe (kamu)</span>'+esc(t2); }
+    else if(w==='sys'){ p.className='cx-sys ty-new'; p.textContent=t2; }
+    else { p.className='ty-msg in ty-new'+(w==='rian'?' rn':''); p.innerHTML=DOTS+'<span class="tx"><span>'+NM[w]+'</span>'+esc(t2)+'</span>'; }
+    box.appendChild(p); box.scrollTop=box.scrollHeight; setTimeout(()=>{ if(box) box.scrollTop=box.scrollHeight; },900); return p; };
+  const say=(arr,done)=>{ let k=0; const nx=()=>{ if(!live()) return; if(k>=arr.length){ done&&done(); return; } const [w,t2]=arr[k++];
+      add(w,t2); log.push([w,t2]); if(w==='leia') A.speak('leia',t2,true); setTimeout(nx,1100+Math.min(1600,t2.length*16)); }; setTimeout(nx,350); };
+  const lockIn=on=>{ busy=on; hold.classList.toggle('busy',on); if(sim) sim.lock(on); };
+  const paint=hit=>{ CRIT.forEach(c=>{ const el=$('[data-c="'+c.id+'"]',hold); el.classList.toggle('ok',!!met[c.id]); if(hit&&hit[c.id]){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } });
+    const b=$('[data-c="bad"]',hold); b.classList.toggle('warn',!!badHit); b.classList.toggle('ok',!badHit&&mine.length>0); };
+  const submit=v=>{ add('me',v); mine.push(v); log.push(['zoe',v]);
+    const low=v.toLowerCase(), hit={}; CRIT.forEach(c=>{ if((c.turn==null||t===c.turn)&&c.f(low)){ if(!met[c.id]) hit[c.id]=1; met[c.id]=1; } });
     const bad=RX.bad.exec(low); if(bad) badHit=bad[0]; paint(hit);
     /* balasan Leia ditentukan oleh isi pesan ini saja */
     const turnMet=Object.fromEntries(CRIT.map(c=>[c.id,(c.turn==null||t===c.turn)&&c.f(low)]));
     const [rep,d]=CHAT[t].reply(turnMet,!!bad,low);
     lockIn(true);
-    say([['leia',rep]],()=>{ emo=Math.max(5,Math.min(100,emo+d)); setMeter(root,emo); t++;
-      if(t<CHAT.length){ $('#cturn',root).textContent='Balasan '+(t+1)+' dari '+CHAT.length; say(CHAT[t].pre,()=>lockIn(false)); }
+    say([['leia',rep]],()=>{ emo=Math.max(5,Math.min(100,emo+d)); setMeter(hold,emo); t++;
+      if(t<CHAT.length){ turnEl.textContent='Balasan '+(t+1)+' dari '+CHAT.length; $('#cxt',hold).textContent=t+1; say(CHAT[t].pre,()=>lockIn(false)); }
       else finish(); }); };
-  send.addEventListener('click',submit);
-  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); submit(); } });
+  sim=TypingSim.mount(hold,{ty:'ext'},{screen,send:raw=>{ if(busy) return false; const v=raw.replace(/\s+/g,' ').trim();
+    if(v.length<8){ A.toast('Tulis balasan yang lengkap dulu, ya',true); return false; } submit(v); return true; }});
+  sim.lock(true); sim.enter();
+  say(CHAT[0].pre,()=>lockIn(false));
   function finish(){ const score=CRIT.filter(c=>met[c.id]).length, bestI=mine.map(m=>CRIT.filter(c=>c.f(m.toLowerCase())).length).reduce((a,v,k,arr)=>v>arr[a]?k:a,0);
     const res={met,bad:badHit,emo,score,best:mine[bestI]||'',log,t:Date.now()}; A.st.chat=res; A.st.ans=A.st.ans||{}; A.st.ans[i]=mine; A.save();
     add('sys','Percakapan selesai. Menyiapkan rapor…');
-    setTimeout(()=>{ if(!alive(i,root)) return; ok(i); report(res,true); },1400); }
+    setTimeout(()=>{ if(!live()) return; A.deskOff(); ok(i); report(res,true); },1800); }
   function report(C,fresh){ const sc=Math.max(0,C.score-(C.bad?1:0)), st3=sc>=6?3:sc>=4?2:1, miss=CRIT.filter(c=>!C.met[c.id]), calm=C.emo<=40;
     const R={pass:true,tag:s.tag,v:C.score,of:CRIT.length,unit:'dari '+CRIT.length+' kriteria',stars:st3,
       title:calm?'Leia pulang dengan tenang':'Leia masih ragu',sub:'Penilaian otomatis dari kata dan pola kalimatmu.',
