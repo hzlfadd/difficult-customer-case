@@ -64,6 +64,7 @@ function map(s){ const i=A.st.i;
    +'<button class="mp-card mp-jump" id="mpjump" type="button" hidden></button></div>'
    +'<div class="mp-card mp-quest"><h4>📋 Misi hari ini</h4><div id="mpql"></div></div>'
    +'<div class="mp-card mp-mini"><canvas id="mpmc" width="200" height="128"></canvas><span>PETA BENGKEL</span></div>'
+   +'<div class="mp-card mp-obj" id="mpobj"><i>🎯</i><span id="mpobjt"></span></div>'
    +'<div class="mp-card mp-prompt" id="mppr"><kbd>E</kbd><span id="mpptx"></span></div>'
    +'<div class="mp-card mp-keys"><kbd>W A S D</kbd>/panah jalan · <kbd>E</kbd> bicara · <kbd>1</kbd>–<kbd>3</kbd> pilih</div>'
    +'<div class="mp-card mp-dlg" id="mpdlg"><div class="pf" id="mppf"></div><div class="bd"><span class="nm" id="mpnm"></span><p class="tx" id="mptx"></p><div id="mpex"></div></div></div>'
@@ -94,6 +95,16 @@ function map(s){ const i=A.st.i;
     if(id==='darto') return f.darto==='wait'; if(id==='hendra') return q==='hendra'; if(id==='leia') return q==='leia'||q==='leia4'; if(id==='counter') return q==='antre'||q==='est'; return false; };
 
   /* --- daftar misi --- */
+  /* tujuan sekarang: teks banner + titik yang ditunjuk panah */
+  function goal(){ const q=now(), C=id=>({x:CH[id].x,y:CH[id].y});
+    const G={brief:['Temui Pak Bima di kantor (kiri atas)',C('bima')],persona:['Buka kartu persona dari Pak Bima',C('bima')],antre:['Atur antrean di meja layanan',{x:550,y:620}],
+      sari1:['Dengarkan keluhan Mbak Sari di ruang tunggu',C('sari')],rian:['Tanya hasil pemeriksaan ke Rian di area servis',C('rian')],est:['Periksa estimasi di meja layanan',{x:550,y:620}],
+      sari2:['Jelaskan hasil dan biaya ke Mbak Sari',C('sari')],hendra:['Layani Koh Hendra di lobi',C('hendra')],esk:['Minta persetujuan Pak Bima di kantor',C('bima')],leia:['Hadapi Bu Leia di meja layanan',C('leia')],leia4:['Kembali ke Bu Leia',C('leia')]};
+    if(f.tel==='ring') return ['Angkat telepon di ruang admin!',{x:PHONE.x+40,y:PHONE.y+60}];
+    if(f.darto==='wait'&&q!=='brief'&&(q===null||f.dartoP<45)) return ['Kabari Pak Darto di lobi (kesabarannya menipis)',C('darto')];
+    if(q==='rapi'){ const sp=SPOTS.filter(x=>!f.rapi.includes(x.id)).sort((a,b)=>Math.hypot(a.x-P.x,a.y-P.y)-Math.hypot(b.x-P.x,b.y-P.y))[0]; return ['Rapikan ruang tunggu: '+(4-f.rapi.length)+' masalah lagi',sp?{x:sp.x,y:sp.y}:null]; }
+    if(G[q]) return G[q];
+    const n=nextAt(); return [n?'Tidak ada tugas. Tekan ⏩ untuk lanjut ke '+hhmm(n):'Selesaikan tugas yang tersisa',null]; }
   function quest(){ const q=now(), L=[];
     const it=(ok,cur,t,sub,side,extra)=>'<div class="qi'+(side?' side':'')+(ok?' done':cur?' now':'')+'"><i>'+(ok?'✓':side?'!':'•')+'</i><span>'+t+(sub?'<small>'+sub+'</small>':'')+(extra||'')+'</span></div>';
     L.push(it(f.brief&&f.persona,q==='brief'||q==='persona','08.00 · Briefing Pak Bima','Kenali empat persona pelanggan'));
@@ -105,6 +116,7 @@ function map(s){ const i=A.st.i;
     if(M.min>=810||f.rapi.length) L.push(it(f.rapi.length>=4,q==='rapi','13.30 · Rapikan ruang tunggu','Temukan '+(4-f.rapi.length)+' masalah lagi'));
     if(f.leia) L.push(it(f.leia>=4,['leia','esk','leia4'].includes(q),'16.00 · Hadapi Bu Leia',f.leia===2?'Minta persetujuan Pak Bima':f.leia===3?'Kembali ke Bu Leia':'Kasus puncak'));
     $('#mpql',hold).innerHTML=L.join('');
+    $('#mpobjt',hold).textContent=goal()[0];
     const n=nextAt(), j=$('#mpjump',hold); if(n&&!q){ j.hidden=false; j.innerHTML='⏩ Lanjut ke '+hhmm(n); } else j.hidden=true; }
   $('#mpjump',hold).addEventListener('click',()=>{ const n=nextAt(); if(!n) return; const d=n-M.min;
     if(f.darto==='wait'){ f.dartoP=Math.max(0,f.dartoP-d*1.2); }
@@ -334,7 +346,12 @@ function map(s){ const i=A.st.i;
     for(const it of list){ if(it.id==='me'){ drawChar(P.x,P.y,P.c,P.dir,P.t,P.mv); continue; } const n=CH[it.id]; drawChar(n.x,n.y,n.c,'down',t+n.x,false); label(n.x,n.y+8,n.n);
       if(marker(it.id)) bubble(n.x,n.y-104+Math.sin(t*4)*4,'!',it.id==='darto'?'#E8611A':'#E0332D'); }
     if(f.tel==='ring') bubble(PHONE.x+43,PHONE.y-50+Math.sin(t*8)*3,'☎','#E8611A');
+    const gl=goal(), tg=gl[1]; $('#mpobjt',hold).textContent=gl[0];
+    if(tg){ ctx.save(); const rad=26+Math.sin(t*5)*4; ctx.strokeStyle='rgba(232,244,60,.95)'; ctx.lineWidth=4; ctx.beginPath(); ctx.ellipse(tg.x,tg.y+4,rad+8,rad*.45+4,0,0,7); ctx.stroke(); ctx.restore(); }
     ctx.setTransform(1,0,0,1,0,0);
+    if(tg&&!pause){ const sx=tg.x-cam.x, sy=tg.y-40-cam.y, m=70; if(sx<m||sx>VW-m||sy<m+60||sy>VH-m-40){
+      const cx=VW/2, cy=VH/2, a=Math.atan2(sy-cy,sx-cx), ex=Math.max(m,Math.min(VW-m,cx+Math.cos(a)*VW)), ey=Math.max(m+70,Math.min(VH-m-60,cy+Math.sin(a)*VH));
+      ctx.save(); ctx.translate(ex,ey); ctx.rotate(a); ctx.fillStyle='#E8F43C'; ctx.strokeStyle='#0A2A5A'; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(22+Math.sin(t*6)*4,0); ctx.lineTo(-12,-16); ctx.lineTo(-4,0); ctx.lineTo(-12,16); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore(); } }
     const nb=!pause?near():null, pr=$('#mppr',hold); if(nb){ pr.classList.add('on'); $('#mpptx',hold).textContent=nb.t; } else pr.classList.remove('on');
     mini(t); raf=requestAnimationFrame(frame); }
   function mini(t){ const sc=200/WW; mx.setTransform(1,0,0,1,0,0); mx.fillStyle='#22324F'; mx.fillRect(0,0,200,128);

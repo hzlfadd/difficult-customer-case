@@ -1968,3 +1968,9 @@ body.wide .bg2.cs .opts .opt{padding:11px 14px 11px 12px!important;font-size:15.
 .rv b{font:800 15.5px/1.2 var(--f);color:var(--navy);margin-right:8px}.rv .s{color:#F2B92E;font-size:15px;letter-spacing:1px}
 .rv p{margin:4px 0 0;font:600 14.5px/1.45 var(--f);color:#4C5D78}
 body.desk-on .mp-dk ~ *{}
+
+/* v2-39 peta: banner tujuan selalu terlihat */
+.mp-obj{position:absolute;z-index:7;left:50%;top:80px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:11px 18px;max-width:min(560px,calc(100% - 760px));min-width:300px;
+ font:800 15px/1.35 var(--f);color:var(--navy);box-shadow:0 0 0 3px #E8F43C,0 14px 30px -14px rgba(6,20,50,.6)!important}
+.mp-obj i{font-style:normal;font-size:20px;animation:mpBob 1.4s ease-in-out infinite}
+@media (max-width:1300px){.mp-obj{top:150px;left:auto;right:20px;transform:none;max-width:300px;min-width:0}.mp-keys{display:none}}

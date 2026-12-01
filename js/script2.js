@@ -440,8 +440,8 @@ const LCK='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx
 const STG=[['mA'],['mC'],['mD']].map(a=>a.map(id=>document.getElementById(id)));
 const stSlides=k=>STG[k-1].flatMap(sh=>sh._sc);
 const stFin=k=>done.has(stSlides(k).slice(-1)[0]);
-/* semua tahap selalu terbuka; hapus nomor tahap dari daftar ini untuk menguncinya lagi */
-const OPEN_STAGES=[2,3];
+/* tahap terbuka berurutan: Tahap 2 setelah Tahap 1 selesai, Tahap 3 setelah Tahap 2. Isi nomor tahap di sini untuk membukanya tanpa syarat. */
+const OPEN_STAGES=[];
 const stLocked=k=>k>1&&!OPEN_STAGES.includes(k)&&!stFin(k-1)&&!stSlides(k).some(x=>done.has(x));
 /* Tahap 1 memakai tampilan baru (v2/). Saat selesai di sana, tandai semua slide Tahap 1 di sini. */
 function syncV2(){ let ch=false;
