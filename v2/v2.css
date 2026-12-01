@@ -783,3 +783,20 @@ body[data-ty=quiz] .done{padding-top:0!important}
  .bub.sp.pop .tdots{animation:tdShow .62s linear both}
 }
 @media (max-width:900px){.bub.sp{position:relative!important;bottom:auto!important;width:auto!important}.bub.sp .bm::before{display:none}}
+
+/* =====================================================================
+   v2-17 UCAPAN TOKOH BEDA DARI PENJELASAN
+   Ucapan: huruf Nunito (bulat, santai) + tanda kutip; penjelasan tetap Plus Jakarta Sans.
+   Balon + ekor satu bentuk (gradasi vertikal, ekor menumpuk 3px, tanpa garis sambungan),
+   jarak dari kepala lebih lega.
+   ===================================================================== */
+.bub.sp{bottom:calc(70% + 18px)!important}
+.bub.sp .bm{background:linear-gradient(180deg,var(--g1),var(--g2))!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.3)!important;filter:drop-shadow(0 14px 18px rgba(0,0,0,.28))}
+.bub.sp .bm::after{display:none!important}
+.bub.sp .bm::before{bottom:-18px!important;height:21px!important;background:var(--g2)!important}
+.bub.sp p{font-family:'Nunito','Plus Jakarta Sans',system-ui,sans-serif!important;font-weight:700!important;font-size:16.5px!important;line-height:1.45!important;
+ font-style:normal;letter-spacing:.005em;padding-left:22px;position:relative}
+.bub.sp p::before{content:"\201C";position:absolute;left:-2px;top:-6px;font:900 34px/1 Georgia,serif;color:rgba(255,255,255,.55)}
+.bub.sp .who{font-family:var(--f)!important}
+.bub.sp .tdots{left:40px!important}
