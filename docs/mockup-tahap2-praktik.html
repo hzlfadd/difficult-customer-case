@@ -1,0 +1,332 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gambaran Praktik Tahap 2</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--navy:#0A2A5A;--blue:#1F5FBF;--lime:#E8F43C;--yel:#F2D82E;--ink:#12233F;--mut:#4A5D7E;--good:#1E9E5A;--bad:#D6362F;
+ --zoe:#E0332D;--rian:#3C7FD0;--leia:#F27A21;--host:#17B3D4;--f:'Plus Jakarta Sans',system-ui,sans-serif;--n:'Nunito',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f);color:var(--ink);background:#0B1D3D;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:40px 28px 90px}
+h1{margin:0;color:#fff;font:800 36px/1.15 var(--f);max-width:22ch}
+.sub{color:#B9C8E4;margin:10px 0 30px;font:500 17px/1.6 var(--f);max-width:70ch}
+h2{color:#fff;font:800 24px/1.2 var(--f);margin:56px 0 6px}
+.h2s{color:#AFC0DE;margin:0 0 18px;font:500 15.5px/1.55 var(--f);max-width:78ch}
+
+/* tangga kognitif */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end}
+.step{border-radius:20px;background:#fff;padding:18px 18px 16px;box-shadow:0 20px 40px -22px rgba(0,0,0,.7);position:relative}
+.step:nth-child(1){margin-top:84px}.step:nth-child(2){margin-top:56px}.step:nth-child(3){margin-top:28px}
+.step .lv{display:inline-flex;align-items:center;gap:8px;font:800 13px/1 var(--f);color:var(--navy);background:#EEF4FE;padding:6px 10px 6px 6px;border-radius:999px}
+.step .lv b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px}
+.step h3{margin:12px 0 4px;font:800 19px/1.2 var(--f);color:var(--navy)}
+.step p{margin:0 0 12px;font:500 14px/1.5 var(--f);color:var(--mut)}
+.game{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;color:#fff;font:800 15px/1.2 var(--f)}
+.game i{width:30px;height:30px;flex:none;border-radius:10px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-style:normal;font-size:16px}
+.game small{display:block;font:600 12px/1.3 var(--f);opacity:.85;margin-top:2px}
+.g1{background:linear-gradient(150deg,#3A78DA,var(--navy))}.g2{background:linear-gradient(150deg,#FFA45C,#D9561A)}.g3{background:linear-gradient(150deg,#3FD0E8,#0B7F9C)}.g4{background:linear-gradient(150deg,#FF6B7A,#B9243A)}
+.b1{background:var(--navy)}.b2{background:#D9561A}.b3{background:#0B7F9C}.b4{background:#B9243A}
+.rhythm{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:#C9D6EE;font:600 14px/1.4 var(--f)}
+.rhythm span{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:700}
+.rhythm em{font-style:normal;color:#7F93B8}
+
+/* bingkai layar */
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.screens.one{grid-template-columns:1fr}
+.scr{border-radius:16px;overflow:hidden;background:#000;box-shadow:0 24px 50px -24px rgba(0,0,0,.8)}
+.cap{background:#fff;padding:14px 18px;font:500 14.5px/1.55 var(--f);color:var(--mut)}
+.cap b{color:var(--navy);display:block;font:800 16px/1.3 var(--f);margin-bottom:3px}
+.fr{position:relative;aspect-ratio:16/9;background:center/cover;container-type:inline-size;overflow:hidden}
+.fr::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,16,36,.45),rgba(5,16,36,.55))}
+.fr>*{position:absolute}
+.top{left:0;right:0;top:0;height:7.4cqw;background:linear-gradient(90deg,rgba(7,27,62,.94),rgba(16,50,106,.86));display:flex;align-items:center;gap:1.4cqw;padding:0 2.2cqw;color:#fff}
+.top .tg{background:var(--lime);color:var(--navy);font:800 1.2cqw/1 var(--f);padding:.5cqw 1cqw;border-radius:9cqw}
+.top b{font:800 1.7cqw/1 var(--f)}
+.top .r{margin-left:auto;font:700 1.15cqw/1 var(--f);color:var(--lime)}
+.panel{border-radius:2cqw;background:rgba(255,255,255,.92);box-shadow:0 3cqw 6cqw -3cqw rgba(0,0,0,.7);padding:2.2cqw 2.6cqw;overflow:hidden}
+.ptag{display:inline-block;background:var(--lime);color:var(--navy);font:800 1.1cqw/1 var(--f);padding:.5cqw 1cqw;border-radius:9cqw}
+.ph{font:800 2.3cqw/1.15 var(--f);color:var(--navy);margin:.9cqw 0 1.2cqw}
+.notif{left:50%;transform:translateX(-50%);bottom:1.6cqw;display:flex;align-items:center;gap:.8cqw;padding:.5cqw 1.4cqw .5cqw .5cqw;border-radius:9cqw;background:linear-gradient(180deg,#173F80,var(--navy));color:#fff;font:700 1.2cqw/1 var(--f);box-shadow:0 0 0 .3cqw rgba(242,216,46,.5);white-space:nowrap}
+.notif i{width:2.2cqw;height:2.2cqw;border-radius:50%;background:var(--yel)}
+.bub{border-radius:1.6cqw;padding:1.8cqw 1.5cqw 1.2cqw;color:#fff;font:700 1.3cqw/1.4 var(--n);filter:drop-shadow(0 1.2cqw 1.4cqw rgba(0,0,0,.3))}
+.bub em{position:absolute;left:1.5cqw;top:0;transform:translateY(-55%);background:#fff;border-radius:.8cqw;padding:.45cqw .9cqw;font:800 .95cqw/1 var(--f);font-style:normal;white-space:nowrap}
+.leiaC{background:linear-gradient(180deg,#F7913F,#CC5512)}.leiaC em{color:#CC5512}
+.rianC{background:linear-gradient(180deg,#4A90E8,#2459AB)}.rianC em{color:#2459AB}
+.char{height:60cqw;width:auto;-webkit-mask-image:linear-gradient(180deg,#000 60%,transparent 78%);mask-image:linear-gradient(180deg,#000 60%,transparent 78%)}
+
+/* A sortir kilat */
+.bin{top:14cqw;bottom:8cqw;width:20cqw;border-radius:2cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1cqw;color:#fff;text-align:center;font:800 1.7cqw/1.2 var(--f)}
+.bin small{font:600 1.1cqw/1.3 var(--f);opacity:.9}
+.bin .ar{width:5cqw;height:5cqw;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:2.4cqw}
+.bin.l{left:4cqw;background:linear-gradient(180deg,rgba(224,51,45,.9),rgba(160,28,24,.9))}
+.bin.r{right:4cqw;background:linear-gradient(180deg,rgba(37,178,108,.9),rgba(20,120,72,.9))}
+.deck{left:50%;top:15cqw;width:30cqw;height:24cqw;transform:translateX(-50%)}
+.card{position:absolute;inset:0;border-radius:2cqw;background:#fff;box-shadow:0 2cqw 4cqw -2cqw rgba(0,0,0,.6);padding:2.4cqw;display:flex;flex-direction:column;justify-content:center;gap:1.2cqw}
+.card.b2{transform:rotate(-4deg) translateY(1cqw);background:#E8EEF8}.card.b3{transform:rotate(3deg) translateY(.5cqw);background:#F2F6FC}
+.card.top1{transform:rotate(6deg) translateX(3cqw)}
+.card q{font:800 1.9cqw/1.4 var(--n);color:var(--navy);quotes:"\201C" "\201D"}
+.card small{font:700 1.1cqw/1 var(--f);color:var(--mut)}
+.hud{left:50%;top:9.4cqw;transform:translateX(-50%);display:flex;gap:1.2cqw}
+.hud span{display:flex;align-items:center;gap:.6cqw;padding:.6cqw 1.2cqw;border-radius:9cqw;background:rgba(255,255,255,.95);font:800 1.2cqw/1 var(--f);color:var(--navy)}
+.hud .t{background:var(--lime)}
+.keys{left:50%;transform:translateX(-50%);bottom:5.4cqw;display:flex;gap:1cqw;color:#fff;font:700 1.1cqw/1 var(--f)}
+.keys kbd{background:#fff;color:var(--navy);border-radius:.6cqw;padding:.4cqw .8cqw;font:800 1.1cqw/1 var(--f);box-shadow:0 .3cqw 0 #9FB0CC}
+
+/* B detektif keluhan */
+.story{left:3cqw;top:10cqw;width:50cqw;bottom:8.4cqw}
+.story p{margin:0;font:600 1.5cqw/1.75 var(--n);color:#1F2F4D}
+.mk{border-radius:.4cqw;padding:0 .3cqw;font-weight:800}
+.m1{background:rgba(242,122,33,.25);box-shadow:inset 0 -.25cqw 0 #F27A21}
+.m2{background:rgba(60,127,208,.22);box-shadow:inset 0 -.25cqw 0 #3C7FD0}
+.m3{background:rgba(30,158,90,.22);box-shadow:inset 0 -.25cqw 0 #1E9E5A}
+.m4{background:rgba(214,54,47,.18);box-shadow:inset 0 -.25cqw 0 #D6362F}
+.lg{display:flex;flex-wrap:wrap;gap:.8cqw;margin-top:1.4cqw}
+.lg span{font:700 1.05cqw/1 var(--f);padding:.5cqw .8cqw;border-radius:9cqw;color:var(--navy)}
+.pkb{right:3cqw;top:10cqw;width:38cqw;bottom:8.4cqw;border-radius:1.6cqw;background:#FFFDF5;box-shadow:0 2cqw 4cqw -2cqw rgba(0,0,0,.6);padding:1.8cqw 2cqw;transform:rotate(1deg)}
+.pkb h4{margin:0 0 1.2cqw;font:800 1.5cqw/1.2 var(--f);color:var(--navy);display:flex;justify-content:space-between;align-items:center}
+.pkb h4 small{font:700 1cqw/1 var(--f);color:var(--mut)}
+.fld{margin-bottom:1cqw}
+.fld label{display:block;font:700 1cqw/1 var(--f);color:var(--mut);margin-bottom:.4cqw}
+.fld div{min-height:2.8cqw;border-radius:.8cqw;padding:.6cqw .9cqw;font:700 1.2cqw/1.35 var(--f);color:var(--navy);background:#fff;box-shadow:inset 0 0 0 .12cqw #DCE5F2}
+.fld div.e{background:repeating-linear-gradient(135deg,#F6F8FC 0 .7cqw,#fff .7cqw 1.4cqw);color:#97A6BF;font-weight:600}
+.fld.f1 div{box-shadow:inset .35cqw 0 0 #F27A21,inset 0 0 0 .12cqw #DCE5F2}
+.fld.f2 div{box-shadow:inset .35cqw 0 0 #3C7FD0,inset 0 0 0 .12cqw #DCE5F2}
+
+/* C cabang emosi */
+.tree{left:3cqw;right:3cqw;top:10cqw;bottom:8.4cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;align-items:center}
+.col{display:flex;flex-direction:column;gap:1cqw}
+.nd{border-radius:1.2cqw;padding:1cqw 1.2cqw;background:#fff;font:700 1.1cqw/1.35 var(--f);color:var(--ink);box-shadow:0 1cqw 2cqw -1.2cqw rgba(0,0,0,.6);position:relative}
+.nd b{display:block;font:800 .95cqw/1 var(--f);color:var(--mut);margin-bottom:.4cqw}
+.nd.on{box-shadow:0 0 0 .3cqw var(--yel),0 1cqw 2cqw -1.2cqw rgba(0,0,0,.6)}
+.nd.dim{opacity:.45}
+.emo{display:flex;align-items:center;gap:.6cqw;margin-top:.6cqw;font:800 1cqw/1 var(--f)}
+.emo i{flex:1;height:.7cqw;border-radius:1cqw;background:#E6EDF7;overflow:hidden}
+.emo i s{display:block;height:100%;border-radius:1cqw}
+.end{border-radius:1.4cqw;padding:1.4cqw;color:#fff;font:800 1.4cqw/1.3 var(--f)}
+.end small{display:block;font:600 1.05cqw/1.35 var(--f);opacity:.9;margin-top:.4cqw}
+.end.gd{background:linear-gradient(160deg,#25B26C,#14784A)}.end.bd{background:linear-gradient(160deg,#E85048,#A61F1A);opacity:.5}
+
+/* D telepon */
+.ph2{left:6cqw;top:10cqw;width:28cqw;bottom:6cqw;border-radius:3cqw;background:linear-gradient(180deg,#14284A,#0A1730);box-shadow:0 0 0 .6cqw #22375C,0 3cqw 6cqw -2cqw rgba(0,0,0,.8);color:#fff;text-align:center;padding:2.4cqw 2cqw}
+.ph2 .av{width:9cqw;height:9cqw;margin:1.4cqw auto 1cqw;border-radius:50%;background:#FFD9BC url(../images/leia.webp) 50% 4%/260% auto;box-shadow:0 0 0 .6cqw rgba(242,122,33,.4),0 0 0 1.8cqw rgba(242,122,33,.18),0 0 0 3cqw rgba(242,122,33,.08)}
+.ph2 b{display:block;font:800 1.9cqw/1.2 var(--f)}
+.ph2 small{font:600 1.15cqw/1.3 var(--f);color:#9FB3D6}
+.rings{display:flex;justify-content:center;gap:.8cqw;margin:1.6cqw 0}
+.rings span{width:3.4cqw;height:3.4cqw;border-radius:50%;display:grid;place-items:center;font:800 1.1cqw/1 var(--f);background:rgba(255,255,255,.12)}
+.rings span.on{background:var(--lime);color:var(--navy)}
+.acts2{display:flex;justify-content:center;gap:3cqw;margin-top:1.6cqw}
+.acts2 span{width:5.4cqw;height:5.4cqw;border-radius:50%;display:grid;place-items:center;font-size:2.2cqw}
+.acts2 .no{background:#E0332D}.acts2 .ok{background:#25B26C;box-shadow:0 0 0 .8cqw rgba(37,178,108,.3)}
+.call{left:38cqw;right:3cqw;top:10cqw;bottom:8.4cqw}
+.stg{display:flex;gap:.6cqw;margin-bottom:1.4cqw}
+.stg span{flex:1;padding:.7cqw .4cqw;border-radius:.8cqw;background:#EEF3FB;text-align:center;font:700 1.05cqw/1.2 var(--f);color:var(--mut)}
+.stg span.d{background:#E2F6EA;color:#14532D}.stg span.c{background:var(--navy);color:#fff}
+.o{display:flex;align-items:center;gap:1cqw;padding:1cqw 1.2cqw;border-radius:1.2cqw;background:linear-gradient(180deg,#fff,#F3F7FE);box-shadow:0 .8cqw 1.6cqw -1.2cqw rgba(10,42,90,.5);font:700 1.2cqw/1.35 var(--f);margin-bottom:.8cqw}
+.o .k{width:2.6cqw;height:2.6cqw;flex:none;border-radius:.8cqw;background:#EEF3FB;display:grid;place-items:center;font:800 1.1cqw/1 var(--f);color:var(--navy)}
+.timer{display:flex;align-items:center;gap:.8cqw;margin-bottom:1.2cqw;font:800 1.15cqw/1 var(--f);color:var(--navy)}
+.timer i{flex:1;height:.7cqw;border-radius:1cqw;background:#E6EDF7;overflow:hidden}
+.timer i s{display:block;width:62%;height:100%;background:linear-gradient(90deg,#25B26C,#F2D82E)}
+
+/* E chat bebas (unggulan) */
+.big .fr{aspect-ratio:16/9}
+.mon{left:2.4cqw;top:9.4cqw;width:58cqw;bottom:2.4cqw;border-radius:1.6cqw;background:#F4F7FB;box-shadow:0 0 0 .7cqw #1B2A44,0 3cqw 6cqw -2cqw rgba(0,0,0,.8);overflow:hidden;display:flex;flex-direction:column}
+.mon header{display:flex;align-items:center;gap:1cqw;padding:1cqw 1.4cqw;background:var(--navy);color:#fff;font:700 1.15cqw/1 var(--f)}
+.mon header .dt{display:flex;gap:.4cqw}.mon header .dt i{width:.8cqw;height:.8cqw;border-radius:50%;background:#5C6E8F}
+.mon header em{margin-left:auto;font-style:normal;color:var(--lime);font:800 1.05cqw/1 var(--f)}
+.chat{flex:1;padding:1.1cqw 1.6cqw;display:flex;flex-direction:column;gap:.6cqw;overflow:hidden}
+.m{max-width:76%;padding:.6cqw 1cqw;border-radius:1.2cqw;font:600 1.05cqw/1.4 var(--f);position:relative}
+.m span{display:block;font:800 .85cqw/1 var(--f);letter-spacing:.04em;margin-bottom:.35cqw}
+.m.l{align-self:flex-start;background:linear-gradient(180deg,#FFF6EE,#FFEBDB);color:#3A2210;margin-left:3cqw;border-bottom-left-radius:.3cqw}
+.m.l span{color:#D9601A}
+.m.r{align-self:flex-start;background:linear-gradient(180deg,#EEF5FF,#DCEBFF);color:#16294A;margin-left:3cqw;border-bottom-left-radius:.3cqw}
+.m.r span{color:#2459AB}
+.m.l::before,.m.r::before{content:"";position:absolute;left:-3cqw;bottom:0;width:2.3cqw;height:2.3cqw;border-radius:50%;background:center 4%/250% auto}
+.m.l::before{background-image:url(../images/leia.webp);background-color:#FFD9BC}
+.m.r::before{background-image:url(../images/rian.webp);background-color:#DCE8FA}
+.m.me{align-self:flex-end;background:linear-gradient(180deg,#EE5149,#C92A23);color:#fff;border-bottom-right-radius:.3cqw}
+.m.me span{color:#FFE9A3}
+.m.sys{align-self:center;background:none;color:#7C8CA8;font:700 .95cqw/1 var(--f);padding:0}
+mark.jar{color:inherit;background:rgba(214,54,47,.15);border-radius:.3cqw;padding:0 .2cqw;box-shadow:inset 0 -.2cqw 0 #D6362F}
+.typ{margin:0 1.4cqw 1.2cqw;border-radius:1.2cqw;background:#fff;box-shadow:inset 0 0 0 .2cqw #1F5FBF,0 0 0 .5cqw rgba(31,95,191,.12);padding:1cqw 1.2cqw;display:flex;gap:1cqw;align-items:flex-end}
+.typ p{flex:1;margin:0;font:600 1.25cqw/1.5 var(--f);color:var(--navy)}
+.typ p::after{content:"";display:inline-block;width:.18cqw;height:1.4cqw;background:var(--blue);vertical-align:-.2cqw;margin-left:.2cqw}
+.typ small{display:block;font:800 .85cqw/1 var(--f);color:#5A6E90;margin-bottom:.4cqw}
+.typ .send{flex:none;padding:.9cqw 1.4cqw;border-radius:.9cqw;background:linear-gradient(180deg,#2F8CE8,#0A57A3);color:#fff;font:800 1.1cqw/1 var(--f)}
+.rub{right:2.4cqw;top:9.4cqw;width:32.4cqw;bottom:2.4cqw;border-radius:1.8cqw;background:rgba(255,255,255,.95);box-shadow:0 3cqw 6cqw -3cqw rgba(0,0,0,.7);padding:1.6cqw 1.8cqw;display:flex;flex-direction:column;gap:1cqw}
+.rub h4{margin:0;font:800 1.5cqw/1.2 var(--f);color:var(--navy)}
+.rub .sm{font:600 1cqw/1.4 var(--f);color:var(--mut);margin:-.4cqw 0 .2cqw}
+.meter{display:flex;align-items:center;gap:1cqw;padding:.9cqw 1.1cqw;border-radius:1.2cqw;background:#FFF5EC}
+.meter b{font:800 1.05cqw/1.2 var(--f);color:#B4500F;width:8cqw}
+.meter .tr{flex:1;height:1.1cqw;border-radius:2cqw;background:linear-gradient(90deg,#2BC27A,#F2D82E 50%,#E0332D);position:relative}
+.meter .tr i{position:absolute;top:50%;left:46%;width:2.4cqw;height:2.4cqw;margin:-1.2cqw 0 0 -1.2cqw;border-radius:50%;background:#fff;box-shadow:0 0 0 .3cqw #F2B92E,0 .5cqw .8cqw rgba(0,0,0,.25);display:grid;place-items:center;font-size:1.3cqw;font-style:normal}
+.cr{display:flex;align-items:center;gap:1cqw;padding:.75cqw 1cqw;border-radius:1.1cqw;background:#F3F6FB;font:700 1.12cqw/1.3 var(--f);color:var(--mut)}
+.cr .ck{width:2.2cqw;height:2.2cqw;flex:none;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 .15cqw #CFDBEE;font:800 1.1cqw/1 var(--f);color:#fff}
+.cr small{display:block;font:600 .95cqw/1.3 var(--f);color:#7C8CA8;margin-top:.15cqw}
+.cr.ok{background:#E8F7EE;color:#14532D}.cr.ok .ck{background:var(--good);box-shadow:none}
+.cr.ok small{color:#2F7A4E}
+.cr.warn{background:#FFF1E8;color:#8A3A0F}.cr.warn .ck{background:#F27A21;box-shadow:none}
+.cr.warn small{color:#A55A2A}
+
+/* F rapor */
+.rap{left:3cqw;right:3cqw;top:10cqw;bottom:3cqw;display:grid;grid-template-columns:1.1fr 1fr;gap:2cqw}
+.rap .panel{position:relative}
+.stars{display:flex;gap:.8cqw;margin:1cqw 0}
+.stars i{width:4cqw;height:4cqw;font-style:normal;font-size:3.6cqw;line-height:1;color:var(--yel);text-shadow:0 .3cqw 0 #B9A40E}
+.stars i.off{color:#D5DCE8;text-shadow:none}
+.row{display:flex;align-items:center;gap:1cqw;padding:.8cqw 0;border-top:.12cqw solid #EEF2F8;font:700 1.2cqw/1.3 var(--f);color:var(--navy)}
+.row:first-of-type{border-top:0}
+.row .bar{flex:1;max-width:14cqw;height:.8cqw;border-radius:1cqw;background:#E6EDF7;overflow:hidden;margin-left:auto}
+.row .bar s{display:block;height:100%;background:linear-gradient(90deg,#22B56C,#5EE3A0)}
+.row .bar s.m{background:linear-gradient(90deg,#F2B92E,#F7D96A)}
+.best{border-radius:1.4cqw;padding:1.4cqw;background:linear-gradient(180deg,#F3FCF6,#E2F6EA);font:700 1.3cqw/1.5 var(--n);color:#14532D;margin:.6cqw 0 1.2cqw}
+.best small{display:block;font:800 1cqw/1 var(--f);color:var(--good);margin-bottom:.5cqw}
+.tip{border-radius:1.4cqw;padding:1.4cqw;background:#FFF7E6;font:600 1.2cqw/1.5 var(--f);color:#5A3E00}
+.tip small{display:block;font:800 1cqw/1 var(--f);color:#A27500;margin-bottom:.5cqw}
+.sendg{display:flex;align-items:center;gap:.8cqw;margin-top:1.2cqw;font:700 1.05cqw/1.3 var(--f);color:var(--mut)}
+.sendg i{width:2cqw;height:2cqw;border-radius:50%;background:#E2F6EA;display:grid;place-items:center;font-style:normal;color:var(--good);font-size:1.1cqw}
+
+/* cara penilaian */
+.how{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:22px}
+.box{border-radius:20px;background:#fff;padding:22px 24px;box-shadow:0 20px 40px -22px rgba(0,0,0,.7)}
+.box h3{margin:0 0 6px;font:800 19px/1.25 var(--f);color:var(--navy)}
+.box p{margin:0 0 12px;font:500 15px/1.6 var(--f);color:var(--mut)}
+table{width:100%;border-collapse:collapse;font:600 14px/1.45 var(--f)}
+th{text-align:left;font:800 13px/1.2 var(--f);color:var(--mut);padding:0 8px 8px 0}
+td{padding:9px 8px 9px 0;border-top:1px solid #EEF2F8;vertical-align:top;color:var(--ink)}
+td b{color:var(--navy)}
+td code{font:700 12.5px/1.4 var(--f);background:#EEF3FB;color:var(--blue);padding:2px 6px;border-radius:6px}
+.note li{margin-bottom:8px;font:500 15px/1.55 var(--f);color:var(--mut)}
+.note li b{color:var(--navy)}
+@media (max-width:980px){.ladder,.screens,.how{grid-template-columns:1fr}.step{margin-top:0!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="wrap">
+
+<h1>Praktik baru Tahap 2: bisa dimainkan, makin lama makin menantang</h1>
+<p class="sub">Tahap 2 tetap 4 bagian (Opsi B), tapi setiap bagian sekarang punya permainan latihan. Urutannya naik mengikuti tingkat berpikir siswa: mulai dari mengenali, lalu menganalisis, menerapkan, dan terakhir menghadapi pelanggan sendiri tanpa contekan.</p>
+
+<div class="ladder">
+ <div class="step"><span class="lv"><b class="b1">1</b>Mengingat &amp; memahami</span><h3>Kualitas layanan</h3><p>Kenali lima dimensi dan bedanya respons yang bikin kesal dengan yang menenangkan.</p>
+  <div class="game g1"><i>⇆</i><div>Sortir Kilat<small>Geser kalimat ke kiri atau kanan</small></div></div></div>
+ <div class="step"><span class="lv"><b class="b2">2</b>Menganalisis</span><h3>Menerima keluhan</h3><p>Pilah info penting dari cerita pelanggan, lalu tuangkan ke PKB.</p>
+  <div class="game g2"><i>⌕</i><div>Detektif Keluhan<small>Tandai info, isi PKB</small></div></div></div>
+ <div class="step"><span class="lv"><b class="b3">3</b>Menerapkan</span><h3>Merespons dengan tepat</h3><p>Pilih respons di percakapan bercabang. Setiap pilihan mengubah emosi Leia dan akhir ceritanya.</p>
+  <div class="game g3"><i>♥</i><div>Jaga Emosi Leia<small>Percakapan bercabang</small></div></div></div>
+ <div class="step"><span class="lv"><b class="b4">4</b>Mengevaluasi &amp; mencipta</span><h3>Praktik</h3><p>Angkat telepon tepat waktu, lalu hadapi Leia dan Rian lewat chat dengan kalimatmu sendiri.</p>
+  <div class="game g4"><i>✎</i><div>Telepon Berdering + Chat Bebas<small>Mengetik bebas, dinilai otomatis</small></div></div></div>
+</div>
+<div class="rhythm">Pola di setiap bagian:<span>Pemantik</span><em>›</em><span>Kartu konsep</span><em>›</em><span>Cek cepat</span><em>›</em><span>Permainan</span><em>›</em><span>Refleksi singkat</span></div>
+
+<h2>Permainan per bagian</h2>
+<p class="h2s">Semua tetap memakai gaya Tahap 1: header navy, tokoh berwarna, dan notifikasi perintah di bawah. Kontrolnya bisa pakai mouse atau keyboard.</p>
+
+<div class="screens">
+ <div class="scr"><div class="fr" style="background-image:url(../images/background-1.webp)">
+  <div class="top"><span class="tg">Bagian 1</span><b>Sortir Kilat</b><span class="r">Kombo ×4</span></div>
+  <div class="hud"><span class="t">⏱ 0:14</span><span>7 / 10 kartu</span><span>⭐ 6 benar</span></div>
+  <div class="bin l"><span class="ar">←</span>Bikin kesal<small>Abai, menyalahkan,<br>berkelit, melempar</small></div>
+  <div class="bin r"><span class="ar">→</span>Menenangkan<small>Dengar, empati,<br>solusi, tindak lanjut</small></div>
+  <div class="deck"><div class="card b2"></div><div class="card b3"></div><div class="card top1"><small>Leia: "AC saya mati lagi!"</small><q>Itu bukan bagian yang kami servis, Bu.</q><small>Geser ke mana?</small></div></div>
+  <div class="keys"><kbd>←</kbd> bikin kesal <kbd>→</kbd> menenangkan</div>
+ </div><div class="cap"><b>Sortir Kilat · mengingat</b>10 kalimat datang bergantian dalam 30 detik. Geser ke kiri kalau bikin kesal, ke kanan kalau menenangkan. Jawaban benar berturut-turut menambah kombo. Setiap jawaban salah langsung diberi alasan singkat. Ronde kedua: geser contoh ke lima dimensi kualitas layanan.</div></div>
+
+ <div class="scr"><div class="fr" style="background-image:url(../images/background-2.webp)">
+  <div class="top"><span class="tg">Bagian 2</span><b>Detektif Keluhan</b><span class="r">3 / 4 info ditemukan</span></div>
+  <div class="panel story"><span class="ptag">Cerita Bu Leia</span><div class="ph" style="font-size:1.9cqw">Tandai info yang perlu dicatat</div>
+   <p>"Mbak, <span class="mk m1">AC mobil saya cuma keluar angin, nggak dingin</span>. Sudah begini <span class="mk m2">sejak tiga hari lalu</span>, apalagi <span class="mk m3">kalau siang dan mobil lagi macet</span>. Saya buru-buru, besok ada acara keluarga. Pokoknya <span class="mk m4">saya mau hari ini juga selesai</span>!"</p>
+   <div class="lg"><span class="m1">Gejala</span><span class="m2">Sejak kapan</span><span class="m3">Kapan muncul</span><span class="m4">Permintaan</span></div></div>
+  <div class="pkb"><h4>Perintah Kerja Bengkel <small>PKB-0217</small></h4>
+   <div class="fld f1"><label>Keluhan</label><div>AC tidak dingin, hanya keluar angin</div></div>
+   <div class="fld f2"><label>Sejak kapan</label><div>3 hari lalu</div></div>
+   <div class="fld"><label>Kondisi muncul</label><div class="e">Ketuk kalimat di cerita…</div></div>
+   <div class="fld"><label>Permintaan pelanggan</label><div class="e">Ketuk kalimat di cerita…</div></div></div>
+  <div class="notif"><i></i>Ketuk kalimat penting, lalu cocokkan ke kolom PKB</div>
+ </div><div class="cap"><b>Detektif Keluhan · menganalisis</b>Leia bercerita panjang dan bercampur emosi. Siswa menandai kalimat yang penting (gejala, sejak kapan, kapan muncul, permintaan), lalu kalimat itu masuk ke formulir PKB. Kalimat yang tidak penting ("besok ada acara keluarga") memberi petunjuk tapi tidak dicatat. Ini melatih ILSR dan PKB dari materi lama.</div></div>
+
+ <div class="scr"><div class="fr" style="background-image:url(../images/background-2.webp)">
+  <div class="top"><span class="tg">Bagian 3</span><b>Jaga Emosi Leia</b><span class="r">Ronde 2 dari 3</span></div>
+  <div class="tree">
+   <div class="col"><div class="nd on"><b>Ronde 1</b>"Sudah dua jam saya menunggu!"<div class="emo">😠<i><s style="width:80%;background:#E0332D"></s></i></div></div></div>
+   <div class="col"><div class="nd on"><b>Kamu memilih</b>Minta maaf + cek ke Rian, kabari 5 menit<div class="emo">😐<i><s style="width:52%;background:#F2B92E"></s></i></div></div><div class="nd dim"><b>Kalau memilih</b>"Ibu harus bersabar ya."<div class="emo">😡<i><s style="width:95%;background:#E0332D"></s></i></div></div></div>
+   <div class="col"><div class="nd on"><b>Ronde 2</b>"Kok tagihannya jadi dua kali lipat?"<div class="emo">😐<i><s style="width:58%;background:#F2B92E"></s></i></div></div><div class="nd dim"><b>Cabang lain</b>Leia minta bertemu atasan</div></div>
+   <div class="col"><div class="end gd">Akhir baik<small>Leia setuju, emosi turun ke hijau. Lencana Good Response Hero.</small></div><div class="end bd">Akhir buruk<small>Leia pergi kecewa. Bisa diulang dari ronde yang salah.</small></div></div>
+  </div>
+  <div class="notif"><i></i>Pilihanmu menentukan akhir ceritanya</div>
+ </div><div class="cap"><b>Jaga Emosi Leia · menerapkan</b>Percakapan tiga ronde (menunggu lama, tagihan naik, minta solusi). Setiap pilihan menggeser meteran emosi dan membuka cabang cerita yang berbeda, dengan dua kemungkinan akhir. Di akhir, siswa melihat peta jalur yang ia ambil dan bisa mengulang dari ronde yang salah.</div></div>
+
+ <div class="scr"><div class="fr" style="background-image:url(../images/background-3.webp)">
+  <div class="top"><span class="tg">Bagian 4</span><b>Telepon Berdering</b><span class="r">Panggilan 1 dari 2</span></div>
+  <div class="ph2"><small>Panggilan masuk</small><div class="av"></div><b>Bu Leia</b><small>Pelanggan servis AC</small>
+   <div class="rings"><span class="on">1</span><span class="on">2</span><span>3</span></div><small>Angkat sebelum dering ketiga</small>
+   <div class="acts2"><span class="no">✕</span><span class="ok">✆</span></div></div>
+  <div class="panel call"><div class="stg"><span class="d">Salam</span><span class="c">Gali keluhan</span><span>Konfirmasi</span><span>Tutup</span></div>
+   <div class="timer">⏱<i><s></s></i>8 detik</div>
+   <p style="margin:0 0 1.2cqw;font:800 1.5cqw/1.4 var(--f);color:var(--navy)">Leia: "Mobil saya kok belum dikabari? Katanya selesai jam 3."</p>
+   <div class="o"><span class="k">A</span>"Mohon maaf belum kami kabari, Bu. Boleh saya cek status mobilnya sebentar?"</div>
+   <div class="o"><span class="k">B</span>"Wah, saya kurang tahu, Bu. Telepon lagi nanti ya."</div>
+   <div class="o"><span class="k">C</span>"Mekaniknya lagi sibuk, Bu."</div></div>
+ </div><div class="cap"><b>Telepon Berdering · menerapkan dengan tekanan waktu</b>Telepon berdering. Kalau diangkat terlambat, nilai "cepat tanggap" berkurang. Panggilan berjalan dalam empat tahap (salam, gali keluhan, konfirmasi, tutup), dan setiap jawaban dibatasi waktu seperti telepon sungguhan.</div></div>
+</div>
+
+<h2>Upgrade fitur mengetik: Chat Bebas tiga arah</h2>
+<p class="h2s">Ini puncak Tahap 2. Siswa jadi Zoe dan membalas chat dengan kalimatnya sendiri, tanpa teks contoh. Ada dua tokoh di percakapan: Leia (pelanggan yang kesal) dan Rian (mekanik yang memakai istilah teknis). Tugas siswa: menenangkan Leia sekaligus menerjemahkan bahasa Rian. Balasan Leia dan meteran emosinya berubah sesuai isi ketikan siswa.</p>
+
+<div class="screens one big">
+ <div class="scr"><div class="fr" style="background-image:url(../images/background-3.webp)">
+  <div class="top"><span class="tg">Bagian 4</span><b>Chat Bebas · Leia &amp; Rian</b><span class="r">Balasan 2 dari 4</span></div>
+  <div class="mon"><header><span class="dt"><i></i><i></i><i></i></span>Grup · Servis B 1234 XY<em>04:12</em></header>
+   <div class="chat">
+    <div class="m l"><span>Bu Leia</span>Mbak, katanya cuma servis AC, kok sampai sekarang belum selesai? Saya sudah nunggu dari pagi!</div>
+    <div class="m me"><span>Zoe (kamu)</span>Selamat siang, Bu Leia. Mohon maaf Ibu sudah menunggu lama. Saya cek ke mekanik sekarang ya, Bu.</div>
+    <div class="m r"><span>Rian · Mekanik</span>Kompresornya masih normal, tapi <mark class="jar">extra fan kondensor</mark> mati, jadi <mark class="jar">tekanan freon</mark> naik. Harus ganti fan, part ready, kerja ±45 menit.</div>
+    <div class="m l"><span>Bu Leia</span>Saya nggak ngerti istilahnya. Intinya mobil saya kenapa, dan kapan selesai?</div>
+    <div class="m sys">Leia menunggu jawabanmu…</div>
+   </div>
+   <div class="typ"><div style="flex:1"><small>Ketik balasanmu sendiri · tanpa contoh</small><p>Baik, Bu. Ada kipas kecil di depan AC yang rusak, jadi AC-nya tidak bisa dingin. Kipasnya bisa diganti hari ini, sekitar 45 menit lagi selesai. Nanti saya kabari Ibu</p></div><span class="send">Kirim</span></div></div>
+  <div class="rub"><h4>Lembar nilai langsung</h4><div class="sm">Menyala saat kalimatmu memenuhi kriteria</div>
+   <div class="meter"><b>Emosi Leia</b><span class="tr"><i>😐</i></span></div>
+   <div class="cr ok"><span class="ck">✓</span><div>Sapa &amp; sebut nama<small>"Selamat siang, Bu Leia"</small></div></div>
+   <div class="cr ok"><span class="ck">✓</span><div>Empati / minta maaf<small>"Mohon maaf Ibu sudah menunggu lama"</small></div></div>
+   <div class="cr ok"><span class="ck">✓</span><div>Terjemahkan istilah Rian<small>"kipas kecil di depan AC" tanpa kata teknis</small></div></div>
+   <div class="cr ok"><span class="ck">✓</span><div>Solusi + waktu<small>"diganti hari ini, sekitar 45 menit"</small></div></div>
+   <div class="cr"><span class="ck"></span><div>Tindak lanjut jelas<small>Sebut kapan dan lewat apa Ibu dikabari</small></div></div>
+   <div class="cr warn"><span class="ck">!</span><div>Hindari menyalahkan &amp; janji kosong<small>Aman sejauh ini</small></div></div></div>
+ </div><div class="cap"><b>Chat Bebas · mengevaluasi &amp; mencipta</b>Empat putaran chat. Setiap kali siswa mengirim balasan, lembar nilai di kanan memeriksa enam kriteria dari materi Tahap 2. Leia lalu membalas sesuai hasilnya: kalau siswa minta maaf dan memberi waktu yang jelas, Leia melunak; kalau siswa menyalin istilah Rian mentah-mentah, Leia bertanya "maksudnya apa?"; kalau ada kalimat menyalahkan, emosinya naik. Tidak ada teks target dan tidak ada jawaban benar tunggal.</div></div>
+</div>
+
+<div class="screens one" style="margin-top:22px">
+ <div class="scr"><div class="fr" style="background-image:url(../images/background-2.webp)">
+  <div class="top"><span class="tg">Bagian 4</span><b>Rapor Praktik</b></div>
+  <div class="rap">
+   <div class="panel"><span class="ptag">Hasil Chat Bebas</span><div class="ph" style="margin-bottom:.4cqw">Leia pulang dengan tenang</div>
+    <div class="stars"><i>★</i><i>★</i><i class="off">★</i></div>
+    <div class="row">Sapa &amp; sebut nama<span class="bar"><s style="width:100%"></s></span></div>
+    <div class="row">Empati / minta maaf<span class="bar"><s style="width:100%"></s></span></div>
+    <div class="row">Terjemahkan istilah teknis<span class="bar"><s style="width:75%"></s></span></div>
+    <div class="row">Solusi + waktu<span class="bar"><s style="width:100%"></s></span></div>
+    <div class="row">Tindak lanjut jelas<span class="bar"><s class="m" style="width:40%"></s></span></div>
+    <div class="row">Tanpa menyalahkan<span class="bar"><s style="width:100%"></s></span></div></div>
+   <div class="panel"><div class="best"><small>Kalimat terbaikmu</small>"Ada kipas kecil di depan AC yang rusak, jadi AC-nya tidak bisa dingin. Kipasnya bisa diganti hari ini, sekitar 45 menit lagi selesai."</div>
+    <div class="tip"><small>Coba perbaiki</small>Sebutkan cara mengabari Leia, misalnya "Saya telepon Ibu begitu mobilnya siap." Pelanggan jadi tenang karena tahu kapan dihubungi.</div>
+    <div class="sendg"><i>✓</i>Semua balasanmu ikut terkirim ke pengajar untuk dinilai ulang</div></div>
+  </div>
+ </div><div class="cap"><b>Rapor praktik</b>Rapor menampilkan bintang, skor per kriteria, kalimat terbaik siswa, dan satu saran perbaikan yang paling berdampak. Teks lengkap ikut dikirim ke Google Sheet pengajar seperti jawaban terbuka yang sudah ada, jadi guru tetap bisa menilai sendiri.</div></div>
+</div>
+
+<div class="how">
+ <div class="box"><h3>Cara lembar nilai memeriksa ketikan</h3><p>Web ini statis (GitHub Pages), jadi penilaiannya memakai daftar kata dan pola kalimat per kriteria, bukan AI. Hasilnya perkiraan yang cepat dan konsisten untuk latihan.</p>
+  <table><tr><th>Kriteria</th><th>Contoh yang dikenali</th></tr>
+   <tr><td><b>Sapa &amp; sebut nama</b></td><td><code>selamat pagi/siang</code> <code>Bu Leia</code> <code>dengan Zoe</code></td></tr>
+   <tr><td><b>Empati / minta maaf</b></td><td><code>mohon maaf</code> <code>saya mengerti</code> <code>saya paham</code></td></tr>
+   <tr><td><b>Terjemahkan istilah</b></td><td>Lulus kalau istilah Rian (<code>kondensor</code>, <code>freon</code>) tidak disalin mentah, atau dijelaskan ulang</td></tr>
+   <tr><td><b>Solusi + waktu</b></td><td><code>diganti</code> <code>dicek</code> + angka dengan <code>menit/jam/hari ini</code></td></tr>
+   <tr><td><b>Tindak lanjut</b></td><td><code>saya kabari</code> <code>saya telepon</code> <code>nanti saya hubungi</code></td></tr>
+   <tr><td><b>Hindari</b></td><td><code>bukan salah kami</code> <code>Ibu harus</code> <code>tanya mekanik</code> <code>pasti beres</code></td></tr></table></div>
+ <div class="box"><h3>Yang perlu diputuskan</h3>
+  <ul class="note">
+   <li><b>Batas penilaian:</b> karena berbasis kata, siswa yang menulis dengan gaya sangat berbeda bisa tidak terdeteksi. Rapor menyebutnya "perkiraan", dan guru tetap menerima teks lengkap.</li>
+   <li><b>Jumlah kasus Chat Bebas:</b> satu kasus (Leia + Rian, AC) atau dua kasus (tambah pelanggan terburu-buru)?</li>
+   <li><b>Tingkat kesulitan:</b> Sortir Kilat dan Telepon Berdering memakai batas waktu. Bisa dimatikan untuk siswa yang mengetiknya lambat.</li>
+   <li><b>Urutan bagian:</b> tetap terkunci berurutan seperti Tahap 1, supaya tingkat berpikirnya naik bertahap.</li>
+  </ul></div>
+</div>
+</div></body></html>
