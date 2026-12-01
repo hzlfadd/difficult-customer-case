@@ -1744,3 +1744,47 @@ body.wide .fk .fd{font-size:17px!important;line-height:1.55!important;-webkit-li
 .cx-dk .cx header{font-size:clamp(13px,.95vw,16px)}
 .cx-dk .cx header em{font-family:var(--f)!important;letter-spacing:0!important;font-size:.92em}
 .cx-dk .cx .ty-lab{font-size:clamp(10.5px,.75vw,12.5px)!important}
+
+/* =====================================================================
+   v2-36 CHAT BEBAS: jarak lebih lega antar bagian
+   ===================================================================== */
+/* kartu samping: jauh dari header, tepi layar, dan monitor */
+.cx-dk .cxs{top:96px!important;width:clamp(232px,calc(21vw - 46px),330px)!important;padding:clamp(20px,1.5vw,26px)!important;
+ max-height:calc(100% - 190px)!important;overflow:auto;scrollbar-width:thin}
+.cx-dk .cxl{left:24px!important}.cx-dk .cxr{right:24px!important}
+.cx-dk .cxs .tag{margin-bottom:4px}
+.cx-dk .cxs h3{margin:10px 0 10px!important}
+.cx-dk .cxs>p{margin-bottom:16px!important}
+.cx-how1{margin:0 0 18px!important}
+.cx-sug{margin:0 0 18px!important;padding:16px!important;border-radius:18px!important}
+.cx-sh{margin-bottom:12px!important}
+.cx-chips{gap:9px!important}
+.cx-chip{padding:10px 12px!important;gap:10px!important}
+.cx-tip{margin-top:12px!important;min-height:40px!important}
+.cx-tiptx{margin-top:12px!important;padding:12px 14px!important}
+.cx-dk .cx-turn{padding:12px 16px!important}
+/* lembar nilai: baris kriteria berjarak */
+.cx-dk .cxr{display:flex;flex-direction:column;gap:10px!important}
+.cx-dk .cxr h3{margin:0!important}
+.cx-dk .cxr>p{margin:0 0 6px!important}
+.cx-dk .cxr .emo2{margin:0 0 6px!important;padding:10px 12px!important}
+.cx-dk .cxr .cr2{padding:10px 12px!important;gap:12px!important}
+.cx-dk .cxr .cr2.av{margin-top:6px!important}
+/* monitor: pesan berjarak dan tidak menempel ke tepi */
+.cx-dk .cx .ty-chat{gap:14px!important;padding:16px 22px 14px!important}
+.cx-dk .cx .ty-msg{padding:.6em .95em .65em!important}
+.cx-dk .cx .ty-msg .tx>span,.cx-dk .cx .ty-msg>span{margin-bottom:4px!important}
+.cx-dk .cx .cx-in{margin:4px 14px 14px!important;padding:12px 16px!important}
+.cx-dk .cx header{padding-left:16px;padding-right:16px}
+/* layar pendek (laptop 768px): paragraf panjang disembunyikan, jarak tetap lega */
+@media (max-height:860px){
+ .cx-dk .cxs>p{display:none!important}
+ .cx-dk .cxs{padding:18px 18px 16px!important;top:90px!important;max-height:calc(100% - 180px)!important}
+ .cx-dk .cxs h3{margin:8px 0 10px!important}
+ .cx-how1{margin-bottom:14px!important}
+ .cx-sug{padding:13px!important;margin-bottom:14px!important}
+ .cx-chip{padding:8px 11px!important}
+ .cx-tiptx{padding:10px 12px!important}
+ .cx-dk .cxr{gap:9px!important}
+ .cx-dk .cxr .cr2{padding:8px 11px!important}
+}
