@@ -67,8 +67,8 @@ window.T1={
    say:'Aku Rian, mekanik. Layanan servis itu beda dengan jualan barang. Ini empat cirinya.',
    items:[
     {n:'Tidak berwujud', s:'Intangibility', ic:IC.eye, img:PX(8834029),
-     d:'Layanan tidak bisa dipegang atau dicoba dulu. Pelanggan menilai dari hal yang terlihat, seperti ruang tunggu dan caramu bicara.',
-     ex:'Ruang tunggu yang bersih membuat pelanggan percaya servisnya juga rapi.',
+     d:'Tidak bisa dicoba dulu. Pelanggan menilai dari yang terlihat, seperti ruang tunggu dan caramu bicara.',
+     ex:'Ruang tunggu yang bersih membuat pelanggan percaya servisnya rapi.',
      say:'Servis tidak bisa dicoba dulu. Jadi pelanggan menilai dari yang mereka lihat.'},
     {n:'Tak terpisahkan', s:'Inseparability', ic:IC.users, img:PX(7144226),
      d:'Layanan dibuat dan dirasakan pada saat yang sama. Pelanggan langsung merasakan sikapmu saat itu juga.',

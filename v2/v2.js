@@ -89,16 +89,17 @@ function stage(s){ const curP=(D.parts.find(p=>!partDone(p.id))||{}).id;
 
 function cards(s){ const seen=new Set(st.seen[st.i]||[]);
   panel.innerHTML=head(s)+'<p class="lead">'+s.lead+'</p><div class="prog"><span id="pn"></span><i><b id="pb"></b></i></div>'
-   +'<div class="cw"><div class="clist">'+s.items.map((it,k)=>'<button class="citem'+(seen.has(k)?' seen':'')+'" data-k="'+k+'" type="button" aria-pressed="false"><span class="ic sm"><svg viewBox="0 0 24 24">'+it.ic+'</svg></span><span><b>'+it.n+'</b><small>'+it.s+'</small></span><span class="st">'+CK+'</span></button>').join('')+'</div>'
-   +'<div class="detail" id="det"><div class="empty"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 1 1 4 0v5M13 10a2 2 0 1 1 4 0v3M17 12a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4 15a2 2 0 0 1 3.4-2L9 15"/></svg></span>Ketuk salah satu kartu di kiri untuk melihat penjelasan dan contohnya.</div></div></div>';
+   +'<div class="cw v"><div class="clist" style="--n:'+s.items.length+'">'+s.items.map((it,k)=>'<button class="citem'+(seen.has(k)?' seen':'')+'" data-k="'+k+'" type="button" aria-pressed="false"><span class="ic sm"><svg viewBox="0 0 24 24">'+it.ic+'</svg></span><span><b>'+it.n+'</b><small>'+it.s+'</small></span><span class="st">'+CK+'</span></button>').join('')+'</div>'
+   +'<div class="detail" id="det"><div class="empty"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 1 1 4 0v5M13 10a2 2 0 1 1 4 0v3M17 12a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4 15a2 2 0 0 1 3.4-2L9 15"/></svg></span><span>Ketuk salah satu kartu di atas untuk melihat penjelasan dan contohnya.</span></div></div></div>';
   const upd=()=>{ $('#pn').textContent=seen.size+' dari '+s.items.length+' dibuka'; $('#pb').style.width=(seen.size/s.items.length*100)+'%'; };
   upd();
   $$('.citem',panel).forEach(b=>b.addEventListener('click',()=>{ const k=+b.dataset.k, it=s.items[k];
     $$('.citem',panel).forEach(x=>{ x.classList.remove('sel'); x.setAttribute('aria-pressed','false'); }); b.classList.add('sel','seen'); b.setAttribute('aria-pressed','true');
-    const ph=it.img?'<div class="ph" style="background-image:url('+it.img+')"></div>'
-      :'<div class="sched"><div><span>08.00</span><span>09.00</span><span class="x">10.00</span><span>11.00</span></div></div>';
+    const hd='<div class="dt"><span class="ic sm"><svg viewBox="0 0 24 24">'+it.ic+'</svg></span><span><b>'+it.n+'</b><em>'+it.s+'</em></span></div>';
+    const ex='<p class="dd">'+it.d+'</p><div class="ex"><span class="qm" aria-hidden="true">&ldquo;</span><span><em>Di bengkel</em>'+esc(it.ex)+'</span></div>';
     const det=$('#det'); det.classList.remove('swap'); void det.offsetWidth; det.classList.add('swap');
-    det.innerHTML=ph+'<div class="db"><div class="dt"><b>'+it.n+'</b><em>'+it.s+'</em></div><p>'+it.d+'</p><div class="ex"><span>Di bengkel</span>'+esc(it.ex)+'</div></div>';
+    det.innerHTML=it.img?'<div class="ph" style="background-image:url('+it.img+')">'+hd+'</div><div class="db">'+ex+'</div>'
+      :'<div class="sched"><div><span>08.00</span><span>09.00</span><span class="x">10.00</span><span>11.00</span></div></div><div class="db">'+hd+ex+'</div>';
     seen.add(k); st.seen[st.i]=[...seen]; upd();
     speak(s.who,it.say,true);
     if(seen.size===s.items.length) markDone(st.i);
