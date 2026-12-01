@@ -19,34 +19,44 @@ const partDone=p=>partScreens(p).every(k=>done.has(k));
 function bump(el){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 function markDone(i){ if(done.has(i)) return; const p=S[i].part, was=p&&partDone(p); done.add(i); save();
   if(p&&!was&&partDone(p)) toast((D.parts.find(x=>x.id===p)||{}).n+' selesai'); }
-let toastT; function toast(t){ let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
-  el.innerHTML='<i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>'+t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+const WARN='<svg viewBox="0 0 24 24"><path d="M12 7v6"/><path d="M12 17h.01"/></svg>';
+let toastT; function toast(t,warn){ let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
+  el.className='toast'+(warn?' warn':''); el.innerHTML='<i>'+(warn?WARN:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>')+'</i><span>'+t+'</span>'; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),2400); }
 
 /* ---------- elemen ---------- */
-const panel=$('#panel'), bub=$('#bub'), who=$('#who'), say=$('#say'), chr=$('#char'), next=$('#next'), prev=$('#prev'), hint=$('#hint'), nextT=$('#nextT');
+const panel=$('#panel'), bub=$('#bub'), who=$('#who'), say=$('#say'), chr=$('#char'), next=$('#next'), prev=$('#prev'), nextT=$('#nextT');
 /* balon bicara karakter (teks saja, tanpa suara) */
-function speak(w,t,pop){ who.textContent=CAST[w].n; say.textContent=t;
+function speak(w,t,pop){ bub.dataset.who=w; who.textContent=CAST[w].n; let k=0;
+  say.innerHTML=String(t).split(/(\s+)/).map(x=>/^\s*$/.test(x)?x:'<span class="w" style="--d:'+Math.min(900,(k++)*30)+'ms">'+esc(x)+'</span>').join('');
   if(pop){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } }
 
 /* ---------- bar atas: bagian tahap ---------- */
 function drawParts(){ const cur=S[st.i].part;
   $('#parts').innerHTML=D.parts.map(p=>{ const ks=partScreens(p.id), n=ks.filter(k=>done.has(k)).length, pct=Math.round(n/ks.length*100);
-    return '<li class="'+(p.id===cur?'cur ':'')+(n===ks.length?'ok':'')+'"><span>'+p.n+'</span><i><b style="width:'+pct+'%"></b></i></li>'; }).join(''); }
+    return '<li class="'+(p.id===cur?'cur ':'')+(n===ks.length?'ok':'')+'"><button type="button" data-p="'+p.id+'"><span>'+p.n+'</span><i><b style="width:'+pct+'%"></b></i></button></li>'; }).join('');
+  $$('#parts button').forEach(b=>b.addEventListener('click',()=>openPart(b.dataset.p))); }
+function openPart(p){ const i=D.parts.findIndex(x=>x.id===p), reach=D.parts.slice(0,i).every(x=>partDone(x.id));
+  if(!reach){ toast('Selesaikan bagian sebelumnya dulu',true); return; }
+  const ks=partScreens(p); go(ks.find(k=>!done.has(k))??ks[0]); }
 
 /* ---------- navigasi ---------- */
-const LOCK={cards:'Buka semua kartu dulu, ya.',flip:'Balik semua kartu dulu, ya.',check:'Jawab dengan benar dulu.',type:'Selesaikan ketikanmu dulu.',text:'Kirim jawabanmu dulu.',quiz:'Selesaikan semua soal dulu.'};
+const LOCK={cards:'Buka semua kartu dulu, ya',flip:'Balik semua kartu dulu, ya',check:'Pilih jawaban yang tepat dulu',type:'Selesaikan ketikanmu dulu',text:'Kirim jawabanmu dulu',quiz:'Jawab semua soal dulu, ya'};
+const TGT={cards:'.citem:not(.seen)',flip:'.fc:not(.seen)',check:'.opt:not(:disabled)',quiz:'#qn,.opt:not(:disabled)',type:'.dk.active .ty-start,.dk.active .ty-scr',text:'.dk.active [data-send],.dk.active .ty-scr'};
+function nudge(){ const s=S[st.i]; toast(LOCK[s.ty],true);
+  next.classList.remove('no'); void next.offsetWidth; next.classList.add('no');
+  const t=$$(TGT[s.ty]||'x').filter(e=>e.getClientRects().length).slice(0,4);
+  t.forEach((e,k)=>{ e.classList.remove('nudge'); void e.offsetWidth; e.style.setProperty('--nd',k*90+'ms'); e.classList.add('nudge'); setTimeout(()=>e.classList.remove('nudge'),1400+k*90); }); }
 function canNext(){ const s=S[st.i]; return !LOCK[s.ty]||done.has(st.i); }
 function foot(){ const s=S[st.i], ok=canNext();
   prev.style.visibility=st.i===0?'hidden':'visible';
   next.hidden=s.ty==='done';
   nextT.textContent=s.ty==='stage'?(done.size?'Lanjutkan belajar':'Mulai belajar'):s.ty==='summary'?'Mulai uji pemahaman':s.ty==='quiz'?'Selesaikan tahap':'Lanjut';
   next.classList.toggle('lock',!ok); next.classList.toggle('y',ok&&(s.ty==='summary'||s.ty==='quiz'));
-  hint.textContent=ok?'':LOCK[s.ty];
   const ks=s.part?partScreens(s.part):[];
   $('#dots').innerHTML=ks.map(k=>'<i class="'+(k===st.i?'on ':'')+(done.has(k)&&k!==st.i?'ok':'')+'"></i>').join(''); }
 function firstOpen(){ const k=S.findIndex((s,j)=>j>0&&s.ty!=='done'&&!done.has(j)); return k<0?S.length-1:k; }
-next.addEventListener('click',()=>{ if(!canNext()){ hint.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:240}); return; }
+next.addEventListener('click',()=>{ if(!canNext()){ nudge(); return; }
   if(S[st.i].ty==='stage'){ go(done.size?firstOpen():1); return; }
   if(S[st.i].ty==='summary') markDone(st.i);
   go(st.i+1); });
@@ -78,9 +88,7 @@ function stage(s){ const curP=(D.parts.find(p=>!partDone(p.id))||{}).id;
       +'<span class="mtop"><span class="ic"><svg viewBox="0 0 24 24">'+p.ic+'</svg></span><span class="mno">'+(j+1)+'</span></span>'
       +'<b>'+p.n+'</b>'
       +'<span class="mbar"><i style="--w:'+pct+'%"></i></span>'+stt+'</button>'; }).join('')+'</div>';
-  $$('.pitem',panel).forEach(b=>b.addEventListener('click',()=>{ const p=b.dataset.p, i=D.parts.findIndex(x=>x.id===p);
-    const reach=D.parts.slice(0,i).every(x=>partDone(x.id)); if(!reach){ hint.textContent='Selesaikan bagian sebelumnya dulu.'; return; }
-    const ks=partScreens(p); go(ks.find(k=>!done.has(k))??ks[0]); })); }
+  $$('.pitem',panel).forEach(b=>b.addEventListener('click',()=>openPart(b.dataset.p))); }
 
 function cards(s){ const seen=new Set(st.seen[st.i]||[]);
   panel.innerHTML=head(s)+'<p class="lead">'+s.lead+'</p><div class="prog"><span id="pn"></span><i><b id="pb"></b></i></div>'

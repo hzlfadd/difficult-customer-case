@@ -181,3 +181,34 @@
 .ty-btn{display:inline-flex;align-items:center;justify-content:center}
 .ty-btn i{display:grid;place-items:center;width:1.6em;height:1.6em;margin-left:.55em;line-height:0;flex:none}
 .ty-btn i svg{display:block;width:62%;height:62%;fill:currentColor;stroke:none}
+
+/* v100: chat berwarna sesuai tokoh + animasi "sedang mengetik" pada pesan baru */
+.ty-chat{gap:9px;padding:.8em 1em}
+.ty-msg{position:relative;box-shadow:0 2px 4px rgba(10,42,90,.06),0 8px 16px -10px rgba(10,42,90,.3)}
+.ty-msg.in{margin-left:34px;background:linear-gradient(180deg,#FFF6EE,#FFEBDB);border:1px solid #FFD6B8;color:#3A2210}
+.ty-msg.in>span:not(.tx){color:#D9601A;opacity:1}
+.ty-chat .ty-msg.in::before{content:"BL";position:absolute;left:-34px;bottom:0;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+ background:linear-gradient(160deg,#FF9F55,#F27A21);color:#fff;font:800 10px/1 var(--f-body);letter-spacing:0;box-shadow:0 0 0 2px #fff,0 4px 8px -3px rgba(242,122,33,.6)}
+.ty-msg.out{background:linear-gradient(180deg,#EE5149,#C92A23);color:#fff;box-shadow:0 8px 16px -8px rgba(201,42,35,.6)}
+.ty-msg.out span{color:#FFE9A3}
+
+.ty-msg .tx>span{display:block;margin-bottom:2px;font:800 .72em/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.ty-tdots{position:absolute;left:.85em;top:50%;display:flex;gap:4px;transform:translateY(-50%);pointer-events:none}
+.ty-tdots i{width:7px;height:7px;border-radius:50%;background:#F27A21;animation:tyDot .6s ease-in-out infinite}
+.ty-tdots i:nth-child(2){animation-delay:.1s}.ty-tdots i:nth-child(3){animation-delay:.2s}
+.ty-qb .ty-tdots i{background:var(--blue)}
+@keyframes tyDot{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+ .ty-new{animation:tyMsgIn .4s cubic-bezier(.2,.9,.3,1.25) var(--t,0ms) both;transform-origin:0 100%}
+ .ty-msg.out.ty-new{transform-origin:100% 100%}
+ .ty-new>.ty-tdots{animation:tyGone .2s ease calc(var(--t,0ms) + .85s) both}
+ .ty-new>.tx{animation:tyTx .35s ease calc(var(--t,0ms) + .85s) both}
+}
+@media (prefers-reduced-motion:reduce){.ty-tdots{display:none}}
+@keyframes tyMsgIn{from{opacity:0;transform:translateY(8px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes tyGone{to{opacity:0;visibility:hidden}}
+@keyframes tyTx{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+.ty-fm .ty-qb{position:relative;background:linear-gradient(180deg,#fff,#F1F6FE);box-shadow:0 0 0 1px #DCE7F6,0 10px 22px -12px rgba(31,95,191,.45)}
+.ty-msg .tx,.ty-qb .tx{display:block;margin:0;font:inherit;letter-spacing:normal;text-transform:none;opacity:1;color:inherit}
+.ty-qb .tx::before{display:none}
+.ty-msg.in .tx>span{color:#D9601A}

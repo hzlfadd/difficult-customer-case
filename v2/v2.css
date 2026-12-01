@@ -577,3 +577,139 @@ body{opacity:0;transition:opacity .35s ease}
 html.ready body{opacity:1}
 html.leaving body{opacity:0;transition-duration:.25s}
 @media (prefers-reduced-motion:reduce){body{transition:none}}
+
+/* =====================================================================
+   v2-14 HIDUP & MELAYANG
+   Header navy (beda dari kotak putih), balon berwarna sesuai tokoh dengan
+   animasi "sedang mengetik", kotak mengambang, ikon berwarna-warni,
+   notifikasi beranimasi pengganti teks pengingat.
+   ===================================================================== */
+:root{
+ --zoe:#E0332D; --rian:#3C7FD0; --leia:#F27A21; --host:#17B3D4;
+ --card:linear-gradient(180deg,#FFFFFF 0%,#F3F7FE 100%);
+ --fl:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(10,42,90,.05),0 3px 6px -2px rgba(10,42,90,.10),0 18px 30px -14px rgba(10,42,90,.40);
+ --flh:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 1px rgba(31,95,191,.14),0 8px 14px -4px rgba(10,42,90,.14),0 30px 44px -16px rgba(31,95,191,.55);
+}
+
+/* ---------- header navy kaca ---------- */
+.top{background:linear-gradient(90deg,rgba(7,27,62,.90),rgba(16,50,106,.82))!important;border-bottom:0!important;
+ box-shadow:0 12px 30px -14px rgba(2,10,30,.75)!important;color:#fff}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;pointer-events:none;
+ background:linear-gradient(90deg,transparent 0%,rgba(232,244,60,.0) 20%,rgba(232,244,60,.85) 50%,rgba(232,244,60,0) 80%,transparent 100%) 0 0/50% 100% no-repeat;
+ animation:topRun 5s ease-in-out infinite}
+@keyframes topRun{0%{background-position:-60% 0}100%{background-position:160% 0}}
+.home.map{height:44px;padding:0 16px 0 6px!important;gap:10px!important;border-radius:14px;color:#fff!important;background:rgba(255,255,255,.10)!important;
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 8px 16px -10px rgba(0,0,0,.6)!important;transition:background .2s,transform .2s cubic-bezier(.2,.9,.3,1.3)}
+.home.map .mi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:var(--navy);
+ background:linear-gradient(160deg,#FBF59A,#E7D21E);box-shadow:0 2px 0 #B9A40E,inset 0 1px 0 rgba(255,255,255,.7);transition:transform .35s cubic-bezier(.2,.9,.3,1.5)}
+.home.map .mi svg{width:18px!important;height:18px!important;stroke-width:2.4}
+.home.map:hover{background:rgba(255,255,255,.18)!important;transform:translateY(-2px)}
+.home.map:hover .mi{transform:rotate(-12deg) scale(1.1)}
+.home.map:active{transform:translateY(1px) scale(.98)}
+button.ttl{color:#fff}
+.ttl b{color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+button.ttl:hover{background:rgba(255,255,255,.10)!important}
+button.ttl:hover .eyb{transform:translateY(-1px) rotate(-3deg)}
+.eyb{transition:transform .25s cubic-bezier(.2,.9,.3,1.5);box-shadow:0 2px 0 #9DA61A!important}
+/* bagian tahap: bisa diklik, bar berkilau */
+.parts{gap:8px!important}
+.parts li button{display:block;width:100%;text-align:left;padding:6px 8px 7px;border-radius:12px;transition:background .2s,transform .2s}
+.parts li button:hover{background:rgba(255,255,255,.10);transform:translateY(-1px)}
+.parts span{color:rgba(255,255,255,.62)!important;transition:color .2s}
+.parts li.cur span{color:var(--lime)!important}
+.parts li.ok span{color:#9DE7BF!important}
+.parts li.ok span::before{content:"\2713\00a0";font-weight:800}
+.parts i{background:rgba(255,255,255,.14)!important;height:7px!important}
+.parts i b{position:relative;overflow:hidden;background:linear-gradient(90deg,#4FA3FF,#86D8FF)!important}
+.parts li.cur i b{background:linear-gradient(90deg,#D9EC2C,var(--lime))!important;box-shadow:0 0 10px rgba(232,244,60,.6)}
+.parts li.ok i b{background:linear-gradient(90deg,#22B56C,#5EE3A0)!important;box-shadow:none}
+.parts i b::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%) -100% 0/60% 100% no-repeat;animation:barShine 2.8s ease-in-out infinite}
+@keyframes barShine{0%{background-position:-100% 0}60%,100%{background-position:220% 0}}
+
+/* ---------- balon bicara berwarna + sedang mengetik ---------- */
+.bub{--c:var(--host);--cd:#0E8FAE;top:clamp(18px,4.5vh,36px)!important;padding:14px 18px 14px!important;
+ background:color-mix(in srgb,var(--c) 9%,#fff)!important;
+ box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 22%,transparent),0 4px 8px -4px rgba(10,42,90,.15),0 22px 36px -16px color-mix(in srgb,var(--c) 60%,rgba(10,42,90,.6))!important}
+.bub[data-who=zoe]{--c:var(--zoe);--cd:#C42822}
+.bub[data-who=rian]{--c:var(--rian);--cd:#2E67B0}
+.bub[data-who=leia]{--c:var(--leia);--cd:#D9621A}
+.bub[data-who=host]{--c:var(--host);--cd:#0E8FAE}
+.bub::after{border-top-color:color-mix(in srgb,var(--c) 9%,#fff)!important}
+.bub::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--c)}
+.bub .who{background:var(--cd)!important;color:#fff!important;box-shadow:0 2px 0 color-mix(in srgb,var(--cd) 65%,#000)!important;padding:5px 10px!important;transition:background .3s}
+.bub p{margin:9px 0 0!important;min-height:1.5em}
+.bub .tdots{position:absolute;left:18px;top:44px;display:flex;gap:5px;opacity:0;pointer-events:none}
+.bub .tdots i{width:8px;height:8px;border-radius:50%;background:var(--c);animation:tdb .6s ease-in-out infinite}
+.bub .tdots i:nth-child(2){animation-delay:.1s}.bub .tdots i:nth-child(3){animation-delay:.2s}
+@keyframes tdb{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+.bub p .w{display:inline-block}
+@media (prefers-reduced-motion:no-preference){
+ .bub.pop{animation:pop .3s ease both,bubF 5.5s ease-in-out .9s infinite!important}
+ .bub.pop .tdots{animation:tdShow .6s linear both}
+ .bub.pop p .w{animation:wIn .32s cubic-bezier(.2,.8,.3,1) calc(var(--d) + .5s) both}
+}
+@keyframes tdShow{0%,80%{opacity:1}100%{opacity:0}}
+@keyframes wIn{from{opacity:0;transform:translateY(5px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+@keyframes bubF{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ---------- panel & kotak melayang ---------- */
+.panel{box-shadow:0 0 0 1px rgba(255,255,255,.6),0 2px 6px rgba(10,42,90,.10),0 44px 80px -30px rgba(2,10,30,.75),inset 0 1px 0 #fff!important}
+@media (prefers-reduced-motion:no-preference){
+ .panel.in{animation:pin .28s ease both,floaty 8s ease-in-out .6s infinite}
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.opt,.citem,.pitem,.sumc,.detail,.ff,.fk,.mod{background:var(--card)!important;box-shadow:var(--fl)!important}
+.opt:hover:not(:disabled),.citem:hover,.mod:hover:not(.lock),.fc:hover:not(.flip) .ff,.sumc:hover{box-shadow:var(--flh)!important}
+.sumc{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.sumc:hover{transform:translateY(-3px)}
+.fc{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.fc:hover:not(.flip){transform:translateY(-4px)}
+.opt.good{box-shadow:0 0 0 3px var(--good),0 0 0 9px rgba(30,158,90,.16),var(--fl)!important;background:linear-gradient(180deg,#F4FFF8,#E6F8EE)!important}
+.opt.bad{box-shadow:0 0 0 3px var(--bad),0 0 0 9px rgba(214,54,47,.14),var(--fl)!important;background:linear-gradient(180deg,#FFF7F6,#FDECEC)!important}
+.cw.v .citem.sel{box-shadow:0 0 0 2px var(--navy),var(--flh)!important;background:linear-gradient(180deg,#fff,#EAF2FF)!important}
+.mod.cur{box-shadow:0 0 0 3px var(--yel),var(--flh)!important}
+.fk{background:linear-gradient(170deg,#fff 55%,#EEF4FF)!important}
+.fb{box-shadow:0 10px 20px -14px rgba(10,42,90,.4)}
+.qmeta small,.dots{box-shadow:var(--fl)}
+
+/* ikon berwarna-warni per kartu: biru, oranye, toska, merah */
+:is(.citem,.fc,.mod,.sumc):nth-child(4n+2) .ic{background:linear-gradient(160deg,#FFA45C,#E8611A)}
+:is(.citem,.fc,.mod,.sumc):nth-child(4n+3) .ic{background:linear-gradient(160deg,#3FD0E8,#0D8BA8)}
+:is(.citem,.fc,.mod,.sumc):nth-child(4n+4) .ic{background:linear-gradient(160deg,#FF6B7A,#C8283F)}
+.ic{position:relative;overflow:hidden}
+.ic::after{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent);pointer-events:none}
+.mod:hover:not(.lock) .ic,.citem:hover .ic,.fc:hover .ic,.sumc:hover .ic{animation:icWig .5s ease}
+@keyframes icWig{30%{transform:rotate(-8deg) scale(1.08)}65%{transform:rotate(5deg)}100%{transform:none}}
+
+/* ---------- jarak lebih rapat ---------- */
+.fk{justify-content:center!important;gap:6px!important}
+.fx{margin-top:6px!important}
+.done{padding:2px 8px 0!important}
+.score{margin:10px 0 2px!important}
+.done .h{margin-top:10px!important}
+.done .lead{margin-top:6px!important;margin-bottom:0!important}
+.acts{margin-top:18px!important}
+body[data-ty=done] .panel{padding:28px 30px!important}
+body[data-ty=quiz] .done{padding-top:0!important}
+
+/* ---------- notifikasi: selesai (hijau) dan peringatan (kuning) ---------- */
+.toast{padding:10px 20px 10px 10px!important;font-size:15px!important;gap:12px!important;
+ box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 36px -12px rgba(2,10,30,.7)!important;transform:translate(-50%,-20px) scale(.9)!important;
+ transition:opacity .3s,transform .45s cubic-bezier(.2,.9,.3,1.4)!important}
+.toast.on{transform:translate(-50%,0) scale(1)!important}
+.toast i{width:30px!important;height:30px!important;flex:none}
+.toast.on i{animation:popIn .45s cubic-bezier(.2,.8,.2,1) .1s both}
+.toast.warn{background:linear-gradient(180deg,#173F80,var(--navy))!important}
+.toast.warn i{background:linear-gradient(160deg,#FBF59A,#E7D21E)!important}
+.toast.warn i svg{stroke:var(--navy)!important;stroke-width:3.4!important}
+.toast.warn.on{animation:tWig .5s ease .3s}
+@keyframes tWig{20%{margin-left:-6px}40%{margin-left:6px}60%{margin-left:-4px}80%{margin-left:3px}100%{margin-left:0}}
+/* tombol Lanjut menggeleng, yang belum dikerjakan berdenyut */
+#next.no{animation:noShake .45s ease!important}
+@keyframes noShake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.nudge{animation:nudge 1.3s ease var(--nd,0ms) both!important;position:relative;z-index:2}
+@keyframes nudge{0%{box-shadow:var(--fl),0 0 0 0 rgba(242,216,46,.9)}25%{transform:translateY(-4px) scale(1.02);box-shadow:var(--fl),0 0 0 6px rgba(242,216,46,.75)}
+ 60%{transform:none;box-shadow:var(--fl),0 0 0 3px rgba(242,216,46,.55)}100%{box-shadow:var(--fl),0 0 0 14px rgba(242,216,46,0)}}
+.fc.nudge .ff{box-shadow:var(--fl),0 0 0 4px rgba(242,216,46,.8)!important}
+.btn.lock{opacity:.78!important;filter:saturate(.45) brightness(1.08)!important}
+@media (max-width:900px){.parts li button{padding:4px}}

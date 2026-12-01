@@ -145,12 +145,16 @@ const HAND=`<svg class="ty-hsvg" viewBox="-60 -10 340 460" aria-hidden="true">
  </g>
 </svg>`;
 
+/* ID gradasi/filter dibuat unik per adegan dan per tangan: kalau ID kembar dan adegan pertama disembunyikan,
+   gambar di adegan lain kehilangan warnanya (tampak transparan, tinggal garis) */
+let HID=0; const uniq=h=>{ const n=++HID; return h.replace(/\b(ty(?:Band2|Band|Bk|Cer|Cof|Cup|Desk|Fg|Glass|Hs|Ph|Sh2|Sh|Side|Sl|Spine|Stand|Sun|Vig|Wall))\b/g,'$1_'+n); };
+const hand=()=>uniq(HAND);
 function build(root,spec){
-  root.innerHTML=`<div class="ty-stage">${SCENE}
+  root.innerHTML=`<div class="ty-stage">${uniq(SCENE)}
    <div class="ty-mon"><div class="ty-scr" aria-live="polite"></div><span class="ty-led"></span></div>
    <div class="ty-kbw"><div class="ty-kb">${ROWS.map(r=>'<div class="ty-row">'+r.map(([c,l,w])=>'<span class="ty-k" data-c="'+c+'"'+(w?' style="--w:'+w+'"':'')+'><i>'+esc(l)+'</i></span>').join('')+'</div>').join('')}</div></div>
-   <div class="ty-hw L"><div class="ty-hi">${HAND}</div></div>
-   <div class="ty-hw R"><div class="ty-hi">${HAND}</div></div>
+   <div class="ty-hw L"><div class="ty-hi">${hand()}</div></div>
+   <div class="ty-hw R"><div class="ty-hi">${hand()}</div></div>
    <button class="ty-start" type="button"><b>Klik di sini untuk mulai mengetik</b><span>Gunakan keyboard laptopmu</span></button>
   </div><input class="ty-in" type="text" aria-label="Ketik balasan di sini" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">`;
 }
@@ -159,7 +163,10 @@ function mount(sl,spec,opt){
   const root=$('.ty',sl); build(root,spec);
   const scr=$('.ty-scr',root), inp=$('.ty-in',root), kb=$('.ty-kb',root), stage=$('.ty-stage',root);
   const H={L:{el:$('.ty-hw.L',root),rx:0,ry:0,mx:0,my:0,t:0},R:{el:$('.ty-hw.R',root),rx:0,ry:0,mx:0,my:0,t:0}};
-  const S={li:0,typed:[],keys:0,good:0,t0:0,tEnd:0,lock:false,fin:false,tick:null,last:[]};
+  const S={li:0,typed:[],keys:0,good:0,t0:0,tEnd:0,lock:false,fin:false,tick:null,last:[],at:0};
+  /* pesan baru: animasi 'sedang mengetik' berjalan terus walau layar digambar ulang tiap ketukan (jeda negatif) */
+  const nw=()=>{ const e=performance.now()-S.at; return e<1600?' ty-new" style="--t:-'+Math.round(e)+'ms':''; };
+  const DOTS='<em class="ty-tdots" aria-hidden="true"><i></i><i></i><i></i></em>';
   const key=c=>$('.ty-k[data-c="'+c+'"]',kb);
   const free=spec.ty==='text', tgt=()=>free?'':spec.lines[S.li][1];
   const WHO={host:'Host',zoe:'Zoe',rian:'Rian',leia:'Bu Leia'};
@@ -191,7 +198,8 @@ function mount(sl,spec,opt){
       <div class="ty-acts"><button type="button" class="ty-btn" data-next>Lanjut</button><button type="button" class="ty-btn ghost" data-again>Ulangi</button></div></div></div>`;
       $('[data-next]',scr).onclick=()=>{ const nx=document.getElementById('next'); if(nx) nx.click(); };
       $('[data-again]',scr).onclick=()=>{ reset(); inp.focus({preventScroll:true}); }; return; }
-    const chat=spec.lines.slice(0,S.li+1).map(([q,a],j)=>'<p class="ty-msg in"><span>Bu Leia</span>'+esc(q)+'</p>'+(j<S.li?'<p class="ty-msg out"><span>Zoe (kamu)</span>'+esc(a)+'</p>':'')).join('');
+    const chat=spec.lines.slice(0,S.li+1).map(([q,a],j)=>{ const nI=j===S.li?nw():'', nO=j===S.li-1?nw():'';
+      return '<p class="ty-msg in'+nI+'">'+(nI?DOTS:'')+'<span class="tx"><span>Bu Leia</span>'+esc(q)+'</span></p>'+(j<S.li?'<p class="ty-msg out'+nO+'"><span>Zoe (kamu)</span>'+esc(a)+'</p>':''); }).join('');
     const chars=[...T].map((c,j)=>{ let cls=(j<n?(same(S.typed[j],c)?'ok':'no'):(j===n?'cur':''))+(j===n-1?' nw':''); const show=j<n&&!same(S.typed[j],c)?(c===' '?'·':esc(c)):(c===' '?' ':esc(c)); return '<span class="'+cls+'">'+show+'</span>'; }).join('');
     const prog=((S.li+n/T.length)/spec.lines.length*100).toFixed(1);
     scr.innerHTML=`<div class="ty-app"><header><i class="ty-dots"><b></b><b></b><b></b></i><span>Chat · Bu Leia</span><em>${mmss(st.time)}</em></header>
@@ -213,7 +221,7 @@ function mount(sl,spec,opt){
     const pre=spec.pre?'<div class="ty-ctx2"><span>Konteks</span>'+spec.pre+'</div>':'';
     const body=txt?esc(txt.slice(0,-1))+'<span class="nw">'+esc(txt.slice(-1))+'</span>':'<span class="ty-ph">Mulai ketik jawabanmu…</span>';
     scr.innerHTML='<div class="ty-app ty-fm">'+bar
-     +'<div class="ty-qb"><span>Pertanyaan</span><p>'+esc(spec.q)+'</p></div>'
+     +'<div class="ty-qb'+nw()+'">'+(nw()?DOTS:'')+'<span class="tx"><span>Pertanyaan</span><p>'+esc(spec.q)+'</p></span></div>'
      +'<div class="ty-type ty-free"><span class="ty-lab">Jawabanmu</span><p class="ty-txt">'+body+'<span class="cur"> </span></p></div>'
      +'<footer><span class="ty-msgx">'+(S.msg||'')+'</span>'
      +'<button type="button" class="ty-btn ty-send'+(ok3?' ready'+(S.wasReady?'':' wake'):'')+'" data-send'+(ok3?'':' disabled')+'>Kirim Jawaban <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.4h10.3l-3.7-3.7 2.3-2.3L20.5 12l-7.6 7.6-2.3-2.3 3.7-3.7H4z"/></svg></i></button></footer></div>';
@@ -221,9 +229,9 @@ function mount(sl,spec,opt){
     $('[data-send]',scr).onclick=submit; }
   function submit(){ const txt=S.typed.join('').trim(); if(txt.length<3){ S.msg='Tulis jawabanmu dulu, ya.'; render(); return; }
     S.msg=''; S.fin=true; S.tEnd=performance.now(); clearInterval(S.tick); if(opt.sfx&&opt.sfx.good) opt.sfx.good(); render(); if(opt.submit) opt.submit(txt); }
-  function reset(){ S.li=0; S.typed=[]; S.keys=0; S.good=0; S.t0=0; S.tEnd=0; S.fin=false; S.lock=false; clearInterval(S.tick); S.tick=null; render(); }
+  function reset(){ S.at=performance.now(); S.li=0; S.typed=[]; S.keys=0; S.good=0; S.t0=0; S.tEnd=0; S.fin=false; S.lock=false; clearInterval(S.tick); S.tick=null; render(); }
   function lineDone(){ S.lock=true; if(opt.sfx&&opt.sfx.good) opt.sfx.good(); scr.classList.add('sent');
-    setTimeout(()=>{ scr.classList.remove('sent'); S.lock=false; if(S.li<spec.lines.length-1){ S.li++; S.typed=[]; render(); }
+    setTimeout(()=>{ scr.classList.remove('sent'); S.lock=false; if(S.li<spec.lines.length-1){ S.li++; S.typed=[]; S.at=performance.now(); render(); }
       else { S.fin=true; S.tEnd=performance.now(); clearInterval(S.tick); $$('.ty-k.nx',kb).forEach(k=>k.classList.remove('nx')); render(); if(opt.done) opt.done(); } },650); }
 
   function typeChar(ch,code){ if(S.fin||S.lock) return; const T=tgt(); if(!free&&S.typed.length>=T.length) return;
@@ -250,7 +258,7 @@ function mount(sl,spec,opt){
   $('.ty-start',root).addEventListener('click',focus);
   addEventListener('resize',()=>{ if(sl.classList.contains('active')) calibrate(); });
   render();
-  return { enter(){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ calibrate(); render(); focus(); })); } };
+  return { enter(){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(!S.fin&&!S.typed.length&&!S.t0) S.at=performance.now(); calibrate(); render(); focus(); })); } };
 }
 window.TypingSim={mount};
 })();
