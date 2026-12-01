@@ -307,7 +307,7 @@ window.T1={
 
   {ty:'chat', part:'praktik', wide:1, bg:'meja', who:'leia', tag:'Tantangan akhir',
    t:'Chat Bebas: Leia & Rian',
-   lead:'Balas chat dengan kalimatmu sendiri. Tidak ada contoh: tenangkan Leia dan terjemahkan istilah Rian.',
+   lead:'Balas chat dengan kalimatmu sendiri: tenangkan Leia dan terjemahkan istilah Rian. Bingung? Lihat saran ketikan di bawah.',
    say:'Saya tunggu jawabannya ya, Mbak.'},
 
   /* ===== 5. RINGKASAN & UJI ===== */

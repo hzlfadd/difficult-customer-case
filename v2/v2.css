@@ -1707,3 +1707,40 @@ body.wide .fk .fd{font-size:17px!important;line-height:1.55!important;-webkit-li
 .cx-dk .cxs{z-index:40!important;top:84px!important}
 .cx-dk .cxr{max-height:calc(100% - 190px)!important;overflow:auto}
 .cx-dk .cxs{width:min(280px,calc(21vw - 30px))!important}
+
+/* =====================================================================
+   v2-35 CHAT BEBAS: saran ketikan + ukuran seimbang di semua layar
+   ===================================================================== */
+/* kartu samping ikut membesar di layar lebar, tetap tidak menabrak monitor */
+.cx-dk .cxs{width:clamp(240px,calc(21vw - 30px),340px)!important;padding:clamp(16px,1.2vw,22px)!important;border-radius:22px}
+.cx-dk .cxs h3{font-size:clamp(19px,1.35vw,24px)!important;margin:8px 0 6px!important}
+.cx-dk .cxs>p{font-size:clamp(13.5px,.95vw,16px)!important;line-height:1.45!important;margin-bottom:10px!important}
+.cx-dk .cxr .cr2{font-size:clamp(13.5px,.95vw,16px)!important;padding:clamp(7px,.55vw,10px) 10px!important}
+.cx-dk .cxr .emo2 b{font-size:clamp(13px,.9vw,15px)}
+/* cara main ringkas */
+.cx-how1{margin:0 0 12px;font:700 clamp(13.5px,.95vw,15.5px)/1.4 var(--f);color:#25406B}
+.cx-how1 kbd{padding:2px 7px;border-radius:6px;background:var(--navy);color:#fff;font:800 .82em/1 var(--f);box-shadow:0 2px 0 #061a3a}
+/* kotak saran ketikan */
+.cx-sug{margin:0 0 12px;padding:12px;border-radius:16px;background:linear-gradient(180deg,#FFFBEA,#FFF4CC);box-shadow:inset 0 0 0 1.5px #F6DE7A}
+.cx-sh{display:flex;align-items:center;gap:8px;margin-bottom:9px;font:800 clamp(14px,1vw,16px)/1.2 var(--f);color:#6A4A00}
+.cx-sh i{font-style:normal;font-size:1.1em;animation:sugGlow 2.4s ease-in-out infinite}
+.cx-sh em{margin-left:auto;padding:3px 9px;border-radius:99px;background:#fff;font:800 11.5px/1.2 var(--f);font-style:normal;color:#9A6B00}
+@keyframes sugGlow{50%{transform:scale(1.18) rotate(-8deg)}}
+.cx-chips{display:flex;flex-direction:column;gap:6px}
+.cx-chip{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:11px;background:#fff;font:700 clamp(13px,.92vw,15px)/1.3 var(--f);color:#5B6B85;
+ box-shadow:0 2px 0 rgba(150,110,0,.12);transition:background .25s,color .25s}
+.cx-chip b{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 11px/1 var(--f);box-shadow:inset 0 0 0 1.5px #D5C58A;color:#fff}
+.cx-chip.ok{background:#E8F7EE;color:#14532D}
+.cx-chip.ok b{background:var(--good);box-shadow:none;animation:popIn .35s cubic-bezier(.2,.9,.3,1.4)}
+.cx-chip.warn{background:#FDECEC;color:#8E1F1A}.cx-chip.warn b{background:var(--bad);box-shadow:none}
+.cx-tip{margin-top:9px;width:100%;min-height:36px;border:0;border-radius:11px;cursor:pointer;background:#fff;color:#7A5200;font:800 13.5px/1 var(--f);box-shadow:0 3px 0 #E8CF6A;transition:transform .15s}
+.cx-tip:hover{transform:translateY(-2px)}
+.cx-tiptx{margin:9px 0 0;padding:9px 11px;border-radius:11px;background:#fff;font:600 clamp(13px,.92vw,15px)/1.45 var(--f);color:#4A3A10}
+.cx-tiptx.in{animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.cx-dk .cx-turn{padding:10px 14px}.cx-dk .cx-turn b{font-size:clamp(26px,2vw,34px)}
+/* monitor: teks tidak membesar berlebihan di layar lebar */
+.cx-dk .cx .ty-chat{font-size:clamp(14px,1vw,17px)!important;mask-image:linear-gradient(180deg,transparent 0,#000 22px);-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22px)}
+.cx-dk .cx .ty-free .ty-txt{font-size:clamp(15px,1.15vw,20px)!important}
+.cx-dk .cx header{font-size:clamp(13px,.95vw,16px)}
+.cx-dk .cx header em{font-family:var(--f)!important;letter-spacing:0!important;font-size:.92em}
+.cx-dk .cx .ty-lab{font-size:clamp(10.5px,.75vw,12.5px)!important}

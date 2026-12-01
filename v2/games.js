@@ -237,11 +237,25 @@ function chat(s){ const i=A.st.i;
   const hold=A.deskOn(i);
   hold.innerHTML='<div class="ty"></div>'
    +'<aside class="cxs cxl"><span class="tag">'+esc(s.tag)+'</span><h3>Balas grup chat</h3><p>'+esc(s.lead)+'</p>'
-   +'<ol class="cx-how"><li><i>1</i>Klik layar, lalu ketik balasanmu</li><li><i>2</i>Tekan <kbd>Enter</kbd> untuk kirim</li><li><i>3</i>Lihat reaksi Leia dan lembar nilai</li></ol>'
+   +'<p class="cx-how1">Klik layar, ketik, lalu tekan <kbd>Enter</kbd></p>'
+   +'<div class="cx-sug"><div class="cx-sh"><i>💡</i>Saran ketikan<em id="cxt2">balasan 1</em></div><div class="cx-chips" id="cxchips"></div>'
+   +'<button class="cx-tip" id="cxtip" type="button">Lihat petunjuk</button><p class="cx-tiptx" id="cxtiptx" hidden></p></div>'
    +'<div class="cx-turn"><b id="cxt">1</b><span>dari '+CHAT.length+' balasan</span></div></aside>'
    +'<aside class="cxs cxr crub"><h3>Lembar nilai</h3><p>Kriteria menyala setelah balasanmu dikirim.</p>'+meter(emo)
    +CRIT.map(c=>'<div class="cr2" data-c="'+c.id+'"><span class="ck"></span>'+c.n+'</div>').join('')
    +'<div class="cr2 av" data-c="bad"><span class="ck"></span>Hindari menyalahkan & janji kosong</div></aside>';
+  /* saran ketikan: yang sebaiknya ada di balasan ini, dicentang langsung saat siswa mengetik */
+  const TT=[['sapa','emp'],['ter'],['sol','cost'],['fol']];
+  let lastSug='';
+  const sugg=typed=>{ const low=(typed||'').toLowerCase(), ids=TT[Math.min(t,TT.length-1)];
+    const html=ids.map(id=>{ const c=CRIT.find(x=>x.id===id), on=!!typed&&c.f(low); return '<span class="cx-chip'+(on?' ok':'')+'"><b>'+(on?'✓':'')+'</b>'+c.n+'</span>'; }).join('')
+      +(RX.bad.test(low)?'<span class="cx-chip warn"><b>!</b>Hindari kalimat menyalahkan</span>':'');
+    if(html!==lastSug){ const el=$('#cxchips',hold); if(el) el.innerHTML=html; lastSug=html; } };
+  const showTip=()=>{ const low=(sim&&$('.cx-in .ty-txt',hold)?$('.cx-in .ty-txt',hold).textContent:'').toLowerCase(), ids=TT[Math.min(t,TT.length-1)];
+    const miss=ids.map(id=>CRIT.find(x=>x.id===id)).find(c=>!c.f(low)); const p=$('#cxtiptx',hold);
+    p.textContent=miss?miss.tip:'Saran untuk balasan ini sudah terpenuhi. Tekan Enter untuk kirim!'; p.hidden=false; p.classList.remove('in'); void p.offsetWidth; p.classList.add('in');
+    if(sim) sim.focus(); };
+  $('#cxtip',hold).addEventListener('click',showTip);
   const live=()=>A.st.i===i&&hold.isConnected&&!hold.hidden&&document.body.classList.contains('desk-on');
   /* isi monitor: kerangka dibuat sekali, baris ketikan diperbarui tiap tombol */
   const screen=(scr,typed)=>{ if(!box||!scr.contains(box)){
@@ -249,7 +263,7 @@ function chat(s){ const i=A.st.i;
        +'<div class="ty-chat cx-chat"></div><div class="ty-type ty-free cx-in"><span class="ty-lab">Balasanmu sebagai Zoe · Enter untuk kirim</span><p class="ty-txt"></p></div></div>';
       box=$('.cx-chat',scr); txt=$('.cx-in .ty-txt',scr); turnEl=$('#cxturn',scr); }
     txt.innerHTML=(typed?esc(typed):'<span class="ty-ph">'+(busy?'Tunggu balasan dulu…':'Ketik balasanmu di sini…')+'</span>')+'<span class="cur"> </span>';
-    const ib=txt.parentNode; ib.scrollTop=ib.scrollHeight; };
+    const ib=txt.parentNode; ib.scrollTop=ib.scrollHeight; sugg(typed); };
   const add=(w,t2)=>{ const p=document.createElement('p');
     if(w==='me'){ p.className='ty-msg out ty-new'; p.innerHTML='<span>Zoe (kamu)</span>'+esc(t2); }
     else if(w==='sys'){ p.className='cx-sys ty-new'; p.textContent=t2; }
@@ -257,7 +271,7 @@ function chat(s){ const i=A.st.i;
     box.appendChild(p); box.scrollTop=box.scrollHeight; setTimeout(()=>{ if(box) box.scrollTop=box.scrollHeight; },900); return p; };
   const say=(arr,done)=>{ let k=0; const nx=()=>{ if(!live()) return; if(k>=arr.length){ done&&done(); return; } const [w,t2]=arr[k++];
       add(w,t2); log.push([w,t2]); if(w==='leia') A.speak('leia',t2,true); setTimeout(nx,1100+Math.min(1600,t2.length*16)); }; setTimeout(nx,350); };
-  const lockIn=on=>{ busy=on; hold.classList.toggle('busy',on); if(sim) sim.lock(on); };
+  const lockIn=on=>{ busy=on; hold.classList.toggle('busy',on); if(sim){ sim.lock(on); if(!on) sim.focus(); } };
   const paint=hit=>{ CRIT.forEach(c=>{ const el=$('[data-c="'+c.id+'"]',hold); el.classList.toggle('ok',!!met[c.id]); if(hit&&hit[c.id]){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } });
     const b=$('[data-c="bad"]',hold); b.classList.toggle('warn',!!badHit); b.classList.toggle('ok',!badHit&&mine.length>0); };
   const submit=v=>{ add('me',v); mine.push(v); log.push(['zoe',v]);
@@ -268,7 +282,7 @@ function chat(s){ const i=A.st.i;
     const [rep,d]=CHAT[t].reply(turnMet,!!bad,low);
     lockIn(true);
     say([['leia',rep]],()=>{ emo=Math.max(5,Math.min(100,emo+d)); setMeter(hold,emo); t++;
-      if(t<CHAT.length){ turnEl.textContent='Balasan '+(t+1)+' dari '+CHAT.length; $('#cxt',hold).textContent=t+1; say(CHAT[t].pre,()=>lockIn(false)); }
+      if(t<CHAT.length){ turnEl.textContent='Balasan '+(t+1)+' dari '+CHAT.length; $('#cxt',hold).textContent=t+1; $('#cxt2',hold).textContent='balasan '+(t+1); $('#cxtiptx',hold).hidden=true; lastSug=''; sugg(''); say(CHAT[t].pre,()=>lockIn(false)); }
       else finish(); }); };
   sim=TypingSim.mount(hold,{ty:'ext'},{screen,send:raw=>{ if(busy) return false; const v=raw.replace(/\s+/g,' ').trim();
     if(v.length<8){ A.toast('Tulis balasan yang lengkap dulu, ya',true); return false; } submit(v); return true; }});
