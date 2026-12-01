@@ -79,10 +79,14 @@ function head(s,h1){ return '<span class="tag">'+s.tag+'</span><h2 class="h'+(h1
 
 function stage(s){ const curP=(D.parts.find(p=>!partDone(p.id))||{}).id;
   panel.innerHTML='<span class="eyb">Tahap '+D.stage+'</span><h1 class="h h1">'+D.title+'</h1><div class="u"></div><p class="lead">'+s.lead+'</p>'
-   +'<div class="plist">'+D.parts.map(p=>{ const ks=partScreens(p.id), n=ks.filter(k=>done.has(k)).length, ok=n===ks.length;
-     const lab=ok?'<small class="ok">Selesai ✓</small>':n?'<small class="go">Lanjutkan · '+n+'/'+ks.length+'</small>':(p.id===curP?'<small class="go">Mulai di sini</small>':'<small>Belum mulai</small>');
-     const C=2*Math.PI*21, off=C*(1-n/ks.length);
-     return '<button class="pitem'+(p.id===curP?' cur':'')+(ok?' ok':'')+'" data-p="'+p.id+'" type="button"><span class="ring"><svg viewBox="0 0 48 48" class="rg"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" class="fg" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off.toFixed(1)+'"/></svg><span class="ic sm"><svg viewBox="0 0 24 24">'+p.ic+'</svg></span></span><span><b>'+p.n+'</b>'+lab+'</span></button>'; }).join('')+'</div>';
+   +'<div class="mods">'+D.parts.map((p,j)=>{ const ks=partScreens(p.id), n=ks.filter(k=>done.has(k)).length, ok=n===ks.length, pct=Math.round(n/ks.length*100);
+     const reach=D.parts.slice(0,j).every(x=>partDone(x.id)), cur=p.id===curP;
+     const stt=ok?'<span class="mst ok">Selesai</span>':cur?'<span class="mst go">'+(n?'Lanjutkan':'Mulai di sini')+'</span>':reach?'<span class="mst">Belum mulai</span>':'<span class="mst lk">Terkunci</span>';
+     return '<button class="pitem mod'+(cur?' cur':'')+(ok?' ok':'')+(reach?'':' lock')+'" data-p="'+p.id+'" type="button">'
+      +'<span class="mtop"><span class="ic"><svg viewBox="0 0 24 24">'+p.ic+'</svg></span><span class="mno">Bagian '+(j+1)+'</span></span>'
+      +'<b>'+p.n+'</b><span class="md">'+p.d+'</span>'
+      +'<span class="mmeta">'+ks.length+' layar · ±'+p.min+' menit</span>'
+      +'<span class="mbar"><i style="width:'+pct+'%"></i></span>'+stt+'</button>'; }).join('')+'</div>';
   $$('.pitem',panel).forEach(b=>b.addEventListener('click',()=>{ const p=b.dataset.p, i=D.parts.findIndex(x=>x.id===p);
     const reach=D.parts.slice(0,i).every(x=>partDone(x.id)); if(!reach){ hint.textContent='Selesaikan bagian sebelumnya dulu.'; return; }
     const ks=partScreens(p); go(ks.find(k=>!done.has(k))??ks[0]); })); }

@@ -20,10 +20,10 @@ const PX=id=>'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?a
 window.T1={
  stage:1, title:'Kenali Dasarnya', key:'dcc.v2.t1',
  parts:[
-  {id:'peran', n:'Tiga peran CS', ic:IC.users, min:4},
-  {id:'ciri', n:'Empat ciri layanan', ic:IC.eye, min:3},
-  {id:'ringkas', n:'Ringkasan', ic:IC.list, min:1},
-  {id:'uji', n:'Uji pemahaman', ic:IC.award, min:3}
+  {id:'peran', n:'Tiga peran CS', d:'Penyambut, penghubung, dan penyelesai', ic:IC.users, min:5},
+  {id:'ciri', n:'Empat ciri layanan', d:'Kenapa layanan beda dengan barang', ic:IC.eye, min:5},
+  {id:'ringkas', n:'Ringkasan', d:'Tes ingatan singkat', ic:IC.list, min:2},
+  {id:'uji', n:'Uji pemahaman', d:'Tiga soal dengan skor', ic:IC.award, min:3}
  ],
  screens:[
   {ty:'stage', bg:'depan', who:'host',
