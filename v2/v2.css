@@ -1337,3 +1337,51 @@ body.wide .sg-rule span:not(.ic){font-size:16px}
 @media (max-width:900px){body.wide .opts{grid-template-columns:1fr}body.wide .opt{min-height:0!important}}
 @media (prefers-reduced-motion:reduce){body.wide .opt,body.wide .sbin{transition:none!important;animation:none!important}}
 body.wide .opts .opt.good{--oc:#1E9E5A!important}body.wide .opts .opt.bad{--oc:#D6362F!important}
+
+/* =====================================================================
+   v2-25 RUANG NAPAS LAYAR PERMAINAN
+   ===================================================================== */
+/* panel permainan lebih lega atas-bawah */
+body.wide .panel{padding:34px 40px 32px!important}
+body.wide[data-ty=chat] .panel{padding:20px!important}
+
+/* pembuka Sortir Kilat: rata tengah */
+.sgi{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:760px;margin:0 auto;padding:6px 0 4px}
+.sgi .u{margin:12px auto 22px!important}
+.sgi-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;margin-bottom:22px}
+.sgi-stats div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px 16px;border-radius:20px;color:#fff;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--pc,#3A82EA) 85%,#fff),var(--pc2,#163E7E));
+ box-shadow:0 6px 0 color-mix(in srgb,var(--pc2,#163E7E) 70%,#000),0 18px 28px -16px rgba(10,42,90,.6)}
+.sgi-stats div:nth-child(2){--pc:#FFA45C;--pc2:#D9561A}
+.sgi-stats div:nth-child(3){--pc:#3CC983;--pc2:#178A51}
+.sgi-stats b{font:800 40px/1 var(--f)}
+.sgi-stats span{font:700 15px/1.2 var(--f);opacity:.92}
+.sgi-how{margin:0 0 14px;font:500 17px/1.6 var(--f);color:#2B3F63;max-width:56ch}
+.sgi-how kbd{display:inline-grid;place-items:center;min-width:28px;height:26px;padding:0 6px;margin:0 2px;border-radius:7px;background:var(--navy);color:#fff;font:800 13px/1 var(--f);box-shadow:0 2px 0 #061a3a;vertical-align:1px}
+.sgi .sg-best{display:inline-flex;align-items:center;gap:8px;margin:0 0 20px;padding:8px 14px;border-radius:99px;background:#EEF3FB;font:600 15px/1 var(--f)}
+.sgi .sg-best .ok{padding:4px 9px;border-radius:99px;background:var(--good);color:#fff;font:800 12px/1 var(--f)}
+.sgi .sg-acts{width:100%;justify-content:center;gap:28px;padding-top:6px}
+.sgi .sg-go{min-height:54px;padding:0 30px;font-size:17px}
+.panel.in .sgi-stats div{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.panel.in .sgi-stats div:nth-child(2){animation-delay:.08s}.panel.in .sgi-stats div:nth-child(3){animation-delay:.16s}
+
+/* layar main: jarak antar bagian lebih lega */
+body.wide .sg.sgp{gap:22px!important;padding:0}
+body.wide .sg-hud{margin-bottom:6px}
+body.wide .sg-deck{margin:6px 0 10px!important;height:176px}
+body.wide .sg-card.b1{transform:rotate(-2deg) translateY(8px)}
+body.wide .sg-card.b2{transform:rotate(1.5deg) translateY(4px)}
+body.wide .sg-bins{margin-top:4px}
+body.wide .sg-fb{min-height:30px;margin-top:-4px}
+body.wide .sg-ctx{margin-top:-6px}
+
+/* hasil sortir dan hasil lain: lebih lega */
+.sg.end .h{margin-top:10px!important}
+.sg.end .lead{margin:10px auto 0!important}
+.sg.end .sg-wrong{margin-top:18px}
+.sg.end .acts{margin-top:22px!important}
+
+/* telepon, detektif, cabang: sedikit lebih lega */
+body.wide .dg-wrap{margin-top:6px}
+body.wide .pg-wrap{margin-top:4px}
+@media (max-width:900px){.sgi-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.sgi-stats b{font-size:28px}.sgi .sg-acts{flex-direction:column;gap:14px}}

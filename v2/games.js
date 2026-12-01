@@ -28,10 +28,11 @@ const setMeter=(root,e)=>{ root.style.setProperty('--ec',emoCol(e)); $$('.emo2',
 function sort(s){ const i=A.st.i, best=(A.st.best||{})[i];
   const n=s.items.length, two=s.bins.length===2;
   const intro=()=>{ if(offKey) offKey();
-    panel.innerHTML='<div class="sg">'+H(s)+A.cmd(s.lead,A.done.has(i))
-     +'<div class="sg-rule"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>'+n+' kartu · '+s.time+' detik · lulus kalau '+s.pass+' benar</b>'
-     +'<span>'+(two?'Tekan ← atau → di keyboard, atau klik kotaknya.':'Tekan angka 1–'+s.bins.length+' di keyboard, atau klik kotaknya.')+' Jawaban benar berturut-turut menambah kombo.</span></div></div>'
-     +(best!=null?'<p class="sg-best">Skor terbaikmu: <b>'+best+' dari '+n+'</b>'+(A.done.has(i)?' · lulus':'')+'</p>':'')
+    /* layar pembuka permainan: rata tengah, tiga angka aturan main, cara main, lalu tombol mulai */
+    panel.innerHTML='<div class="sg sgi">'+H(s)+A.cmd(s.lead,A.done.has(i))
+     +'<div class="sgi-stats"><div><b>'+n+'</b><span>kartu</span></div><div><b>'+s.time+'</b><span>detik</span></div><div><b>'+s.pass+'</b><span>benar untuk lulus</span></div></div>'
+     +'<p class="sgi-how">'+(two?'Tekan <kbd>←</kbd> atau <kbd>→</kbd> di keyboard, atau klik kotaknya.':'Tekan angka <kbd>1</kbd>–<kbd>'+s.bins.length+'</kbd> di keyboard, atau klik kotaknya.')+' Benar berturut-turut menambah kombo.</p>'
+     +(best!=null?'<p class="sg-best">Skor terbaikmu <b>'+best+' dari '+n+'</b>'+(A.done.has(i)?'<span class="ok">Lulus</span>':'')+'</p>':'')
      +'<div class="sg-acts">'+timerToggle()+'<button class="btn y sg-go" type="button">'+(best!=null?'Main lagi':'Mulai main')+'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>';
     bindToggle(); $('.sg-go',panel).addEventListener('click',play);
     const root=$('.sg',panel); onKey(e=>{ if(!alive(i,root)) return; if(e.key==='Enter'){ e.preventDefault(); play(); } }); };
