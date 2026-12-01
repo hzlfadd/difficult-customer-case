@@ -1,0 +1,290 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gambaran Tahap 3 · Kasus Akhir versi baru</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--navy:#0A2A5A;--blue:#1F5FBF;--lime:#E8F43C;--yel:#F2D82E;--ink:#12233F;--mut:#4A5D7E;--good:#1E9E5A;--bad:#D6362F;--warn:#E59A0B;
+ --f:'Plus Jakarta Sans',system-ui,sans-serif;--n:'Nunito',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f);color:var(--ink);background:#0B1D3D;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1240px;margin:0 auto;padding:44px 28px 100px}
+.eyb{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--lime);color:var(--navy);font:800 13px/1 var(--f)}
+h1{margin:14px 0 0;color:#fff;font:800 40px/1.12 var(--f);max-width:24ch}
+.sub{color:#B9C8E4;margin:12px 0 0;font:500 17.5px/1.6 var(--f);max-width:72ch}
+h2{color:#fff;font:800 27px/1.2 var(--f);margin:64px 0 8px;display:flex;align-items:center;gap:12px}
+h2 .num{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--lime);color:var(--navy);font-size:19px}
+.h2s{color:#AFC0DE;margin:0 0 22px;font:500 16px/1.6 var(--f);max-width:80ch}
+.card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 24px 50px -28px rgba(0,0,0,.8)}
+
+/* materi baru */
+.mat{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mat .card{padding:20px 18px;border-top:6px solid var(--c)}
+.mat i{font-style:normal;font-size:28px}
+.mat h3{margin:10px 0 6px;font:800 18px/1.25 var(--f);color:var(--navy)}
+.mat p{margin:0;font:500 14.5px/1.5 var(--f);color:var(--mut)}
+.mat .new{display:inline-block;margin-top:12px;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font:800 12px/1 var(--f)}
+.clash{margin-top:14px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.07);color:#D5E0F3;font:500 15px/1.55 var(--f)}
+.clash b{color:var(--lime)}
+
+/* karakter */
+.cast{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.who{background:#fff;border-radius:22px;padding:18px 14px 16px;text-align:center;box-shadow:0 20px 40px -26px rgba(0,0,0,.8)}
+.av{width:86px;height:86px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font:800 30px/1 var(--f);color:#fff;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--c) 70%,#fff),var(--c));box-shadow:0 0 0 5px #fff,0 0 0 8px color-mix(in srgb,var(--c) 30%,#fff),0 14px 24px -12px var(--c);position:relative}
+.av img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50%}
+.av.newc::after{content:"BARU";position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:99px;background:var(--lime);color:var(--navy);font:800 10px/1 var(--f)}
+.who b{display:block;font:800 17px/1.2 var(--f);color:var(--navy)}
+.who small{display:block;margin-top:3px;font:700 12.5px/1.3 var(--f);color:var(--c)}
+.who p{margin:8px 0 0;font:500 13.5px/1.45 var(--f);color:var(--mut)}
+.note{margin-top:12px;color:#AFC0DE;font:500 14px/1.5 var(--f)}
+
+/* opsi */
+.opt{margin-top:30px;border-radius:30px;padding:28px;background:linear-gradient(180deg,#132B55,#0F2346);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08)}
+.opt.rec{box-shadow:inset 0 0 0 3px var(--lime),0 30px 60px -30px rgba(232,244,60,.35)}
+.oh{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.ol{width:64px;height:64px;flex:none;border-radius:20px;display:grid;place-items:center;font:800 30px/1 var(--f);color:var(--navy);background:var(--c)}
+.oh h3{margin:0;color:#fff;font:800 28px/1.15 var(--f)}
+.oh p{margin:8px 0 0;color:#C3D1EA;font:500 16px/1.6 var(--f);max-width:72ch}
+.recb{margin-left:auto;padding:8px 14px;border-radius:99px;background:var(--lime);color:var(--navy);font:800 13px/1 var(--f);align-self:center}
+.refs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 20px}
+.refs span{padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.1);color:#E4ECFA;font:700 13px/1 var(--f)}
+.refs span b{color:var(--lime)}
+.screens{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.scr{border-radius:22px;overflow:hidden;background:#EAF0F8;box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.scr .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--navy);color:#fff;font:800 13.5px/1 var(--f)}
+.scr .bar em{margin-left:auto;font-style:normal;color:var(--lime);font-size:12.5px}
+.scr .body{padding:16px;min-height:250px;position:relative}
+.cap{padding:12px 16px 14px;background:#fff;font:600 14px/1.5 var(--f);color:var(--mut)}
+.cap b{color:var(--navy)}
+
+/* elemen mock umum */
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:#fff;font:800 12.5px/1 var(--f);color:var(--navy);box-shadow:0 3px 8px -4px rgba(10,42,90,.4)}
+.meter{height:9px;border-radius:9px;background:#DCE5F2;overflow:hidden}.meter i{display:block;height:100%;border-radius:9px}
+.mini{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 13px/1 var(--f);background:var(--c)}
+.btnm{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:12px;font:800 13.5px/1 var(--f);color:var(--navy);background:var(--yel);box-shadow:0 3px 0 #B9A40E}
+.btnm.g{background:#fff;box-shadow:0 3px 0 #D5DFEE}
+
+/* A: peta hub */
+.hub{position:relative;height:218px;border-radius:16px;background:linear-gradient(180deg,#CFE0F3,#E8F0FA);overflow:hidden}
+.hub .rm{position:absolute;border-radius:14px;background:#fff;box-shadow:0 6px 14px -8px rgba(10,42,90,.5);padding:10px;font:800 12.5px/1.25 var(--f);color:var(--navy)}
+.hub .rm small{display:block;font:600 11px/1.3 var(--f);color:var(--mut)}
+.pin{position:absolute;top:-10px;right:-10px;width:26px;height:26px;border-radius:50%;background:var(--bad);color:#fff;display:grid;place-items:center;font:800 13px/1 var(--f);box-shadow:0 0 0 4px rgba(214,54,47,.25);animation:pp 1.4s ease-in-out infinite}
+.pin.ok{background:var(--good);box-shadow:none;animation:none}
+@keyframes pp{50%{transform:scale(1.18)}}
+.clock{position:absolute;right:12px;bottom:12px;padding:8px 12px;border-radius:12px;background:var(--navy);color:#fff;font:800 16px/1 var(--f)}
+.clock small{display:block;font:700 10.5px/1.2 var(--f);color:var(--lime)}
+/* A: antrean */
+.q{display:flex;flex-direction:column;gap:9px}
+.qi{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 4px 10px -6px rgba(10,42,90,.4)}
+.qi .t{flex:1;min-width:0}.qi .t b{display:block;font:800 13.5px/1.2 var(--f)}.qi .t small{font:600 12px/1.3 var(--f);color:var(--mut)}
+.qi .pt{width:90px}.qi .pt span{display:block;font:800 10.5px/1 var(--f);color:var(--mut);margin-bottom:4px}
+.tags{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tags span{padding:7px 10px;border-radius:10px;font:800 12px/1 var(--f);color:#fff}
+/* A: dokumen */
+.doc{display:grid;grid-template-columns:1fr 130px;gap:12px}
+.paper{background:#FFFDF6;border-radius:12px;padding:12px 14px;box-shadow:0 8px 18px -10px rgba(60,40,0,.5);font:600 12.5px/1.7 var(--f);color:#3A2A10;transform:rotate(-1deg)}
+.paper h4{margin:0 0 6px;font:800 13.5px/1 var(--f)}
+.paper .bad{background:rgba(214,54,47,.18);border-radius:4px;outline:2px dashed var(--bad);outline-offset:1px}
+.stamps{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.stamp{padding:12px 8px;border-radius:12px;text-align:center;font:800 13px/1.1 var(--f);color:#fff;transform:rotate(-4deg)}
+/* A: ulasan */
+.rev{display:flex;flex-direction:column;gap:9px}
+.rv{display:flex;gap:10px;padding:10px 12px;border-radius:14px;background:#fff;box-shadow:0 4px 10px -6px rgba(10,42,90,.4)}
+.rv .s{color:#F2B92E;font-size:13px;letter-spacing:1px}.rv p{margin:2px 0 0;font:600 12.5px/1.4 var(--f);color:var(--mut)}.rv b{font:800 13px/1 var(--f)}
+.big{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#3CC983,#178A51);color:#fff}
+.big b{font:800 34px/1 var(--f)}.big span{font:700 13px/1.3 var(--f)}
+
+/* B: papan bukti */
+.board{position:relative;height:218px;border-radius:16px;background:#C69A63 radial-gradient(rgba(0,0,0,.08) 1px,transparent 1px) 0 0/8px 8px;overflow:hidden}
+.ev{position:absolute;width:118px;padding:9px 10px;border-radius:6px;background:#fff;box-shadow:0 8px 14px -6px rgba(0,0,0,.5);font:800 12px/1.3 var(--f);color:var(--navy)}
+.ev small{display:block;font:600 10.5px/1.3 var(--f);color:var(--mut)}
+.ev::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bad);box-shadow:0 2px 3px rgba(0,0,0,.4)}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+/* B: ekspresi */
+.face{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}
+.fc{height:150px;border-radius:16px;background:linear-gradient(160deg,#FFB27A,#F27A21);display:grid;place-items:center;font-size:62px;position:relative}
+.fc .zoom{position:absolute;right:-8px;top:-8px;width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 12px -6px rgba(0,0,0,.5)}
+.need{display:flex;flex-direction:column;gap:8px}
+.need span{padding:10px 12px;border-radius:12px;background:#fff;font:700 13px/1.3 var(--f);box-shadow:0 3px 8px -5px rgba(10,42,90,.4)}
+.need span.on{background:#E8F7EE;box-shadow:0 0 0 2px var(--good)}
+/* B: flowchart */
+.flow{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fr{display:flex;gap:10px;justify-content:center}
+.nd{padding:8px 12px;border-radius:10px;font:800 11.5px/1.2 var(--f);background:#fff;color:var(--mut);box-shadow:0 3px 8px -5px rgba(10,42,90,.4)}
+.nd.on{background:var(--navy);color:#fff}.nd.lock{background:#D9E2EF;color:#93A3BC}
+.ln{width:2px;height:12px;background:#9FB2CC}
+
+/* C: swipe */
+.sw{display:grid;grid-template-columns:1fr;gap:12px;justify-items:center}
+.mtr{display:flex;gap:16px}
+.mtr div{display:flex;flex-direction:column;align-items:center;gap:4px;font:800 11px/1 var(--f);color:var(--mut)}
+.mtr i{font-style:normal;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;background:#fff;box-shadow:0 4px 10px -6px rgba(10,42,90,.4);position:relative;overflow:hidden}
+.mtr i::after{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--h);background:color-mix(in srgb,var(--c) 35%,transparent)}
+.swc{width:240px;padding:16px;border-radius:20px;background:#fff;box-shadow:0 18px 30px -16px rgba(10,42,90,.6);transform:rotate(-6deg) translateX(-14px);position:relative}
+.swc b{display:block;font:800 13.5px/1.3 var(--f);color:var(--navy)}
+.swc p{margin:6px 0 0;font:600 12.5px/1.45 var(--f);color:var(--mut)}
+.swc .l{position:absolute;top:12px;left:-14px;padding:6px 10px;border-radius:10px;background:var(--good);color:#fff;font:800 12px/1 var(--f);transform:rotate(-10deg)}
+.swh{display:flex;gap:16px;font:800 12px/1 var(--f)}
+.swh span{padding:8px 12px;border-radius:10px;background:#fff;box-shadow:0 3px 8px -5px rgba(10,42,90,.4)}
+/* C: memori */
+.mem{position:absolute;right:14px;top:14px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(10,42,90,.92);color:#fff;font:700 13px/1.35 var(--f);box-shadow:0 10px 20px -10px rgba(0,0,0,.6)}
+.mem i{font-style:normal;font-size:20px}
+.chatm{display:flex;flex-direction:column;gap:8px;margin-top:56px}
+.cb{max-width:80%;padding:9px 12px;border-radius:14px;font:600 13px/1.4 var(--f)}
+.cb.in{background:linear-gradient(180deg,#FFF6EE,#FFEBDB);align-self:flex-start}.cb.out{background:linear-gradient(180deg,#EE5149,#C92A23);color:#fff;align-self:flex-end}
+/* C: akhir */
+.ends{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.end{border-radius:16px;padding:12px;color:#fff;font:800 13px/1.3 var(--f);min-height:120px;display:flex;flex-direction:column;justify-content:flex-end}
+.end small{display:block;font:600 11.5px/1.35 var(--f);opacity:.9;margin-top:4px}
+.end.lock{background:#C9D4E4!important;color:#7D8DA6}
+
+/* alur rekomendasi */
+.flowt{width:100%;border-collapse:separate;border-spacing:0 8px}
+.flowt td{background:#fff;padding:12px 14px;font:600 14.5px/1.45 var(--f);color:var(--mut);vertical-align:middle}
+.flowt td:first-child{border-radius:14px 0 0 14px;width:56px;text-align:center;font:800 16px/1 var(--f);color:#fff}
+.flowt td:last-child{border-radius:0 14px 14px 0}
+.flowt b{color:var(--navy)}
+.lv{display:inline-block;padding:4px 9px;border-radius:99px;font:800 11.5px/1 var(--f);color:#fff}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.score div{background:#fff;border-radius:18px;padding:16px;text-align:center}
+.score b{display:block;font:800 30px/1 var(--f);color:var(--navy)}.score span{font:700 13px/1.3 var(--f);color:var(--mut)}
+.ask{margin-top:40px;padding:22px 26px;border-radius:22px;background:var(--lime);color:var(--navy);font:700 17px/1.55 var(--f)}
+.ask b{font-weight:800}
+@media (max-width:980px){.mat,.cast{grid-template-columns:repeat(2,1fr)}.screens{grid-template-columns:1fr}.score{grid-template-columns:1fr 1fr}}
+</style></head><body><div class="wrap">
+
+<span class="eyb">Gambaran · Tahap 3 versi baru</span>
+<h1>Kasus Akhir: satu hari penuh di meja layanan</h1>
+<p class="sub">Karena ini tahap terakhir, isinya dibuat paling banyak praktik: siswa tidak lagi belajar konsep satu per satu, tetapi langsung "bekerja" sebagai Service Advisor dan menghadapi beberapa pelanggan dengan karakter berbeda. Di bawah ada materi baru, karakter baru, tiga opsi gaya interaksi (dengan referensi dari game), dan alur yang saya sarankan.</p>
+
+<h2><span class="num">1</span>Materi baru (tidak tabrakan dengan Tahap 1–2)</h2>
+<p class="h2s">Tahap 1 sudah membahas peran & ciri layanan, Tahap 2 sudah membahas 5 dimensi kualitas, 5 langkah menerima keluhan, respons baik/buruk, telepon, dan chat. Tahap 3 mengambil lima topik lanjutan yang belum pernah muncul:</p>
+<div class="mat">
+ <div class="card" style="--c:#2F6FD6"><i>🎭</i><h3>Persona pelanggan</h3><p>Mengenali tipe orangnya: terburu-buru, cemas & awam, perfeksionis, dan pemarah. Tiap tipe butuh gaya bicara berbeda.</p><span class="new">Menganalisis</span></div>
+ <div class="card" style="--c:#E8611A"><i>⏱️</i><h3>Prioritas antrean</h3><p>Siapa dilayani dulu: masalah keselamatan, janji yang sudah dibuat, lalu walk-in. Belajar memberi kabar ke yang menunggu.</p><span class="new">Mengevaluasi</span></div>
+ <div class="card" style="--c:#0D8BA8"><i>🧾</i><h3>Biaya tambahan</h3><p>Estimasi, temuan baru, dan persetujuan sebelum dikerjakan. Mengecek dokumen estimasi yang salah sebelum dikirim.</p><span class="new">Menerapkan</span></div>
+ <div class="card" style="--c:#C8283F"><i>🧑‍💼</i><h3>Eskalasi ke atasan</h3><p>Kapan menyerahkan ke kepala bengkel, dan cara serah terima yang baik supaya pelanggan tidak bercerita ulang.</p><span class="new">Mengevaluasi</span></div>
+ <div class="card" style="--c:#6D4BD8"><i>🔁</i><h3>Tindak lanjut H+3</h3><p>Menelepon pelanggan tiga hari setelah servis, mencatat masukan, dan menutup keluhan dengan rapi.</p><span class="new">Mencipta</span></div>
+</div>
+<p class="clash"><b>Tidak tabrakan:</b> "Empat bentuk pelanggan sulit" di Tahap 2 membahas <i>jenis keluhan</i> (ketidakpuasan, kemarahan, tuntutan, respons menantang). Persona di Tahap 3 membahas <i>sifat orangnya</i>, jadi sudut pandangnya berbeda. Kasus Leia tetap dipakai sebagai klimaks di akhir hari.</p>
+
+<h2><span class="num">2</span>Karakter baru</h2>
+<p class="h2s">Tiga pelanggan baru dan satu atasan, supaya tahap akhir terasa beda. Zoe tetap jadi peran siswa, Rian tetap mekanik, Leia muncul lagi sebagai kasus puncak.</p>
+<div class="cast">
+ <div class="who"><div class="av newc" style="--c:#2F6FD6">PD</div><b>Pak Darto</b><small>Pemilik armada travel</small><p>Terburu-buru, to the point, mobilnya dipakai cari nafkah. Butuh jawaban cepat dan pasti.</p></div>
+ <div class="who"><div class="av newc" style="--c:#0D8BA8">MS</div><b>Mbak Sari</b><small>Pelanggan baru</small><p>Cemas dan awam istilah teknis. Takut "dibohongi" bengkel. Butuh penjelasan sederhana.</p></div>
+ <div class="who"><div class="av newc" style="--c:#6D4BD8">KH</div><b>Koh Hendra</b><small>Hobi otomotif</small><p>Perfeksionis, paham mesin, suka bertanya detail dan minta bukti part lama.</p></div>
+ <div class="who"><div class="av newc" style="--c:#C8283F">PB</div><b>Pak Bima</b><small>Kepala bengkel</small><p>Atasan Zoe. Tempat eskalasi, menyetujui kompensasi, dan menilai kerja Zoe di akhir hari.</p></div>
+ <div class="who"><div class="av" style="--c:#F27A21"><img src="../images/leia.webp" alt=""></div><b>Bu Leia</b><small>Kasus puncak</small><p>Datang sore hari: janji meleset dan keluhan berulang. Semua keputusan sebelumnya ikut berpengaruh.</p></div>
+ <div class="who"><div class="av" style="--c:#E0332D"><img src="../images/zoe.webp" alt=""></div><b>Zoe (kamu)</b><small>Service Advisor</small><p>Siswa memerankan Zoe sepanjang satu hari kerja, dari buka bengkel sampai tutup.</p></div>
+</div>
+<p class="note">Catatan: gambar untuk empat karakter baru belum ada. Pilihannya: (1) kamu siapkan gambar dengan gaya yang sama seperti Zoe/Leia, atau (2) saya buatkan avatar ilustrasi sederhana (bulat berwarna dengan ekspresi) supaya bisa langsung dipakai.</p>
+
+<h2><span class="num">3</span>Tiga opsi gaya interaksi</h2>
+<p class="h2s">Semua opsi berisi banyak praktik. Bedanya ada di "bingkai" permainannya. Referensi diambil dari mekanik game yang terkenal, lalu diubah jadi situasi bengkel (bukan menyalin gamenya).</p>
+
+<!-- ============ OPSI A ============ -->
+<div class="opt rec" style="--c:var(--lime)">
+ <div class="oh"><span class="ol" style="--c:var(--lime)">A</span><div><h3>Shift Terakhir: satu hari di meja layanan</h3>
+ <p>Siswa menjalani satu hari kerja 08.00–17.00. Ada peta bengkel dengan titik tugas yang muncul seiring jam berjalan. Tiap titik adalah praktik berbeda, dan di akhir hari keluar <b>ulasan pelanggan</b> seperti di Google Maps.</p></div><span class="recb">★ Saran saya</span></div>
+ <div class="refs"><span><b>Diner Dash / Overcooked</b> antrean & kesabaran pelanggan</span><span><b>Papers, Please</b> memeriksa dokumen</span><span><b>Two Point Hospital</b> peta tempat kerja</span><span><b>Ulasan Google Maps</b> hasil akhir</span></div>
+ <div class="screens">
+  <div class="scr"><div class="bar">Peta bengkel<em>Tugas 3 dari 6</em></div><div class="body"><div class="hub">
+   <div class="rm" style="left:14px;top:16px;width:150px">🛎️ Meja layanan<small>Pak Darto menunggu</small><span class="pin">!</span></div>
+   <div class="rm" style="left:190px;top:16px;width:140px">🛋️ Ruang tunggu<small>Mbak Sari cemas</small><span class="pin">!</span></div>
+   <div class="rm" style="left:14px;top:110px;width:150px">🔧 Area servis<small>Rian punya temuan</small><span class="pin ok">✓</span></div>
+   <div class="rm" style="left:190px;top:110px;width:140px">📞 Telepon<small>Tindak lanjut H+3</small></div>
+   <div class="clock"><small>JAM KERJA</small>10.40</div></div></div>
+   <div class="cap"><b>Hub:</b> klik ruangan yang ada tanda merah. Jam maju setiap tugas selesai, jadi urutan pilihan ikut menentukan cerita.</div></div>
+  <div class="scr"><div class="bar">Antrean pagi<em>Siapa dulu?</em></div><div class="body"><div class="q">
+   <div class="qi"><span class="mini" style="--c:#2F6FD6">PD</span><div class="t"><b>Pak Darto · janji 08.00</b><small>Servis berkala, mobil travel</small></div><div class="pt"><span>Kesabaran</span><div class="meter"><i style="width:35%;background:#E59A0B"></i></div></div></div>
+   <div class="qi"><span class="mini" style="--c:#0D8BA8">MS</span><div class="t"><b>Mbak Sari · walk-in</b><small>Rem bunyi dan terasa dalam</small></div><div class="pt"><span>Kesabaran</span><div class="meter"><i style="width:70%;background:#1E9E5A"></i></div></div></div>
+   <div class="qi"><span class="mini" style="--c:#6D4BD8">KH</span><div class="t"><b>Koh Hendra · walk-in</b><small>Ganti oli, minta oli tertentu</small></div><div class="pt"><span>Kesabaran</span><div class="meter"><i style="width:85%;background:#1E9E5A"></i></div></div></div></div>
+   <div class="tags"><span style="background:#C8283F">1 · Keselamatan dulu</span><span style="background:#2F6FD6">2 · Janji</span><span style="background:#0D8BA8">3 · Walk-in</span></div></div>
+   <div class="cap"><b>Triase:</b> seret pelanggan ke urutan yang tepat. Bar kesabaran turun pelan; yang menunggu harus diberi kabar supaya tidak habis.</div></div>
+  <div class="scr"><div class="bar">Cek estimasi sebelum dikirim<em>3 kesalahan</em></div><div class="body"><div class="doc">
+   <div class="paper"><h4>ESTIMASI · Mbak Sari</h4>Ganti kampas rem depan ...... Rp450.000<br><span class="bad">Ganti cakram belakang ...... Rp1.200.000</span><br>Jasa servis rem ............ Rp150.000<br><span class="bad">Total ....................... Rp1.500.000</span><br><span class="bad">Persetujuan: —</span></div>
+   <div class="stamps"><span class="stamp" style="background:var(--good)">SETUJUI</span><span class="stamp" style="background:var(--bad)">KEMBALIKAN</span></div></div></div>
+   <div class="cap"><b>Periksa dokumen:</b> tandai bagian yang salah (part tidak sesuai temuan, total salah hitung, belum ada persetujuan), lalu cap. Melatih ketelitian dan kejujuran soal biaya.</div></div>
+  <div class="scr"><div class="bar">Akhir hari · ulasan pelanggan<em>17.00</em></div><div class="body">
+   <div class="big"><b>4,6</b><span>★★★★★ rata-rata ulasan<br>Reputasi bengkel naik</span></div><div class="rev" style="margin-top:10px">
+   <div class="rv"><span class="mini" style="--c:#0D8BA8">MS</span><div><b>Mbak Sari</b> <span class="s">★★★★★</span><p>"Dijelaskan pelan-pelan, saya jadi nggak takut lagi servis di sini."</p></div></div>
+   <div class="rv"><span class="mini" style="--c:#2F6FD6">PD</span><div><b>Pak Darto</b> <span class="s">★★★★☆</span><p>"Cepat, tapi tadi sempat nunggu tanpa kabar."</p></div></div></div></div>
+   <div class="cap"><b>Hasil:</b> ulasan ditulis berdasarkan keputusan siswa sepanjang hari. Siswa langsung melihat dampak sikapnya dari sudut pandang pelanggan.</div></div>
+ </div>
+</div>
+
+<!-- ============ OPSI B ============ -->
+<div class="opt" style="--c:#FFB36B">
+ <div class="oh"><span class="ol" style="--c:#FFB36B">B</span><div><h3>Investigasi Keluhan: cari akar masalah</h3>
+ <p>Seperti game detektif. Siswa mengumpulkan bukti (PKB, foto part, rekaman telepon, catatan Rian), membaca ekspresi pelanggan untuk menemukan kebutuhan sebenarnya, lalu mempresentasikan temuan dengan jujur. Di akhir ada <b>peta jalur keputusan</b> yang memperlihatkan jalan yang diambil dan jalan lain yang terkunci.</p></div></div>
+ <div class="refs"><span><b>Ace Attorney</b> menyajikan bukti</span><span><b>L.A. Noire</b> membaca ekspresi</span><span><b>Detroit: Become Human</b> diagram alur di akhir</span></div>
+ <div class="screens">
+  <div class="scr"><div class="bar">Papan bukti<em>Hubungkan 3 bukti</em></div><div class="body"><div class="board">
+   <svg viewBox="0 0 400 218" preserveAspectRatio="none"><path d="M80 50 L200 120 L320 46" stroke="#D6362F" stroke-width="2.5" fill="none"/><path d="M200 120 L300 170" stroke="#D6362F" stroke-width="2.5" fill="none" stroke-dasharray="5 4"/></svg>
+   <div class="ev" style="left:22px;top:22px">📄 PKB lama<small>"Setel roda belakang"</small></div>
+   <div class="ev" style="left:140px;top:96px">🔧 Temuan Rian<small>Bearing aus</small></div>
+   <div class="ev" style="left:262px;top:20px">🎧 Rekaman<small>Dijanjikan 15.00</small></div>
+   <div class="ev" style="left:244px;top:150px">📸 Foto part<small>Bearing berkarat</small></div></div></div>
+   <div class="cap"><b>Analisis:</b> tarik benang di antara bukti yang saling berhubungan untuk menyimpulkan penyebab keluhan berulang.</div></div>
+  <div class="scr"><div class="bar">Baca pelanggan<em>Apa yang sebenarnya dibutuhkan?</em></div><div class="body"><div class="face">
+   <div class="fc">😟<span class="zoom">🔍</span></div><div class="need"><span>Ingin harga lebih murah</span><span class="on">✓ Takut mobil tidak aman untuk perjalanan besok</span><span>Ingin bicara dengan atasan</span><span>Ingin ganti bengkel</span></div></div></div>
+   <div class="cap"><b>Empati:</b> perbesar wajah, nada suara, dan kalimat pelanggan, lalu pilih kebutuhan yang tersembunyi di balik kemarahannya.</div></div>
+  <div class="scr"><div class="bar">Sampaikan temuan<em>Pilih bukti yang tepat</em></div><div class="body">
+   <div class="cb in" style="max-width:88%">Leia: "Kemarin kalian bilang sudah beres. Kenapa bunyi lagi?"</div>
+   <div class="tags" style="margin-top:14px"><span style="background:#0A2A5A">📄 PKB lama</span><span style="background:#0A2A5A">🔧 Temuan Rian</span><span style="background:#0A2A5A">📸 Foto part</span></div>
+   <div class="cb out" style="margin-top:14px;max-width:88%;margin-left:auto">"Ini foto bearing-nya, Bu. Minggu lalu kami hanya menyetel, dan itu kekeliruan kami. Mohon maaf."</div></div>
+   <div class="cap"><b>Presentasi jujur:</b> pilih bukti yang menjelaskan masalah, lalu akui kesalahan bengkel. Bukan untuk menyalahkan pelanggan.</div></div>
+  <div class="scr"><div class="bar">Peta jalur keputusan<em>Akhir 2 dari 4</em></div><div class="body"><div class="flow">
+   <div class="fr"><span class="nd on">Baca berkas</span></div><div class="ln"></div>
+   <div class="fr"><span class="nd on">Akui kesalahan</span><span class="nd lock">Mengelak</span></div><div class="ln"></div>
+   <div class="fr"><span class="nd lock">Diskon saja</span><span class="nd on">Opsi express</span><span class="nd lock">Tunggu part</span></div><div class="ln"></div>
+   <div class="fr"><span class="nd on">Leia kembali & merekomendasikan</span><span class="nd lock">???</span></div></div></div>
+   <div class="cap"><b>Refleksi:</b> setelah selesai, siswa melihat jalan yang ia pilih dan berapa banyak akhir lain yang masih terkunci. Memancing untuk mencoba lagi.</div></div>
+ </div>
+</div>
+
+<!-- ============ OPSI C ============ -->
+<div class="opt" style="--c:#7FE0F0">
+ <div class="oh"><span class="ol" style="--c:#7FE0F0">C</span><div><h3>Keputusan Kilat: jaga empat meteran</h3>
+ <p>Banyak situasi singkat dalam bentuk kartu. Geser kiri atau kanan untuk memutuskan, dan setiap keputusan menggeser empat meteran: <b>Pelanggan, Waktu, Biaya bengkel, Tim</b>. Tidak ada jawaban yang menguntungkan semuanya, jadi siswa belajar menimbang. Karakter juga "mengingat" pilihanmu.</p></div></div>
+ <div class="refs"><span><b>Reigns</b> geser kartu & meteran</span><span><b>Telltale</b> "Leia akan mengingat ini"</span><span><b>Multiple ending</b> beberapa akhir cerita</span></div>
+ <div class="screens">
+  <div class="scr"><div class="bar">Kartu situasi<em>Kartu 7 dari 18</em></div><div class="body"><div class="sw">
+   <div class="mtr"><div><i style="--c:#F27A21;--h:70%">🙂</i>Pelanggan</div><div><i style="--c:#2F6FD6;--h:40%">⏱️</i>Waktu</div><div><i style="--c:#1E9E5A;--h:55%">💰</i>Biaya</div><div><i style="--c:#6D4BD8;--h:80%">🤝</i>Tim</div></div>
+   <div class="swc"><span class="l">TAWARKAN</span><b>Koh Hendra minta part lama ditunjukkan</b><p>Rian sedang sibuk dan part lama sudah masuk tempat sampah.</p></div>
+   <div class="swh"><span>← Minta Rian mencarikan</span><span>Jelaskan & beri foto →</span></div></div></div>
+   <div class="cap"><b>Geser:</b> setiap pilihan menaikkan satu meteran dan menurunkan yang lain. Kalau satu meteran habis, hari kerja berakhir lebih cepat.</div></div>
+  <div class="scr"><div class="bar">Percakapan<em>Pilihanmu diingat</em></div><div class="body">
+   <div class="mem"><i>🧠</i>Mbak Sari akan mengingat<br>bahwa kamu menjelaskannya pelan-pelan.</div>
+   <div class="chatm"><div class="cb in">"Mbak, ini beneran harus ganti cakram juga?"</div><div class="cb out">"Belum perlu, Mbak. Cakramnya masih tebal, yang aus hanya kampasnya."</div></div></div>
+   <div class="cap"><b>Memori:</b> notifikasi kecil saat pilihan penting. Sore harinya, pelanggan itu bersikap berbeda tergantung perlakuan pagi tadi.</div></div>
+  <div class="scr"><div class="bar">Eskalasi<em>Telepon Pak Bima</em></div><div class="body">
+   <div class="qi"><span class="mini" style="--c:#C8283F">PB</span><div class="t"><b>Pak Bima · Kepala bengkel</b><small>"Ada apa, Zoe? Ceritakan singkat."</small></div></div>
+   <div class="need" style="margin-top:12px"><span class="on">✓ Siapa pelanggannya & masalahnya</span><span class="on">✓ Apa yang sudah dicoba</span><span>Apa yang kamu minta dari Pak Bima</span></div>
+   <div style="margin-top:12px"><span class="btnm">Serahkan ke Pak Bima</span> <span class="btnm g">Tangani sendiri</span></div></div>
+   <div class="cap"><b>Serah terima:</b> siswa menyusun laporan singkat ke atasan supaya pelanggan tidak perlu bercerita dari awal.</div></div>
+  <div class="scr"><div class="bar">Akhir hari<em>3 akhir cerita</em></div><div class="body"><div class="ends">
+   <div class="end" style="background:linear-gradient(160deg,#3CC983,#178A51)">🏆 SA Teladan<small>Semua meteran seimbang</small></div>
+   <div class="end" style="background:linear-gradient(160deg,#FFB36B,#D9561A)">😮‍💨 Hari yang berat<small>Pelanggan puas, tim kelelahan</small></div>
+   <div class="end lock">🔒 ???<small>Belum terbuka</small></div></div></div>
+   <div class="cap"><b>Beberapa akhir:</b> akhir cerita mengikuti keseimbangan keempat meteran, mendorong siswa mengulang dengan strategi lain.</div></div>
+ </div>
+</div>
+
+<h2><span class="num">4</span>Alur yang saya sarankan (gabungan)</h2>
+<p class="h2s">Pakai <b>Opsi A</b> sebagai kerangka (satu hari kerja dengan peta bengkel), lalu ambil yang terbaik dari B dan C: papan bukti untuk kasus Leia, notifikasi "pelanggan mengingat", dan ulasan + peta jalur di akhir. Perkiraan waktu bermain 25–35 menit.</p>
+<table class="flowt">
+ <tr><td style="background:#2F6FD6">08.00</td><td><b>Buka bengkel</b> · briefing singkat dari Pak Bima, kenalan dengan persona pelanggan (kartu persona interaktif). <span class="lv" style="background:#2F6FD6">Memahami</span></td></tr>
+ <tr><td style="background:#2F6FD6">08.15</td><td><b>Antrean pagi</b> · triase tiga pelanggan sekaligus, bar kesabaran berjalan, beri kabar ke yang menunggu. <span class="lv" style="background:#E8611A">Mengevaluasi</span></td></tr>
+ <tr><td style="background:#E8611A">09.30</td><td><b>Pak Darto (terburu-buru)</b> · percakapan dengan waktu terbatas: jawab singkat, pasti, tanpa basa-basi. <span class="lv" style="background:#0D8BA8">Menerapkan</span></td></tr>
+ <tr><td style="background:#0D8BA8">11.00</td><td><b>Mbak Sari (cemas)</b> · cek estimasi gaya "Papers, Please", lalu jelaskan biaya tambahan dengan bahasa awam di meja SA (mengetik). <span class="lv" style="background:#0D8BA8">Menerapkan</span></td></tr>
+ <tr><td style="background:#6D4BD8">13.30</td><td><b>Koh Hendra (perfeksionis)</b> · kartu keputusan kilat dengan empat meteran: bukti part lama, oli pilihan, dan janji waktu. <span class="lv" style="background:#E8611A">Mengevaluasi</span></td></tr>
+ <tr><td style="background:#C8283F">16.00</td><td><b>Bu Leia (puncak)</b> · papan bukti, baca kebutuhan tersembunyi, empat keputusan bernilai, eskalasi ke Pak Bima bila perlu. <span class="lv" style="background:#B4500F">Menganalisis</span></td></tr>
+ <tr><td style="background:#6D4BD8">H+3</td><td><b>Telepon tindak lanjut</b> · tulis dan "ucapkan" pesan penutup untuk Leia, catat masukannya. <span class="lv" style="background:#6D4BD8">Mencipta</span></td></tr>
+ <tr><td style="background:#0A2A5A">17.00</td><td><b>Akhir hari</b> · ulasan pelanggan, peta jalur keputusan, skor, lalu kirim hasil ke pengajar (format Google Sheet tetap sama).</td></tr>
+</table>
+<div class="score"><div><b>8</b><span>praktik berbeda dalam satu hari</span></div><div><b>4</b><span>pelanggan dengan sifat berbeda</span></div><div><b>5</b><span>materi lanjutan baru</span></div><div><b>1</b><span>format kiriman ke pengajar, tidak berubah</span></div></div>
+
+<div class="ask"><b>Tinggal pilih:</b> Opsi A, B, C, atau gabungan seperti di bagian 4? Lalu untuk karakter baru: kamu siapkan gambarnya, atau saya buatkan avatar ilustrasi dulu?</div>
+</div></body></html>
