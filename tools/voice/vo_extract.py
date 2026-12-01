@@ -35,6 +35,16 @@ for fn in ('script1.js', 'script2.js'):
     for m in re.finditer(r"\bsay\(" + LIT + r"\)", s):
         add(m.group(1), fn)
 
+# tampilan baru (v2): balon bicara karakter
+V2 = os.path.join(ROOT, '..', 'v2') + os.sep
+for fn in ('data.js', 'v2.js'):
+    if not os.path.exists(V2 + fn): continue
+    s = io.open(V2 + fn, encoding='utf-8').read()
+    for m in re.finditer(r"\b(say|ok):" + LIT, s):
+        add(m.group(2), 'v2/' + fn)
+    for m in re.finditer(r"speak\('(?:host|zoe|leia|rian)'\s*," + LIT, s):
+        add(m.group(1), 'v2/' + fn)
+
 # kalimat sapaan tanpa nama siswa (nama dibuang saat diputar)
 add('Selamat datang di Shop & Drive! Hari ini kamu berperan sebagai Customer Service.', 'manual')
 out = [{'t': t, 'src': src} for t, src in lines.items()]

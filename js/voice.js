@@ -16,6 +16,6 @@
     if(window.console) console.debug('[suara] belum ada file untuk:', t); return null; }
   function stop(){ try{ a.pause(); }catch(e){} }
   function play(who,text){ stop(); if(!on||!text) return; const k=key(text); if(!k) return;
-    a.src='audio/vo/'+k+'.mp3'; a.playbackRate=RATE[who]||1; const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }
+    a.src=(window.VO_BASE||'audio/vo/')+k+'.mp3'; a.playbackRate=RATE[who]||1; const p=a.play(); if(p&&p.catch) p.catch(()=>{}); }
   window.Voice={play, stop, set on(v){ on=!!v; if(!on) stop(); }, get on(){ return on; }};
 })();
