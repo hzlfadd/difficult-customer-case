@@ -555,3 +555,12 @@ body[data-ty=flip] .panel{width:min(900px,100%)}.fc{height:clamp(150px,22.6vh,19
 .char{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
  mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
 .cast{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+
+/* v2-11: karakter utuh. Tanpa pudaran samping (ujung lengan tetap terlihat), kolom tidak memotong,
+   pudaran bawah dipasang di gambar: gambar mulai 30% dari atas kolom, tinggi 150%,
+   jadi tepi bawah kolom = 46,7% tinggi gambar. */
+.cast{overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important}
+.char{right:50%!important;transform:translateX(50%);
+ -webkit-mask-image:linear-gradient(180deg,#000 36%,transparent 46.5%)!important;
+ mask-image:linear-gradient(180deg,#000 36%,transparent 46.5%)!important}
+@keyframes charIn{from{opacity:0;transform:translateX(calc(50% + 18px))}to{opacity:1;transform:translateX(50%)}}
