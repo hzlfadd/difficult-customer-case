@@ -311,3 +311,12 @@ body.desk-on .stagearea{display:none}
 .sumc .rv i{background:#E8EEF7;margin-top:0}.sumc .rv i svg{stroke:transparent}
 .sumc .rv.open i{background:var(--lime)}.sumc .rv.open i svg{stroke:var(--navy)}
 .fph{background-position:center 30%}
+
+/* karakter sebatas paha: gambar diperbesar, ditampilkan dari atas, bagian bawah dipotong */
+.stagearea{grid-template-columns:minmax(0,1fr) clamp(320px,34vw,470px)}
+.cast{overflow:hidden;margin-bottom:0}
+.char{top:5%;bottom:auto;height:132%;max-width:none;right:0}
+.bub{width:min(54%,250px);top:9%}
+.bub p{font-size:14.5px}
+.detail .ph,.sched{height:clamp(120px,19vh,170px)}
+.panel{padding-top:20px;padding-bottom:20px}

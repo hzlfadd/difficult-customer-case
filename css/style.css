@@ -1888,3 +1888,8 @@ dialog.pre::after{content:"";position:absolute;inset:0;z-index:-1;background:lin
 
 /* pojok kotak-kotak di kartu materi dihapus (mengganggu bacaan) */
 .hz .card::after{display:none!important}
+
+/* karakter di slide materi: sebatas paha, lebih kecil supaya tidak makan tempat */
+@media (min-width:821px){
+ .hz .slide.sq .char{height:124%!important;top:20%!important;--top:20%}
+}
