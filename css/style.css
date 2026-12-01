@@ -1993,3 +1993,46 @@ dialog.pre::after{content:"";position:absolute;inset:0;z-index:-1;background:lin
 .hz .slide .card .sg .pc strong{font:700 15px/1.25 var(--f-body)!important;text-align:left!important}
 .hz .slide .card .sg .pc .pb{width:100%!important;margin:0!important}
 .hz .slide .card .sg .pc .ok{top:50%!important;right:10px!important;transform:translateY(-50%)!important}
+
+/* ===================================================================
+   v80 KARTU MATERI ALA REFERENSI: latar & dialog tetap, hanya kartunya.
+   Kartu putih membulat, judul navy tebal + garis bawah kuning, poin dengan
+   centang kuning, alur jadi langkah bernomor, tombol pil navy + bayangan kuning,
+   motif kotak-kotak kecil di pojok kanan bawah.
+   =================================================================== */
+.hz .card{border-radius:22px!important;border:0!important;background:#fff!important;
+  box-shadow:0 18px 40px -18px rgba(10,42,90,.45),0 2px 6px rgba(10,42,90,.08)!important;overflow:hidden}
+.hz .card::after{content:"";position:absolute;right:0;bottom:0;width:64px;height:64px;pointer-events:none;opacity:.9;
+  background:repeating-conic-gradient(var(--navy) 0 25%,var(--lime) 0 50%) 0 0/16px 16px;
+  clip-path:polygon(100% 0,100% 100%,0 100%);-webkit-mask:linear-gradient(135deg,transparent 45%,#000 75%);mask:linear-gradient(135deg,transparent 45%,#000 75%)}
+.hz .card>*{position:relative;z-index:1}
+/* judul */
+.hz .card>.ctab{display:block!important;position:relative!important;left:auto!important;top:auto!important;transform:none!important;white-space:normal!important;border:0!important;color:var(--navy)!important;padding:0 0 10px!important;margin:0 0 12px!important;
+  font:800 clamp(20px,1.65vw,25px)/1.15 var(--f-body)!important;letter-spacing:-.015em!important}
+.hz .card>.ctab::before{display:none!important}
+.hz .card>.ctab::after{content:"";position:absolute;left:0;bottom:0;width:56px;height:5px;border-radius:3px;background:var(--lime);box-shadow:0 1px 0 rgba(10,42,90,.15)}
+.hz .card .q,.hz .card .lead{color:#2B3F63!important}
+/* daftar "yang akan kamu pelajari" */
+.hz .card .bl h5{color:#5A6C8C!important;letter-spacing:.1em!important;font-size:11.5px!important;margin:18px 0 10px!important}
+.hz .card .bl h5::after{display:none!important}
+.hz .card .learn{gap:4px!important}
+.hz .card .learn li{background:none!important;border:0!important;padding:7px 0!important;gap:12px!important;font:600 clamp(15px,1.15vw,16px)/1.45 var(--f-body)!important;color:var(--ink)!important}
+.hz .card .learn li svg{width:24px!important;height:24px!important;padding:5px;border-radius:50%;background:var(--lime);stroke:var(--navy)!important;stroke-width:3.4!important;box-sizing:border-box}
+/* alur: langkah bernomor */
+.hz .card .bf{margin-top:20px!important;padding-top:16px;border-top:1px solid #E3EAF4;align-items:flex-end!important}
+.hz .card .fl{color:#5A6C8C!important;font-size:11.5px!important;letter-spacing:.1em!important}
+.hz .card .flow{gap:8px!important}
+.hz .card .flow li{border:0!important;background:var(--mist)!important;padding:6px 14px 6px 6px!important;font:700 14px/1.2 var(--f-body)!important;color:var(--navy)!important}
+.hz .card .flow li b{background:var(--navy)!important;width:24px!important;height:24px!important}
+.hz .card .flow li+li::before{display:none!important}
+/* tombol utama */
+.hz .card .btn:not(.ghost){background:var(--navy)!important;border-radius:999px!important;padding:12px 26px!important;
+  box-shadow:0 4px 0 var(--lime),0 8px 18px -8px rgba(10,42,90,.6)!important;font-weight:800!important}
+.hz .card .btn:not(.ghost):hover:not(:disabled){filter:brightness(1.15)}
+.hz .card .btn.ghost{border-radius:999px!important}
+/* kotak pilihan & ikon */
+.hz .card .pk-wrap .pc{border:1.5px solid #DCE5F2!important;background:#fff!important;box-shadow:0 2px 0 #E8EEF7}
+.hz .card .pk-wrap .pc.sel{border-color:var(--navy)!important;box-shadow:0 3px 0 var(--lime)!important}
+.hz .card .pk-wrap .pc .ic,.hz .card .pk-ic{background:var(--mist)!important;color:var(--navy)!important}
+.hz .card .pk-wrap .info{background:#F6F9FD!important;border:1.5px solid #E3EAF4!important}
+.hz .card .nt-p li b{background:var(--navy)!important;color:#fff!important}
