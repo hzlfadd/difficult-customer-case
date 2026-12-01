@@ -1,0 +1,244 @@
+/* Jenis layar permainan untuk tampilan baru (dipakai Tahap 2):
+   sort   = Sortir Kilat (kalimat/contoh dimasukkan ke kotak yang tepat, berwaktu, ada kombo)
+   detect = Detektif Keluhan (tandai info penting di cerita pelanggan, isi kolom PKB)
+   branch = Jaga Emosi Leia (percakapan bercabang dengan meteran emosi dan dua akhir)
+   phone  = Telepon Berdering (angkat sebelum dering ketiga, jawab empat tahap dengan batas waktu)
+   chat   = Chat Bebas (mengetik bebas ke Leia + Rian, dinilai lembar kriteria, diakhiri rapor)
+   Didaftarkan lewat window.V2X; v2.js memanggilnya dengan objek A (akses ke status dan fungsi bersama). */
+(function(){
+window.V2X=function(A){
+const {panel,$,$$,esc,CK,STAR}=A;
+const H=s=>'<span class="tag">'+s.tag+'</span><h2 class="h">'+s.t+'</h2><div class="u"></div>';
+const stars=(n,of)=>'<div class="score">'+Array.from({length:of},(_,k)=>'<i class="'+(k<n?'on':'')+'">'+STAR+'</i>').join('')+'</div>';
+const shuffle=a=>{ a=a.slice(); for(let k=a.length-1;k>0;k--){ const j=Math.floor(Math.random()*(k+1)); [a[k],a[j]]=[a[j],a[k]]; } return a; };
+const ok=i=>{ A.markDone(i); A.drawParts(); A.foot(); };
+/* layar masih aktif? timer dan tombol keyboard berhenti sendiri saat pindah layar */
+const alive=(i,root)=>A.st.i===i&&panel.contains(root);
+let offKey=null; const onKey=fn=>{ if(offKey) offKey(); document.addEventListener('keydown',fn); offKey=()=>document.removeEventListener('keydown',fn); };
+const opt=()=>A.st.opt||(A.st.opt={});
+const timerToggle=()=>'<label class="tgl"><input type="checkbox" id="notime"'+(opt().notime?' checked':'')+'><span></span>Tanpa batas waktu</label>';
+const bindToggle=()=>{ const c=$('#notime',panel); if(c) c.addEventListener('change',()=>{ opt().notime=c.checked; A.save(); }); };
+const emoFace=e=>e<=35?'🙂':e<=55?'😐':e<=78?'😠':'😡';
+const meter=(e,lb)=>'<div class="emo2"><b>'+(lb||'Emosi Leia')+'</b><span class="tr"><i style="left:'+e+'%">'+emoFace(e)+'</i></span><small id="emot">'+(e<=35?'Tenang':e<=55?'Mulai reda':e<=78?'Kesal':'Marah')+'</small></div>';
+const setMeter=(root,e)=>{ const i=$('.emo2 i',root); if(!i) return; i.style.left=e+'%'; i.textContent=emoFace(e); $('#emot',root).textContent=e<=35?'Tenang':e<=55?'Mulai reda':e<=78?'Kesal':'Marah'; i.parentNode.parentNode.classList.remove('bump'); void i.offsetWidth; i.parentNode.parentNode.classList.add('bump'); };
+
+/* =================== SORTIR KILAT =================== */
+function sort(s){ const i=A.st.i, best=(A.st.best||{})[i];
+  const n=s.items.length, two=s.bins.length===2;
+  const intro=()=>{ if(offKey) offKey();
+    panel.innerHTML='<div class="sg">'+H(s)+A.cmd(s.lead,A.done.has(i))
+     +'<div class="sg-rule"><span class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>'+n+' kartu · '+s.time+' detik · lulus kalau '+s.pass+' benar</b>'
+     +'<span>'+(two?'Tekan ← atau → di keyboard, atau klik kotaknya.':'Tekan angka 1–'+s.bins.length+' di keyboard, atau klik kotaknya.')+' Jawaban benar berturut-turut menambah kombo.</span></div></div>'
+     +(best!=null?'<p class="sg-best">Skor terbaikmu: <b>'+best+' dari '+n+'</b>'+(A.done.has(i)?' · lulus':'')+'</p>':'')
+     +'<div class="sg-acts">'+timerToggle()+'<button class="btn y sg-go" type="button">'+(best!=null?'Main lagi':'Mulai main')+'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>';
+    bindToggle(); $('.sg-go',panel).addEventListener('click',play);
+    const root=$('.sg',panel); onKey(e=>{ if(!alive(i,root)) return; if(e.key==='Enter'){ e.preventDefault(); play(); } }); };
+  function play(){ A.hideCmd(); const order=shuffle(s.items), nt=!!opt().notime; let k=0, score=0, combo=0, top=0, left=s.time, lock=false; const wrong=[];
+    panel.innerHTML='<div class="sg sgp"><div class="sg-hud"><span class="tm'+(nt?' off':'')+'"><i><s id="sgt"></s></i><b id="sgs">'+(nt?'∞':left)+'</b></span><span id="sgn">1 / '+n+'</span><span class="cb" id="sgc">Kombo ×0</span><span id="sgp">⭐ 0</span></div>'
+     +(s.ctx?'<p class="sg-ctx">'+esc(s.ctx)+'</p>':'')
+     +'<div class="sg-deck"><div class="sg-card b1"></div><div class="sg-card b2"></div><div class="sg-card sgt" id="sgcard"></div></div>'
+     +'<div class="sg-bins n'+s.bins.length+'">'+s.bins.map((b,j)=>'<button class="sbin'+(b.c?' '+b.c:'')+'" data-b="'+j+'" type="button"><kbd>'+(b.k==='ArrowLeft'?'←':b.k==='ArrowRight'?'→':b.k)+'</kbd>'+b.n+'</button>').join('')+'</div>'
+     +'<div class="sg-fb" id="sgfb" aria-live="polite"></div></div>';
+    const root=$('.sg',panel), card=$('#sgcard',root), fb=$('#sgfb',root);
+    const show=()=>{ card.className='sg-card sgt in'; card.innerHTML='<q>'+esc(order[k].t)+'</q>'; $('#sgn',root).textContent=(k+1)+' / '+n; };
+    const hud=()=>{ $('#sgc',root).textContent='Kombo ×'+combo; $('#sgp',root).textContent='⭐ '+score; $('#sgc',root).classList.toggle('hot',combo>=3); };
+    show();
+    const answer=b=>{ if(lock||!alive(i,root)) return; lock=true; const it=order[k], r=b===it.b, btn=$$('.sbin',root)[b];
+      btn.classList.remove('hit','miss'); void btn.offsetWidth; btn.classList.add(r?'hit':'miss');
+      if(r){ score++; combo++; top=Math.max(top,combo); fb.className='sg-fb good'; fb.textContent=combo>=3?'Benar! Kombo ×'+combo+' 🔥':'Benar!'; }
+      else { combo=0; wrong.push(it); fb.className='sg-fb bad'; fb.innerHTML='<b>Belum tepat.</b> '+esc(it.why); }
+      card.className='sg-card sgt '+(r?(two?(b?'go-r':'go-l'):'go-d'):'shake'); hud();
+      setTimeout(()=>{ if(!alive(i,root)) return; k++; lock=false; if(k>=n) end(); else show(); },r?420:1500); };
+    $$('.sbin',root).forEach(x=>x.addEventListener('click',()=>answer(+x.dataset.b)));
+    onKey(e=>{ if(!alive(i,root)) return; const j=s.bins.findIndex(b=>b.k===e.key); if(j>=0){ e.preventDefault(); answer(j); } });
+    let tick=null; if(!nt){ const t0=performance.now(); tick=setInterval(()=>{ if(!alive(i,root)){ clearInterval(tick); return; }
+      left=Math.max(0,s.time-(performance.now()-t0)/1000); $('#sgs',root).textContent=Math.ceil(left); $('#sgt',root).style.width=(left/s.time*100)+'%';
+      $('.tm',root).classList.toggle('low',left<10); if(left<=0){ clearInterval(tick); for(let j=k;j<n;j++) wrong.push(order[j]); end(true); } },100); }
+    function end(timeout){ clearInterval(tick); if(offKey) offKey(); const bst=A.st.best||(A.st.best={}); bst[i]=Math.max(bst[i]||0,score); A.save();
+      const pass=score>=s.pass, st3=score>=n-1?3:pass?2:1;
+      panel.innerHTML='<div class="sg end"><span class="tag">'+s.tag+'</span>'+stars(st3,3)
+       +'<h2 class="h">'+(timeout?'Waktu habis! ':'')+'Skormu '+score+' dari '+n+'</h2>'
+       +'<p class="lead">'+(pass?'Kombo terbaik ×'+top+'. Kamu lulus permainan ini.':'Perlu '+s.pass+' benar untuk lulus. Baca alasannya, lalu coba lagi.')+'</p>'
+       +(wrong.length?'<div class="sg-wrong"><b>Yang perlu diingat</b>'+wrong.slice(0,3).map(w=>'<p><q>'+esc(w.t)+'</q><span>'+esc(w.why)+'</span></p>').join('')+'</div>':'')
+       +'<div class="acts"><button class="btn ghost" id="sgr" type="button">Main lagi</button></div></div>';
+      $('#sgr',panel).addEventListener('click',play);
+      if(pass){ ok(i); A.speak(s.who,'Keren, skormu '+score+' dari '+n+'! Lanjut ke materi berikutnya, ya.',true); }
+      else A.speak(s.who,'Hampir! Baca alasan yang salah, lalu coba sekali lagi.',true); }
+  }
+  intro(); }
+
+/* =================== DETEKTIF KELUHAN =================== */
+function detect(s){ const i=A.st.i, was=A.done.has(i), got=new Set(was?s.fields.map(f=>f.id):(A.st.seen[i]||[]));
+  const fIdx=id=>s.fields.findIndex(f=>f.id===id);
+  let segN=0; const segs=s.story.map(p=>typeof p==='string'?esc(p):'<span role="button" tabindex="0" class="dseg '+(p.f?'f':'x')+(p.f&&got.has(p.f)?' got c'+fIdx(p.f):'')+'" data-s="'+(segN++)+'">'+esc(p.t)+'</span>').join('');
+  const parts=s.story.filter(p=>typeof p!=='string');
+  panel.innerHTML='<div class="dg">'+H(s)+A.cmd(s.lead,was)
+   +'<div class="dg-wrap"><div class="dstory"><span class="dlab">Cerita Bu Leia</span><p>'+segs+'</p><div class="dg-fb" id="dgfb" aria-live="polite">'+(was?'<b>'+esc(s.done)+'</b>':'Ketuk kalimat yang menurutmu penting.')+'</div></div>'
+   +'<div class="pkb2"><h4>Perintah Kerja Bengkel<small>PKB · Bu Leia</small></h4>'+s.fields.map((f,j)=>{ const p=parts.find(x=>x.f===f.id);
+     return '<button type="button" class="pf c'+j+(got.has(f.id)?' got':'')+'" data-f="'+f.id+'" disabled><span class="pl">'+f.n+'</span><span class="pv">'+(got.has(f.id)?esc(p.t):'…')+'</span></button>'; }).join('')
+   +'<p class="pkb-n" id="dgn">'+got.size+' dari '+s.fields.length+' kolom terisi</p></div></div></div>';
+  const root=$('.dg',panel), fb=$('#dgfb',root); let sel=null;
+  const pick=on=>$$('.pf',root).forEach(b=>{ b.disabled=!on||b.classList.contains('got'); b.classList.toggle('pick',on&&!b.classList.contains('got')); });
+  $$('.dseg',root).forEach(b=>b.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); b.click(); } }));
+  $$('.dseg',root).forEach(b=>b.addEventListener('click',()=>{ if(b.classList.contains('got')||b.classList.contains('nope')) return;
+    $$('.dseg',root).forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); sel=parts[+b.dataset.s];
+    fb.className='dg-fb'; fb.innerHTML='Kalimat dipilih. <b>Masukkan ke kolom PKB yang mana?</b>'; pick(true); }));
+  $$('.pf',root).forEach(b=>b.addEventListener('click',()=>{ if(!sel) return; const segB=$('.dseg.sel',root);
+    if(sel.x){ segB.classList.remove('sel'); segB.classList.add('nope'); fb.className='dg-fb bad'; fb.innerHTML='<b>Bukan info untuk PKB.</b> '+esc(sel.x); sel=null; pick(false); return; }
+    if(sel.f!==b.dataset.f){ b.classList.remove('shk'); void b.offsetWidth; b.classList.add('shk'); fb.className='dg-fb bad'; fb.innerHTML='<b>Belum cocok.</b> Baca lagi kalimatnya: ini menjelaskan apa tentang keluhannya?'; return; }
+    const j=fIdx(sel.f); got.add(sel.f); A.st.seen[i]=[...got]; A.save();
+    segB.classList.remove('sel'); segB.classList.add('got','c'+j); b.classList.add('got','fill'); $('.pv',b).textContent=sel.t; sel=null; pick(false);
+    $('#dgn',root).textContent=got.size+' dari '+s.fields.length+' kolom terisi';
+    fb.className='dg-fb good'; fb.innerHTML='<b>Tepat!</b> Tercatat di kolom "'+esc(s.fields[j].n)+'".';
+    if(got.size===s.fields.length){ ok(i); A.cmdOk('PKB lengkap. Lanjut!'); fb.innerHTML='<b>'+esc(s.done)+'</b>'; A.speak('leia','Iya, betul semua catatannya. Tolong dicek cepat ya, Mbak.',true); } })); }
+
+/* =================== JAGA EMOSI LEIA =================== */
+function branch(s){ const i=A.st.i; let r=0, emo=s.emo, path=[];
+  function round(){ const R=s.rounds[r];
+    panel.innerHTML='<div class="bg2">'+H(s)+(r===0?A.cmd(s.lead,A.done.has(i)):'')
+     +meter(emo)+'<div class="bg-rd">'+s.rounds.map((x,k)=>'<span class="'+(k<r?(path[k].ok?'g':'b'):k===r?'c':'')+'">Ronde '+(k+1)+'</span>').join('')+'</div>'
+     +'<p class="q bg-q">'+esc(R.q)+'</p><div class="opts">'+R.o.map((o,k)=>'<button class="opt" data-k="'+k+'" type="button"><span class="k">'+'ABC'[k]+'</span>'+esc(o.t)+'</button>').join('')+'</div>'
+     +'<div id="fb"></div></div>';
+    if(r>0) A.speak('leia',R.q.replace(/^"|"$/g,''),true);
+    const root=$('.bg2',panel);
+    $$('.opt',root).forEach(b=>b.addEventListener('click',()=>{ const o=R.o[+b.dataset.k]; $$('.opt',root).forEach(x=>x.disabled=true);
+      b.classList.add(o.ok?'good':'bad'); emo=Math.max(5,Math.min(100,emo+o.d)); path.push({ok:!!o.ok,d:o.d}); setMeter(root,emo);
+      A.speak('leia',o.r,true);
+      $('#fb',root).innerHTML='<div class="fb '+(o.ok?'good':'bad')+'"><b>'+(o.d<0?'Emosi Leia turun.':'Emosi Leia naik.')+'</b> '+esc(o.fb)+'</div>'
+       +'<button class="btn qnext" id="brn" type="button">'+(r+1<s.rounds.length?'Ronde berikutnya':'Lihat akhir cerita')+'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';
+      $('#brn',root).addEventListener('click',()=>{ r++; if(r<s.rounds.length) round(); else end(); }); })); }
+  function end(){ A.hideCmd(); const good=emo<=s.goodMax, E=good?s.good:s.bad, firstBad=path.findIndex(p=>!p.ok);
+    panel.innerHTML='<div class="bg2 end">'+meter(emo)
+     +'<div class="bg-end '+(good?'gd':'bd')+'"><b>'+E.t+'</b><span>'+E.d+'</span></div>'
+     +'<div class="bg-path">'+path.map((p,k)=>'<div class="'+(p.ok?'g':'b')+'"><i>'+(p.ok?'✓':'✕')+'</i><span>Ronde '+(k+1)+'</span><small>'+(p.ok?'Respons menenangkan':'Respons memancing emosi')+'</small></div>').join('')+'</div>'
+     +'<div class="acts">'+(firstBad>=0?'<button class="btn" id="brf" type="button">Ulangi dari ronde '+(firstBad+1)+'</button>':'')+'<button class="btn ghost" id="bra" type="button">Main dari awal</button></div></div>';
+    if(good){ ok(i); A.speak('leia','Terima kasih, Mbak. Saya jadi tenang.',true); } else A.speak('leia','Saya masih kecewa dengan pelayanannya.',true);
+    $('#bra',panel).addEventListener('click',()=>{ r=0; emo=s.emo; path=[]; round(); });
+    const f=$('#brf',panel); if(f) f.addEventListener('click',()=>{ path=path.slice(0,firstBad); emo=s.emo+path.reduce((a,p)=>a+p.d,0); emo=Math.max(5,Math.min(100,emo)); r=firstBad; round(); }); }
+  round(); }
+
+/* =================== TELEPON BERDERING =================== */
+function phone(s){ const i=A.st.i; let ring=0, missed=0, rt=null;
+  const PH='<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1z"/></svg>';
+  const card=(st,extra)=>'<div class="pcard '+st+'"><small>'+(st==='ringing'?'Panggilan masuk':'Tersambung <b id="pct">00:00</b>')+'</small><div class="pav"></div><b>'+esc(s.caller)+'</b><small>'+esc(s.sub)+'</small>'+extra+'</div>';
+  function ringing(){ ring=0;
+    panel.innerHTML='<div class="pg">'+H(s)+A.cmd(s.lead,A.done.has(i))+'<div class="pg-wrap">'
+     +card('ringing','<div class="prings">'+[1,2,3].map(k=>'<span>'+k+'</span>').join('')+'</div><small id="pmsg">'+(missed?'Leia menelepon lagi…':'Angkat sebelum dering ketiga')+'</small><div class="pbtns"><span class="pno">✕</span><button class="pc-ans" type="button" aria-label="Angkat telepon">'+PH+'</button></div>')
+     +'<div class="pside"><p class="lead" style="margin:0">'+(missed?'Panggilan tadi tak terjawab. Pelanggan yang tidak dilayani cepat bisa pindah ke bengkel lain.':'Telepon di meja layanan berdering. Seorang SA harus cepat tanggap.')+'</p>'+timerToggle()+'</div></div></div>';
+    bindToggle(); const root=$('.pg',panel);
+    const step=()=>{ if(!alive(i,root)){ clearInterval(rt); return; } ring++; const sp=$$('.prings span',root); sp.forEach((x,k)=>x.classList.toggle('on',k<ring));
+      $('.pcard',root).classList.remove('buzz'); void root.offsetWidth; $('.pcard',root).classList.add('buzz');
+      A.speak('leia','Kring… kring… ('+ring+')',false);
+      if(ring>3){ clearInterval(rt); missed++; $('#pmsg',root).textContent='Tak terjawab'; setTimeout(()=>{ if(alive(i,root)) ringing(); },1200); } };
+    clearInterval(rt); step(); rt=setInterval(step,1600);
+    $('.pc-ans',root).addEventListener('click',()=>{ clearInterval(rt); call(Math.min(ring,3)); }); }
+  function call(at){ A.hideCmd(); const nt=!!opt().notime; let k=0, first=0, ontime=0, tries=0, tt=null, sec=0;
+    panel.innerHTML='<div class="pg">'+H(s)+'<div class="pg-wrap">'+card('live','<div class="pwave"><i></i><i></i><i></i><i></i><i></i></div>')
+     +'<div class="pside"><div class="pstg">'+s.steps.map((x,j)=>'<span data-j="'+j+'">'+x.n+'</span>').join('')+'</div>'
+     +'<div class="ptm'+(nt?' off':'')+'"><i><s id="ptt"></s></i><b id="pts"></b></div><div id="pq"></div></div></div></div>';
+    const root=$('.pg',panel); const clk=setInterval(()=>{ if(!alive(i,root)){ clearInterval(clk); return; } sec++; $('#pct',root).textContent='00:'+String(sec).padStart(2,'0'); },1000);
+    function show(){ const S2=s.steps[k]; let miss=0, late=false;
+      $$('.pstg span',root).forEach((x,j)=>{ x.className=j<k?'d':j===k?'c':''; });
+      $('#pq',root).innerHTML='<p class="q">'+esc(S2.q)+'</p><div class="opts">'+S2.o.map((o,j)=>'<button class="opt" data-k="'+j+'" type="button"><span class="k">'+'ABC'[j]+'</span>'+esc(o.t)+'</button>').join('')+'</div><div id="fb"></div>';
+      A.speak('leia',S2.q.replace(/^Leia: "|"$/g,''),true);
+      clearInterval(tt); if(!nt){ const t0=performance.now(); tt=setInterval(()=>{ if(!alive(i,root)){ clearInterval(tt); return; } const left=Math.max(0,s.time-(performance.now()-t0)/1000);
+        $('#pts',root).textContent=Math.ceil(left)+' dtk'; $('#ptt',root).style.width=(left/s.time*100)+'%'; $('.ptm',root).classList.toggle('low',left<5);
+        if(left<=0){ clearInterval(tt); late=true; $('#fb',root).innerHTML='<div class="fb bad"><b>Waktu habis.</b> Leia menunggu jawabanmu, segera pilih.</div>'; } },100); }
+      $$('.opt',$('#pq',root)).forEach(b=>b.addEventListener('click',()=>{ const o=S2.o[+b.dataset.k]; tries++;
+        if(o.ok){ clearInterval(tt); $$('.opt',root).forEach(x=>x.disabled=true); b.classList.add('good'); if(!miss) first++; if(!late) ontime++;
+          $('#fb',root).innerHTML='<div class="fb good"><b>Tepat!</b> '+esc(o.fb)+'</div>'; setTimeout(()=>{ if(!alive(i,root)) return; k++; if(k<s.steps.length) show(); else end(); },1300); }
+        else { miss++; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); b.disabled=true; $('#fb',root).innerHTML='<div class="fb bad"><b>Kurang tepat.</b> '+esc(o.fb)+' Coba lagi.</div>'; } })); }
+    function end(){ clearInterval(clk); clearInterval(tt); const n=s.steps.length, fast=at<=2&&!missed, pts=(fast?1:0)+first+(nt?n:ontime), max=1+n*2, st3=pts>=max-1?3:pts>=max*0.6?2:1;
+      panel.innerHTML='<div class="pg end"><span class="tag">'+s.tag+'</span>'+stars(st3,3)+'<h2 class="h">Telepon selesai</h2>'
+       +'<div class="pres"><div class="'+(fast?'g':'b')+'"><i>'+(fast?'✓':'!')+'</i>'+(missed?'Sempat tak terjawab '+missed+'×':'Diangkat di dering ke-'+at)+'<small>Cepat tanggap: angkat sebelum dering ketiga</small></div>'
+       +'<div class="'+(first===n?'g':'b')+'"><i>'+(first===n?'✓':'!')+'</i>'+first+' dari '+n+' tepat pada percobaan pertama<small>Respons yang tepat tanpa coba-coba</small></div>'
+       +(nt?'':'<div class="'+(ontime===n?'g':'b')+'"><i>'+(ontime===n?'✓':'!')+'</i>'+ontime+' dari '+n+' dijawab tepat waktu<small>Pelanggan tidak dibiarkan menunggu</small></div>')+'</div>'
+       +'<div class="acts"><button class="btn ghost" id="pgr" type="button">Ulangi telepon</button></div></div>';
+      $('#pgr',panel).addEventListener('click',()=>{ missed=0; ringing(); });
+      ok(i); A.speak('leia','Terima kasih, Mbak Zoe. Saya tunggu teleponnya.',true); }
+    show(); }
+  ringing(); }
+
+/* =================== CHAT BEBAS =================== */
+const RX={
+ greet:/\b(selamat (pagi|siang|sore|malam)|halo|hai|assalamualaikum|permisi)\b/, name:/\b(bu|ibu|leia|kak|bunda)\b/,
+ emp:/(maaf|mengerti|paham|memahami|menyesal|tidak nyaman|ketidaknyamanan|kecewa|kesal|capek|lama menunggu|menunggu lama)/,
+ jar:/(kondensor|freon|kompresor|extra fan|ekstra fan|tekanan)/, expl:/(artinya|yaitu|yakni|maksudnya|semacam|seperti|alias|bagian yang)/,
+ plain:/(kipas|pendingin|angin|dingin|rusak|mati|panas|komponen|bagian)/,
+ act:/(ganti|diganti|perbaiki|diperbaiki|kerjakan|dikerjakan|cek|dicek|periksa|diperiksa|pasang|dipasang|tangani|ditangani)/,
+ time:/(\d+\s*(menit|jam)|setengah jam|sejam|satu jam|hari ini|sore ini|siang ini|jam \d+|pukul \d+)/,
+ cost:/(rp|ribu|biaya|harga|350|bayar|tagihan)/, agree:/(setuju|persetujuan|izin|boleh|berkenan|disetujui|bersedia|konfirmasi)/,
+ fol:/(kabari|kabarin|kabar|hubungi|menghubungi|telepon|telpon|nelpon|wa\b|whatsapp|chat|infokan|informasikan|sms)/, when:/(nanti|setelah|begitu|kalau|jika|selesai|siap|sudah)/,
+ bad:/(bukan salah|salah (ibu|bu|anda)|bukan tanggung jawab|harus sabar|sabar (saja|aja)|tanya (ke |langsung )?(ke )?mekanik|pasti beres|tenang dulu|terserah|bukan urusan|ibu yang salah)/
+};
+const CRIT=[
+ {id:'sapa',n:'Sapa & sebut nama',tip:'Awali dengan salam dan sebut nama pelanggan, misalnya "Selamat siang, Bu Leia".',f:t=>RX.greet.test(t)&&RX.name.test(t)},
+ {id:'emp',n:'Empati / minta maaf',tip:'Akui perasaan pelanggan dulu, misalnya "Mohon maaf Ibu sudah menunggu lama".',f:t=>RX.emp.test(t)},
+ {id:'ter',n:'Terjemahkan istilah Rian',tip:'Ganti istilah teknis dengan bahasa sehari-hari, misalnya "kipas pendingin AC-nya rusak".',f:t=>RX.plain.test(t)&&(!RX.jar.test(t)||RX.expl.test(t)),turn:1},
+ {id:'sol',n:'Solusi + waktu',tip:'Sebutkan tindakan dan perkiraan waktunya, misalnya "kipasnya diganti, sekitar 45 menit".',f:t=>RX.act.test(t)&&RX.time.test(t)},
+ {id:'cost',n:'Biaya jelas & minta persetujuan',tip:'Sebutkan biayanya dan minta persetujuan, misalnya "biayanya Rp350 ribu, apakah Ibu setuju?".',f:t=>RX.cost.test(t)&&RX.agree.test(t)},
+ {id:'fol',n:'Tindak lanjut jelas',tip:'Sebutkan kapan dan lewat apa pelanggan dikabari, misalnya "begitu selesai saya telepon Ibu".',f:t=>RX.fol.test(t)&&RX.when.test(t)}
+];
+const CHAT=[
+ {pre:[['leia','Mbak, katanya cuma servis AC, kok dari pagi belum selesai juga? Saya sudah nunggu tiga jam!']],
+  reply:(m,bad)=>bad?['Kok malah begitu jawabnya?!',+15]:m.emp?['Ya sudah, tolong dicek ya. Saya sudah capek nunggu.',-15]:['Iya, tapi saya cuma mau tahu kenapa lama sekali.',+5]},
+ {pre:[['rian','Zoe, AC Bu Leia: kompresornya normal, tapi extra fan kondensor mati, jadi tekanan freon naik. Harus ganti fan.'],['leia','Saya nggak ngerti istilahnya. Intinya mobil saya kenapa?']],
+  reply:(m,bad,t)=>bad?['Kok saya yang disalahkan?',+15]:RX.jar.test(t)&&!RX.expl.test(t)?['Maksudnya apa itu? Saya makin bingung, Mbak.',+10]:m.ter?['Oh, jadi kipasnya yang rusak. Oke, saya paham.',-10]:['Hmm, jadi rusaknya di mana sebenarnya?',+5]},
+ {pre:[['rian','Part kipasnya ada, Rp350 ribu sudah termasuk jasa. Pengerjaan sekitar 45 menit.'],['leia','Terus berapa lama lagi? Biayanya nambah nggak?']],
+  reply:(m,bad)=>bad?['Jawabannya kok begitu, Mbak?',+15]:m.sol&&m.cost?['Oke, Rp350 ribu ya. Saya setuju, silakan dikerjakan.',-15]:m.sol?['Waktunya oke. Tapi biayanya berapa? Saya belum setuju lho.',+5]:m.cost?['Biayanya oke. Tapi selesainya jam berapa?',+5]:['Mbak belum jawab pertanyaan saya.',+10]},
+ {pre:[['leia','Saya pulang dulu ya, rumah saya dekat. Nanti saya tahu mobilnya selesai dari mana?']],
+  reply:(m,bad)=>bad?['Ya sudah, terserah.',+10]:m.fol?['Siap, saya tunggu kabarnya. Terima kasih, Mbak!',-15]:['Jadi saya harus nunggu kabar dari mana?',+5]}
+];
+function chat(s){ const i=A.st.i;
+  if(A.done.has(i)&&A.st.chat){ report(A.st.chat); return; }
+  let t=0, emo=70, met={}, badHit=null, log=[], mine=[], busy=false;
+  const AV={leia:'../images/leia.webp',rian:'../images/rian.webp'}, NM={leia:'Bu Leia',rian:'Rian · Mekanik'};
+  panel.innerHTML='<div class="cg">'
+   +'<div class="cmon"><header><span class="dt"><i></i><i></i><i></i></span>Grup · Servis AC Bu Leia<em id="cturn">Balasan 1 dari '+CHAT.length+'</em></header><div class="cchat" id="cchat"></div>'
+   +'<div class="cin"><textarea id="cin" rows="2" placeholder="Ketik balasanmu sebagai Zoe…" aria-label="Balasanmu sebagai Zoe"></textarea><button class="btn" id="csend" type="button">Kirim</button></div></div>'
+   +'<aside class="crub"><span class="tag">'+s.tag+'</span><h3>Lembar nilai</h3><p>Kriteria menyala setelah balasanmu dikirim.</p>'+meter(emo)
+   +CRIT.map(c=>'<div class="cr2" data-c="'+c.id+'"><span class="ck"></span>'+c.n+'</div>').join('')
+   +'<div class="cr2 av" data-c="bad"><span class="ck"></span>Hindari menyalahkan & janji kosong</div></aside></div>';
+  const root=$('.cg',panel), box=$('#cchat',root), inp=$('#cin',root), send=$('#csend',root);
+  A.cmd(s.lead);
+  const add=(w,txt,cls)=>{ const p=document.createElement('div'); p.className='cm '+(w==='me'?'me':w)+(cls?' '+cls:'');
+    p.innerHTML=w==='me'?'<span>Zoe (kamu)</span>'+esc(txt):w==='sys'?esc(txt):'<i class="cav" style="background-image:url('+AV[w]+')"></i><span>'+NM[w]+'</span>'+esc(txt);
+    box.appendChild(p); box.scrollTop=box.scrollHeight; return p; };
+  const typing=w=>{ const p=document.createElement('div'); p.className='cm '+w+' typ'; p.innerHTML='<i class="cav" style="background-image:url('+AV[w]+')"></i><span>'+NM[w]+'</span><em><i></i><i></i><i></i></em>'; box.appendChild(p); box.scrollTop=box.scrollHeight; return p; };
+  const say=(arr,done)=>{ let k=0; const nx=()=>{ if(!alive(i,root)) return; if(k>=arr.length){ done&&done(); return; } const [w,txt]=arr[k++]; const tp=typing(w);
+      setTimeout(()=>{ if(!alive(i,root)) return; tp.remove(); add(w,txt); log.push([w,txt]); if(w==='leia') A.speak('leia',txt,true); nx(); },700+Math.min(1200,txt.length*14)); }; nx(); };
+  const lockIn=on=>{ busy=on; inp.disabled=on; send.disabled=on; if(!on) inp.focus({preventScroll:true}); };
+  const paint=(hit)=>{ CRIT.forEach(c=>{ const el=$('[data-c="'+c.id+'"]',root); el.classList.toggle('ok',!!met[c.id]); if(hit&&hit[c.id]){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } });
+    const b=$('[data-c="bad"]',root); b.classList.toggle('warn',!!badHit); b.classList.toggle('ok',!badHit&&mine.length>0); };
+  lockIn(true); say(CHAT[0].pre,()=>lockIn(false));
+  const submit=()=>{ if(busy) return; const txt=inp.value.replace(/\s+/g,' ').trim(); if(txt.length<8){ A.toast('Tulis balasan yang lengkap dulu, ya',true); inp.focus(); return; }
+    inp.value=''; add('me',txt); mine.push(txt); log.push(['zoe',txt]); A.hideCmd();
+    const low=txt.toLowerCase(), hit={}; CRIT.forEach(c=>{ if((c.turn==null||t===c.turn)&&c.f(low)){ if(!met[c.id]) hit[c.id]=1; met[c.id]=1; } });
+    const bad=RX.bad.exec(low); if(bad) badHit=bad[0]; paint(hit);
+    /* balasan Leia ditentukan oleh isi pesan ini saja */
+    const turnMet=Object.fromEntries(CRIT.map(c=>[c.id,(c.turn==null||t===c.turn)&&c.f(low)]));
+    const [rep,d]=CHAT[t].reply(turnMet,!!bad,low);
+    lockIn(true);
+    say([['leia',rep]],()=>{ emo=Math.max(5,Math.min(100,emo+d)); setMeter(root,emo); t++;
+      if(t<CHAT.length){ $('#cturn',root).textContent='Balasan '+(t+1)+' dari '+CHAT.length; say(CHAT[t].pre,()=>lockIn(false)); }
+      else finish(); }); };
+  send.addEventListener('click',submit);
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); submit(); } });
+  function finish(){ const score=CRIT.filter(c=>met[c.id]).length, bestI=mine.map(m=>CRIT.filter(c=>c.f(m.toLowerCase())).length).reduce((a,v,k,arr)=>v>arr[a]?k:a,0);
+    const res={met,bad:badHit,emo,score,best:mine[bestI]||'',log,t:Date.now()}; A.st.chat=res; A.st.ans=A.st.ans||{}; A.st.ans[i]=mine; A.save();
+    add('sys','Percakapan selesai. Menyiapkan rapor…');
+    setTimeout(()=>{ if(!alive(i,root)) return; ok(i); report(res); },1400); }
+  function report(R){ const sc=R.score-(R.bad?1:0), st3=sc>=6?3:sc>=4?2:1, miss=CRIT.filter(c=>!R.met[c.id]), calm=R.emo<=40;
+    panel.innerHTML='<div class="cg rep"><div class="rp-l"><span class="tag">'+s.tag+'</span><h2 class="h">'+(calm?'Leia pulang dengan tenang':'Leia masih ragu')+'</h2>'+stars(st3,3)
+     +CRIT.map(c=>'<div class="rrow '+(R.met[c.id]?'g':'b')+'"><i>'+(R.met[c.id]?'✓':'✕')+'</i>'+c.n+'</div>').join('')
+     +'<div class="rrow '+(R.bad?'b':'g')+'"><i>'+(R.bad?'!':'✓')+'</i>'+(R.bad?'Terdeteksi kalimat menyalahkan: "'+esc(R.bad)+'"':'Tanpa menyalahkan & janji kosong')+'</div></div>'
+     +'<div class="rp-r">'+(R.best?'<div class="rbest"><small>Kalimat terbaikmu</small>"'+esc(R.best)+'"</div>':'')
+     +'<div class="rtip"><small>'+(miss.length?'Coba perbaiki':'Pertahankan')+'</small>'+(miss.length?esc(miss[0].tip):'Semua kriteria terpenuhi. Kamu siap menghadapi Kasus Akhir!')+'</div>'
+     +'<p class="rnote">Penilaian ini perkiraan otomatis berdasarkan kata dan pola kalimat. Balasanmu tersimpan di perangkat ini.</p>'
+     +'<div class="acts" style="justify-content:flex-start"><button class="btn ghost" id="cgr" type="button">Ulangi chat</button></div></div></div>';
+    $('#cgr',panel).addEventListener('click',()=>{ A.st.chat=null; A.save(); chat(s); }); }
+}
+
+return {sort,detect,branch,phone,chat};
+};
+})();

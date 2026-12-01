@@ -1,5 +1,6 @@
-/* Prototipe Tahap 1 tampilan baru: materi, cek cepat, praktik mengetik, ringkasan, uji pemahaman.
-   Tanpa kotak dialog: karakter pemandu menjelaskan lewat balon bicara + tombol Dengarkan. */
+/* Mesin tampilan baru per tahap: materi, cek cepat, permainan, praktik mengetik, ringkasan, uji pemahaman.
+   Isi tahap dari window.T1 (data.js untuk Tahap 1, data2.js untuk Tahap 2).
+   Jenis layar tambahan (permainan) didaftarkan oleh games.js lewat window.V2X. */
 (function(){
 const D=window.T1, S=D.screens, IC=window.T1_IC;
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -34,6 +35,7 @@ let toastT; function toast(t,warn){ let el=document.getElementById('toast'); if(
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),2400); }
 
 /* ---------- elemen ---------- */
+$('#ttl .eyb').textContent='Tahap '+D.stage; $('#ttl b').textContent=D.title;
 const panel=$('#panel'), bub=$('#bub'), who=$('#who'), say=$('#say'), chr=$('#char'), next=$('#next'), prev=$('#prev'), nextT=$('#nextT');
 /* balon bicara karakter (teks saja, tanpa suara) */
 function speak(w,t,pop){ bub.dataset.who=w; who.textContent=CAST[w].n; let k=0;
@@ -50,8 +52,10 @@ function openPart(p){ const i=D.parts.findIndex(x=>x.id===p), reach=D.parts.slic
   const ks=partScreens(p); go(ks.find(k=>!done.has(k))??ks[0]); }
 
 /* ---------- navigasi ---------- */
-const LOCK={cards:'Buka semua kartu dulu, ya',flip:'Balik semua kartu dulu, ya',check:'Pilih jawaban yang tepat dulu',type:'Selesaikan ketikanmu dulu',text:'Kirim jawabanmu dulu',quiz:'Jawab semua soal dulu, ya',summary:'Buka semua istilah satu per satu dulu'};
-const TGT={cards:'.citem:not(.seen)',flip:'.fc:not(.seen)',check:'.opt:not(:disabled)',quiz:'#qn,.opt:not(:disabled)',summary:'.rv2:not(.open)',type:'.dk.active .ty-start,.dk.active .ty-scr',text:'.dk.active [data-send],.dk.active .ty-scr'};
+const LOCK={cards:'Buka semua kartu dulu, ya',flip:'Balik semua kartu dulu, ya',check:'Pilih jawaban yang tepat dulu',type:'Selesaikan ketikanmu dulu',text:'Kirim jawabanmu dulu',quiz:'Jawab semua soal dulu, ya',summary:'Buka semua istilah satu per satu dulu',
+ sort:'Selesaikan permainannya dulu',detect:'Lengkapi PKB-nya dulu',branch:'Capai akhir yang baik dulu, ya',phone:'Selesaikan teleponnya dulu',chat:'Selesaikan chat dengan Bu Leia dulu'};
+const TGT={cards:'.citem:not(.seen)',flip:'.fc:not(.seen)',check:'.opt:not(:disabled)',quiz:'#qn,.opt:not(:disabled)',summary:'.rv2:not(.open)',type:'.dk.active .ty-start,.dk.active .ty-scr',text:'.dk.active [data-send],.dk.active .ty-scr',
+ sort:'.sg-go,.sbin',detect:'.dseg.f:not(.got)',branch:'.opt:not(:disabled),#brn',phone:'.pc-ans,.opt:not(:disabled)',chat:'#cin'};
 function nudge(){ const s=S[st.i]; toast(LOCK[s.ty],true);
   next.classList.remove('no'); void next.offsetWidth; next.classList.add('no');
   const t=$$(TGT[s.ty]||'x').filter(e=>e.getClientRects().length).slice(0,4);
@@ -82,10 +86,16 @@ function render(){ const s=S[st.i];
   const isDesk=s.ty==='type'||s.ty==='text'; document.body.classList.toggle('desk-on',isDesk); desk.classList.toggle('active',isDesk);
   cmdQ=null; if(isDesk){ hideCmd(); deskScreen(s); drawParts(); foot(); return; }
   panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in'); panel.scrollTop=0;
-  ({stage,cards,flip,check,summary,quiz,done:fin})[s.ty](s);
+  renderers()[s.ty](s);
   if(cmdQ){ const q=cmdQ, at=st.i; hideCmd(); setTimeout(()=>{ if(st.i===at&&!done.has(at)) showCmd(q); },350); } else hideCmd();
   drawParts(); foot(); }
 
+/* jenis layar: bawaan + permainan dari games.js */
+let RR=null; function renderers(){ if(RR) return RR; RR={stage,cards,flip,check,summary,quiz,done:fin};
+  if(window.V2X) Object.assign(RR,window.V2X({panel,$,$$,get st(){ return st; },done,markDone,speak,cmd,cmdOk,showCmd,hideCmd,drawParts,foot,save,toast,esc,hl,CK,STAR,bump,go,CAST,D,S}));
+  return RR; }
+const ART=(it,k)=>it.art==='sched'?'<div class="sched"><div><span>08.00</span><span>09.00</span><span class="x">10.00</span><span>11.00</span></div></div>'
+  :'<div class="art a'+(k%4)+'"><svg viewBox="0 0 24 24">'+it.ic+'</svg>'+(it.big?'<b>'+it.big+'</b>':'')+'</div>';
 function head(s,h1){ return '<span class="tag">'+s.tag+'</span><h2 class="h'+(h1?' h1':'')+'">'+s.t+'</h2><div class="u"></div>'; }
 
 function stage(s){ const curP=(D.parts.find(p=>!partDone(p.id))||{}).id;
@@ -111,7 +121,7 @@ function cards(s){ const seen=new Set(st.seen[st.i]||[]);
     const ex='<p class="dd">'+hl(it.d)+'</p><div class="ex"><span class="qm" aria-hidden="true">&ldquo;</span><span><em>Di bengkel</em>'+esc(it.ex)+'</span></div>';
     const det=$('#det'); det.classList.remove('swap'); void det.offsetWidth; det.classList.add('swap');
     det.innerHTML=it.img?'<div class="ph" style="background-image:url('+it.img+')">'+hd+'</div><div class="db">'+ex+'</div>'
-      :'<div class="sched"><div><span>08.00</span><span>09.00</span><span class="x">10.00</span><span>11.00</span></div></div><div class="db">'+hd+ex+'</div>';
+      :ART(it,k)+'<div class="db">'+hd+ex+'</div>';
     seen.add(k); st.seen[st.i]=[...seen]; upd();
     speak(s.who,it.say,true); bump(b);
     if(seen.size===s.items.length){ markDone(st.i); cmdOk(s.okT); }
@@ -119,9 +129,9 @@ function cards(s){ const seen=new Set(st.seen[st.i]||[]);
 
 /* ---------- kartu bolak-balik ---------- */
 function flip(s){ const seen=new Set(st.seen[st.i]||[]);
-  panel.innerHTML=head(s)+cmd(s.lead,done.has(st.i)&&s.okT)+'<div class="prog"><span id="pn"></span><i><b id="pb"></b></i></div><div class="fgrid">'
+  panel.innerHTML=head(s)+cmd(s.lead,done.has(st.i)&&s.okT)+'<div class="prog"><span id="pn"></span><i><b id="pb"></b></i></div><div class="fgrid n'+s.items.length+'">'
    +s.items.map((it,k)=>'<button class="fc'+(seen.has(k)?' seen':'')+'" data-k="'+k+'" type="button" aria-pressed="false"><span class="fi">'
-     +'<span class="ff">'+(it.img?'<span class="fph" style="background-image:url('+it.img+')"></span>':'<span class="fph sch"><span>09.00</span><span class="x">10.00</span><span>11.00</span></span>')
+     +'<span class="ff">'+(it.img?'<span class="fph" style="background-image:url('+it.img+')"></span>':it.art==='sched'?'<span class="fph sch"><span>09.00</span><span class="x">10.00</span><span>11.00</span></span>':'<span class="fph art a'+(k%4)+'"><svg viewBox="0 0 24 24">'+it.ic+'</svg>'+(it.big?'<b>'+it.big+'</b>':'')+'</span>')
        +'<span class="fbd"><span class="ic sm"><svg viewBox="0 0 24 24">'+it.ic+'</svg></span><span><b>'+it.n+'</b><small>'+it.s+'</small></span><span class="fl"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></span></span></span>'
      +'<span class="fk"><b>'+it.n+'</b><span class="fd">'+hl(it.d)+'</span><span class="fx"><em>Di bengkel</em>'+esc(it.ex)+'</span></span>'
    +'</span></button>').join('')+'</div>';
@@ -190,13 +200,14 @@ function quiz(s){ const Q=st.quiz[st.i]||(st.quiz[st.i]={a:[]}); const n=Q.a.len
 
 function fin(s){ const qi=S.findIndex(x=>x.ty==='quiz'), Q=st.quiz[qi]||{a:[]}, qs=S[qi].qs, sc=Q.a.filter((x,k)=>x===qs[k].a).length;
   try{ localStorage.setItem(D.key+'.fin',JSON.stringify({score:sc,of:qs.length,t:Date.now()})); }catch(e){}
-  panel.innerHTML='<div class="done"><span class="ic"><svg viewBox="0 0 24 24">'+IC.award+'</svg></span><h1 class="h h1" style="margin-top:16px">Tahap 1 selesai!</h1>'
+  panel.innerHTML='<div class="done"><span class="ic"><svg viewBox="0 0 24 24">'+IC.award+'</svg></span><h1 class="h h1" style="margin-top:16px">Tahap '+D.stage+' selesai!</h1>'
    +'<div class="score">'+qs.map((q,k)=>'<i class="'+(k<sc?'on':'')+'">'+STAR+'</i>').join('')+'</div>'
    +'<p class="lead" style="margin:6px auto 0">Skor uji pemahaman: <b>'+sc+' dari '+qs.length+'</b></p>'
-   +'<div class="acts"><button class="btn ghost" id="rs" type="button">Ulangi Tahap 1</button><a class="btn y" href="../index.html#/peta" style="text-decoration:none">Kembali ke peta belajar</a></div></div>';
+   +'<div class="acts"><button class="btn ghost" id="rs" type="button">Ulangi Tahap '+D.stage+'</button><a class="btn y" href="../index.html#/peta" style="text-decoration:none">Kembali ke peta belajar</a></div></div>';
   $('#rs').addEventListener('click',()=>{ done.clear(); st={i:0,done:[],seen:{},quiz:{}}; save(); render(); }); }
 
 addEventListener('keydown',e=>{ if(document.body.classList.contains('desk-on')||e.ctrlKey||e.metaKey||e.altKey) return;
+  if(['sort','chat','detect'].includes(document.body.dataset.ty)) return;
   const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return;
   const m={a:0,b:1,c:2,'1':0,'2':1,'3':2}[e.key.toLowerCase()]; if(m==null) return;
   const o=$$('.opt',panel)[m]; if(o&&!o.disabled){ e.preventDefault(); o.click(); o.focus(); } });

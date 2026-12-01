@@ -78,7 +78,7 @@ window.T1={
      d:'Kualitas layanan **bisa berbeda**, tergantung **siapa yang melayani**, kapan, dan di mana.',
      ex:'Karena itu bengkel butuh sapaan dan prosedur yang sama di setiap meja.',
      say:'Supaya layanan tetap sama bagusnya, semua orang di bengkel pakai prosedur yang sama.'},
-    {n:'Tidak tahan lama', s:'Perishability', ic:IC.hour, img:'',
+    {n:'Tidak tahan lama', s:'Perishability', ic:IC.hour, img:'', art:'sched',
      d:'Layanan **tidak bisa disimpan**. Jadwal servis yang kosong hari ini tidak bisa dijual lagi besok.',
      ex:'Slot servis jam 10 yang kosong hilang begitu saja.',
      say:'Jadwal servis yang kosong itu rugi. Waktunya tidak bisa disimpan untuk besok.'}
