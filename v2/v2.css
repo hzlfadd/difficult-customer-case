@@ -241,3 +241,73 @@ body.desk-on .desk{display:block}
 body.desk-on .stagearea{display:none}
 .dk{position:absolute;inset:0}
 .bub:has(.play[hidden]) p{margin-bottom:2px}
+
+/* ===== v2-2: hiasan panel tanpa kotak-kotak, kartu bolak-balik, tes ingatan, cincin progres ===== */
+.panel::after{content:"";background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 40'%3E%3Cg stroke='%23F2D82E' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M8 30l9-6'/%3E%3Cpath d='M20 16l3-11'/%3E%3Cpath d='M30 22l11-5'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain;
+ clip-path:none;-webkit-mask:none;mask:none;width:40px;height:36px;right:20px;top:18px;bottom:auto;opacity:1;border-radius:0}
+.panel{background:
+ radial-gradient(420px 260px at 104% -14%,rgba(201,219,246,.85) 0 45%,transparent 46%),
+ radial-gradient(260px 200px at 108% -10%,rgba(176,203,242,.7) 0 38%,transparent 39%),
+ rgba(255,255,255,.82)}
+.panel>*{position:relative;z-index:1}
+/* detail kartu konsep: ganti isi dengan halus */
+.detail.swap{animation:dsw .22s ease both}
+@keyframes dsw{from{opacity:.2;transform:translateX(8px)}to{opacity:1;transform:none}}
+.citem.sel::after{content:"";position:absolute;right:-12px;top:50%;width:12px;height:3px;background:var(--navy);border-radius:2px}
+/* cincin progres halaman tahap */
+.ring{position:relative;width:52px;height:52px;flex:none;display:grid;place-items:center}
+.ring .rg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rg circle{fill:none;stroke:#E3EAF4;stroke-width:4}
+.ring .rg .fg{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.pitem.ok .ring .rg .fg{stroke:var(--good)}
+.pitem{transition:transform .15s,box-shadow .15s}
+.pitem:hover{transform:translateY(-2px);box-shadow:0 4px 0 #E3EAF4,0 18px 30px -16px rgba(10,42,90,.5)}
+/* kartu bolak-balik */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fc{perspective:1000px;height:clamp(150px,22vh,190px);text-align:left;border-radius:18px}
+.fi{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.fc.flip .fi{transform:rotateY(180deg)}
+.ff,.fk{position:absolute;inset:0;border-radius:18px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff;box-shadow:var(--sh-card)}
+.fc:hover:not(.flip) .ff{box-shadow:0 4px 0 #E3EAF4,0 18px 30px -16px rgba(10,42,90,.55)}
+.fph{position:absolute;inset:0 0 52px 0;background:#DCE8FA center/cover}
+.fph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,42,90,.35))}
+.fph.sch{display:flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(160deg,#EAF1FB,#DCE8FA)}
+.fph.sch::after{display:none}
+.fph.sch span{padding:10px 12px;border-radius:10px;background:#fff;font:800 13px/1 var(--f);color:var(--navy);box-shadow:0 3px 0 #C9D7EC}
+.fph.sch span.x{background:repeating-linear-gradient(135deg,#FDECEC 0 6px,#fff 6px 12px);color:var(--bad);text-decoration:line-through}
+.fbd{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#fff;border-radius:16px 16px 18px 18px}
+.fbd .ic{margin-top:-28px;box-shadow:0 3px 0 var(--yel),0 8px 14px -6px rgba(10,42,90,.6),0 0 0 4px #fff}
+.fbd b{display:block;font:800 15.5px/1.2 var(--f);color:var(--navy)}
+.fbd small{display:block;font:600 12.5px/1.2 var(--f);color:var(--mut);margin-top:2px}
+.fl{margin-left:auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#EEF3FB;color:var(--navy)}
+.fl svg{width:16px;height:16px}
+.fc.seen .fl{background:var(--good);color:#fff}
+.fk{transform:rotateY(180deg);padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(170deg,#fff 60%,#F2F7FF)}
+.fk b{font:800 15.5px/1.2 var(--f);color:var(--navy)}
+.fd{font:500 13.5px/1.45 var(--f);color:var(--ink)}
+.fx{margin-top:auto;font:600 13px/1.4 var(--f);color:#3B3200;background:#FFFBEA;border-left:4px solid var(--yel);border-radius:0 10px 10px 0;padding:6px 10px}
+.fx em{display:block;font:800 10.5px/1 var(--f);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#8A6D00;margin-bottom:3px}
+/* tes ingatan */
+.rc{display:flex;align-items:center;gap:12px;margin:-4px 0 14px}
+.rcn{margin-left:auto;font:700 13px/1 var(--f);color:var(--mut);white-space:nowrap}
+.rcn b{color:var(--navy);font-size:16px}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13px}
+.rv{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 6px;border-radius:10px;font:500 15px/1.4 var(--f);transition:background .15s}
+.rv:hover{background:#F2F7FF}
+.rv i{width:22px;height:22px;flex:none;border-radius:50%;background:#E8EEF7;display:grid;place-items:center}
+.rv i svg{width:13px;height:13px;stroke:transparent;stroke-width:3.2}
+.rv b{font-weight:800;color:var(--navy);white-space:nowrap}
+.rv .mn{margin-left:auto;color:var(--ink);filter:blur(5px);opacity:.55;user-select:none;transition:filter .25s,opacity .25s;text-align:right}
+.rv.open i{background:var(--lime)}.rv.open i svg{stroke:var(--navy)}
+.rv.open .mn{filter:none;opacity:1}
+.sumc li{padding:0;border-top:1px solid #EEF2F8}
+/* notifikasi bagian selesai */
+.toast{position:fixed;left:50%;top:calc(var(--top) + 14px);z-index:8;display:flex;align-items:center;gap:10px;padding:10px 18px 10px 10px;border-radius:999px;
+ background:var(--navy);color:#fff;font:700 14px/1 var(--f);box-shadow:0 12px 30px -10px rgba(10,42,90,.7);transform:translate(-50%,-12px);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.toast i{width:26px;height:26px;border-radius:50%;background:var(--good);display:grid;place-items:center}
+.toast i svg{width:15px;height:15px;stroke:#fff;stroke-width:3}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){.fgrid{grid-template-columns:1fr}.rc{flex-wrap:wrap}.rv{flex-wrap:wrap}.rv .mn{margin-left:32px;text-align:left}}
+.sumc .rv i{background:#E8EEF7;margin-top:0}.sumc .rv i svg{stroke:transparent}
+.sumc .rv.open i{background:var(--lime)}.sumc .rv.open i svg{stroke:var(--navy)}
+.fph{background-position:center 30%}

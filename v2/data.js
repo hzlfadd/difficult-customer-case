@@ -61,9 +61,9 @@ window.T1={
    lines:[['Permisi, saya mau servis mobil. Bisa dibantu?','Selamat pagi, Bu. Ada yang bisa kami bantu?'],
           ['AC mobil saya kurang dingin, Mbak.','Baik, Bu. Sejak kapan AC-nya kurang dingin?']]},
 
-  {ty:'cards', part:'ciri', bg:'depan', who:'rian', tag:'Konsep',
+  {ty:'flip', part:'ciri', bg:'depan', who:'rian', tag:'Konsep',
    t:'Empat ciri layanan di bengkel',
-   lead:'Layanan berbeda dengan barang. Ketuk tiap ciri untuk melihat artinya.',
+   lead:'Layanan berbeda dengan barang. Ketuk tiap kartu untuk membaliknya.',
    say:'Aku Rian, mekanik. Layanan servis itu beda dengan jualan barang. Ini empat cirinya.',
    items:[
     {n:'Tidak berwujud', s:'Intangibility', ic:IC.eye, img:PX(8834029),

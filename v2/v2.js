@@ -16,6 +16,11 @@ const done=new Set(st.done);
 const save=()=>{ st.done=[...done]; try{ localStorage.setItem(D.key,JSON.stringify(st)); }catch(e){} };
 const partScreens=p=>S.map((s,k)=>s.part===p?k:-1).filter(k=>k>=0);
 const partDone=p=>partScreens(p).every(k=>done.has(k));
+function markDone(i){ if(done.has(i)) return; const p=S[i].part, was=p&&partDone(p); done.add(i); save();
+  if(p&&!was&&partDone(p)) toast((D.parts.find(x=>x.id===p)||{}).n+' selesai'); }
+let toastT; function toast(t){ let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
+  el.innerHTML='<i><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></i>'+t; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),2400); }
 
 /* ---------- elemen ---------- */
 const panel=$('#panel'), bub=$('#bub'), who=$('#who'), say=$('#say'), chr=$('#char'), next=$('#next'), prev=$('#prev'), hint=$('#hint'), nextT=$('#nextT');
@@ -40,7 +45,7 @@ function drawParts(){ const cur=S[st.i].part;
     return '<li class="'+(p.id===cur?'cur ':'')+(n===ks.length?'ok':'')+'"><span>'+p.n+'</span><i><b style="width:'+pct+'%"></b></i></li>'; }).join(''); }
 
 /* ---------- navigasi ---------- */
-const LOCK={cards:'Buka semua kartu dulu, ya.',check:'Jawab dengan benar dulu.',type:'Selesaikan ketikanmu dulu.',text:'Kirim jawabanmu dulu.',quiz:'Selesaikan semua soal dulu.'};
+const LOCK={cards:'Buka semua kartu dulu, ya.',flip:'Balik semua kartu dulu, ya.',check:'Jawab dengan benar dulu.',type:'Selesaikan ketikanmu dulu.',text:'Kirim jawabanmu dulu.',quiz:'Selesaikan semua soal dulu.'};
 function canNext(){ const s=S[st.i]; return !LOCK[s.ty]||done.has(st.i); }
 function foot(){ const s=S[st.i], ok=canNext();
   prev.style.visibility=st.i===0?'hidden':'visible';
@@ -53,7 +58,7 @@ function foot(){ const s=S[st.i], ok=canNext();
 function firstOpen(){ const k=S.findIndex((s,j)=>j>0&&s.ty!=='done'&&!done.has(j)); return k<0?S.length-1:k; }
 next.addEventListener('click',()=>{ if(!canNext()){ hint.animate([{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'none'}],{duration:240}); return; }
   if(S[st.i].ty==='stage'){ go(done.size?firstOpen():1); return; }
-  if(S[st.i].ty==='summary') done.add(st.i);
+  if(S[st.i].ty==='summary') markDone(st.i);
   go(st.i+1); });
 prev.addEventListener('click',()=>go(Math.max(0,st.i-1)));
 
@@ -67,7 +72,7 @@ function render(){ const s=S[st.i];
   const isDesk=s.ty==='type'||s.ty==='text'; document.body.classList.toggle('desk-on',isDesk); desk.classList.toggle('active',isDesk);
   if(isDesk){ deskScreen(s); drawParts(); foot(); return; }
   panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in'); panel.scrollTop=0;
-  ({stage,cards,check,summary,quiz,done:fin})[s.ty](s);
+  ({stage,cards,flip,check,summary,quiz,done:fin})[s.ty](s);
   drawParts(); foot(); }
 
 function head(s,h1){ return '<span class="tag">'+s.tag+'</span><h2 class="h'+(h1?' h1':'')+'">'+s.t+'</h2><div class="u"></div>'; }
@@ -76,7 +81,8 @@ function stage(s){ const curP=(D.parts.find(p=>!partDone(p.id))||{}).id;
   panel.innerHTML='<span class="eyb">Tahap '+D.stage+'</span><h1 class="h h1">'+D.title+'</h1><div class="u"></div><p class="lead">'+s.lead+'</p>'
    +'<div class="plist">'+D.parts.map(p=>{ const ks=partScreens(p.id), n=ks.filter(k=>done.has(k)).length, ok=n===ks.length;
      const lab=ok?'<small class="ok">Selesai ✓</small>':n?'<small class="go">Lanjutkan · '+n+'/'+ks.length+'</small>':(p.id===curP?'<small class="go">Mulai di sini</small>':'<small>Belum mulai</small>');
-     return '<button class="pitem'+(p.id===curP?' cur':'')+'" data-p="'+p.id+'" type="button"><span class="ic">'+'<svg viewBox="0 0 24 24">'+p.ic+'</svg></span><span><b>'+p.n+'</b>'+lab+'</span></button>'; }).join('')+'</div>';
+     const C=2*Math.PI*21, off=C*(1-n/ks.length);
+     return '<button class="pitem'+(p.id===curP?' cur':'')+(ok?' ok':'')+'" data-p="'+p.id+'" type="button"><span class="ring"><svg viewBox="0 0 48 48" class="rg"><circle cx="24" cy="24" r="21"/><circle cx="24" cy="24" r="21" class="fg" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+off.toFixed(1)+'"/></svg><span class="ic sm"><svg viewBox="0 0 24 24">'+p.ic+'</svg></span></span><span><b>'+p.n+'</b>'+lab+'</span></button>'; }).join('')+'</div>';
   $$('.pitem',panel).forEach(b=>b.addEventListener('click',()=>{ const p=b.dataset.p, i=D.parts.findIndex(x=>x.id===p);
     const reach=D.parts.slice(0,i).every(x=>partDone(x.id)); if(!reach){ hint.textContent='Selesaikan bagian sebelumnya dulu.'; return; }
     const ks=partScreens(p); go(ks.find(k=>!done.has(k))??ks[0]); })); }
@@ -91,11 +97,28 @@ function cards(s){ const seen=new Set(st.seen[st.i]||[]);
     $$('.citem',panel).forEach(x=>{ x.classList.remove('sel'); x.setAttribute('aria-pressed','false'); }); b.classList.add('sel','seen'); b.setAttribute('aria-pressed','true');
     const ph=it.img?'<div class="ph" style="background-image:url('+it.img+')"></div>'
       :'<div class="sched"><div><span>08.00</span><span>09.00</span><span class="x">10.00</span><span>11.00</span></div></div>';
-    $('#det').innerHTML=ph+'<div class="db"><div class="dt"><b>'+it.n+'</b><em>'+it.s+'</em></div><p>'+it.d+'</p><div class="ex"><span>Di bengkel</span>'+esc(it.ex)+'</div></div>';
+    const det=$('#det'); det.classList.remove('swap'); void det.offsetWidth; det.classList.add('swap');
+    det.innerHTML=ph+'<div class="db"><div class="dt"><b>'+it.n+'</b><em>'+it.s+'</em></div><p>'+it.d+'</p><div class="ex"><span>Di bengkel</span>'+esc(it.ex)+'</div></div>';
     seen.add(k); st.seen[st.i]=[...seen]; upd();
     speak(s.who,it.say,true);
-    if(seen.size===s.items.length&&!done.has(st.i)){ done.add(st.i); drawParts(); }
-    save(); foot(); })); }
+    if(seen.size===s.items.length) markDone(st.i);
+    save(); drawParts(); foot(); })); }
+
+/* ---------- kartu bolak-balik ---------- */
+function flip(s){ const seen=new Set(st.seen[st.i]||[]);
+  panel.innerHTML=head(s)+'<p class="lead">'+s.lead+'</p><div class="prog"><span id="pn"></span><i><b id="pb"></b></i></div><div class="fgrid">'
+   +s.items.map((it,k)=>'<button class="fc'+(seen.has(k)?' seen':'')+'" data-k="'+k+'" type="button" aria-pressed="false"><span class="fi">'
+     +'<span class="ff">'+(it.img?'<span class="fph" style="background-image:url('+it.img+')"></span>':'<span class="fph sch"><span>09.00</span><span class="x">10.00</span><span>11.00</span></span>')
+       +'<span class="fbd"><span class="ic sm"><svg viewBox="0 0 24 24">'+it.ic+'</svg></span><span><b>'+it.n+'</b><small>'+it.s+'</small></span><span class="fl"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></span></span></span>'
+     +'<span class="fk"><b>'+it.n+'</b><span class="fd">'+it.d+'</span><span class="fx"><em>Di bengkel</em>'+esc(it.ex)+'</span></span>'
+   +'</span></button>').join('')+'</div>';
+  const upd=()=>{ $('#pn').textContent=seen.size+' dari '+s.items.length+' dibalik'; $('#pb').style.width=(seen.size/s.items.length*100)+'%'; };
+  upd();
+  $$('.fc',panel).forEach(b=>b.addEventListener('click',()=>{ const k=+b.dataset.k, it=s.items[k], on=!b.classList.contains('flip');
+    b.classList.toggle('flip',on); b.setAttribute('aria-pressed',on); if(!on) return;
+    b.classList.add('seen'); seen.add(k); st.seen[st.i]=[...seen]; upd(); speak(s.who,it.say,true);
+    if(seen.size===s.items.length) markDone(st.i);
+    save(); drawParts(); foot(); })); }
 
 function check(s){ panel.innerHTML='<span class="tag">'+s.tag+'</span><p class="q">'+s.q+'</p><div class="opts">'
    +s.o.map((o,k)=>'<button class="opt" data-k="'+k+'" type="button"><span class="k">'+'ABC'[k]+'</span>'+o+'</button>').join('')+'</div><div id="fb"></div>';
@@ -104,7 +127,7 @@ function check(s){ panel.innerHTML='<span class="tag">'+s.tag+'</span><p class="
     $('#fb').innerHTML='<div class="fb good"><b>Tepat!</b> '+s.ok.replace(/^Tepat! |^Betul! /,'')+'</div>'; };
   if(solved) mark();
   $$('.opt',panel).forEach(b=>b.addEventListener('click',()=>{ const k=+b.dataset.k;
-    if(k===s.a){ done.add(st.i); mark(); speak(s.who,s.ok,true); save(); drawParts(); foot(); }
+    if(k===s.a){ markDone(st.i); mark(); speak(s.who,s.ok,true); drawParts(); foot(); }
     else { b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); $('#fb').innerHTML='<div class="fb bad">'+s.no+'</div>'; } })); }
 
 /* ---------- adegan meja SA (latihan mengetik) ---------- */
@@ -115,13 +138,19 @@ function deskScreen(s){ const i=st.i;
   let holder=$('.dk[data-i="'+i+'"]',desk);
   if(!holder){ holder=document.createElement('div'); holder.className='dk'; holder.dataset.i=i; holder.innerHTML='<div class="ty"></div>'; desk.appendChild(holder);
     sims[i]=TypingSim.mount(holder,s,{sfx,
-      done:()=>{ done.add(i); save(); drawParts(); foot(); speak('leia','Terima kasih, Mbak. Pelayanannya ramah sekali.',true); },
-      submit:t=>{ st.ans=st.ans||{}; st.ans[i]=t; done.add(i); save(); drawParts(); foot(); speak(s.who,'Jawaban yang bagus. Ingat, pelanggan menilai dari apa yang mereka lihat.',true); }}); }
+      done:()=>{ markDone(i); drawParts(); foot(); speak('leia','Terima kasih, Mbak. Pelayanannya ramah sekali.',true); },
+      submit:t=>{ st.ans=st.ans||{}; st.ans[i]=t; markDone(i); drawParts(); foot(); speak(s.who,'Jawaban yang bagus. Ingat, pelanggan menilai dari apa yang mereka lihat.',true); }}); }
   $$('.dk',desk).forEach(d=>{ const on=d.dataset.i==i; d.hidden=!on; d.classList.toggle('active',on); });
   sims[i].enter(); }
 
-function summary(s){ panel.innerHTML=head(s)+'<div class="sum">'+s.cols.map(c=>'<div class="sumc"><h3><span class="ic sm"><svg viewBox="0 0 24 24">'+c.ic+'</svg></span>'+c.h+'</h3><ul>'
-   +c.li.map(l=>'<li><i>'+CK+'</i><span><b>'+l[0]+'</b>: '+l[1]+'</span></li>').join('')+'</ul></div>').join('')+'</div>'; }
+function summary(s){ const tot=s.cols.reduce((a,c)=>a+c.li.length,0);
+  panel.innerHTML=head(s)+'<div class="rc"><p class="lead" style="margin:0">Tes ingatan: sebutkan artinya dalam hati, lalu ketuk untuk mengecek.</p><span class="rcn"><b id="rn">0</b>/'+tot+'</span><button class="btn ghost sm" id="rall" type="button">Buka semua</button></div>'
+   +'<div class="sum">'+s.cols.map(c=>'<div class="sumc"><h3><span class="ic sm"><svg viewBox="0 0 24 24">'+c.ic+'</svg></span>'+c.h+'</h3><ul>'
+   +c.li.map(l=>'<li><button class="rv" type="button" aria-expanded="false"><i>'+CK+'</i><b>'+l[0]+'</b><span class="mn">'+l[1]+'</span></button></li>').join('')+'</ul></div>').join('')+'</div>';
+  const cnt=()=>{ $('#rn').textContent=$$('.rv.open',panel).length; };
+  const open=b=>{ b.classList.add('open'); b.setAttribute('aria-expanded','true'); };
+  $$('.rv',panel).forEach(b=>b.addEventListener('click',()=>{ open(b); cnt(); }));
+  $('#rall').addEventListener('click',()=>{ $$('.rv',panel).forEach(open); cnt(); }); }
 
 function quiz(s){ const Q=st.quiz[st.i]||(st.quiz[st.i]={a:[]}); const n=Q.a.length;
   if(n>=s.qs.length){ const sc=Q.a.filter((x,k)=>x===s.qs[k].a).length;
@@ -129,7 +158,7 @@ function quiz(s){ const Q=st.quiz[st.i]||(st.quiz[st.i]={a:[]}); const n=Q.a.len
      +'<h2 class="h" style="margin-top:8px">Skormu '+sc+' dari '+s.qs.length+'</h2><p class="lead" style="margin:10px auto 0">'+(sc===s.qs.length?'Sempurna! Semua jawabanmu benar.':sc?'Bagus! Baca lagi penjelasan soal yang salah, lalu coba ulangi.':'Tidak apa-apa. Ulangi soalnya setelah membaca ringkasan lagi.')+'</p>'
      +'<div class="acts"><button class="btn ghost" id="qr" type="button">Ulangi soal</button></div></div>';
     $('#qr').addEventListener('click',()=>{ st.quiz[st.i]={a:[]}; done.delete(st.i); save(); render(); });
-    if(!done.has(st.i)){ done.add(st.i); save(); }
+    markDone(st.i);
     return; }
   const q=s.qs[n];
   panel.innerHTML='<div class="qmeta"><span class="tag">'+s.tag+'</span><small>Soal '+(n+1)+' dari '+s.qs.length+'</small></div><p class="q">'+q.q+'</p><div class="opts">'
@@ -147,5 +176,9 @@ function fin(s){ const qi=S.findIndex(x=>x.ty==='quiz'), Q=st.quiz[qi]||{a:[]}, 
    +'<div class="acts"><button class="btn ghost" id="rs" type="button">Ulangi Tahap 1</button><a class="btn y" href="../index.html#/peta" style="text-decoration:none">Kembali ke peta belajar</a></div></div>';
   $('#rs').addEventListener('click',()=>{ done.clear(); st={i:0,done:[],seen:{},quiz:{}}; save(); render(); }); }
 
+addEventListener('keydown',e=>{ if(document.body.classList.contains('desk-on')||e.ctrlKey||e.metaKey||e.altKey) return;
+  const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return;
+  const m={a:0,b:1,c:2,'1':0,'2':1,'3':2}[e.key.toLowerCase()]; if(m==null) return;
+  const o=$$('.opt',panel)[m]; if(o&&!o.disabled){ e.preventDefault(); o.click(); o.focus(); } });
 syncSnd(); render();
 })();

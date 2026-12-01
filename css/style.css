@@ -1885,3 +1885,6 @@ dialog.pre::after{content:"";position:absolute;inset:0;z-index:-1;background:lin
 /* poin penjelasan */
 .hz .card .nt-p li{background:#fff!important;border:1.5px solid #DCE5F2!important;box-shadow:0 3px 0 #E6EDF7!important;border-radius:14px!important}
 .hz .card .opt{border-radius:14px!important;box-shadow:0 3px 0 #E6EDF7!important}
+
+/* pojok kotak-kotak di kartu materi dihapus (mengganggu bacaan) */
+.hz .card::after{display:none!important}
