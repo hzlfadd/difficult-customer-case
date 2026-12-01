@@ -3,7 +3,7 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const deck=$('#deck'), slides=$$('.slide').filter(x=>x.id!=='s2'), N=slides.length;
 /* isi kartu dibungkus .cbody agar konten panjang bisa di-scroll tanpa memotong tab judul */
-$$('.card').forEach(c=>{ const tb=$('.ctab',c); if(tb&&window.ttl&&!tb.children.length) tb.innerHTML=ttl(tb.textContent.trim()); const b=document.createElement('div'); b.className='cbody'; [...c.childNodes].forEach(n=>{ if(!(n.nodeType===1&&n.classList.contains('ctab'))) b.appendChild(n); }); c.appendChild(b); });
+$$('.card').forEach(c=>{ const tb=$('.ctab',c); if(tb&&window.ttl&&!tb.children.length) tb.innerHTML=ttl(tb.textContent.trim()); const b=document.createElement('div'); b.className='cbody'; [...c.childNodes].forEach(n=>{ if(!(n.nodeType===1&&n.classList.contains('ctab'))) b.appendChild(n); }); c.appendChild(b); const fb=[...b.children].filter(n=>n.matches('[data-ok],.hact,[data-sum]')); if(fb.length){ const ft=document.createElement('div'); ft.className='cfoot'; fb.forEach(n=>ft.appendChild(n)); c.appendChild(ft); } });
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let unlocked=0, current=0, soundOn=true, ac=null; const done=new Set(), entered=new Set();
 
@@ -137,8 +137,8 @@ const onEnter={};
 function fitCard(){ const sl=slides[current]; if(!sl||!shellOf(current)) return; const card=$('.card',sl), cb=card&&$('.cbody',card), d=$('.dlg',sl);
   if(!cb) return; if(!d||d.hidden){ cb.style.maxHeight=''; return; }
   const dTop=Math.min($('.av',d).getBoundingClientRect().top,$('.lab',d).getBoundingClientRect().top), cTop=card.getBoundingClientRect().top;
-  const head=cb.getBoundingClientRect().top-cTop, pb=parseFloat(getComputedStyle(card).paddingBottom)||0;
-  cb.style.maxHeight=Math.max(160,Math.floor(dTop-16-cTop-head-pb))+'px'; }
+  const head=cb.getBoundingClientRect().top-cTop, pb=parseFloat(getComputedStyle(card).paddingBottom)||0, ft=$('.cfoot',card), fh=ft?ft.offsetHeight+(ft.offsetHeight?16:0):0;
+  cb.style.maxHeight=Math.max(140,Math.floor(dTop-16-cTop-head-pb-fh))+'px'; }
 const fitObs=new ResizeObserver(()=>fitCard()); $$('.hz .dlg').forEach(d=>fitObs.observe(d)); addEventListener('resize',fitCard);
 function activate(i){ current=i; if(i!==PH) clearInterval(ringT); syncHash(i); routing=false; ui(); requestAnimationFrame(()=>requestAnimationFrame(fitCard)); if(!entered.has(i)){ entered.add(i); hooks[i]&&hooks[i](); } onEnter[i]&&onEnter[i](); }
 function ui(){

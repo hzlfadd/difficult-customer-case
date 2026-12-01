@@ -1893,3 +1893,71 @@ dialog.pre::after{content:"";position:absolute;inset:0;z-index:-1;background:lin
 @media (min-width:821px){
  .hz .slide.sq .char{height:124%!important;top:20%!important;--top:20%}
 }
+
+/* ===================================================================
+   v90 KETERBACAAN & KONSISTENSI
+   - lapisan gelap 45% di atas latar slide materi supaya kartu menonjol
+   - satu gaya tombol: utama (navy 3D, tepi kuning), sekunder (putih), dialog (kuning)
+   - skala jarak 8 / 12 / 16 / 24 di dalam kartu
+   - komponen timbul: pilihan, poin, kolom, chip
+   =================================================================== */
+:root{--btn-h:46px;--edge-y:#C9B800;--sh-soft:0 3px 0 #E3EAF4,0 12px 24px -14px rgba(10,42,90,.45)}
+
+/* ---- latar ---- */
+.hz .slide.sq .shade{background:linear-gradient(180deg,rgba(5,16,36,.40),rgba(5,16,36,.50))!important}
+.hz .slide.sq>img.bg{filter:saturate(1.05)}
+
+/* ---- tombol di dalam kartu ---- */
+.hz .card .btn{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:var(--btn-h);height:auto!important;
+  padding:0 24px!important;border-radius:999px!important;font:800 15px/1 var(--f-body)!important;letter-spacing:0!important;
+  transition:transform .12s,box-shadow .12s,filter .12s!important}
+.hz .card .btn:not(.ghost){color:#fff!important;background:linear-gradient(180deg,#2B6FD6,var(--navy))!important;
+  box-shadow:0 4px 0 var(--edge-y),0 10px 20px -10px rgba(10,42,90,.7),inset 0 1px 0 rgba(255,255,255,.3)!important}
+.hz .card .btn.ghost{color:var(--navy)!important;background:#fff!important;border:1.5px solid #D5E0F0!important;box-shadow:0 3px 0 #DCE5F2!important}
+.hz .card .btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+.hz .card .btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--edge-y)!important}
+.hz .card .btn.ghost:active:not(:disabled){box-shadow:0 1px 0 #DCE5F2!important}
+.hz .card .btn:disabled{opacity:.5;filter:grayscale(.4);cursor:not-allowed;transform:none}
+.hz .card .pk-next{min-height:38px!important;padding:0 8px 0 16px!important;border-radius:999px!important;background:#fff!important;color:var(--navy)!important;
+  border:1.5px solid #D5E0F0!important;box-shadow:0 3px 0 #DCE5F2!important;font:800 13px/1 var(--f-body)!important}
+/* tombol utama di luar area scroll: selalu terlihat di bawah kartu */
+.hz .card .cfoot{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.hz .card .cfoot:empty,.hz .card .cfoot:not(:has(>:not([hidden]))){display:none}
+.hz .card .cfoot>*{margin:0!important}
+.hz .card .cfoot>.hact{display:flex;gap:12px;width:100%}
+
+/* ---- tombol dialog & navigasi ---- */
+.hz .dlg .nx{min-height:38px;padding:0 18px!important;display:inline-flex!important;align-items:center;border-radius:999px!important;
+  background:linear-gradient(180deg,#F6FF8A,var(--lime))!important;color:var(--navy)!important;box-shadow:0 3px 0 var(--edge-y),0 8px 14px -8px rgba(0,0,0,.5)!important}
+body[data-ctx] #prev.ib,body[data-ctx] #next.ib{border-radius:16px!important;border:0!important;color:#fff;
+  background:linear-gradient(180deg,#2B6FD6,var(--navy))!important;box-shadow:0 4px 0 #061a3a,0 10px 20px -8px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3)!important;
+  transition:transform .12s,box-shadow .12s,filter .12s}
+body[data-ctx] #prev.ib:hover:not(:disabled),body[data-ctx] #next.ib:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}
+body[data-ctx] #prev.ib:active,body[data-ctx] #next.ib:active{transform:translateY(3px);box-shadow:0 1px 0 #061a3a!important}
+body[data-ctx] #next.ib.ready{color:var(--navy)!important;background:linear-gradient(180deg,#F6FF8A,var(--lime))!important;box-shadow:0 4px 0 var(--edge-y),0 10px 20px -8px rgba(0,0,0,.55)!important}
+body[data-ctx] #prev.ib:disabled,body[data-ctx] #next.ib:disabled,body[data-ctx] #next.ib.off{opacity:.45;filter:grayscale(.5)}
+
+/* ---- jarak di dalam kartu ---- */
+.hz .card{padding:24px 28px!important}
+.hz .card>.ctab{margin-bottom:16px!important}
+.hz .card .cbody>*+*{margin-top:16px}
+.hz .card .cbody>.q,.hz .card .cbody>.lead,.hz .card .cbody>.vsq{margin-bottom:0!important}
+.hz .card .ol{display:grid;gap:12px;margin-top:16px}
+.hz .card .ol .opt,.hz .card .opt{margin:0!important}
+.hz .card .nt-p{gap:12px!important}
+.hz .card .nt-x,.hz .card .nt-h{margin-top:16px!important}
+.hz .card .fb{margin-top:16px!important}
+
+/* ---- komponen timbul ---- */
+.hz .card .opt{display:flex!important;align-items:center;gap:12px;min-height:52px;padding:12px 16px!important;border-radius:16px!important;background:#fff!important;
+  border:1.5px solid #DCE5F2!important;box-shadow:var(--sh-soft)!important;font-weight:600!important;text-align:left;transition:transform .12s,border-color .15s,box-shadow .15s!important}
+.hz .card .opt:hover:not(:disabled){transform:translateY(-2px);border-color:#9FBCE6!important;box-shadow:0 4px 0 #E3EAF4,0 16px 26px -14px rgba(10,42,90,.5)!important}
+.hz .card .opt.good{border-color:var(--good)!important;box-shadow:0 0 0 5px rgba(30,158,90,.14),0 3px 0 #BFE5CF!important}
+.hz .card .opt.bad{border-color:var(--bad)!important;box-shadow:0 0 0 5px rgba(214,54,47,.12),0 3px 0 #F3C9C6!important}
+.hz .card .nt-p li{background:#fff!important;border:1.5px solid #DCE5F2!important;border-radius:16px!important;box-shadow:var(--sh-soft)!important}
+.hz .card .nt-x{border-radius:0 14px 14px 0!important;box-shadow:0 2px 0 #F1E7B5}
+.hz .card .vs>div{border-radius:18px!important;box-shadow:var(--sh-soft)!important}
+.hz .card .chip{border-radius:14px!important;box-shadow:0 3px 0 #E3EAF4!important;transition:transform .12s,box-shadow .12s}
+.hz .card .chip:hover{transform:translateY(-2px)}
+.hz .card .drop{border-radius:14px!important;background:#F6F9FE!important}
+.hz .card .scr p,.hz .card .scr{line-height:1.6!important}

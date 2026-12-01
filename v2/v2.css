@@ -320,3 +320,12 @@ body.desk-on .stagearea{display:none}
 .bub p{font-size:14.5px}
 .detail .ph,.sched{height:clamp(120px,19vh,170px)}
 .panel{padding-top:20px;padding-bottom:20px}
+
+/* v2-3: lapisan gelap di latar + tombol seragam dengan web utama (navy 3D, tepi kuning) */
+.bgo{background:linear-gradient(180deg,rgba(5,16,36,.40),rgba(5,16,36,.50))}
+.btn{box-shadow:0 4px 0 #C9B800,0 12px 20px -10px rgba(10,42,90,.75),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn:active{box-shadow:0 1px 0 #C9B800,0 6px 12px -8px rgba(10,42,90,.75)}
+.btn.ghost{border:1.5px solid #D5E0F0;box-shadow:0 3px 0 #DCE5F2}
+.btn.y{box-shadow:0 4px 0 #B9A40E,0 12px 20px -10px rgba(120,100,0,.6),inset 0 1px 0 rgba(255,255,255,.6)}
+.opt,.citem,.pitem,.sumc,.detail{border:1.5px solid #DCE5F2}
+.opt.good{border-color:var(--good)}.opt.bad{border-color:var(--bad)}.citem.sel{border-color:var(--navy)}
