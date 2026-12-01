@@ -240,7 +240,7 @@ function placeBubble(n){ const img=$('img',rots[n]), s=$('#s1').getBoundingClien
   const H=r.height, cx=r.left+r.width*.5-s.left, top=r.top-s.top, bw=hb.offsetWidth, bh=hb.offsetHeight, gap=18;
   const face={x0:cx-H*.058,x1:cx+H*.058,y0:top,y1:top+H*.15};
   /* batas judul dan tombol Mulai yang sebenarnya (bukan kotak penampungnya yang lebih lebar) */
-  const parts=[...$$('#s1 h1.hx .ch'), $('#s1 .tag'), $('#startBtn')].map(e=>e.getBoundingClientRect()).filter(b=>b.width);
+  const parts=[...$$('#s1 h1.hx .ch'), $('#s1 .tag'), $('#startBtn'), $('#contBtn')].map(e=>e.getBoundingClientRect()).filter(b=>b.width);
   const copy={x0:Math.min(...parts.map(b=>b.left))-s.left-24, x1:Math.max(...parts.map(b=>b.right))-s.left+24, y0:Math.min(...parts.map(b=>b.top))-s.top-24, y1:Math.max(...parts.map(b=>b.bottom))-s.top+24};
   const snd={x0:s.width-90,x1:s.width,y0:0,y1:80};
   const hit=(a,b)=>a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0;
@@ -293,6 +293,11 @@ $('#startBtn').addEventListener('click',()=>{ initAudio(); sfx.click(); if(welc.
 $('#welForm').addEventListener('submit',e=>{ e.preventDefault(); const n=welIn.value.replace(/\s+/g,' ').trim(); if(!n) return welBad('Tulis namamu dulu, atau pilih masuk sebagai Tamu.'); if(n.length<2) return welBad('Nama minimal 2 huruf.'); welGo(n); });
 welIn.addEventListener('input',()=>{ if(welErr.textContent){ welErr.textContent=''; welIn.parentNode.classList.remove('bad'); } });
 $('#welGuest').addEventListener('click',()=>welGo(''));
+/* sudah pernah masuk (Kenali Tim selesai atau pretest sudah dikerjakan): tampilkan Lanjutkan, langsung ke Peta Belajar */
+const contBtn=$('#contBtn');
+function heroCont(){ const back=done.has(1)||!!(window.Pretest&&Pretest.done()); contBtn.hidden=!back; $('#s1').classList.toggle('back',back);
+  if(back){ const n=getName(); $('#startBtn .st1').textContent='MULAI ULANG'; $('small',contBtn).textContent=n?'Halo, '+n.split(' ')[0]+'! Ke Peta Belajar':'ke Peta Belajar'; } }
+contBtn.addEventListener('click',()=>{ initAudio(); sfx.start(); complete(0); if(window.Pretest&&Pretest.done()) complete(1); goto(MENU,true); });
 $('#welX').addEventListener('click',()=>{ sfx.click(); welClose(); });
 welc.addEventListener('cancel',e=>{ e.preventDefault(); welClose(); });
 welc.addEventListener('click',e=>{ if(e.target===welc) welClose(); });
@@ -440,7 +445,7 @@ const stLocked=k=>k>1&&!OPEN_STAGES.includes(k)&&!stFin(k-1)&&!stSlides(k).some(
 /* Tahap 1 memakai tampilan baru (v2/). Saat selesai di sana, tandai semua slide Tahap 1 di sini. */
 function syncV2(){ let f=null; try{ f=JSON.parse(localStorage.getItem('dcc.v2.t1.fin')||'null'); }catch(e){}
   if(!f) return; let ch=false; stSlides(1).forEach(x=>{ if(!done.has(x)){ done.add(x); slides[x].classList.add('done'); entered.add(x); ch=true; } }); if(ch){ save(); ui(); } }
-syncV2(); addEventListener('pageshow',()=>{ document.documentElement.classList.remove('leaving','boot'); syncV2(); if(typeof updateStage==='function') updateStage(); });
+syncV2(); addEventListener('pageshow',()=>{ document.documentElement.classList.remove('leaving','boot'); syncV2(); if(typeof updateStage==='function') updateStage(); if(typeof heroCont==='function') heroCont(); });
 function nextStage(){ for(let k=1;k<=3;k++) if(!stLocked(k)&&!stFin(k)) return k; return 1; }
 function stageGo(k){ if(k===1){ sfx.click(); complete(MENU); leaveTo(V2_T1); return; } if(stLocked(k)){ sfx.bad(); toast('Tahap ini terkunci. Selesaikan Tahap '+(k-1)+' dulu.'); return; }
   sfx.click(); complete(MENU); const sl=stSlides(k); const j=sl.find(x=>!done.has(x)); const t=j===undefined?sl[0]:j; if(k===2&&window.PKI){ goto(done.has(sl[0])&&!stFin(2)?window.PKI:sl[0],true); return; } if(OPEN_STAGES.includes(k)){ goto(t,true); return; } goto(Math.min(t,unlocked),false); }
@@ -568,7 +573,7 @@ SPECS.forEach(s=>{ const sl=s.el, i=slides.indexOf(sl), say=t=>dlg[i].say('host'
   const c=$('.cue.h',PK.el); if(c) c.innerHTML='Lihat Ringkasan '+ARR; }
 /* menjodohkan: tandai .mt dengan .few bila kalimat yang belum dipasang tinggal 1-2 (dipakai tampilan ponsel) */
 $$('.mt').forEach(mt=>{ const left=mt.firstElementChild; const upd=()=>{ const n=$$('.chip:not(.placed)',left).length; mt.classList.toggle('few',n>0&&n<=2); }; upd(); new MutationObserver(upd).observe(mt,{childList:true,subtree:true}); });
-restore(); ui();
+restore(); ui(); heroCont();
 /* buka slide dari URL (tautan langsung atau muat ulang) */
 { const t=parseHash(location.hash);
   if(typeof t==='number'&&t>0&&!toV2(t)){ routing=true; for(let k=0;k<=t;k++) reveal(k); unlocked=Math.max(unlocked,t); jump(t); }
