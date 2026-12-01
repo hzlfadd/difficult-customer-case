@@ -83,9 +83,9 @@ function lead(m,t,len){ const g=ac.createGain(), o=ac.createOscillator(); o.type
   g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.05,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+len);
   o.connect(g); g.connect(musBus); g.connect(verbIn); o.start(t); vib.start(t); o.stop(t+len+.05); vib.stop(t+len+.05); }
 function schedule(){ if(!ac) return; if(!duck){ duck=ac.createGain(); duck.connect(musBus); }
-  while(nextT<ac.currentTime+1.2){ const ch=PROG[bar%4], t=nextT, intro=bar<4, brk=bar%16>=14, sw=k=>t+k*S16+(k%2?SWING:0);
+  while(nextT<ac.currentTime+1.2){ const ch=PROG[bar%4], t=nextT, intro=bar<1, brk=bar%16>=14, sw=k=>t+k*S16+(k%2?SWING:0);
     /* rhodes: akor di ketukan 1, sentuhan kecil di "dan" ketukan 2 */
-    keys(ch.c,t,.042,BAR*.95); if(!intro&&Math.random()<.6) keys(ch.c.slice(1,4),sw(6),.02,BEAT*1.2);
+    keys(ch.c,t,intro?.06:.042,BAR*.95); if(!intro&&Math.random()<.6) keys(ch.c.slice(1,4),sw(6),.02,BEAT*1.2);
     /* bass: ketukan 1, "dan" 2, ketukan 4 */
     if(!intro){ bassN(ch.b,t,BEAT*1.4); bassN(ch.b+(Math.random()<.5?7:12),sw(6),BEAT*.8); bassN(ch.b,t+BEAT*3,BEAT*.9); }
     /* drum */
@@ -109,8 +109,8 @@ const IC={sfx:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/
  mus:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',musOff:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M3 3l18 18"/>'};
 const boxes=[];
 function paint(){ boxes.forEach(b=>{ const s=b.querySelector('[data-a=sfx]'), m=b.querySelector('[data-a=music]');
-  s.setAttribute('aria-pressed',S.sfx); s.innerHTML='<svg viewBox="0 0 24 24">'+(S.sfx?IC.sfx:IC.sfxOff)+'</svg>'; s.title=S.sfx?'Matikan efek suara':'Nyalakan efek suara';
-  m.setAttribute('aria-pressed',S.music); m.innerHTML='<svg viewBox="0 0 24 24">'+(S.music?IC.mus:IC.musOff)+'</svg>'; m.title=S.music?'Matikan musik latar':'Nyalakan musik latar'; }); }
+  if(s){ s.setAttribute('aria-pressed',S.sfx); s.innerHTML='<svg viewBox="0 0 24 24">'+(S.sfx?IC.sfx:IC.sfxOff)+'</svg>'; s.title=S.sfx?'Matikan efek suara':'Nyalakan efek suara'; }
+  if(m){ m.setAttribute('aria-pressed',S.music); m.innerHTML='<svg viewBox="0 0 24 24">'+(S.music?IC.mus:IC.musOff)+'</svg>'; m.title=S.music?'Matikan musik latar':'Nyalakan musik latar'; } }); }
 function setSfx(on){ S.sfx=!!on; save(); if(sfxBus) sfxBus.gain.value=S.sfx?SFXV:0; paint(); }
 function setMusic(on){ S.music=!!on; save(); if(S.music){ unlock(); musicOn(); } else musicOff(); paint(); }
 function mount(parent,cls){ const b=document.createElement('div'); b.className='dcc-au '+(cls||''); b.innerHTML='<button type="button" data-a="sfx" aria-label="Efek suara"></button><button type="button" data-a="music" aria-label="Musik latar"></button>';

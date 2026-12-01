@@ -2013,3 +2013,8 @@ dialog.dev{width:min(620px,92vw)}
 .menu button:nth-child(4) .mi{background:linear-gradient(145deg,#9B7BFF,#6D4BD8)}
 @media (prefers-reduced-motion:no-preference){.menu button:nth-child(4) .mi{animation-delay:1.2s,1.2s}}
 @media (max-width:1100px){.menu{width:min(62vw,680px)!important}}
+
+/* v105 tombol musik di web utama: di samping tombol suara */
+.mus-wrap{position:fixed;z-index:60}
+.mainau button{border-radius:50%!important;background:rgba(10,42,90,.88)!important;color:#fff!important;box-shadow:0 6px 14px -6px rgba(4,16,40,.6)}
+.mainau button:hover{background:#12407f!important}

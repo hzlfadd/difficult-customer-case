@@ -587,8 +587,12 @@ restore(); ui(); heroCont();
 window.deckApi={complete,goto,unlockAll(){for(let i=0;i<N-1;i++)complete(i)}};
 
 /* tombol musik di samping tombol suara, status suara mengikuti pengaturan bersama */
-if(window.DCC_AUDIO){ const sb=$('#snd'); const wrap=document.createElement('span'); wrap.className='mus-wrap'; sb.after(wrap); DCC_AUDIO.mount(wrap,'mainau');
+if(window.DCC_AUDIO){ const sb=$('#snd'); const wrap=document.createElement('span'); wrap.className='mus-wrap'; document.body.appendChild(wrap); DCC_AUDIO.mount(wrap,'mainau');
   wrap.querySelector('[data-a=sfx]').remove();
+  /* tombol musik selalu menempel di kiri tombol suara (yang posisinya fixed dan bisa berpindah) */
+  const place=()=>{ const r=sb.getBoundingClientRect(), on=r.width>0&&getComputedStyle(sb).visibility!=='hidden'; wrap.style.display=on?'':'none'; if(!on) return;
+    wrap.style.top=r.top+'px'; wrap.style.left=(r.left-r.width-8)+'px'; const b=wrap.querySelector('button'); b.style.width=b.style.height=r.width+'px'; };
+  place(); addEventListener('resize',place); setInterval(place,800);
   if(!soundOn){ sb.setAttribute('aria-pressed','false'); $('#sndIc').innerHTML='<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'; } }
 /* pengembang (Peta Belajar) */
 { const b=$('#devBtn'), d=$('#dev'); if(b&&d){ b.addEventListener('click',()=>{ sfx.click(); d.showModal(); }); $('#devX').addEventListener('click',()=>d.close()); d.addEventListener('click',e=>{ if(e.target===d) d.close(); }); } }
