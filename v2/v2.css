@@ -1437,3 +1437,28 @@ body.wide .sg.sgp{gap:18px!important}
 
 /* v2-27 sortir: kotak jawaban lebih jauh dari tumpukan kartu */
 body.wide .sg-bins{margin-top:44px!important}
+
+/* =====================================================================
+   v2-28 SORTIR KILAT SESUAI REFERENSI: kartu soal lebar, tumpukan lurus,
+   teks soal besar, pil waktu panjang, kotak jawaban selebar panel
+   ===================================================================== */
+body.wide .sg.sgp{gap:20px!important}
+body.wide .sg-hud{gap:12px;margin-bottom:4px}
+body.wide .sg-hud>span{font-size:16px;padding:10px 18px;background:rgba(255,255,255,.85);box-shadow:0 4px 14px -8px rgba(10,42,90,.35)}
+body.wide .sg-hud .tm{min-width:190px;background:linear-gradient(180deg,#3A82EA,#1747A6)!important;box-shadow:0 4px 0 #0F3478,0 10px 18px -10px rgba(15,52,120,.7)}
+body.wide .sg-hud .cb.hot{background:linear-gradient(180deg,#FFB36B,#F27A21)}
+body.wide .sg-deck{width:86%!important;height:172px!important;margin:4px 0 0!important}
+body.wide .sg-card{border-radius:22px;padding:22px 48px;box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 22px 36px -22px rgba(10,42,90,.55)!important}
+body.wide .sg-card.b1{transform:translateY(20px) scale(.965)!important;background:#DCE5F3;box-shadow:0 14px 26px -18px rgba(10,42,90,.5)!important}
+body.wide .sg-card.b2{transform:translateY(10px) scale(.982)!important;background:#EDF2FA;box-shadow:0 10px 20px -16px rgba(10,42,90,.4)!important}
+body.wide .sg-card q{font:800 clamp(26px,2.45vw,34px)/1.3 var(--f)!important;letter-spacing:-.01em;color:#123C8C!important}
+body.wide .sg-bins{width:100%;margin-top:40px!important;gap:14px}
+body.wide .sbin{min-height:112px;gap:12px}
+body.wide .sbin kbd{min-width:38px;height:36px;border-radius:11px;font-size:16px}
+/* kartu masuk: jatuh pelan ke tumpukan */
+@keyframes sgIn2{0%{transform:translateY(-18px) scale(.97);opacity:0}100%{transform:none;opacity:1}}
+body.wide .sg-card.in{animation:sgIn2 .38s cubic-bezier(.2,.9,.3,1.15)}
+/* layar dengan kotak konteks: sedikit lebih rapat supaya tetap muat */
+body.wide .sg.sgp:has(.sg-ctx) .sg-deck{height:150px!important}
+body.wide .sg.sgp:has(.sg-ctx) .sg-bins{margin-top:34px!important}
+body.wide .sg.sgp:has(.sg-ctx){gap:16px!important}
