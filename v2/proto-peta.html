@@ -1,0 +1,369 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototipe Peta Bengkel · Tahap 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+:root{--navy:#0A2A5A;--lime:#E8F43C;--yel:#F2D82E;--good:#1E9E5A;--bad:#D6362F;--f:'Plus Jakarta Sans',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0B1D3D;font-family:var(--f);color:#12233F;-webkit-font-smoothing:antialiased}
+canvas#cv{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+.hud{position:fixed;z-index:5;pointer-events:none}
+.card{background:rgba(255,255,255,.95);border-radius:18px;box-shadow:0 14px 30px -14px rgba(6,20,50,.6)}
+/* jam + reputasi */
+#top{left:18px;top:16px;display:flex;gap:10px}
+.clock{padding:10px 16px;display:flex;align-items:center;gap:12px}
+.clock b{font:800 26px/1 var(--f);color:var(--navy)}.clock span{font:700 12px/1.25 var(--f);color:#5B6B85}
+.rep{padding:10px 14px;min-width:210px}
+.rep small{display:flex;justify-content:space-between;font:800 12px/1 var(--f);color:#5B6B85;margin-bottom:7px}
+.rep small b{color:var(--navy)}
+.bar{height:10px;border-radius:10px;background:#E1E8F3;overflow:hidden}.bar i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#F2B92E,#1E9E5A);transition:width .5s}
+/* misi */
+#quest{left:18px;top:86px;width:290px;padding:14px 16px}
+#quest h4{margin:0 0 10px;display:flex;align-items:center;gap:8px;font:800 14px/1 var(--f);color:var(--navy);text-transform:uppercase;letter-spacing:.05em}
+.qi{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:12px;background:#F1F6FD;margin-bottom:7px;font:700 13.5px/1.35 var(--f);color:#25406B}
+.qi i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font:800 12px/1 var(--f);font-style:normal;color:#fff;background:#2F6FD6}
+.qi.side i{background:#E8611A}.qi.done{opacity:.55;text-decoration:line-through}.qi.done i{background:var(--good)}
+.qi.now{background:#FFF7D6;box-shadow:inset 0 0 0 2px #F2D82E}
+.qi small{display:block;font:600 12px/1.3 var(--f);color:#5B6B85;text-decoration:none}
+.pt{height:6px;border-radius:6px;background:#E1E8F3;margin-top:5px;overflow:hidden}.pt i{display:block;height:100%;width:100%;border-radius:6px;background:#E8611A;transition:width .4s}
+/* peta mini */
+#mini{right:18px;top:16px;padding:8px}
+#mini canvas{display:block;border-radius:12px}
+#mini span{display:block;text-align:center;margin-top:6px;font:800 11px/1 var(--f);color:#5B6B85;letter-spacing:.06em}
+/* petunjuk interaksi */
+#prompt{left:50%;bottom:26px;transform:translateX(-50%);padding:10px 16px;display:none;align-items:center;gap:10px;font:800 15px/1 var(--f);color:var(--navy)}
+#prompt kbd{padding:5px 9px;border-radius:8px;background:var(--navy);color:#fff;font:800 13px/1 var(--f);box-shadow:0 2px 0 #061a3a}
+#keys{left:18px;bottom:18px;padding:9px 13px;font:700 12.5px/1.6 var(--f);color:#3A4E70}
+#keys kbd{padding:2px 6px;border-radius:6px;background:#E6EDF8;font:800 11.5px/1 var(--f);color:var(--navy)}
+/* dialog */
+#dlg{position:fixed;z-index:20;left:50%;bottom:22px;transform:translateX(-50%);width:min(980px,94vw);display:none;gap:18px;padding:20px 22px;align-items:flex-start;animation:up .3s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes up{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+#dlg .pf{flex:none;width:118px;height:118px;border-radius:24px;overflow:hidden;display:grid;place-items:center;font:800 40px/1 var(--f);color:#fff;box-shadow:0 0 0 4px #fff,0 10px 20px -10px rgba(0,0,0,.5)}
+#dlg .pf img{width:100%;height:100%;object-fit:cover;object-position:top}
+#dlg .bd{flex:1;min-width:0}
+#dlg .nm{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:99px;color:#fff;font:800 13px/1 var(--f)}
+#dlg .nm em{font-style:normal;font-weight:600;opacity:.9}
+#dlg .tx{margin:10px 0 0;font:600 18px/1.55 var(--f);color:#16294A;min-height:56px}
+#dlg .ops{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+#dlg .op{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:11px 14px;border:0;border-radius:14px;cursor:pointer;background:#F1F6FD;font:700 15px/1.45 var(--f);color:#16294A;box-shadow:0 3px 0 #D5DFEE;transition:transform .15s,background .15s}
+#dlg .op:hover{transform:translateY(-2px);background:#E6EFFC}
+#dlg .op b{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--navy);color:#fff;font:800 13px/1 var(--f)}
+#dlg .op.g{background:#E8F7EE;box-shadow:0 0 0 2px var(--good)}#dlg .op.m{background:#FFF6E0;box-shadow:0 0 0 2px #E59A0B}#dlg .op.r{background:#FDECEC;box-shadow:0 0 0 2px var(--bad)}
+#dlg .op:disabled{cursor:default;transform:none}
+#dlg .fb{margin-top:12px;padding:11px 14px;border-radius:14px;font:600 15px/1.5 var(--f)}
+#dlg .fb.s2{background:#E8F7EE;color:#14532D}#dlg .fb.s1{background:#FFF6E0;color:#5A3A00}#dlg .fb.s0{background:#FDECEC;color:#7A1D1D}
+#dlg .nx{margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:0;border-radius:13px;cursor:pointer;background:var(--yel);color:var(--navy);font:800 15px/1 var(--f);box-shadow:0 3px 0 #B9A40E}
+#dlg .nx kbd{padding:3px 7px;border-radius:6px;background:rgba(10,42,90,.12);font:800 11.5px/1 var(--f)}
+/* toast */
+#toast{position:fixed;z-index:30;left:50%;top:18px;transform:translateX(-50%) translateY(-90px);padding:11px 18px;border-radius:14px;font:800 15px/1.3 var(--f);color:#fff;background:var(--navy);box-shadow:0 14px 30px -12px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+#toast.on{transform:translateX(-50%) translateY(0)}#toast.g{background:#178A51}#toast.r{background:#C2302A}
+/* layar pembuka / akhir */
+.ov{position:fixed;z-index:40;inset:0;display:grid;place-items:center;background:rgba(8,22,50,.72);backdrop-filter:blur(4px)}
+.ov[hidden]{display:none}
+.box{width:min(1040px,94vw);max-height:92vh;overflow:auto;padding:30px 32px;border-radius:28px;background:#fff;box-shadow:0 30px 70px -20px rgba(0,0,0,.6);animation:up2 .4s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes up2{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.eyb{display:inline-block;padding:6px 12px;border-radius:99px;background:var(--lime);color:var(--navy);font:800 12.5px/1 var(--f)}
+.box h1{margin:12px 0 6px;font:800 34px/1.15 var(--f);color:var(--navy)}
+.box .lead{margin:0 0 20px;font:500 17px/1.6 var(--f);color:#3A4E70;max-width:70ch}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.col{padding:16px;border-radius:18px;background:#F3F7FD}
+.col h3{margin:0 0 10px;font:800 16px/1.2 var(--f);color:var(--navy);display:flex;gap:8px;align-items:center}
+.col ul{margin:0;padding-left:18px;font:600 14px/1.65 var(--f);color:#3A4E70}
+.col kbd{padding:2px 7px;border-radius:6px;background:var(--navy);color:#fff;font:800 12px/1 var(--f)}
+.acts{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border:0;border-radius:15px;cursor:pointer;font:800 16px/1 var(--f);color:var(--navy);background:var(--yel);box-shadow:0 4px 0 #B9A40E;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.gh{background:#fff;box-shadow:0 4px 0 #D5DFEE,inset 0 0 0 2px #E3EAF5}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 18px}
+.stats div{padding:16px;border-radius:18px;text-align:center;color:#fff}
+.stats b{display:block;font:800 32px/1 var(--f)}.stats span{font:700 13px/1.3 var(--f);opacity:.95}
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.road div{padding:12px;border-radius:14px;background:#F3F7FD;font:700 13.5px/1.45 var(--f);color:#3A4E70}.road b{display:block;color:var(--navy);font-size:14.5px}
+</style></head><body>
+<canvas id="cv"></canvas>
+
+<div class="hud" id="top"><div class="card clock"><b id="clk">08:00</b><span>Senin<br>Shift pagi</span></div>
+ <div class="card rep"><small>Reputasi bengkel <b id="repv">60</b></small><div class="bar"><i id="repb" style="width:60%"></i></div></div></div>
+<div class="hud card" id="quest"><h4>📋 Daftar misi</h4><div id="ql"></div></div>
+<div class="hud card" id="mini"><canvas id="mc" width="210" height="134"></canvas><span>PETA BENGKEL</span></div>
+<div class="hud card" id="prompt"><kbd>E</kbd><span id="ptx">Bicara</span></div>
+<div class="hud card" id="keys"><kbd>W A S D</kbd> / panah: jalan · <kbd>E</kbd> / <kbd>Spasi</kbd>: bicara · <kbd>1</kbd>–<kbd>3</kbd>: pilih jawaban</div>
+<div class="card" id="dlg"><div class="pf" id="dpf"></div><div class="bd"><span class="nm" id="dnm"></span><p class="tx" id="dtx"></p><div id="dex"></div></div></div>
+<div id="toast"></div>
+
+<div class="ov" id="intro"><div class="box">
+ <span class="eyb">Prototipe · Tahap 3 · Peta bengkel</span>
+ <h1>Shift Pagi di Bengkel Shop &amp; Drive</h1>
+ <p class="lead">Gambaran Tahap 3 versi baru: kamu berperan sebagai Zoe dan bebas berjalan di bengkel. Pelanggan yang perlu dilayani ditandai <b>❗</b>. Dekati, bicara, dan pilih respons terbaik. Jam terus berjalan, dan setiap pilihan mengubah reputasi bengkel.</p>
+ <div class="cols">
+  <div class="col"><h3>🎮 Cara main</h3><ul><li><kbd>W A S D</kbd> atau tombol panah untuk berjalan</li><li><kbd>E</kbd> atau <kbd>Spasi</kbd> untuk bicara</li><li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> atau klik untuk memilih jawaban</li></ul></div>
+  <div class="col"><h3>🗺️ Isi prototipe</h3><ul><li>Peta bengkel: lobi, ruang tunggu, kantor, ruang admin, area servis, parkir</li><li>1 misi utama: Mbak Sari yang cemas soal rem</li><li>2 misi sampingan: Pak Darto dan telepon masuk</li></ul></div>
+  <div class="col"><h3>⏱️ Sistem game</h3><ul><li>Jam kerja berjalan (1 detik = 1 menit)</li><li>Kesabaran pelanggan yang menunggu turun</li><li>Reputasi bengkel naik turun sesuai pilihanmu</li></ul></div>
+ </div>
+ <div class="acts"><button class="btn" id="go" type="button">Mulai jelajah ▶</button><a class="btn gh" href="../docs/mockup-tahap3.html" style="text-decoration:none">Lihat semua opsi Tahap 3</a></div>
+</div></div>
+
+<div class="ov" id="end" hidden><div class="box">
+ <span class="eyb">Prototipe selesai</span><h1 id="eh">Misi utama selesai!</h1><p class="lead" id="el"></p>
+ <div class="stats" id="es"></div>
+ <h3 style="margin:0 0 10px;font:800 18px/1.2 var(--f);color:var(--navy)">Di versi lengkap nanti</h3>
+ <div class="road"><div><b>🕑 Hari kerja penuh</b>08.00–17.00 dengan misi baru tiap jam</div><div><b>🧔 Koh Hendra & Pak Bima</b>Pelanggan perfeksionis dan eskalasi ke atasan</div><div><b>🔥 Bu Leia pukul 16.00</b>Kasus puncak dengan papan bukti</div><div><b>⭐ Ulasan akhir hari</b>Ulasan pelanggan + kirim hasil ke pengajar</div></div>
+ <div class="acts"><button class="btn" id="again" type="button">Main lagi</button><button class="btn gh" id="roam" type="button">Lanjut jelajah</button></div>
+</div></div>
+
+<script>
+(function(){
+const cv=document.getElementById('cv'), ctx=cv.getContext('2d'), mc=document.getElementById('mc'), mx=mc.getContext('2d');
+const $=s=>document.querySelector(s);
+const WW=1800, WH=1160;
+let VW=0, VH=0, DPR=1;
+function fit(){ DPR=Math.min(2,window.devicePixelRatio||1); VW=innerWidth; VH=innerHeight; cv.width=VW*DPR; cv.height=VH*DPR; }
+fit(); addEventListener('resize',fit);
+
+/* ---------- peta: lantai, dinding, benda ---------- */
+const floors=[
+ {x:0,y:880,w:WW,h:WH-880,k:'asphalt'},{x:0,y:0,w:WW,h:40,k:'grass'},
+ {x:40,y:360,w:860,h:540,k:'tile'},{x:40,y:40,w:420,h:320,k:'wood'},{x:460,y:40,w:440,h:320,k:'carpet'},{x:900,y:40,w:860,h:860,k:'concrete'}
+];
+const walls=[]; const wall=(x,y,w,h)=>walls.push({x,y,w,h});
+wall(40,40,1720,16); wall(40,40,16,860); wall(1744,40,16,860);
+wall(40,884,400,16); wall(560,884,560,16); wall(1480,884,280,16);
+wall(40,360,180,16); wall(290,360,350,16); wall(710,360,190,16);
+wall(460,40,16,320);
+wall(900,40,16,520); wall(900,700,16,184);
+const objs=[]; const ob=(x,y,w,h,k,o)=>objs.push(Object.assign({x,y,w,h,k,solid:true},o||{}));
+/* lobi & ruang tunggu */
+ob(400,560,300,46,'counter'); ob(400,606,46,90,'counter');
+[90,150,210,270].forEach(x=>{ ob(x,450,48,44,'chair'); ob(x,600,48,44,'chair'); });
+ob(80,770,240,60,'sofa'); ob(330,400,40,40,'water'); ob(64,378,30,30,'plant'); ob(850,378,30,30,'plant'); ob(64,840,30,30,'plant');
+ob(140,520,180,40,'table',{solid:true});
+ob(860,600,26,90,'board',{solid:true});
+/* kantor Pak Bima */
+ob(150,150,180,70,'desk'); ob(70,64,140,30,'shelf'); ob(340,64,100,30,'shelf'); ob(80,250,40,40,'plant'); ob(360,250,80,60,'sofa2');
+/* ruang admin + telepon */
+ob(560,130,200,62,'desk2'); ob(800,64,80,40,'cabinet'); ob(800,120,80,40,'cabinet'); ob(490,64,40,40,'plant');
+/* area servis */
+ob(960,120,190,300,'lift',{solid:false}); ob(1230,120,190,300,'lift',{solid:false}); ob(1500,120,190,300,'lift',{solid:false});
+ob(995,170,120,200,'carV',{c:'#2F6FD6'}); ob(1265,170,120,200,'carV',{c:'#E9E9EE'});
+ob(960,800,320,40,'tools'); ob(1320,800,90,50,'tires'); ob(1700,500,30,200,'rack');
+/* parkir */
+ob(80,960,180,90,'carH',{c:'#C8283F'}); ob(300,960,180,90,'carH',{c:'#F4F4F7'}); ob(1560,960,180,90,'carH',{c:'#1E1E28'}); ob(640,1070,140,30,'sign',{solid:false});
+
+/* ---------- karakter ---------- */
+const P={x:520,y:820,dir:'up',mv:false,t:0,c:{body:'#E0332D',hair:'#3B2418',skin:'#F6CDA8'}};
+const NPC={
+ bima:{n:'Pak Bima',r:'Kepala bengkel',x:240,y:282,c:{body:'#0A2A5A',hair:'#9AA3AF',skin:'#E8B98F'},col:'#C8283F',ini:'PB'},
+ sari:{n:'Mbak Sari',r:'Pelanggan baru',x:230,y:712,c:{body:'#0D8BA8',hair:'#20140E',skin:'#F3C9A6',long:1},col:'#0D8BA8',ini:'MS'},
+ darto:{n:'Pak Darto',r:'Pemilik armada travel',x:600,y:700,c:{body:'#2F6FD6',hair:'#2A2A2A',skin:'#C99168',stache:1},col:'#2F6FD6',ini:'PD'},
+ rian:{n:'Rian',r:'Mekanik',x:1190,y:460,c:{body:'#3C7FD0',hair:'#1E1E1E',skin:'#E2AE84',cap:1},col:'#3C7FD0',img:'../images/rian.webp'},
+ leia:{n:'Bu Leia',r:'Datang pukul 16.00',x:900,y:1010,c:{body:'#F27A21',hair:'#3A2414',skin:'#F1C6A2',long:1},col:'#F27A21',img:'../images/leia.webp',ghost:1}
+};
+const PHONE={x:660,y:150};
+const ZOE_IMG='../images/zoe.webp';
+
+/* ---------- status permainan ---------- */
+let G;
+function reset(){ G={min:8*60,rep:60,q:'bima',darto:{p:100,state:'wait'},phone:{state:'off',left:0},picks:[],note:null,started:false,end:false,pause:false};
+  P.x=520; P.y=820; P.dir='up'; renderQuest(); setRep(0); }
+reset();
+const keys={};
+addEventListener('keydown',e=>{ const k=e.key.toLowerCase(); keys[k]=true;
+  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k)) e.preventDefault();
+  if(D.open){ if(['1','2','3'].includes(k)) D.pick(+k-1); else if((k==='e'||k===' '||k==='enter')&&D.next) D.next(); return; }
+  if((k==='e'||k===' ')&&G.started&&!G.pause) interact(); });
+addEventListener('keyup',e=>{ keys[e.key.toLowerCase()]=false; });
+addEventListener('blur',()=>{ for(const k in keys) keys[k]=false; });
+
+/* ---------- tabrakan ---------- */
+const PR=14;
+function hit(x,y){ const r={x:x-PR,y:y-8,w:PR*2,h:16};
+  if(x<0||y<0||x>WW||y>WH) return true;
+  for(const w of walls) if(r.x<w.x+w.w&&r.x+r.w>w.x&&r.y<w.y+w.h&&r.y+r.h>w.y) return true;
+  for(const o of objs) if(o.solid&&r.x<o.x+o.w&&r.x+r.w>o.x&&r.y<o.y+o.h&&r.y+r.h>o.y) return true;
+  for(const id in NPC){ const n=NPC[id]; if(n.ghost&&G.min<16*60) continue; if(Math.hypot(n.x-x,n.y-y)<26) return true; }
+  return false; }
+
+/* ---------- interaksi ---------- */
+function near(){ let best=null, bd=74;
+  for(const id in NPC){ const n=NPC[id]; const d=Math.hypot(n.x-P.x,n.y-P.y); if(d<bd){ bd=d; best={id,n}; } }
+  const dp=Math.hypot(PHONE.x-P.x,PHONE.y+60-P.y); if(dp<bd&&G.phone.state==='ring') best={id:'phone'};
+  return best; }
+function marker(id){ if(id==='bima') return G.q==='bima'; if(id==='sari') return G.q==='sari1'||G.q==='sari2'; if(id==='rian') return G.q==='rian';
+  if(id==='darto') return G.darto.state==='wait'&&G.q!=='bima'; return false; }
+function interact(){ const t=near(); if(!t) return;
+  if(t.id==='phone') return talkPhone();
+  const f={bima:talkBima,sari:talkSari,rian:talkRian,darto:talkDarto,leia:talkLeia}[t.id]; f&&f(); }
+
+/* ---------- dialog ---------- */
+const D={open:false,next:null,pick:()=>{}};
+function face(who){ const pf=$('#dpf'); if(who==='zoe'){ pf.style.background='#E0332D'; pf.innerHTML='<img src="'+ZOE_IMG+'" alt="">'; return; }
+  const n=NPC[who]; pf.style.background='linear-gradient(160deg,'+n.col+',#0A2A5A)'; pf.innerHTML=n.img?'<img src="'+n.img+'" alt="">':n.ini; }
+function show(who,text,opts){ D.open=true; G.pause=true; $('#dlg').style.display='flex'; $('#prompt').style.display='none'; face(who);
+  const n=who==='zoe'?{n:'Zoe',r:'Kamu',col:'#E0332D'}:NPC[who];
+  const nm=$('#dnm'); nm.style.background=n.col; nm.innerHTML=n.n+' <em>· '+n.r+'</em>';
+  type($('#dtx'),text); const ex=$('#dex'); ex.innerHTML=''; D.next=null; D.pick=()=>{};
+  if(opts.choices){ const box=document.createElement('div'); box.className='ops';
+    opts.choices.forEach((c,j)=>{ const b=document.createElement('button'); b.type='button'; b.className='op'; b.innerHTML='<b>'+(j+1)+'</b><span>'+c.t+'</span>'; b.onclick=()=>D.pick(j); box.appendChild(b); });
+    ex.appendChild(box);
+    D.pick=j=>{ const c=opts.choices[j]; if(!c||box.dataset.done) return; box.dataset.done=1; [...box.children].forEach((b,k)=>{ b.disabled=true; if(k===j) b.classList.add(c.sc===2?'g':c.sc===1?'m':'r'); });
+      G.picks.push(c.sc); setRep(c.sc===2?8:c.sc===1?2:-6);
+      const fb=document.createElement('div'); fb.className='fb s'+c.sc; fb.innerHTML='<b>'+(c.sc===2?'Sangat tepat!':c.sc===1?'Cukup.':'Kurang tepat.')+'</b> '+c.fb; ex.appendChild(fb);
+      nextBtn(ex,()=>{ opts.after&&opts.after(c); }); }; }
+  else nextBtn(ex,opts.after||close,opts.btn); }
+function nextBtn(ex,fn,label){ const b=document.createElement('button'); b.type='button'; b.className='nx'; b.innerHTML=(label||'Lanjut')+' <kbd>E</kbd>'; ex.appendChild(b); D.next=()=>{ D.next=null; fn(); }; b.onclick=()=>D.next&&D.next(); }
+function close(){ D.open=false; G.pause=false; $('#dlg').style.display='none'; }
+let typT=0; function type(el,t){ clearInterval(typT); el.textContent=''; let i=0; typT=setInterval(()=>{ el.textContent=t.slice(0,++i); if(i>=t.length) clearInterval(typT); },14); }
+function toast(t,c){ const el=$('#toast'); el.textContent=t; el.className='on '+(c||''); clearTimeout(el._t); el._t=setTimeout(()=>el.className='',2300); }
+function setRep(d){ G.rep=Math.max(0,Math.min(100,G.rep+d)); $('#repv').textContent=G.rep; $('#repb').style.width=G.rep+'%'; if(d>0) toast('Reputasi +'+d,'g'); else if(d<0) toast('Reputasi '+d,'r'); }
+
+/* ---------- isi percakapan ---------- */
+function talkBima(){ if(G.q!=='bima') return show('bima','Bagus, Zoe. Ingat: pelanggan yang menunggu harus selalu diberi kabar.',{after:close});
+  show('bima','Selamat pagi, Zoe. Hari ini ramai. Ada Mbak Sari, pelanggan baru, kelihatannya cemas soal remnya. Tolong layani dia dulu. Jangan lupa, pelanggan lain yang menunggu juga perlu dikabari.',{btn:'Siap, Pak!',after:()=>{ G.q='sari1'; renderQuest(); close(); toast('Misi baru: Layani Mbak Sari'); }}); }
+function talkSari(){
+  if(G.q==='sari1') return show('sari','Mbak... rem saya bunyi ngik-ngik dan pedalnya terasa dalam. Ini bahaya nggak? Saya juga takut dikenai biaya macam-macam.',{choices:[
+    {t:'"Baik, Mbak, saya catat dulu keluhannya ya."',sc:1,fb:'Sudah mencatat, tetapi belum menenangkan kecemasannya soal keselamatan dan biaya.'},
+    {t:'"Terima kasih sudah langsung datang, Mbak. Rem memang penting untuk keselamatan. Saya minta mekanik memeriksanya dulu, lalu saya jelaskan hasil dan biayanya sebelum dikerjakan. Boleh?"',sc:2,fb:'Empati, menenangkan, dan menjanjikan penjelasan biaya sebelum dikerjakan. Pas untuk pelanggan yang cemas.'},
+    {t:'"Itu pasti kampas habis, Mbak. Ganti saja ya, sekalian cakramnya biar aman."',sc:0,fb:'Mendiagnosis tanpa pemeriksaan dan menawarkan pekerjaan berlebihan membuat pelanggan makin curiga.'}],
+    after:()=>{ G.q='rian'; renderQuest(); close(); toast('Misi: Tanya hasil pemeriksaan ke Rian'); }});
+  if(G.q==='sari2') return show('sari','Jadi gimana, Mbak? Rem saya kenapa? Mahal nggak?',{choices:[
+    {t:'"Kampas rem depannya sudah tipis, Mbak, seperti sol sepatu yang habis, jadi perlu diganti supaya aman. Cakramnya masih bagus, tidak perlu diganti. Totalnya Rp550 ribu, selesai sekitar 45 menit. Apakah Mbak setuju kami kerjakan?"',sc:2,fb:'Bahasa awam, jujur soal yang tidak perlu diganti, biaya dan waktu jelas, lalu minta persetujuan.'},
+    {t:'"Kampas habis, cakram oke, Rp550 ribu. Langsung saya kerjakan ya, Mbak."',sc:1,fb:'Informasinya benar, tetapi singkat dan langsung dikerjakan tanpa persetujuan.'},
+    {t:'"Sekalian ganti cakram ya, Mbak, biar aman. Jadi Rp1,2 juta."',sc:0,fb:'Rian bilang cakram masih bagus. Menjual pekerjaan yang tidak perlu merusak kepercayaan.'}],
+    after:()=>{ G.q='done'; renderQuest(); close(); setTimeout(finish,500); }});
+  if(G.q==='rian') return show('sari','Saya tunggu di sini ya, Mbak. Semoga nggak parah...',{after:close});
+  show('sari',G.q==='done'?'Terima kasih, Mbak. Saya jadi tenang.':'(Mbak Sari sedang memainkan HP sambil menunggu.)',{after:close}); }
+function talkRian(){ if(G.q!=='rian') return show('rian',G.q==='done'?'Rem Mbak Sari lagi saya kerjakan, Zoe.':'Lagi sibuk di lift satu, Zoe. Kabari kalau ada pelanggan yang perlu dicek.',{after:close});
+  show('rian','Rem Mbak Sari? Kampas depan tinggal 2 mm, harus diganti. Cakramnya masih tebal, belum perlu. Kampas Rp450 ribu plus jasa Rp100 ribu, kira-kira 45 menit.',{btn:'Oke, saya sampaikan',after:()=>{ G.note='Kampas habis · cakram aman · Rp550 ribu · 45 menit'; G.q='sari2'; renderQuest(); close(); toast('Catatan tersimpan. Kembali ke Mbak Sari'); }}); }
+function talkDarto(){ if(G.darto.state!=='wait') return show('darto',G.darto.state==='ok'?'Oke, Mbak, saya tunggu jam 10.15.':'(Pak Darto sudah pergi dengan kesal.)',{after:close});
+  show('darto','Mbak, mobil saya kapan selesai? Jam 11 saya harus jemput rombongan!',{choices:[
+    {t:'"Sebentar lagi, Pak."',sc:0,fb:'Tidak pasti. Pelanggan yang terburu-buru butuh jam yang jelas.'},
+    {t:'"Saya cek dulu ke belakang ya, Pak."',sc:1,fb:'Niatnya baik, tetapi Pak Darto tetap belum mendapat kepastian.'},
+    {t:'"Mohon maaf menunggu, Pak Darto. Mobil Bapak sedang dicuci, selesai pukul 10.15, jadi masih aman untuk jemput jam 11. Saya kabari begitu siap."',sc:2,fb:'Singkat, pasti, dan menjawab kebutuhannya. Cocok untuk pelanggan yang terburu-buru.'}],
+    after:c=>{ G.darto.state=c.sc>=1?'ok':'wait'; if(c.sc===0) G.darto.p=Math.max(10,G.darto.p-25); else G.darto.p=100; renderQuest(); close(); }}); }
+function talkPhone(){ G.phone.state='talk';
+  show('zoe','(Telepon berdering. Kamu mengangkatnya.) Penelepon: "Halo, ini bengkel? Saya mau booking servis untuk besok."',{choices:[
+    {t:'"Ya, kenapa?"',sc:0,fb:'Tanpa salam dan nama bengkel. Kesan pertama lewat telepon jadi buruk.'},
+    {t:'"Selamat pagi, Bengkel Shop & Drive, dengan Zoe. Boleh saya bantu catat nama, jenis mobil, dan jam yang Bapak inginkan besok?"',sc:2,fb:'Salam, nama bengkel, nama sendiri, lalu langsung menawarkan bantuan dengan jelas.'},
+    {t:'"Besok penuh, Pak. Coba lusa."',sc:1,fb:'Jujur soal jadwal, tetapi belum ada salam dan belum menawarkan pilihan jam lain.'}],
+    after:()=>{ G.phone.state='done'; renderQuest(); close(); }}); }
+function talkLeia(){ show('leia',G.min<16*60?'(Bu Leia belum datang. Di versi lengkap, ia tiba pukul 16.00 sebagai kasus puncak.)':'Mbak, mobil saya mana?!',{after:close}); }
+
+/* ---------- daftar misi ---------- */
+function renderQuest(){ const q=G.q, main=[
+  ['bima','Temui Pak Bima di kantor','Briefing pagi'],['sari1','Layani Mbak Sari di ruang tunggu','Pelanggan baru, cemas soal rem'],
+  ['rian','Tanya hasil pemeriksaan ke Rian','Area servis, lift 2'],['sari2','Jelaskan hasilnya ke Mbak Sari',G.note||'Pakai bahasa sederhana']];
+  const order=['bima','sari1','rian','sari2','done'], qi=order.indexOf(q);
+  let h=main.map((m,j)=>'<div class="qi'+(j<qi?' done':j===qi?' now':'')+'"><i>'+(j<qi?'✓':j+1)+'</i><span>'+m[1]+'<small>'+m[2]+'</small></span></div>').join('');
+  if(q!=='bima'){ const ds=G.darto.state; h+='<div class="qi side'+(ds!=='wait'?' done':'')+'"><i>'+(ds!=='wait'?'✓':'!')+'</i><span>Kabari Pak Darto di lobi<small>'+(ds==='gone'?'Pak Darto pergi':ds==='ok'?'Sudah dikabari':'Kesabaran')+'</small>'+(ds==='wait'?'<div class="pt"><i id="dp" style="width:'+G.darto.p+'%"></i></div>':'')+'</span></div>'; }
+  if(G.phone.state!=='off') h+='<div class="qi side'+(G.phone.state==='done'||G.phone.state==='miss'?' done':'')+'"><i>'+(G.phone.state==='done'?'✓':'☎')+'</i><span>Angkat telepon di ruang admin<small>'+(G.phone.state==='miss'?'Tak terjawab':G.phone.state==='done'?'Terjawab':'Berdering… '+G.phone.left+' menit')+'</small></span></div>';
+  $('#ql').innerHTML=h; }
+
+/* ---------- akhir prototipe ---------- */
+function finish(){ G.end=true; G.pause=true; const n=G.picks.length, ok=G.picks.filter(x=>x===2).length;
+  $('#eh').textContent=G.rep>=80?'Luar biasa, Zoe!':G.rep>=60?'Misi utama selesai!':'Misi selesai, tapi bisa lebih baik';
+  $('#el').textContent='Mbak Sari pulang dengan tenang. Ini baru satu misi dari satu hari kerja. Di versi lengkap, setiap jam ada pelanggan dan tantangan baru.';
+  const hh=String(Math.floor(G.min/60)).padStart(2,'0')+':'+String(G.min%60).padStart(2,'0');
+  $('#es').innerHTML='<div style="background:linear-gradient(160deg,#3CC983,#178A51)"><b>'+G.rep+'</b><span>Reputasi bengkel</span></div><div style="background:linear-gradient(160deg,#5B9BF0,#1F5FBF)"><b>'+ok+'/'+n+'</b><span>Jawaban sangat tepat</span></div><div style="background:linear-gradient(160deg,#FFA45C,#E8611A)"><b>'+hh+'</b><span>Jam selesai</span></div><div style="background:linear-gradient(160deg,#9B7BFF,#6D4BD8)"><b>'+(G.darto.state==='ok'?'✓':'✕')+' '+(G.phone.state==='done'?'✓':'✕')+'</b><span>Misi sampingan</span></div>';
+  $('#end').hidden=false; }
+$('#again').onclick=()=>{ $('#end').hidden=true; reset(); G.started=true; };
+$('#roam').onclick=()=>{ $('#end').hidden=true; G.pause=false; };
+$('#go').onclick=()=>{ $('#intro').hidden=true; G.started=true; toast('Temui Pak Bima di kantor (kiri atas)'); };
+
+/* ---------- gambar ---------- */
+function rr(x,y,w,h,r,f){ ctx.beginPath(); ctx.roundRect(x,y,w,h,r); ctx.fillStyle=f; ctx.fill(); }
+const pat={};
+function mkPat(k){ const c=document.createElement('canvas'), s=k==='tile'?48:k==='wood'?64:k==='concrete'?80:k==='asphalt'?60:k==='carpet'?24:40; c.width=c.height=s; const g=c.getContext('2d');
+  if(k==='tile'){ g.fillStyle='#F3EADB'; g.fillRect(0,0,s,s); g.fillStyle='#E9DDCA'; g.fillRect(0,0,s/2,s/2); g.fillRect(s/2,s/2,s/2,s/2); g.strokeStyle='rgba(150,120,80,.18)'; g.strokeRect(0,0,s,s); }
+  if(k==='wood'){ g.fillStyle='#C89565'; g.fillRect(0,0,s,s); g.strokeStyle='rgba(90,50,20,.22)'; for(let i=0;i<4;i++){ g.beginPath(); g.moveTo(0,i*16+.5); g.lineTo(s,i*16+.5); g.stroke(); } g.beginPath(); g.moveTo(24,0); g.lineTo(24,16); g.moveTo(50,16); g.lineTo(50,32); g.moveTo(12,32); g.lineTo(12,48); g.moveTo(40,48); g.lineTo(40,64); g.stroke(); }
+  if(k==='carpet'){ g.fillStyle='#5A7BB5'; g.fillRect(0,0,s,s); g.fillStyle='rgba(255,255,255,.07)'; g.fillRect(0,0,12,12); g.fillRect(12,12,12,12); }
+  if(k==='concrete'){ g.fillStyle='#B8BEC7'; g.fillRect(0,0,s,s); for(let i=0;i<40;i++){ g.fillStyle='rgba(0,0,0,'+(Math.random()*.06)+')'; g.fillRect(Math.random()*s,Math.random()*s,2,2); } g.strokeStyle='rgba(0,0,0,.08)'; g.strokeRect(0,0,s,s); }
+  if(k==='asphalt'){ g.fillStyle='#4A505B'; g.fillRect(0,0,s,s); for(let i=0;i<50;i++){ g.fillStyle='rgba(255,255,255,'+(Math.random()*.06)+')'; g.fillRect(Math.random()*s,Math.random()*s,2,2); } }
+  if(k==='grass'){ g.fillStyle='#5FB565'; g.fillRect(0,0,s,s); g.fillStyle='rgba(0,0,0,.06)'; g.fillRect(4,6,3,6); g.fillRect(24,20,3,6); }
+  return ctx.createPattern(c,'repeat'); }
+function drawObj(o){ const {x,y,w,h,k}=o;
+  ctx.save(); ctx.fillStyle='rgba(0,0,0,.14)'; if(k!=='lift'&&k!=='sign') ctx.fillRect(x+4,y+6,w,h);
+  switch(k){
+   case 'counter': rr(x,y,w,h,8,'#2E4D86'); rr(x+4,y+4,w-8,h-12,6,'#3D63A8'); if(w>100){ ctx.fillStyle='#E8F43C'; ctx.font='800 13px Plus Jakarta Sans'; ctx.fillText('MEJA LAYANAN',x+w/2-48,y+26); } break;
+   case 'chair': rr(x,y,w,h,10,'#E8611A'); rr(x+5,y+4,w-10,12,6,'#FF8A45'); break;
+   case 'sofa': rr(x,y,w,h,14,'#6D4BD8'); rr(x+8,y+8,w-16,22,10,'#8B6CF0'); break;
+   case 'sofa2': rr(x,y,w,h,12,'#8A5A3A'); rr(x+6,y+6,w-12,18,8,'#A87250'); break;
+   case 'table': rr(x,y,w,h,10,'#D8B98E'); ctx.fillStyle='#fff'; ctx.fillRect(x+20,y+12,30,18); ctx.fillStyle='#E0332D'; ctx.fillRect(x+120,y+10,24,20); break;
+   case 'water': rr(x,y,w,h,8,'#DCE9F7'); rr(x+8,y-14,24,20,6,'#7DB8F0'); break;
+   case 'plant': ctx.beginPath(); ctx.arc(x+w/2,y+h/2,h/2+4,0,7); ctx.fillStyle='#3E9A55'; ctx.fill(); ctx.beginPath(); ctx.arc(x+w/2-5,y+h/2-4,h/3,0,7); ctx.fillStyle='#5CC274'; ctx.fill(); break;
+   case 'board': rr(x,y,w,h,6,'#1F2937'); ctx.fillStyle='#E8F43C'; for(let i=0;i<4;i++) ctx.fillRect(x+6,y+10+i*20,14,4); break;
+   case 'desk': case 'desk2': rr(x,y,w,h,10,'#A0703F'); rr(x+6,y+6,w-12,h-16,8,'#B98450'); ctx.fillStyle='#22324F'; ctx.fillRect(x+w/2-26,y+12,52,30); ctx.fillStyle='#7FD3FF'; ctx.fillRect(x+w/2-22,y+15,44,22);
+     if(k==='desk2'){ ctx.fillStyle=G.phone.state==='ring'?'#E0332D':'#2B2B2B'; ctx.beginPath(); ctx.roundRect(PHONE.x+30,y+16,26,20,6); ctx.fill(); } break;
+   case 'shelf': case 'cabinet': rr(x,y,w,h,6,k==='shelf'?'#8A5A3A':'#7A8696'); ctx.fillStyle='rgba(255,255,255,.25)'; for(let i=8;i<w-8;i+=18) ctx.fillRect(x+i,y+6,10,h-12); break;
+   case 'lift': ctx.fillStyle='rgba(242,216,46,.9)'; ctx.fillRect(x,y,w,8); ctx.fillRect(x,y+h-8,w,8); ctx.fillRect(x,y,8,h); ctx.fillRect(x+w-8,y,8,h);
+     ctx.fillStyle='#E1B800'; for(let i=0;i<w;i+=24){ ctx.fillRect(x+i,y,12,8); ctx.fillRect(x+i,y+h-8,12,8); } ctx.fillStyle='#6B7380'; ctx.fillRect(x+30,y+40,14,h-80); ctx.fillRect(x+w-44,y+40,14,h-80); break;
+   case 'carV': rr(x,y,w,h,26,o.c); rr(x+14,y+40,w-28,46,14,'#22324F'); rr(x+14,y+h-70,w-28,34,12,'#22324F'); ctx.fillStyle='#111'; [[x-6,y+30],[x+w-8,y+30],[x-6,y+h-60],[x+w-8,y+h-60]].forEach(p=>ctx.fillRect(p[0],p[1],14,34)); break;
+   case 'carH': rr(x,y,w,h,24,o.c); rr(x+44,y+12,44,h-24,12,'#22324F'); rr(x+w-62,y+12,32,h-24,10,'#22324F'); ctx.fillStyle='#111'; [[x+26,y-6],[x+w-56,y-6],[x+26,y+h-8],[x+w-56,y+h-8]].forEach(p=>ctx.fillRect(p[0],p[1],32,14)); break;
+   case 'tools': rr(x,y,w,h,6,'#C8283F'); ctx.fillStyle='rgba(255,255,255,.3)'; for(let i=10;i<w-10;i+=40) ctx.fillRect(x+i,y+8,28,6); break;
+   case 'tires': for(let i=0;i<3;i++){ ctx.beginPath(); ctx.arc(x+18+i*28,y+25,16,0,7); ctx.fillStyle='#1E1E22'; ctx.fill(); ctx.beginPath(); ctx.arc(x+18+i*28,y+25,7,0,7); ctx.fillStyle='#777'; ctx.fill(); } break;
+   case 'rack': rr(x,y,w,h,4,'#5B6573'); break;
+   case 'sign': rr(x,y,w,h,8,'#0A2A5A'); ctx.fillStyle='#E8F43C'; ctx.font='800 13px Plus Jakarta Sans'; ctx.fillText('SHOP & DRIVE',x+22,y+20); break;
+  } ctx.restore(); }
+function drawChar(x,y,c,dir,t,moving,ghost){ ctx.save(); if(ghost) ctx.globalAlpha=.4;
+  const bob=moving?Math.sin(t*14)*2:0, step=moving?Math.sin(t*14)*5:0;
+  ctx.fillStyle='rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(x,y+2,15,6,0,0,7); ctx.fill();
+  ctx.fillStyle='#2A2F3A'; ctx.fillRect(x-8,y-14+step*.3,6,14); ctx.fillRect(x+2,y-14-step*.3,6,14);
+  rr(x-13,y-38+bob,26,28,10,c.body);
+  ctx.fillStyle=c.skin; ctx.fillRect(x-17,y-34+bob+step*.3,6,16); ctx.fillRect(x+11,y-34+bob-step*.3,6,16);
+  ctx.beginPath(); ctx.arc(x,y-50+bob,15,0,7); ctx.fillStyle=c.skin; ctx.fill();
+  ctx.fillStyle=c.hair;
+  if(dir==='up'){ ctx.beginPath(); ctx.arc(x,y-51+bob,16,0,7); ctx.fill(); if(c.long) ctx.fillRect(x-14,y-52+bob,28,22); }
+  else { ctx.beginPath(); ctx.arc(x,y-55+bob,15.5,Math.PI,0); ctx.fill(); if(c.long){ ctx.fillRect(x-16,y-56+bob,6,26); ctx.fillRect(x+10,y-56+bob,6,26); } }
+  if(c.cap){ ctx.fillStyle='#E8F43C'; ctx.beginPath(); ctx.arc(x,y-56+bob,15,Math.PI,0); ctx.fill(); if(dir!=='up') ctx.fillRect(dir==='left'?x-22:x-6,y-58+bob,dir==='down'?0:28,5); }
+  if(dir!=='up'){ ctx.fillStyle='#1B1B1B'; const ox=dir==='left'?-5:dir==='right'?5:0; ctx.fillRect(x-6+ox,y-50+bob,3,4); ctx.fillRect(x+3+ox,y-50+bob,3,4);
+    if(c.stache){ ctx.fillStyle='#2A2A2A'; ctx.fillRect(x-6+ox,y-43+bob,12,3); } }
+  ctx.restore(); }
+function bubble(x,y,txt,col){ ctx.save(); rr(x-15,y,30,30,10,col); ctx.beginPath(); ctx.moveTo(x-6,y+29); ctx.lineTo(x,y+37); ctx.lineTo(x+6,y+29); ctx.fillStyle=col; ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font='800 19px Plus Jakarta Sans'; ctx.textAlign='center'; ctx.fillText(txt,x,y+22); ctx.restore(); }
+function label(x,y,t){ ctx.save(); ctx.font='800 12px Plus Jakarta Sans'; const w=ctx.measureText(t).width+14; rr(x-w/2,y,w,20,10,'rgba(10,42,90,.85)'); ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.fillText(t,x,y+14); ctx.restore(); }
+function roomLabel(x,y,t){ ctx.save(); ctx.font='800 15px Plus Jakarta Sans'; ctx.fillStyle='rgba(10,42,90,.32)'; ctx.fillText(t,x,y); ctx.restore(); }
+
+let cam={x:0,y:0}, last=performance.now(), acc=0;
+function move(dt){
+  if(G.started&&!G.pause){
+    let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0), dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+    P.mv=!!(dx||dy); if(P.mv){ const l=Math.hypot(dx,dy), sp=230*dt; dx=dx/l*sp; dy=dy/l*sp;
+      if(Math.abs(dx)>Math.abs(dy)) P.dir=dx>0?'right':'left'; else P.dir=dy>0?'down':'up';
+      if(!hit(P.x+dx,P.y)) P.x+=dx; if(!hit(P.x,P.y+dy)) P.y+=dy; P.t+=dt; }
+    /* jam: 1 detik = 1 menit */
+    acc+=dt; while(acc>=1){ acc-=1; G.min++; tick(); }
+  } else P.mv=false; }
+function frame(now){ const dt=Math.min(.05,(now-last)/1000); last=now; move(dt);
+  cam.x=Math.max(0,Math.min(WW-VW,P.x-VW/2)); cam.y=Math.max(0,Math.min(WH-VH,P.y-VH/2)); if(VW>WW) cam.x=(WW-VW)/2; if(VH>WH) cam.y=(WH-VH)/2;
+  ctx.setTransform(DPR,0,0,DPR,0,0); ctx.fillStyle='#0B1D3D'; ctx.fillRect(0,0,VW,VH); ctx.translate(-Math.round(cam.x),-Math.round(cam.y));
+  for(const f of floors){ pat[f.k]=pat[f.k]||mkPat(f.k); ctx.fillStyle=pat[f.k]; ctx.fillRect(f.x,f.y,f.w,f.h); }
+  ctx.fillStyle='rgba(242,216,46,.75)'; for(let x=930;x<1740;x+=270){ ctx.fillRect(x,440,4,420); } ctx.fillStyle='rgba(255,255,255,.75)'; for(let x=60;x<1760;x+=230) ctx.fillRect(x,940,4,130);
+  roomLabel(70,90,''); roomLabel(180,128,'KANTOR PAK BIMA'); roomLabel(560,110,'RUANG ADMIN'); roomLabel(90,425,'RUANG TUNGGU'); roomLabel(1180,100,'AREA SERVIS'); roomLabel(720,960,'PARKIR');
+  for(const o of objs) drawObj(o);
+  for(const w of walls){ ctx.fillStyle='#E9EEF5'; ctx.fillRect(w.x,w.y,w.w,w.h); ctx.fillStyle='#C3CEDE'; ctx.fillRect(w.x,w.y+w.h-4,w.w,4); }
+  const list=Object.entries(NPC).map(([id,n])=>({id,n,y:n.y})).concat([{id:'me',y:P.y}]).sort((a,b)=>a.y-b.y);
+  const t=now/1000;
+  for(const it of list){ if(it.id==='me'){ drawChar(P.x,P.y,P.c,P.dir,P.t,P.mv); continue; }
+    const n=it.n, ghost=n.ghost&&G.min<16*60; if(it.id==='darto'&&G.darto.state==='gone') continue;
+    drawChar(n.x,n.y,n.c,'down',t,false,ghost); label(n.x,n.y+8,n.n);
+    if(marker(it.id)) bubble(n.x,n.y-104+Math.sin(t*4)*4,'!',it.id==='darto'?'#E8611A':'#E0332D'); }
+  if(G.phone.state==='ring'){ bubble(PHONE.x+43,PHONE.y-50+Math.sin(t*8)*3,'☎','#E8611A'); }
+  ctx.setTransform(1,0,0,1,0,0);
+  const nb=G.started&&!G.pause?near():null; const pr=$('#prompt');
+  if(nb){ pr.style.display='flex'; $('#ptx').textContent=nb.id==='phone'?'Angkat telepon':'Bicara dengan '+NPC[nb.id].n; } else pr.style.display='none';
+  drawMini(t); requestAnimationFrame(frame); }
+function tick(){ const hh=String(Math.floor(G.min/60)).padStart(2,'0')+':'+String(G.min%60).padStart(2,'0'); $('#clk').textContent=hh;
+  if(G.q!=='bima'&&G.darto.state==='wait'){ G.darto.p=Math.max(0,G.darto.p-1.4); const dp=$('#dp'); if(dp) dp.style.width=G.darto.p+'%';
+    if(G.darto.p<=0){ G.darto.state='gone'; setRep(-10); toast('Pak Darto pergi karena terlalu lama menunggu tanpa kabar','r'); renderQuest(); } }
+  if(G.phone.state==='off'&&G.min>=8*60+25&&G.q!=='bima'){ G.phone.state='ring'; G.phone.left=6; toast('☎ Telepon berdering di ruang admin!'); renderQuest(); }
+  else if(G.phone.state==='ring'){ G.phone.left--; if(G.phone.left<=0){ G.phone.state='miss'; setRep(-5); toast('Telepon tak terjawab','r'); } renderQuest(); } }
+function drawMini(t){ const s=210/WW; mx.setTransform(1,0,0,1,0,0); mx.clearRect(0,0,210,134); mx.fillStyle='#22324F'; mx.fillRect(0,0,210,134);
+  const col={tile:'#E9DDCA',wood:'#C89565',carpet:'#5A7BB5',concrete:'#B8BEC7',asphalt:'#4A505B',grass:'#5FB565'};
+  for(const f of floors){ mx.fillStyle=col[f.k]; mx.fillRect(f.x*s,f.y*s,f.w*s,f.h*s); }
+  mx.fillStyle='#F7F9FC'; for(const w of walls) mx.fillRect(w.x*s,w.y*s,Math.max(1,w.w*s),Math.max(1,w.h*s));
+  for(const id in NPC){ const n=NPC[id]; if(n.ghost&&G.min<16*60) continue; if(id==='darto'&&G.darto.state==='gone') continue;
+    mx.fillStyle=marker(id)?(Math.sin(t*6)>0?'#E0332D':'#FFB3AE'):n.col; mx.beginPath(); mx.arc(n.x*s,n.y*s,marker(id)?4:3,0,7); mx.fill(); }
+  if(G.phone.state==='ring'){ mx.fillStyle='#E8611A'; mx.beginPath(); mx.arc((PHONE.x+40)*s,PHONE.y*s,4,0,7); mx.fill(); }
+  mx.fillStyle='#E8F43C'; mx.beginPath(); mx.arc(P.x*s,P.y*s,4.5,0,7); mx.fill(); mx.strokeStyle='#0A2A5A'; mx.lineWidth=1.5; mx.stroke();
+  mx.strokeStyle='rgba(255,255,255,.7)'; mx.lineWidth=1; mx.strokeRect(cam.x*s,cam.y*s,VW*s,VH*s); }
+requestAnimationFrame(frame);
+window.__proto={get G(){ return G; },P,NPC,interact,near,hit,move,keys};
+})();
+</script></body></html>
