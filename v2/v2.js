@@ -27,7 +27,11 @@ let toastT; function toast(t,warn){ let el=document.getElementById('toast'); if(
 /* ---------- elemen ---------- */
 const panel=$('#panel'), bub=$('#bub'), who=$('#who'), say=$('#say'), chr=$('#char'), next=$('#next'), prev=$('#prev'), nextT=$('#nextT');
 /* balon bicara karakter (teks saja, tanpa suara) */
+const av=$('#av'), bs=$('#bs'), tm=$('#tm'); let bsT;
 function speak(w,t,pop){ bub.dataset.who=w; who.textContent=CAST[w].n; let k=0;
+  av.style.backgroundImage='url('+CAST[w].img+')';
+  const d=new Date(); tm.firstChild.textContent=String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0')+' ';
+  clearTimeout(bsT); bs.textContent='sedang mengetik…'; bs.classList.add('ty'); bsT=setTimeout(()=>{ bs.textContent='online'; bs.classList.remove('ty'); },650);
   say.innerHTML=String(t).split(/(\s+)/).map(x=>/^\s*$/.test(x)?x:'<span class="w" style="--d:'+Math.min(900,(k++)*30)+'ms">'+esc(x)+'</span>').join('');
   if(pop){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } }
 

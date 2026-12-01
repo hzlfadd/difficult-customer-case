@@ -713,3 +713,52 @@ body[data-ty=quiz] .done{padding-top:0!important}
 .fc.nudge .ff{box-shadow:var(--fl),0 0 0 4px rgba(242,216,46,.8)!important}
 .btn.lock{opacity:.78!important;filter:saturate(.45) brightness(1.08)!important}
 @media (max-width:900px){.parts li button{padding:4px}}
+
+/* =====================================================================
+   v2-15 BALON GAYA APLIKASI CHAT
+   Baris atas: foto profil + nama + status (sedang mengetik… / online).
+   Pesan: gelembung berwarna penuh sesuai tokoh, ekor di sudut kiri atas,
+   jam + centang dua di pojok kanan bawah.
+   ===================================================================== */
+.bub.chatv{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;top:clamp(6px,2vh,18px)!important}
+.bub.chatv::before,.bub.chatv::after{display:none!important}
+.bub.chatv{--g1:#25C3E3;--g2:#0B86A6}
+.bub.chatv[data-who=zoe]{--g1:#F0524A;--g2:#C3241E}
+.bub.chatv[data-who=rian]{--g1:#4A90E8;--g2:#2459AB}
+.bub.chatv[data-who=leia]{--g1:#F7913F;--g2:#CC5512}
+.bub.chatv[data-who=host]{--g1:#25C3E3;--g2:#0B86A6}
+/* baris profil */
+.bub.chatv .bh{display:flex;align-items:center;gap:10px;margin:0 0 8px 2px}
+.bub.chatv .av{width:42px;height:42px;flex:none;border-radius:50%;background:#DCE8FA no-repeat 50% 3%/250% auto;
+ box-shadow:0 0 0 2.5px #fff,0 0 0 5px var(--g1),0 8px 16px -6px rgba(0,0,0,.5);position:relative}
+.bub.chatv .av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#2BD67B;box-shadow:0 0 0 2.5px #fff}
+.bub.chatv .bn{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bub.chatv .who{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;color:#fff!important;
+ font:800 15px/1.1 var(--f)!important;text-shadow:0 1px 6px rgba(0,0,0,.45);white-space:nowrap}
+.bub.chatv .bs{font:700 12px/1 var(--f);color:#B9F5D2;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.bub.chatv .bs.ty{color:var(--lime)}
+.bub.chatv .bs.ty::after{content:"";display:inline-block;width:0}
+/* gelembung pesan */
+.bub.chatv .bm{position:relative;margin-left:22px;padding:12px 16px 22px;border-radius:6px 22px 22px 22px;color:#fff;
+ background:linear-gradient(150deg,var(--g1),var(--g2));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px -4px rgba(0,0,0,.25),0 22px 36px -16px var(--g2);
+ transition:background .3s}
+.bub.chatv .bm::before{content:"";position:absolute;left:-9px;top:0;width:14px;height:16px;background:var(--g1);
+ clip-path:polygon(100% 0,0 0,100% 100%);border-radius:3px 0 0 0}
+.bub.chatv .bm::after{content:"";position:absolute;inset:0 0 50% 0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(180deg,rgba(255,255,255,.16),transparent)}
+.bub.chatv p{margin:0!important;color:#fff!important;font:600 15.5px/1.5 var(--f)!important;text-shadow:0 1px 1px rgba(0,0,0,.12);min-height:1.5em;position:relative;z-index:1}
+.bub.chatv .tm{position:absolute;right:12px;bottom:6px;display:flex;align-items:center;gap:3px;font:700 11px/1 var(--f);color:rgba(255,255,255,.8);z-index:1}
+.bub.chatv .tm svg{width:15px;height:15px;stroke:#fff;stroke-width:2.4}
+.bub.chatv .tdots{left:16px!important;top:16px!important;z-index:1}
+.bub.chatv .tdots i{background:#fff!important}
+@media (prefers-reduced-motion:no-preference){
+ .bub.chatv.pop{animation:bubF 5.5s ease-in-out .9s infinite!important}
+ .bub.chatv.pop .bm{animation:bmIn .42s cubic-bezier(.2,.9,.3,1.3) both;transform-origin:0 0}
+ .bub.chatv.pop .av{animation:avIn .4s cubic-bezier(.2,.9,.3,1.4) both}
+ .bub.chatv.pop .tm{animation:tyTx .3s ease 1s both}
+}
+@keyframes bmIn{from{opacity:0;transform:scale(.6) translateY(-6px)}to{opacity:1;transform:none}}
+@keyframes avIn{from{transform:scale(.6)}to{transform:none}}
+@keyframes tyTx{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.bub.chatv .bm{margin-left:0}}
