@@ -15,9 +15,10 @@ const hl=t=>String(t).replace(/\*\*(.+?)\*\*/g,'<mark class="hl">$1</mark>');
 const TAP='<svg viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 1 1 4 0v5M13 10a2 2 0 1 1 4 0v3M17 12a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4 15a2 2 0 0 1 3.4-2L9 15"/></svg>';
 /* notifikasi perintah: terpisah dari panel, naik dari bawah layar; hijau lalu turun lagi saat tugas selesai */
 let cmdQ=null, cmdT; const cmd=(t,ok)=>{ if(!ok) cmdQ=t; return ''; };
-function showCmd(t){ const c=$('#cmdn'); clearTimeout(cmdT); c.className='cmdn'; $('i',c).innerHTML=TAP; $('span',c).textContent=t; void c.offsetWidth; c.classList.add('on'); document.body.classList.add('cmd-on'); }
+const AU=n=>{ if(window.DCC_AUDIO) DCC_AUDIO.play(n); };
+function showCmd(t){ AU('notify'); const c=$('#cmdn'); clearTimeout(cmdT); c.className='cmdn'; $('i',c).innerHTML=TAP; $('span',c).textContent=t; void c.offsetWidth; c.classList.add('on'); document.body.classList.add('cmd-on'); }
 function hideCmd(){ const c=$('#cmdn'); clearTimeout(cmdT); c.classList.remove('on'); document.body.classList.remove('cmd-on'); }
-function cmdOk(t){ const c=$('#cmdn'); if(!c.classList.contains('on')) return; c.classList.add('ok','flash'); $('i',c).innerHTML=CK; $('span',c).textContent=t; cmdT=setTimeout(hideCmd,2600); }
+function cmdOk(t){ const c=$('#cmdn'); if(!c.classList.contains('on')) return; AU('good'); c.classList.add('ok','flash'); $('i',c).innerHTML=CK; $('span',c).textContent=t; cmdT=setTimeout(hideCmd,2600); }
 
 /* ---------- status tersimpan ---------- */
 let st={i:0,done:[],seen:{},quiz:{}};
@@ -27,10 +28,10 @@ const save=()=>{ st.done=[...done]; try{ localStorage.setItem(D.key,JSON.stringi
 const partScreens=p=>S.map((s,k)=>s.part===p?k:-1).filter(k=>k>=0);
 const partDone=p=>partScreens(p).every(k=>done.has(k));
 function bump(el){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
-function markDone(i){ if(done.has(i)) return; const p=S[i].part, was=p&&partDone(p); done.add(i); save();
+function markDone(i){ if(done.has(i)) return; AU('success'); const p=S[i].part, was=p&&partDone(p); done.add(i); save();
   if(p&&!was&&partDone(p)) toast((D.parts.find(x=>x.id===p)||{}).n+' selesai'); }
 const WARN='<svg viewBox="0 0 24 24"><path d="M12 7v6"/><path d="M12 17h.01"/></svg>';
-let toastT; function toast(t,warn){ let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
+let toastT; function toast(t,warn){ AU(warn?'bad':'notify'); let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
   el.className='toast'+(warn?' warn':''); el.innerHTML='<i>'+(warn?WARN:'<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>')+'</i><span>'+t+'</span>'; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
   clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove('on'),2400); }
 
@@ -75,7 +76,7 @@ next.addEventListener('click',()=>{ if(!canNext()){ nudge(); return; }
 prev.addEventListener('click',()=>go(Math.max(0,st.i-1)));
 $('#ttl').addEventListener('click',()=>go(0));
 
-function go(i){ st.i=Math.max(0,Math.min(S.length-1,i)); save(); render(); }
+function go(i){ if(i!==st.i) AU('whoosh'); st.i=Math.max(0,Math.min(S.length-1,i)); save(); render(); }
 
 /* ---------- render layar ---------- */
 function render(){ const s=S[st.i];
@@ -155,7 +156,7 @@ function check(s){ panel.innerHTML='<span class="tag">'+s.tag+'</span><p class="
 
 /* ---------- adegan meja SA (latihan mengetik) ---------- */
 const desk=$('#desk'), sims={};
-const sfx={good(){}};
+const sfx={good(){ AU('send'); }};
 /* permainan lain (Chat Bebas) bisa memakai adegan meja: wadah baru tiap kali dibuka, panel disembunyikan */
 function deskOn(i){ document.body.classList.add('desk-on'); desk.classList.add('active'); hideCmd();
   let h=$('.dk[data-c="'+i+'"]',desk); if(h) h.remove(); h=document.createElement('div'); h.className='dk cx-dk'; h.dataset.c=i; desk.appendChild(h);
@@ -221,6 +222,16 @@ addEventListener('keydown',e=>{ if(document.body.classList.contains('desk-on')||
 /* keluar ke web utama dengan pudar */
 document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="../index.html"]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
   e.preventDefault(); document.documentElement.classList.add('leaving'); setTimeout(()=>{ location.href=a.href; },260); });
+/* efek suara mengikuti animasi: kelas baru pada opsi, kartu, kotak sortir, dan klik tombol */
+new MutationObserver(ms=>{ for(const m of ms){ const el=m.target, old=m.oldValue||'', has=c=>el.classList.contains(c)&&!(' '+old+' ').includes(' '+c+' ');
+  if(has('good')&&el.matches('.opt,.sbin')) { AU('good'); return; } if(has('bad')&&el.matches('.opt')) { AU('bad'); return; } if(has('mid')&&el.matches('.opt')) { AU('click'); return; }
+  if(has('hit')&&el.matches('.sbin')) { AU('good'); return; } if(has('miss')&&el.matches('.sbin')) { AU('bad'); return; }
+  if(has('flip')&&el.matches('.fc')) { AU('flip'); return; } if(has('open')&&el.matches('.rv2')) { AU('flip'); return; }
+  if(has('got')&&el.matches('.pf')) { AU('good'); return; } if(has('nope')&&el.matches('.dseg')) { AU('bad'); return; } if(has('shk')&&el.matches('.pf')) { AU('bad'); return; }
+  if(has('ok')&&el.matches('.cr2,.cx-chip')) { AU('coin'); return; } if(has('warn')&&el.matches('.cr2,.cx-chip')) { AU('bad'); return; } } })
+ .observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+document.addEventListener('click',e=>{ const b=e.target.closest('button,a.btn,.home'); if(!b||b.disabled) return; if(b.matches('.opt,.sbin,.fc,.rv2,.dcc-au button')) return; AU(b.matches('.citem,.pc,.qc,.el')?'click':'tap'); },true);
+if(window.DCC_AUDIO){ const top=document.querySelector('.top'); if(top) DCC_AUDIO.mount(top,'v2au'); }
 render();
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
 addEventListener('pageshow',()=>{ document.documentElement.classList.remove('leaving'); document.documentElement.classList.add('ready'); });

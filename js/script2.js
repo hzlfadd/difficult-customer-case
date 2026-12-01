@@ -10,7 +10,7 @@ const V2_T1='v2/index.html', V2_T2='v2/tahap2.html', V2_T3='v2/tahap3.html';
 const V2_URL={1:V2_T1,2:V2_T2,3:V2_T3};
 function leaveTo(u){ document.documentElement.classList.add('leaving'); setTimeout(()=>{ location.href=u; },260); }
 function toV2(i){ try{ for(const k of [1,2,3]){ if(stSlides(k).includes(i)){ leaveTo(V2_URL[k]); return true; } } }catch(e){} return false; }
-let unlocked=0, current=0, soundOn=true, ac=null; const done=new Set(), entered=new Set();
+let unlocked=0, current=0, soundOn=!(window.DCC_AUDIO&&!DCC_AUDIO.state.sfx), ac=null; const done=new Set(), entered=new Set();
 
 /* ---------- data karakter ---------- */
 const CAST={
@@ -49,7 +49,8 @@ const OPTS=[
 function tone(f,d=.12,t='sine',v=.06,at=0){ if(!soundOn||!ac) return; const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+at;
   o.type=t;o.frequency.value=f;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.01);g.gain.exponentialRampToValueAtTime(.0001,n+d);
   o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d+.03); }
-const sfx={click:()=>tone(660,.08,'triangle'),good:()=>{tone(660,.12);tone(880,.2,'sine',.06,.1)},bad:()=>tone(200,.25,'sawtooth',.035),
+const AUD=n=>window.DCC_AUDIO&&soundOn?(DCC_AUDIO.play(n),true):false;
+const sfx=window.DCC_AUDIO?{click:()=>AUD('click'),good:()=>AUD('good'),bad:()=>AUD('bad'),ring:()=>AUD('ring'),start:()=>AUD('start')}:{click:()=>tone(660,.08,'triangle'),good:()=>{tone(660,.12);tone(880,.2,'sine',.06,.1)},bad:()=>tone(200,.25,'sawtooth',.035),
   ring:()=>{[0,.45].forEach(a=>{tone(880,.16,'square',.025,a);tone(1040,.16,'square',.025,a+.18)})},start:()=>{tone(523,.1,'triangle');tone(784,.12,'triangle',.06,.09);tone(1046,.25,'triangle',.06,.2)}};
 function initAudio(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.resume) ac.resume(); }catch(e){} }
 let toastT; function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2600); }
@@ -209,7 +210,7 @@ addEventListener('keydown',e=>{
   if($('#help').open||e.altKey||e.ctrlKey||e.metaKey) return;
   if(shellOf(current)){ if(e.key==='ArrowRight'){e.preventDefault();step(1)} if(e.key==='ArrowLeft'){e.preventDefault();step(-1)} }
   else { if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();step(1)} if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();step(-1)} } });
-$('#snd').addEventListener('click',()=>{ soundOn=!soundOn; $('#snd').setAttribute('aria-pressed',soundOn); $('#sndIc').innerHTML=soundOn?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'; });
+$('#snd').addEventListener('click',()=>{ soundOn=!soundOn; if(window.DCC_AUDIO) DCC_AUDIO.setSfx(soundOn); $('#snd').setAttribute('aria-pressed',soundOn); $('#sndIc').innerHTML=soundOn?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'; });
 
 const hooks={};
 hooks[1]=()=>dlg[1].play([['host','Selamat datang di Shop & Drive'+(getName()?', '+getName().split(' ')[0]:'')+'! Hari ini kamu berperan sebagai Customer Service.'],['host','Kenalan dulu dengan timmu. Ketuk tiap kartu karakter untuk mendengar perkenalannya.']]);
@@ -441,7 +442,7 @@ const STG=[['mA'],['mC'],['mD']].map(a=>a.map(id=>document.getElementById(id)));
 const stSlides=k=>STG[k-1].flatMap(sh=>sh._sc);
 const stFin=k=>done.has(stSlides(k).slice(-1)[0]);
 /* tahap terbuka berurutan: Tahap 2 setelah Tahap 1 selesai, Tahap 3 setelah Tahap 2. Isi nomor tahap di sini untuk membukanya tanpa syarat. */
-const OPEN_STAGES=[];
+const OPEN_STAGES=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)?[2,3]:[];
 const stLocked=k=>k>1&&!OPEN_STAGES.includes(k)&&!stFin(k-1)&&!stSlides(k).some(x=>done.has(x));
 /* Tahap 1 memakai tampilan baru (v2/). Saat selesai di sana, tandai semua slide Tahap 1 di sini. */
 function syncV2(){ let ch=false;
@@ -584,4 +585,11 @@ restore(); ui(); heroCont();
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('boot')));
   setTimeout(()=>{ booted=true; },1500); }
 window.deckApi={complete,goto,unlockAll(){for(let i=0;i<N-1;i++)complete(i)}};
+
+/* tombol musik di samping tombol suara, status suara mengikuti pengaturan bersama */
+if(window.DCC_AUDIO){ const sb=$('#snd'); const wrap=document.createElement('span'); wrap.className='mus-wrap'; sb.after(wrap); DCC_AUDIO.mount(wrap,'mainau');
+  wrap.querySelector('[data-a=sfx]').remove();
+  if(!soundOn){ sb.setAttribute('aria-pressed','false'); $('#sndIc').innerHTML='<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'; } }
+/* pengembang (Peta Belajar) */
+{ const b=$('#devBtn'), d=$('#dev'); if(b&&d){ b.addEventListener('click',()=>{ sfx.click(); d.showModal(); }); $('#devX').addEventListener('click',()=>d.close()); d.addEventListener('click',e=>{ if(e.target===d) d.close(); }); } }
 })();

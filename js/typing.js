@@ -179,7 +179,7 @@ function mount(sl,spec,opt){
   function calibrate(){ ['L','R'].forEach(h=>{ const o=H[h]; o.rx=o.ry=o.mx=o.my=0; o.rot=0; o.el.classList.add('back'); o.el.style.transform='none';
     const tip=$('.f3 .tip',o.el), k=key(h==='L'?'KeyF':'KeyJ'); if(!tip||!k) return; const [tx,ty]=center(tip), [kx,ky]=center(k);
     o.rx=kx-tx; o.ry=ky-ty+6; setHand(h,false); }); }
-  function press(code){ const k=key(code); if(k){ k.classList.remove('dn'); void k.offsetWidth; k.classList.add('dn'); setTimeout(()=>k.classList.remove('dn'),120); }
+  function press(code){ if(window.DCC_AUDIO) DCC_AUDIO.play('key'); const k=key(code); if(k){ k.classList.remove('dn'); void k.offsetWidth; k.classList.add('dn'); setTimeout(()=>k.classList.remove('dn'),120); }
     const f=FING[code]||(code==='Space'?[S.space=(S.space==='L'?'R':'L'),4]:null); if(!f||!k||reduce) return;
     const [h,fi]=f, o=H[h], fg=$('.f'+fi,o.el), tip=$('.tip',fg);
     const [tx,ty]=center(tip), [kx,ky]=center(k);

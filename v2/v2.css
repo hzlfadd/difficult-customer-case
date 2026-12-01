@@ -1974,3 +1974,6 @@ body.desk-on .mp-dk ~ *{}
  font:800 15px/1.35 var(--f);color:var(--navy);box-shadow:0 0 0 3px #E8F43C,0 14px 30px -14px rgba(6,20,50,.6)!important}
 .mp-obj i{font-style:normal;font-size:20px;animation:mpBob 1.4s ease-in-out infinite}
 @media (max-width:1300px){.mp-obj{top:150px;left:auto;right:20px;transform:none;max-width:300px;min-width:0}.mp-keys{display:none}}
+
+/* v2-40 tombol efek suara & musik di header */
+.top .v2au{margin-left:12px;flex:none}

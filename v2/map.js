@@ -80,7 +80,8 @@ function map(s){ const i=A.st.i;
   const save=()=>{ M.pos={x:Math.round(P.x),y:Math.round(P.y)}; A.save(); };
   const hhmm=m=>String(Math.floor(m/60)).padStart(2,'0')+'.'+String(m%60).padStart(2,'0');
   const toast=(t,c)=>{ const el=$('#mptoast',hold); el.textContent=t; el.className='mp-toast on '+(c||''); clearTimeout(el._t); el._t=setTimeout(()=>el.className='mp-toast',2400); };
-  const setRep=(d,quiet)=>{ M.rep=Math.max(0,Math.min(100,M.rep+d)); $('#mprv',hold).textContent=M.rep; $('#mprb',hold).style.width=M.rep+'%'; if(!quiet){ if(d>0) toast('Reputasi +'+d,'g'); else if(d<0) toast('Reputasi '+d,'r'); } };
+  const AU=n=>{ if(window.DCC_AUDIO) DCC_AUDIO.play(n); };
+  const setRep=(d,quiet)=>{ if(!quiet) AU(d>0?'coin':d<0?'bad':''); M.rep=Math.max(0,Math.min(100,M.rep+d)); $('#mprv',hold).textContent=M.rep; $('#mprb',hold).style.width=M.rep+'%'; if(!quiet){ if(d>0) toast('Reputasi +'+d,'g'); else if(d<0) toast('Reputasi '+d,'r'); } };
   const score=(k,lb,sc)=>{ M.list=M.list.filter(x=>x.k!==k); M.list.push({k,lb,sc}); setRep(sc===2?8:sc===1?2:-6); save(); };
   setRep(0,true);
 
@@ -140,7 +141,7 @@ function map(s){ const i=A.st.i;
   const D={open:false,next:null,pick:()=>{}};
   function face(w){ const pf=$('#mppf',hold), n=w==='zoe'?ZOE:CH[w]; pf.style.background='linear-gradient(160deg,'+n.col+',#0A2A5A)'; pf.innerHTML=n.img?'<img src="'+n.img+'" alt="">':n.ini; }
   let typT=0; const type=(el,t)=>{ clearInterval(typT); el.textContent=''; let k=0; typT=setInterval(()=>{ el.textContent=t.slice(0,++k); if(k>=t.length) clearInterval(typT); },13); };
-  function say(w,text,o){ o=o||{}; D.open=true; pause=true; const dl=$('#mpdlg',hold); dl.classList.add('on'); face(w);
+  function say(w,text,o){ o=o||{}; AU('pop'); D.open=true; pause=true; const dl=$('#mpdlg',hold); dl.classList.add('on'); face(w);
     const n=w==='zoe'?ZOE:CH[w]; const nm=$('#mpnm',hold); nm.style.background=n.col; nm.innerHTML=n.n+' <em>· '+n.r+'</em>'+(o.mood!=null?' <em class="md">'+o.mood+'</em>':'');
     type($('#mptx',hold),text); const ex=$('#mpex',hold); ex.innerHTML=''; D.next=null; D.pick=()=>{};
     if(o.ch){ const box=document.createElement('div'); box.className='ops';
@@ -154,7 +155,7 @@ function map(s){ const i=A.st.i;
     else btn(ex,o.after||close,o.btn); }
   function btn(ex,fn,label){ const b=document.createElement('button'); b.type='button'; b.className='nx'; b.innerHTML=(label||'Lanjut')+' <kbd>E</kbd>'; ex.appendChild(b); D.next=()=>{ D.next=null; fn(); }; b.onclick=()=>D.next&&D.next(); }
   function close(){ D.open=false; pause=false; $('#mpdlg',hold).classList.remove('on'); quest(); save(); }
-  function overlay(html){ pause=true; const ov=$('#mpov',hold); ov.hidden=false; const bx=$('#mpbox',hold); delete bx.dataset.done; bx.innerHTML=html; bx.scrollTop=0; return bx; }
+  function overlay(html){ AU('whoosh'); pause=true; const ov=$('#mpov',hold); ov.hidden=false; const bx=$('#mpbox',hold); delete bx.dataset.done; bx.innerHTML=html; bx.scrollTop=0; return bx; }
   function closeOv(){ $('#mpov',hold).hidden=true; pause=false; quest(); save(); }
 
   /* --- interaksi --- */
@@ -210,7 +211,7 @@ function map(s){ const i=A.st.i;
       +'<div class="est"><div class="paper"><h4>ESTIMASI BIAYA · Mbak Sari</h4>'+EST.map((e,j)=>'<button class="el" type="button" data-j="'+j+'"><span>'+e.t+'</span><b>'+e.v+'</b></button>').join('')+'</div>'
       +'<div class="stamps"><button class="stamp ok" type="button" data-s="ok">SETUJUI</button><button class="stamp no" type="button" data-s="no">KEMBALIKAN<small>untuk diperbaiki</small></button></div></div><div id="efb"></div>');
     $$('.el',box).forEach(b=>b.addEventListener('click',()=>{ if(box.dataset.done) return; const j=b.dataset.j; mark.has(j)?mark.delete(j):mark.add(j); b.classList.toggle('on'); }));
-    $$('.stamp',box).forEach(b=>b.addEventListener('click',()=>{ if(box.dataset.done) return; box.dataset.done=1;
+    $$('.stamp',box).forEach(b=>b.addEventListener('click',()=>{ if(box.dataset.done) return; box.dataset.done=1; AU('stamp');
       const badIdx=EST.map((e,j)=>e.bad?String(j):null).filter(Boolean), found=badIdx.filter(j=>mark.has(j)).length, wrong=[...mark].filter(j=>!EST[j].bad).length;
       const sc=b.dataset.s==='ok'?0:found===3&&!wrong?2:found>=1?1:0; score('est','Cek estimasi biaya',sc);
       $$('.el',box).forEach((x,j)=>{ if(EST[j].bad) x.classList.add('bad'); });
@@ -253,15 +254,15 @@ function map(s){ const i=A.st.i;
   function tick(jump){ $('#mpclk',hold).textContent=hhmm(M.min);
     if(f.darto==='wait'){ if(!jump) f.dartoP=Math.max(0,f.dartoP-1.2); const dp=$('#mpdp',hold); if(dp) dp.style.width=f.dartoP+'%';
       if(f.dartoP<=0){ f.darto='gone'; score('darto','Kabar untuk pelanggan terburu-buru',0); toast('Pak Darto pergi karena menunggu tanpa kabar','r'); quest(); } }
-    if(f.tel==='off'&&M.min>=570&&f.antre){ f.tel='ring'; f.telLeft=8; toast('☎ Telepon berdering di ruang admin!'); quest(); }
-    else if(f.tel==='ring'&&!jump){ f.telLeft--; if(f.telLeft<=0){ f.tel='miss'; score('tel','Menerima telepon booking',0); toast('Telepon tak terjawab','r'); } quest(); }
+    if(f.tel==='off'&&M.min>=570&&f.antre){ f.tel='ring'; f.telLeft=8; AU('ring'); toast('☎ Telepon berdering di ruang admin!'); quest(); }
+    else if(f.tel==='ring'&&!jump){ if(f.telLeft%2===0) AU('ring'); f.telLeft--; if(f.telLeft<=0){ f.tel='miss'; score('tel','Menerima telepon booking',0); toast('Telepon tak terjawab','r'); } quest(); }
     if(!f.hendra&&M.min>=660&&f.sari>=4){ f.hendra=1; toast('Koh Hendra datang di lobi'); quest(); }
     if(M.min===810&&f.hendra>=3&&!f.rapi.length){ toast('Rombongan tamu datang sore ini. Rapikan ruang tunggu!'); quest(); }
     if(!f.leia&&M.min>=960&&f.rapi.length>=4){ f.leia=1; oLeiaCar.hide=0; toast('Bu Leia datang dengan wajah kesal!','r'); quest(); }
     if(M.min%5===0) save(); }
 
   /* --- akhir hari --- */
-  function endDay(){ f.end=1; M.min=Math.max(M.min,1020); if(f.darto==='wait'){ f.darto='gone'; score('darto','Kabar untuk pelanggan terburu-buru',0); } if(f.tel==='ring'||f.tel==='off'){ f.tel='miss'; score('tel','Menerima telepon booking',0); }
+  function endDay(){ AU('success'); f.end=1; M.min=Math.max(M.min,1020); if(f.darto==='wait'){ f.darto='gone'; score('darto','Kabar untuk pelanggan terburu-buru',0); } if(f.tel==='ring'||f.tel==='off'){ f.tel='miss'; score('tel','Menerima telepon booking',0); }
     save(); stop(); review(false); }
 
   /* --- input --- */
@@ -329,7 +330,7 @@ function map(s){ const i=A.st.i;
   function move(dt){ if(pause){ P.mv=false; return; }
     let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0), dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
     P.mv=!!(dx||dy); if(P.mv){ const l=Math.hypot(dx,dy), sp=230*dt; dx=dx/l*sp; dy=dy/l*sp; if(Math.abs(dx)>Math.abs(dy)) P.dir=dx>0?'right':'left'; else P.dir=dy>0?'down':'up';
-      if(!hit(P.x+dx,P.y)) P.x+=dx; if(!hit(P.x,P.y+dy)) P.y+=dy; P.t+=dt; }
+      if(!hit(P.x+dx,P.y)) P.x+=dx; if(!hit(P.x,P.y+dy)) P.y+=dy; P.t+=dt; P.st=(P.st||0)+dt; if(P.st>.3){ P.st=0; AU('step'); } }
     acc+=dt; while(acc>=1){ acc-=1; if(M.min<1020){ M.min++; tick(); } } }
   function frame(nw){ if(!live()){ off(); return; } const dt=Math.min(.05,(nw-last)/1000); last=nw; move(dt);
     cam.x=Math.max(0,Math.min(WW-VW,P.x-VW/2)); cam.y=Math.max(0,Math.min(WH-VH,P.y-VH*0.55)); if(VW>WW) cam.x=(WW-VW)/2; if(VH>WH) cam.y=(WH-VH)/2;
