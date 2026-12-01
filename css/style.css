@@ -1961,3 +1961,7 @@ body[data-ctx] #prev.ib:disabled,body[data-ctx] #next.ib:disabled,body[data-ctx]
 .hz .card .chip:hover{transform:translateY(-2px)}
 .hz .card .drop{border-radius:14px!important;background:#F6F9FE!important}
 .hz .card .scr p,.hz .card .scr{line-height:1.6!important}
+
+/* karakter di slide materi: tepi kiri-kanan memudar supaya potongan gambar tidak terlihat kasar */
+.hz .slide.sq .char img{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%)}

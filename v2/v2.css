@@ -12,7 +12,7 @@
 html,body{height:100%;margin:0}
 body{font-family:var(--f);color:var(--ink);background:var(--navy);overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg:not(.ty svg){fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:12px}
 [hidden]{display:none!important}
 
@@ -550,3 +550,8 @@ body[data-ty=check] .q,body[data-ty=quiz] .q{margin:14px 0 20px}
 body[data-ty=flip] .panel{width:min(860px,100%)}.fc{height:clamp(156px,23.4vh,196px)!important}.cw.v .detail .ph{height:clamp(88px,12vh,100px)!important}
 body[data-ty=flip] .panel{width:min(900px,100%)}.fc{height:clamp(150px,22.6vh,190px)!important}body[data-ty=cards] .panel{width:min(860px,100%)}
 .cw.v .detail .db{padding:12px 20px 14px!important}.cw.v .dd{margin-bottom:10px!important}
+
+/* v2-10: karakter dihaluskan: tepi kiri-kanan dan bawah memudar, tidak terpotong tegas */
+.char{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);
+ mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.cast{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
