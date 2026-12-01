@@ -2006,3 +2006,10 @@ dialog.dev{width:min(620px,92vw)}
 .dev-meta{margin:14px 0 0;font-size:13px;line-height:1.55;color:#5B6B85}
 .dev-btn{background:#fff!important;box-shadow:0 4px 12px -6px rgba(10,42,90,.45)}
 @media (max-width:700px){.dev-team{grid-template-columns:1fr}}
+
+/* v104 tab Pengembang di menu atas: 4 tab, lebar menyesuaikan */
+.menu{width:min(46vw,680px)!important}
+.menu button{white-space:nowrap}
+.menu button:nth-child(4) .mi{background:linear-gradient(145deg,#9B7BFF,#6D4BD8)}
+@media (prefers-reduced-motion:no-preference){.menu button:nth-child(4) .mi{animation-delay:1.2s,1.2s}}
+@media (max-width:1100px){.menu{width:min(62vw,680px)!important}}
