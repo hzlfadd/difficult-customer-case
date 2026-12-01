@@ -176,6 +176,7 @@ function quiz(s){ const Q=st.quiz[st.i]||(st.quiz[st.i]={a:[]}); const n=Q.a.len
     $('#qn').addEventListener('click',()=>{ render(); }); })); }
 
 function fin(s){ const qi=S.findIndex(x=>x.ty==='quiz'), Q=st.quiz[qi]||{a:[]}, qs=S[qi].qs, sc=Q.a.filter((x,k)=>x===qs[k].a).length;
+  try{ localStorage.setItem(D.key+'.fin',JSON.stringify({score:sc,of:qs.length,t:Date.now()})); }catch(e){}
   panel.innerHTML='<div class="done"><span class="ic"><svg viewBox="0 0 24 24">'+IC.award+'</svg></span><h1 class="h h1" style="margin-top:16px">Tahap 1 selesai!</h1>'
    +'<div class="score">'+qs.map((q,k)=>'<i class="'+(k<sc?'on':'')+'">'+STAR+'</i>').join('')+'</div>'
    +'<p class="lead" style="margin:6px auto 0">Skor uji pemahaman: <b>'+sc+' dari '+qs.length+'</b></p>'
