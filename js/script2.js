@@ -295,8 +295,7 @@ welIn.addEventListener('input',()=>{ if(welErr.textContent){ welErr.textContent=
 $('#welGuest').addEventListener('click',()=>welGo(''));
 /* sudah pernah masuk (Kenali Tim selesai atau pretest sudah dikerjakan): tampilkan Lanjutkan, langsung ke Peta Belajar */
 const contBtn=$('#contBtn');
-function heroCont(){ const back=done.has(1)||!!(window.Pretest&&Pretest.done()); contBtn.hidden=!back; $('#s1').classList.toggle('back',back);
-  if(back){ const n=getName(); $('#startBtn .st1').textContent='MULAI ULANG'; $('small',contBtn).textContent=n?'Halo, '+n.split(' ')[0]+'! Ke Peta Belajar':'ke Peta Belajar'; } }
+function heroCont(){ contBtn.hidden=!(done.has(1)||(window.Pretest&&Pretest.done())); }
 contBtn.addEventListener('click',()=>{ initAudio(); sfx.start(); complete(0); if(window.Pretest&&Pretest.done()) complete(1); goto(MENU,true); });
 $('#welX').addEventListener('click',()=>{ sfx.click(); welClose(); });
 welc.addEventListener('cancel',e=>{ e.preventDefault(); welClose(); });
