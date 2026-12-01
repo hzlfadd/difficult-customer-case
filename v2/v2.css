@@ -800,3 +800,18 @@ body[data-ty=quiz] .done{padding-top:0!important}
 .bub.sp p::before{content:"\201C";position:absolute;left:-2px;top:-6px;font:900 34px/1 Georgia,serif;color:rgba(255,255,255,.55)}
 .bub.sp .who{font-family:var(--f)!important}
 .bub.sp .tdots{left:40px!important}
+
+/* =====================================================================
+   v2-18 NAMA TOKOH DI KOTAK SENDIRI, TANPA TANDA KUTIP
+   Label nama: kotak putih menempel di tepi kiri atas balon.
+   Teks ucapan rata kiri dengan jarak dalam yang sama di semua sisi.
+   ===================================================================== */
+.bub.sp .bm{padding:24px 18px 14px!important}
+.bub.sp p{padding-left:0!important}
+.bub.sp p::before{display:none!important;content:none!important}
+.bub.sp .who{position:absolute!important;left:18px;top:0;transform:translateY(-55%);margin:0!important;display:inline-flex!important;align-items:center;gap:6px;
+ padding:6px 11px!important;border-radius:9px!important;background:#fff!important;color:var(--g2)!important;
+ font:800 11.5px/1 var(--f)!important;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;
+ box-shadow:0 4px 10px -3px rgba(0,0,0,.3)!important;text-shadow:none!important;z-index:2}
+.bub.sp .who::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--g1);flex:none}
+.bub.sp .tdots{left:18px!important;top:26px!important}
