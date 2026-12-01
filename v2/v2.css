@@ -906,3 +906,28 @@ body[data-ty=summary] .panel{overflow-x:hidden}
 .cmd{margin-bottom:10px!important;padding:5px 14px 5px 5px!important;font-size:14.5px!important}.cmd i{width:26px!important;height:26px!important}.cmd i svg{width:15px!important;height:15px!important}
 .fc{height:clamp(144px,21.6vh,184px)!important}
 body[data-ty=summary] .rv2{padding:7px 12px!important}
+
+/* v2-21 NOTIFIKASI PERINTAH MENGAMBANG DI BAWAH (terpisah dari panel) */
+.cmdn{position:fixed;left:50%;bottom:20px;z-index:7;display:flex;align-items:center;gap:10px;max-width:min(620px,calc(100vw - 420px));
+ padding:6px 18px 6px 6px;border-radius:999px;background:linear-gradient(180deg,#173F80,var(--navy));color:#fff;font:700 15px/1.3 var(--f);
+ box-shadow:0 0 0 1px rgba(255,255,255,.12),0 16px 34px -10px rgba(2,10,30,.75);
+ transform:translate(-50%,160%);opacity:0;pointer-events:none;transition:transform .55s cubic-bezier(.2,.9,.3,1.25),opacity .3s,background .3s}
+.cmdn.on{transform:translate(-50%,0);opacity:1}
+.cmdn i{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#FBF59A,#E7D21E);color:var(--navy)}
+.cmdn i svg{width:16px;height:16px;stroke-width:2.4}
+.cmdn.ok{background:linear-gradient(180deg,#25B26C,#178A51)}
+.cmdn.ok i{background:#fff}
+.cmdn.ok i svg{stroke:var(--good);stroke-width:3.2;width:15px;height:15px}
+.cmdn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%) -120% 0/60% 100% no-repeat;pointer-events:none}
+body.cmd-on .dots{opacity:0;transform:translateY(10px)}
+.dots{transition:opacity .3s,transform .3s}
+body.desk-on .cmdn{display:none}
+@media (prefers-reduced-motion:no-preference){
+ .cmdn.on{animation:cmdRing 1.6s ease .6s 2}
+ .cmdn.on:not(.ok)::after{animation:cmdShine 3.5s ease-in-out 1.2s infinite}
+ .cmdn.on:not(.ok) i svg{animation:tapWig 1.8s ease-in-out 1s infinite;transform-origin:50% 80%}
+ .cmdn.flash{animation:cmdOkIn .5s cubic-bezier(.2,.9,.3,1.4)}
+ .cmdn.flash i{animation:popIn .45s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes cmdOkIn{0%{transform:translate(-50%,0) scale(.94)}60%{transform:translate(-50%,0) scale(1.05)}100%{transform:translate(-50%,0)}}
+@media (max-width:900px){.cmdn{max-width:calc(100vw - 32px);bottom:calc(var(--foot) + 8px);font-size:13.5px}}

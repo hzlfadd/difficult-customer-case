@@ -12,8 +12,11 @@ const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[
 const hl=t=>String(t).replace(/\*\*(.+?)\*\*/g,'<mark class="hl">$1</mark>');
 /* perintah tampil sebagai notifikasi; berubah hijau saat tugasnya selesai */
 const TAP='<svg viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 1 1 4 0v5M13 10a2 2 0 1 1 4 0v3M17 12a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4 15a2 2 0 0 1 3.4-2L9 15"/></svg>';
-const cmd=(t,ok)=>'<div class="cmd'+(ok?' ok':'')+'" role="status"><i>'+(ok?CK:TAP)+'</i><span>'+(ok||t)+'</span></div>';
-function cmdOk(t){ const c=$('.cmd',panel); if(!c) return; c.classList.add('ok','flash'); $('i',c).innerHTML=CK; $('span',c).textContent=t; }
+/* notifikasi perintah: terpisah dari panel, naik dari bawah layar; hijau lalu turun lagi saat tugas selesai */
+let cmdQ=null, cmdT; const cmd=(t,ok)=>{ if(!ok) cmdQ=t; return ''; };
+function showCmd(t){ const c=$('#cmdn'); clearTimeout(cmdT); c.className='cmdn'; $('i',c).innerHTML=TAP; $('span',c).textContent=t; void c.offsetWidth; c.classList.add('on'); document.body.classList.add('cmd-on'); }
+function hideCmd(){ const c=$('#cmdn'); clearTimeout(cmdT); c.classList.remove('on'); document.body.classList.remove('cmd-on'); }
+function cmdOk(t){ const c=$('#cmdn'); if(!c.classList.contains('on')) return; c.classList.add('ok','flash'); $('i',c).innerHTML=CK; $('span',c).textContent=t; cmdT=setTimeout(hideCmd,2600); }
 
 /* ---------- status tersimpan ---------- */
 let st={i:0,done:[],seen:{},quiz:{}};
@@ -77,9 +80,10 @@ function render(){ const s=S[st.i];
   speak(s.who,s.say,true);
   document.body.dataset.ty=s.ty;
   const isDesk=s.ty==='type'||s.ty==='text'; document.body.classList.toggle('desk-on',isDesk); desk.classList.toggle('active',isDesk);
-  if(isDesk){ deskScreen(s); drawParts(); foot(); return; }
+  cmdQ=null; if(isDesk){ hideCmd(); deskScreen(s); drawParts(); foot(); return; }
   panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in'); panel.scrollTop=0;
   ({stage,cards,flip,check,summary,quiz,done:fin})[s.ty](s);
+  if(cmdQ){ const q=cmdQ, at=st.i; hideCmd(); setTimeout(()=>{ if(st.i===at&&!done.has(at)) showCmd(q); },350); } else hideCmd();
   drawParts(); foot(); }
 
 function head(s,h1){ return '<span class="tag">'+s.tag+'</span><h2 class="h'+(h1?' h1':'')+'">'+s.t+'</h2><div class="u"></div>'; }
