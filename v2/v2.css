@@ -451,3 +451,51 @@ body.desk-on .stagearea{display:none}
 .mod:hover:not(.lock){transform:translateY(-4px)}
 @media (max-width:1100px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.mod{min-height:190px}}
 @media (max-width:900px){.mods{grid-template-columns:1fr 1fr}}
+
+/* =====================================================================
+   v2-8 HALAMAN TAHAP RINGKAS + ANIMASI MATERI
+   ===================================================================== */
+/* halaman tahap: panel ramping di tengah kolom, kartu 2x2 yang tumbuh ke bawah */
+body[data-ty=stage] .panel{justify-self:center;width:min(640px,100%);padding:28px 30px!important}
+body[data-ty=stage] .mods{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px}
+body[data-ty=stage] .lead{max-width:44ch}
+.mod{min-height:clamp(150px,22vh,180px)!important;gap:8px!important;padding:18px!important}
+.mtop{margin-bottom:6px!important}
+.mno{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#EEF3FB;color:var(--navy);font:800 14px/1 var(--f)!important;letter-spacing:0!important}
+.mod.ok .mno{background:var(--good);color:#fff}
+.mod b{margin-top:auto}
+.mbar{margin-top:4px!important}
+.mbar i{width:var(--w)!important;transform-origin:left;animation:barIn .7s cubic-bezier(.2,.8,.2,1) .25s both}
+@keyframes barIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.mst{margin-top:2px!important}
+
+/* animasi masuk berurutan untuk isi panel */
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.panel.in :is(.mod,.citem,.opt,.fc,.sumc,.detail .empty,.qmeta,.tag,.eyb,.h,.u,.lead,.prog,.rc){animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.panel.in :is(.h){animation-delay:.04s}.panel.in :is(.u){animation-delay:.08s}.panel.in :is(.lead,.q){animation-delay:.1s}.panel.in .prog{animation-delay:.12s}
+.panel.in :is(.mod,.citem,.opt,.fc,.sumc):nth-child(1){animation-delay:.14s}
+.panel.in :is(.mod,.citem,.opt,.fc,.sumc):nth-child(2){animation-delay:.2s}
+.panel.in :is(.mod,.citem,.opt,.fc,.sumc):nth-child(3){animation-delay:.26s}
+.panel.in :is(.mod,.citem,.opt,.fc,.sumc):nth-child(4){animation-delay:.32s}
+.panel.in :is(.mod,.citem,.opt,.fc,.sumc):nth-child(5){animation-delay:.38s}
+.panel.in .q{animation:rise .45s cubic-bezier(.2,.8,.2,1) .08s both}
+/* garis kuning di bawah judul memanjang */
+.panel.in .u{animation:uIn .5s cubic-bezier(.2,.8,.2,1) .15s both}
+@keyframes uIn{from{width:0}to{width:56px}}
+/* ikon melompat saat kartu dipilih / dibalik */
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.18) rotate(-6deg)}70%{transform:scale(.96)}100%{transform:none}}
+.bump .ic{animation:bump .45s ease}
+/* centang jawaban benar & status kartu muncul memantul */
+@keyframes popIn{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:none}}
+.opt.good .k,.citem.seen .st,.fc.seen .fl{animation:popIn .4s cubic-bezier(.2,.8,.2,1) both}
+/* umpan balik masuk */
+.fb{animation:rise .35s ease both}
+/* hover kartu: sedikit miring mengikuti arah, terasa "hidup" */
+.mod,.citem,.opt{transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .18s!important}
+.mod:hover:not(.lock),.citem:hover{transform:translateY(-4px) rotate(-.4deg)}
+/* balon bicara & karakter masuk */
+.char{animation:charIn .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes charIn{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.panel.in *,.mbar i,.char,.bump .ic{animation:none!important}}
+.mod{min-height:clamp(136px,19vh,160px)!important}body[data-ty=stage] .panel{padding:24px 28px!important}
+.mod{padding:16px!important;gap:6px!important}.mod .ic{width:46px!important;height:46px!important;border-radius:14px!important}.mod .ic svg{width:23px!important;height:23px!important}

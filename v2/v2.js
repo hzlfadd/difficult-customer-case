@@ -16,6 +16,7 @@ const done=new Set(st.done);
 const save=()=>{ st.done=[...done]; try{ localStorage.setItem(D.key,JSON.stringify(st)); }catch(e){} };
 const partScreens=p=>S.map((s,k)=>s.part===p?k:-1).filter(k=>k>=0);
 const partDone=p=>partScreens(p).every(k=>done.has(k));
+function bump(el){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 function markDone(i){ if(done.has(i)) return; const p=S[i].part, was=p&&partDone(p); done.add(i); save();
   if(p&&!was&&partDone(p)) toast((D.parts.find(x=>x.id===p)||{}).n+' selesai'); }
 let toastT; function toast(t){ let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.className='toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
@@ -69,6 +70,7 @@ function render(){ const s=S[st.i];
   $$('.bgi').forEach(b=>b.classList.toggle('on',b.dataset.bg===s.bg));
   const c=CAST[s.who]; if(chr.getAttribute('src')!==c.img){ chr.classList.add('swap'); setTimeout(()=>{ chr.src=c.img; chr.alt=c.n; chr.classList.remove('swap'); },160); }
   speak(s.who,s.say,true);
+  document.body.dataset.ty=s.ty;
   const isDesk=s.ty==='type'||s.ty==='text'; document.body.classList.toggle('desk-on',isDesk); desk.classList.toggle('active',isDesk);
   if(isDesk){ deskScreen(s); drawParts(); foot(); return; }
   panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in'); panel.scrollTop=0;
@@ -83,10 +85,9 @@ function stage(s){ const curP=(D.parts.find(p=>!partDone(p.id))||{}).id;
      const reach=D.parts.slice(0,j).every(x=>partDone(x.id)), cur=p.id===curP;
      const stt=ok?'<span class="mst ok">Selesai</span>':cur?'<span class="mst go">'+(n?'Lanjutkan':'Mulai di sini')+'</span>':reach?'<span class="mst">Belum mulai</span>':'<span class="mst lk">Terkunci</span>';
      return '<button class="pitem mod'+(cur?' cur':'')+(ok?' ok':'')+(reach?'':' lock')+'" data-p="'+p.id+'" type="button">'
-      +'<span class="mtop"><span class="ic"><svg viewBox="0 0 24 24">'+p.ic+'</svg></span><span class="mno">Bagian '+(j+1)+'</span></span>'
-      +'<b>'+p.n+'</b><span class="md">'+p.d+'</span>'
-      +'<span class="mmeta">'+ks.length+' layar · ±'+p.min+' menit</span>'
-      +'<span class="mbar"><i style="width:'+pct+'%"></i></span>'+stt+'</button>'; }).join('')+'</div>';
+      +'<span class="mtop"><span class="ic"><svg viewBox="0 0 24 24">'+p.ic+'</svg></span><span class="mno">'+(j+1)+'</span></span>'
+      +'<b>'+p.n+'</b>'
+      +'<span class="mbar"><i style="--w:'+pct+'%"></i></span>'+stt+'</button>'; }).join('')+'</div>';
   $$('.pitem',panel).forEach(b=>b.addEventListener('click',()=>{ const p=b.dataset.p, i=D.parts.findIndex(x=>x.id===p);
     const reach=D.parts.slice(0,i).every(x=>partDone(x.id)); if(!reach){ hint.textContent='Selesaikan bagian sebelumnya dulu.'; return; }
     const ks=partScreens(p); go(ks.find(k=>!done.has(k))??ks[0]); })); }
@@ -105,7 +106,7 @@ function cards(s){ const seen=new Set(st.seen[st.i]||[]);
     det.innerHTML=it.img?'<div class="ph" style="background-image:url('+it.img+')">'+hd+'</div><div class="db">'+ex+'</div>'
       :'<div class="sched"><div><span>08.00</span><span>09.00</span><span class="x">10.00</span><span>11.00</span></div></div><div class="db">'+hd+ex+'</div>';
     seen.add(k); st.seen[st.i]=[...seen]; upd();
-    speak(s.who,it.say,true);
+    speak(s.who,it.say,true); bump(b);
     if(seen.size===s.items.length) markDone(st.i);
     save(); drawParts(); foot(); })); }
 
@@ -121,7 +122,7 @@ function flip(s){ const seen=new Set(st.seen[st.i]||[]);
   upd();
   $$('.fc',panel).forEach(b=>b.addEventListener('click',()=>{ const k=+b.dataset.k, it=s.items[k], on=!b.classList.contains('flip');
     b.classList.toggle('flip',on); b.setAttribute('aria-pressed',on); if(!on) return;
-    b.classList.add('seen'); seen.add(k); st.seen[st.i]=[...seen]; upd(); speak(s.who,it.say,true);
+    b.classList.add('seen'); seen.add(k); st.seen[st.i]=[...seen]; upd(); speak(s.who,it.say,true); bump(b);
     if(seen.size===s.items.length) markDone(st.i);
     save(); drawParts(); foot(); })); }
 
