@@ -50,7 +50,7 @@ window.T1={
    lead:'Kamu akan menilai layanan dari sisi pelanggan, menerima keluhan, memilih respons yang tepat, lalu menghadapi pelanggan sendiri.'},
 
   /* ===== 1. KUALITAS LAYANAN (memahami) ===== */
-  {ty:'flip', part:'mutu', bg:'depan', who:'host', tag:'Konsep',
+  {ty:'flip', wide:1, part:'mutu', bg:'depan', who:'host', tag:'Konsep',
    t:'Harapan vs kenyataan',
    lead:'Ketuk kartu untuk membaliknya. Perhatikan kata yang ditandai kuning.', okT:'Ketiga kartu sudah dibalik. Lanjut!',
    say:'Pelanggan selalu membandingkan layanan yang ia terima dengan harapannya. Hasilnya ada tiga.',
@@ -69,7 +69,7 @@ window.T1={
      say:'Rumusnya: berikan layanan sedikit melebihi harapan. Itu yang membuat pelanggan loyal.'}
    ]},
 
-  {ty:'cards', part:'mutu', bg:'depan', who:'host', tag:'Konsep',
+  {ty:'cards', wide:1, part:'mutu', bg:'depan', who:'host', tag:'Konsep',
    t:'Lima dimensi kualitas layanan',
    lead:'Ketuk tiap kartu untuk melihat artinya. Kata kunci ditandai kuning.', okT:'Kelima dimensi sudah dibuka. Lanjut!',
    say:'Pelanggan menilai layanan dari lima hal. Dua di antaranya paling sering kamu pakai: daya tanggap dan jaminan.',
@@ -121,7 +121,7 @@ window.T1={
    ]},
 
   /* ===== 2. MENERIMA KELUHAN (menganalisis) ===== */
-  {ty:'flip', part:'keluhan', bg:'ruang', who:'zoe', tag:'Konsep',
+  {ty:'flip', wide:1, part:'keluhan', bg:'ruang', who:'zoe', tag:'Konsep',
    t:'Empat bentuk pelanggan sulit',
    lead:'Ketuk kartu untuk melihat cara menanganinya.', okT:'Keempat kartu sudah dibalik. Lanjut!',
    say:'Pelanggan sulit itu bukan musuh. Mereka datang dalam empat bentuk, dan tiap bentuk butuh cara berbeda.',
@@ -144,7 +144,7 @@ window.T1={
      say:'Kalau pelanggan meragukan kita, tunjukkan fakta, jangan berdebat.'}
    ]},
 
-  {ty:'cards', part:'keluhan', bg:'ruang', who:'zoe', tag:'Konsep',
+  {ty:'cards', wide:1, part:'keluhan', bg:'ruang', who:'zoe', tag:'Konsep',
    t:'Lima langkah menerima keluhan',
    lead:'Ketuk langkahnya berurutan dari kiri ke kanan.', okT:'Kelima langkah sudah dibuka. Lanjut!',
    say:'Setiap menerima keluhan, aku selalu memakai lima langkah yang sama. Urutannya penting.',
@@ -193,7 +193,7 @@ window.T1={
    done:'PKB lengkap! Semua info penting tercatat dengan kata-kata Leia sendiri.'},
 
   /* ===== 3. MERESPONS DENGAN TEPAT (menerapkan) ===== */
-  {ty:'flip', part:'respons', bg:'ruang', who:'zoe', tag:'Hindari',
+  {ty:'flip', wide:1, part:'respons', bg:'ruang', who:'zoe', tag:'Hindari',
    t:'Empat respons yang bikin kesal',
    lead:'Ketuk kartu untuk melihat contoh dan dampaknya.', okT:'Keempat kartu sudah dibalik. Lanjut!',
    say:'Kalimat yang sama bisa menenangkan atau memancing emosi. Ini empat respons yang sebaiknya dihindari.',
@@ -216,7 +216,7 @@ window.T1={
      say:'Jangan lempar tanggung jawab, dan jangan janji yang belum pasti.'}
    ]},
 
-  {ty:'cards', part:'respons', bg:'ruang', who:'zoe', tag:'Lakukan',
+  {ty:'cards', wide:1, part:'respons', bg:'ruang', who:'zoe', tag:'Lakukan',
    t:'Empat langkah respons yang menenangkan',
    lead:'Ketuk keempat langkahnya. Ingat urutannya: Dengar, Empati, Solusi, Tindak lanjut.', okT:'Keempat langkah sudah dibuka. Lanjut!',
    say:'Urutanku selalu sama: dengar, empati, solusi, lalu tindak lanjut.',
