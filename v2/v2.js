@@ -8,6 +8,8 @@ const CAST={host:{n:'Host',img:'../images/host.webp'},zoe:{n:'Zoe · Service Adv
 const CK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+/* kata kunci materi ditandai **seperti ini** di data.js, tampil sebagai stabilo */
+const hl=t=>String(t).replace(/\*\*(.+?)\*\*/g,'<mark class="hl">$1</mark>');
 
 /* ---------- status tersimpan ---------- */
 let st={i:0,done:[],seen:{},quiz:{}};
@@ -41,8 +43,8 @@ function openPart(p){ const i=D.parts.findIndex(x=>x.id===p), reach=D.parts.slic
   const ks=partScreens(p); go(ks.find(k=>!done.has(k))??ks[0]); }
 
 /* ---------- navigasi ---------- */
-const LOCK={cards:'Buka semua kartu dulu, ya',flip:'Balik semua kartu dulu, ya',check:'Pilih jawaban yang tepat dulu',type:'Selesaikan ketikanmu dulu',text:'Kirim jawabanmu dulu',quiz:'Jawab semua soal dulu, ya'};
-const TGT={cards:'.citem:not(.seen)',flip:'.fc:not(.seen)',check:'.opt:not(:disabled)',quiz:'#qn,.opt:not(:disabled)',type:'.dk.active .ty-start,.dk.active .ty-scr',text:'.dk.active [data-send],.dk.active .ty-scr'};
+const LOCK={cards:'Buka semua kartu dulu, ya',flip:'Balik semua kartu dulu, ya',check:'Pilih jawaban yang tepat dulu',type:'Selesaikan ketikanmu dulu',text:'Kirim jawabanmu dulu',quiz:'Jawab semua soal dulu, ya',summary:'Buka semua istilah satu per satu dulu'};
+const TGT={cards:'.citem:not(.seen)',flip:'.fc:not(.seen)',check:'.opt:not(:disabled)',quiz:'#qn,.opt:not(:disabled)',summary:'.rv2:not(.open)',type:'.dk.active .ty-start,.dk.active .ty-scr',text:'.dk.active [data-send],.dk.active .ty-scr'};
 function nudge(){ const s=S[st.i]; toast(LOCK[s.ty],true);
   next.classList.remove('no'); void next.offsetWidth; next.classList.add('no');
   const t=$$(TGT[s.ty]||'x').filter(e=>e.getClientRects().length).slice(0,4);
@@ -58,7 +60,6 @@ function foot(){ const s=S[st.i], ok=canNext();
 function firstOpen(){ const k=S.findIndex((s,j)=>j>0&&s.ty!=='done'&&!done.has(j)); return k<0?S.length-1:k; }
 next.addEventListener('click',()=>{ if(!canNext()){ nudge(); return; }
   if(S[st.i].ty==='stage'){ go(done.size?firstOpen():1); return; }
-  if(S[st.i].ty==='summary') markDone(st.i);
   go(st.i+1); });
 prev.addEventListener('click',()=>go(Math.max(0,st.i-1)));
 $('#ttl').addEventListener('click',()=>go(0));
@@ -99,7 +100,7 @@ function cards(s){ const seen=new Set(st.seen[st.i]||[]);
   $$('.citem',panel).forEach(b=>b.addEventListener('click',()=>{ const k=+b.dataset.k, it=s.items[k];
     $$('.citem',panel).forEach(x=>{ x.classList.remove('sel'); x.setAttribute('aria-pressed','false'); }); b.classList.add('sel','seen'); b.setAttribute('aria-pressed','true');
     const hd='<div class="dt"><span class="ic sm"><svg viewBox="0 0 24 24">'+it.ic+'</svg></span><span><b>'+it.n+'</b><em>'+it.s+'</em></span></div>';
-    const ex='<p class="dd">'+it.d+'</p><div class="ex"><span class="qm" aria-hidden="true">&ldquo;</span><span><em>Di bengkel</em>'+esc(it.ex)+'</span></div>';
+    const ex='<p class="dd">'+hl(it.d)+'</p><div class="ex"><span class="qm" aria-hidden="true">&ldquo;</span><span><em>Di bengkel</em>'+esc(it.ex)+'</span></div>';
     const det=$('#det'); det.classList.remove('swap'); void det.offsetWidth; det.classList.add('swap');
     det.innerHTML=it.img?'<div class="ph" style="background-image:url('+it.img+')">'+hd+'</div><div class="db">'+ex+'</div>'
       :'<div class="sched"><div><span>08.00</span><span>09.00</span><span class="x">10.00</span><span>11.00</span></div></div><div class="db">'+hd+ex+'</div>';
@@ -114,7 +115,7 @@ function flip(s){ const seen=new Set(st.seen[st.i]||[]);
    +s.items.map((it,k)=>'<button class="fc'+(seen.has(k)?' seen':'')+'" data-k="'+k+'" type="button" aria-pressed="false"><span class="fi">'
      +'<span class="ff">'+(it.img?'<span class="fph" style="background-image:url('+it.img+')"></span>':'<span class="fph sch"><span>09.00</span><span class="x">10.00</span><span>11.00</span></span>')
        +'<span class="fbd"><span class="ic sm"><svg viewBox="0 0 24 24">'+it.ic+'</svg></span><span><b>'+it.n+'</b><small>'+it.s+'</small></span><span class="fl"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></span></span></span>'
-     +'<span class="fk"><b>'+it.n+'</b><span class="fd">'+it.d+'</span><span class="fx"><em>Di bengkel</em>'+esc(it.ex)+'</span></span>'
+     +'<span class="fk"><b>'+it.n+'</b><span class="fd">'+hl(it.d)+'</span><span class="fx"><em>Di bengkel</em>'+esc(it.ex)+'</span></span>'
    +'</span></button>').join('')+'</div>';
   const upd=()=>{ $('#pn').textContent=seen.size+' dari '+s.items.length+' dibalik'; $('#pb').style.width=(seen.size/s.items.length*100)+'%'; };
   upd();
@@ -147,14 +148,20 @@ function deskScreen(s){ const i=st.i;
   $$('.dk',desk).forEach(d=>{ const on=d.dataset.i==i; d.hidden=!on; d.classList.toggle('active',on); });
   sims[i].enter(); }
 
-function summary(s){ const tot=s.cols.reduce((a,c)=>a+c.li.length,0);
-  panel.innerHTML=head(s)+'<div class="rc"><p class="lead" style="margin:0">Ingat artinya dulu, lalu ketuk untuk mengecek.</p><span class="rcn"><b id="rn">0</b>/'+tot+'</span><button class="btn ghost sm" id="rall" type="button">Buka semua</button></div>'
-   +'<div class="sum">'+s.cols.map(c=>'<div class="sumc"><h3><span class="ic sm"><svg viewBox="0 0 24 24">'+c.ic+'</svg></span>'+c.h+'</h3><ul>'
-   +c.li.map(l=>'<li><button class="rv" type="button" aria-expanded="false"><i>'+CK+'</i><b>'+l[0]+'</b><span class="mn">'+l[1]+'</span></button></li>').join('')+'</ul></div>').join('')+'</div>';
-  const cnt=()=>{ $('#rn').textContent=$$('.rv.open',panel).length; };
-  const open=b=>{ b.classList.add('open'); b.setAttribute('aria-expanded','true'); };
-  $$('.rv',panel).forEach(b=>b.addEventListener('click',()=>{ open(b); cnt(); }));
-  $('#rall').addEventListener('click',()=>{ $$('.rv',panel).forEach(open); cnt(); }); }
+/* ringkasan = tes ingatan: tebak arti dalam hati, buka istilah satu per satu, cocokkan */
+const EYE='<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+function summary(s){ const tot=s.cols.reduce((a,c)=>a+c.li.length,0), was=done.has(st.i), seen=new Set(was?[...Array(tot).keys()]:(st.seen[st.i]||[])); let n=0;
+  panel.innerHTML=head(s)
+   +'<ol class="steps"><li><b>1</b>Tebak artinya dalam hati</li><li><b>2</b>Ketuk istilah satu per satu</li><li><b>3</b>Cocokkan dengan tebakanmu</li></ol>'
+   +'<div class="rprog"><i><b id="rb"></b></i><span><b id="rn">0</b> dari '+tot+' istilah dicek</span></div>'
+   +'<div class="sum">'+s.cols.map(c=>'<div class="sumc"><h3><span class="ic sm"><svg viewBox="0 0 24 24">'+c.ic+'</svg></span>'+c.h+'<small>'+c.li.length+' istilah</small></h3><ul>'
+   +c.li.map(l=>{ const k=n++; return '<li><button class="rv2'+(seen.has(k)?' open':'')+'" data-k="'+k+'" type="button" aria-expanded="'+seen.has(k)+'"><i class="rk"><span class="no">'+(k+1)+'</span>'+CK+'</i>'
+     +'<span class="rt"><b>'+l[0]+'</b><span class="rm"><span class="rh">'+EYE+'Ketuk untuk melihat arti</span><span class="ra">'+l[1]+'</span></span></span></button></li>'; }).join('')+'</ul></div>').join('')+'</div>';
+  const cnt=()=>{ const v=seen.size; $('#rn').textContent=v; $('#rb').style.width=(v/tot*100)+'%'; };
+  cnt();
+  $$('.rv2',panel).forEach(b=>b.addEventListener('click',()=>{ if(b.classList.contains('open')) return; const k=+b.dataset.k;
+    b.classList.add('open','just'); b.setAttribute('aria-expanded','true'); seen.add(k); st.seen[st.i]=[...seen]; cnt(); save();
+    if(seen.size===tot){ markDone(st.i); speak(s.who,'Hebat, semua istilah sudah kamu cek. Sekarang coba uji pemahamanmu.',true); bump($('.rprog',panel)); drawParts(); foot(); } })); }
 
 function quiz(s){ const Q=st.quiz[st.i]||(st.quiz[st.i]={a:[]}); const n=Q.a.length;
   if(n>=s.qs.length){ const sc=Q.a.filter((x,k)=>x===s.qs[k].a).length;
