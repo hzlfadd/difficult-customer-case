@@ -1,7 +1,7 @@
 /* Suara bersama untuk semua halaman (web utama + v2).
    Semua efek dan musik disintesis langsung di browser dengan Web Audio API: tanpa file, tanpa hak cipta pihak lain.
    - DCC_AUDIO.play(nama): efek suara singkat (lihat daftar SFX).
-   - Musik latar: lo-fi lembut (akor Fmaj7-Em7-Dm7-Cmaj7, petikan pelan, gema), volume rendah supaya tidak mengganggu.
+   - Musik latar: lo-fi hip-hop santai (Rhodes jazzy, ketukan lembut, melodi pendek), volume rendah supaya tidak mengganggu.
    - Pengaturan disimpan di localStorage 'dcc.audio' {sfx, music}. Konteks audio baru dibuat setelah klik/ketukan pertama. */
 (function(){
 if(window.DCC_AUDIO) return;
@@ -9,7 +9,7 @@ const KEY='dcc.audio';
 let S={sfx:true,music:true}; try{ Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
 let meter=null, ac=null, master=null, sfxBus=null, musBus=null, verbIn=null, started=false;
-const SFXV=2.6, MUSV=1.7; /* volume efek dan musik (musik sengaja lebih pelan) */
+const SFXV=2.6, MUSV=.72; /* volume efek dan musik (musik sengaja lebih pelan) */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function ctx(){ if(ac) return ac; try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; }
@@ -55,24 +55,47 @@ let lastPlay={};
 function play(n){ if(!S.sfx||reduce&&n==='step') return; if(!ctx()||ac.state!=='running') return; const f=SFX[n]; if(!f) return;
   const now=performance.now(); if(lastPlay[n]&&now-lastPlay[n]<(n==='key'||n==='step'?25:60)) return; lastPlay[n]=now; try{ f(); }catch(e){} }
 
-/* ---------- musik latar generatif ---------- */
+/* ---------- musik latar: lo-fi hip-hop santai (±86 BPM) ----------
+   Rhodes jazzy Dm9-G13-Cmaj9-Am9, bass bulat, ketukan lembut (kick, rim, hi-hat swing), melodi pentatonik sesekali.
+   4 bar pembuka tanpa drum, lalu groove masuk; tiap 16 bar ada jeda 2 bar tanpa kick supaya tidak monoton. */
 const N=m=>440*Math.pow(2,(m-69)/12);
-const PROG=[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]]; /* Fmaj7 Em7 Dm7 Cmaj7 */
-const BAR=4.2; let bar=0, nextT=0, timer=0;
-function pad(notes,t){ notes.forEach((m,i)=>{ [-.06,.06].forEach(dt=>{ const g=ac.createGain(), o=ac.createOscillator(); o.type=i?'triangle':'sine'; o.frequency.value=N(m)*(1+dt/100);
-  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(i?.018:.03,t+1.2); g.gain.setValueAtTime(i?.018:.03,t+BAR-.9); g.gain.linearRampToValueAtTime(0,t+BAR+.6);
-  o.connect(g); g.connect(musBus); o.start(t); o.stop(t+BAR+.7); }); }); }
-function pluck(m,t,v){ const g=ac.createGain(), o=ac.createOscillator(); o.type='triangle'; o.frequency.value=N(m);
-  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+1.1); o.connect(g); g.connect(musBus); g.connect(verbIn); o.start(t); o.stop(t+1.2); }
-function bass(m,t){ const g=ac.createGain(), o=ac.createOscillator(); o.type='sine'; o.frequency.value=N(m-12);
-  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.05,t+.05); g.gain.exponentialRampToValueAtTime(.001,t+BAR*.9); o.connect(g); g.connect(musBus); o.start(t); o.stop(t+BAR); }
-function hat(t){ const len=Math.ceil(ac.sampleRate*.05), b=ac.createBuffer(1,len,ac.sampleRate), d=b.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
-  const s=ac.createBufferSource(); s.buffer=b; const f=ac.createBiquadFilter(); f.type='highpass'; f.frequency.value=7000; const g=ac.createGain(); g.gain.setValueAtTime(.012,t); g.gain.exponentialRampToValueAtTime(.0001,t+.05);
-  s.connect(f); f.connect(g); g.connect(musBus); s.start(t); s.stop(t+.06); }
-function schedule(){ if(!ac) return; while(nextT<ac.currentTime+1.5){ const ch=PROG[bar%PROG.length], t=nextT; pad(ch,t); bass(ch[0],t);
-    const step=BAR/8; for(let k=0;k<8;k++){ if(Math.random()<.55){ const m=ch[(k*3+bar)%ch.length]+12+(Math.random()<.25?12:0); pluck(m,t+k*step+Math.random()*.02,.022+Math.random()*.012); } if(k%2) hat(t+k*step); }
+const BPM=86, BEAT=60/BPM, BAR=BEAT*4, S16=BEAT/4, SWING=.055;
+const PROG=[{b:50,c:[53,57,60,64,67]},{b:43,c:[53,57,59,64,65]},{b:48,c:[52,55,59,62,64]},{b:45,c:[55,59,60,64,67]}]; /* Dm9 G13 Cmaj9 Am9 */
+const PENTA=[62,65,67,69,72,74,77];
+let bar=0, nextT=0, timer=0, duck=null;
+function keys(c,t,v,len){ c.forEach((m,i)=>{ const f=N(m), g=ac.createGain(), o1=ac.createOscillator(), o2=ac.createOscillator(), g2=ac.createGain();
+  o1.type='sine'; o1.frequency.value=f*(1+(i%2?.0015:-.0015)); o2.type='sine'; o2.frequency.value=f*2; g2.gain.value=.18;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.012); g.gain.exponentialRampToValueAtTime(v*.35,t+.5); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  o1.connect(g); o2.connect(g2); g2.connect(g); g.connect(duck); g.connect(verbIn); o1.start(t); o2.start(t); o1.stop(t+len+.05); o2.stop(t+len+.05); }); }
+function bassN(m,t,len){ const g=ac.createGain(), o=ac.createOscillator(), lp=ac.createBiquadFilter(); o.type='triangle'; o.frequency.value=N(m); lp.type='lowpass'; lp.frequency.value=520;
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.16,t+.02); g.gain.exponentialRampToValueAtTime(.06,t+len*.6); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  o.connect(lp); lp.connect(g); g.connect(musBus); o.start(t); o.stop(t+len+.05); }
+function kick(t){ const g=ac.createGain(), o=ac.createOscillator(); o.type='sine'; o.frequency.setValueAtTime(130,t); o.frequency.exponentialRampToValueAtTime(48,t+.16);
+  g.gain.setValueAtTime(.2,t); g.gain.exponentialRampToValueAtTime(.0001,t+.3); o.connect(g); g.connect(musBus); o.start(t); o.stop(t+.35);
+  duck.gain.cancelScheduledValues(t); duck.gain.setValueAtTime(.55,t); duck.gain.linearRampToValueAtTime(1,t+.28); }
+function nz(t,dur,f,type,v,q){ const len=Math.ceil(ac.sampleRate*dur), b=ac.createBuffer(1,len,ac.sampleRate), d=b.getChannelData(0); for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+  const s=ac.createBufferSource(); s.buffer=b; const fl=ac.createBiquadFilter(); fl.type=type; fl.frequency.value=f; fl.Q.value=q||1; const g=ac.createGain(); g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(fl); fl.connect(g); g.connect(musBus); s.start(t); s.stop(t+dur+.02); }
+const rim=t=>{ nz(t,.09,1900,'bandpass',.12,1.4); const g=ac.createGain(), o=ac.createOscillator(); o.type='triangle'; o.frequency.value=330; g.gain.setValueAtTime(.05,t); g.gain.exponentialRampToValueAtTime(.0001,t+.06); o.connect(g); g.connect(musBus); o.start(t); o.stop(t+.08); };
+const hat=(t,v,open)=>nz(t,open?.22:.045,8000,'highpass',v);
+function lead(m,t,len){ const g=ac.createGain(), o=ac.createOscillator(); o.type='triangle'; o.frequency.value=N(m);
+  const vib=ac.createOscillator(), vg=ac.createGain(); vib.frequency.value=5; vg.gain.value=N(m)*.004; vib.connect(vg); vg.connect(o.frequency);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.05,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  o.connect(g); g.connect(musBus); g.connect(verbIn); o.start(t); vib.start(t); o.stop(t+len+.05); vib.stop(t+len+.05); }
+function schedule(){ if(!ac) return; if(!duck){ duck=ac.createGain(); duck.connect(musBus); }
+  while(nextT<ac.currentTime+1.2){ const ch=PROG[bar%4], t=nextT, intro=bar<4, brk=bar%16>=14, sw=k=>t+k*S16+(k%2?SWING:0);
+    /* rhodes: akor di ketukan 1, sentuhan kecil di "dan" ketukan 2 */
+    keys(ch.c,t,.042,BAR*.95); if(!intro&&Math.random()<.6) keys(ch.c.slice(1,4),sw(6),.02,BEAT*1.2);
+    /* bass: ketukan 1, "dan" 2, ketukan 4 */
+    if(!intro){ bassN(ch.b,t,BEAT*1.4); bassN(ch.b+(Math.random()<.5?7:12),sw(6),BEAT*.8); bassN(ch.b,t+BEAT*3,BEAT*.9); }
+    /* drum */
+    if(!intro){ if(!brk){ kick(t); kick(sw(10)); if(Math.random()<.4) kick(t+BEAT*3+S16*2); }
+      rim(t+BEAT); rim(t+BEAT*3); for(let k=0;k<16;k+=2) hat(sw(k),(k%4?.035:.05)*(.8+Math.random()*.4),k===14&&bar%2===1); }
+    /* melodi pendek tiap 2 bar */
+    if(!intro&&bar%2===1&&Math.random()<.75){ let at=sw(2); const n=3+Math.floor(Math.random()*3); let ix=Math.floor(Math.random()*4);
+      for(let k=0;k<n;k++){ lead(PENTA[ix],at,BEAT*.9); at+=S16*(Math.random()<.5?2:3); ix=Math.max(0,Math.min(PENTA.length-1,ix+(Math.random()<.5?-1:1)*(1+Math.floor(Math.random()*2)))); } }
     nextT+=BAR; bar++; } }
-function musicOn(){ if(!ctx()) return; if(!timer){ nextT=Math.max(nextT,ac.currentTime+.1); schedule(); timer=setInterval(schedule,500); }
+function musicOn(){ if(!ctx()) return; if(!timer){ nextT=Math.max(nextT,ac.currentTime+.1); schedule(); timer=setInterval(schedule,300); }
   musBus.gain.cancelScheduledValues(ac.currentTime); musBus.gain.setTargetAtTime(MUSV,ac.currentTime,1.2); }
 function musicOff(){ if(!ac) return; musBus.gain.cancelScheduledValues(ac.currentTime); musBus.gain.setTargetAtTime(0,ac.currentTime,.4); setTimeout(()=>{ if(!S.music){ clearInterval(timer); timer=0; } },1500); }
 
