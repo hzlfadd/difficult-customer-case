@@ -564,3 +564,10 @@ body[data-ty=flip] .panel{width:min(900px,100%)}.fc{height:clamp(150px,22.6vh,19
  -webkit-mask-image:linear-gradient(180deg,#000 36%,transparent 46.5%)!important;
  mask-image:linear-gradient(180deg,#000 36%,transparent 46.5%)!important}
 @keyframes charIn{from{opacity:0;transform:translateX(calc(50% + 18px))}to{opacity:1;transform:translateX(50%)}}
+
+/* v2-12: navigasi atas: tombol Peta Belajar + judul tahap yang bisa diklik */
+.home.map{width:auto;padding:0 16px 0 12px;gap:8px;display:inline-flex;align-items:center;text-decoration:none;font:800 14px/1 var(--f);color:var(--navy)}
+.home.map svg{width:20px;height:20px}
+button.ttl{padding:6px 10px 6px 6px;border-radius:14px;transition:background .15s}
+button.ttl:hover{background:rgba(255,255,255,.7)}
+@media (max-width:900px){.home.map span{display:none}.home.map{padding:0;width:44px;justify-content:center}}

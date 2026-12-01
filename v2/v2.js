@@ -62,6 +62,7 @@ next.addEventListener('click',()=>{ if(!canNext()){ hint.animate([{transform:'tr
   if(S[st.i].ty==='summary') markDone(st.i);
   go(st.i+1); });
 prev.addEventListener('click',()=>go(Math.max(0,st.i-1)));
+$('#ttl').addEventListener('click',()=>go(0));
 
 function go(i){ st.i=Math.max(0,Math.min(S.length-1,i)); save(); render(); }
 
