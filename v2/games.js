@@ -37,14 +37,14 @@ function sort(s){ const i=A.st.i, best=(A.st.best||{})[i];
     bindToggle(); $('.sg-go',panel).addEventListener('click',play);
     const root=$('.sg',panel); onKey(e=>{ if(!alive(i,root)) return; if(e.key==='Enter'){ e.preventDefault(); play(); } }); };
   function play(){ A.hideCmd(); const order=shuffle(s.items), nt=!!opt().notime; let k=0, score=0, combo=0, top=0, left=s.time, lock=false; const wrong=[];
-    panel.innerHTML='<div class="sg sgp"><div class="sg-hud"><span class="tm'+(nt?' off':'')+'"><i><s id="sgt"></s></i><b id="sgs">'+(nt?'∞':left)+'</b></span><span id="sgn">1 / '+n+'</span><span class="cb" id="sgc">Kombo ×0</span><span id="sgp">⭐ 0</span></div>'
+    panel.innerHTML='<div class="sg sgp"><div class="sg-hud"><span class="tm pg"><i><s id="sgt"></s></i><b id="sgn">1 / '+n+'</b></span>'+(nt?'':'<span class="tclk" id="sgk">⏱ <b id="sgs">'+left+'</b></span>')+'<span id="sgp">⭐ 0</span></div>'
      +(s.ctx?'<p class="sg-ctx">'+esc(s.ctx)+'</p>':'')
      +'<div class="sg-deck"><div class="sg-card b1"></div><div class="sg-card b2"></div><div class="sg-card sgt" id="sgcard"></div></div>'
      +'<div class="sg-bins n'+s.bins.length+'">'+s.bins.map((b,j)=>'<button class="sbin'+(b.c?' '+b.c:'')+'" data-b="'+j+'" type="button"><kbd>'+(b.k==='ArrowLeft'?'←':b.k==='ArrowRight'?'→':b.k)+'</kbd>'+b.n+'<em class="bc">0</em></button>').join('')+'</div>'
      +'<div class="sg-fb" id="sgfb" aria-live="polite"></div></div>';
     const root=$('.sg',panel), card=$('#sgcard',root), fb=$('#sgfb',root);
-    const show=()=>{ card.className='sg-card sgt in'; card.innerHTML='<q>'+esc(order[k].t)+'</q>'; $('#sgn',root).textContent=(k+1)+' / '+n; };
-    const hud=()=>{ $('#sgc',root).textContent='Kombo ×'+combo; $('#sgp',root).textContent='⭐ '+score; $('#sgc',root).classList.toggle('hot',combo>=3); };
+    const show=()=>{ card.className='sg-card sgt in'; card.innerHTML='<q>'+esc(order[k].t)+'</q>'; $('#sgn',root).textContent=(k+1)+' / '+n; $('#sgt',root).style.width=((k+1)/n*100)+'%'; };
+    const hud=()=>{ $('#sgp',root).textContent='⭐ '+score; };
     show();
     const answer=b=>{ if(lock||!alive(i,root)) return; lock=true; const it=order[k], r=b===it.b, btn=$$('.sbin',root)[b];
       btn.classList.remove('hit','miss'); void btn.offsetWidth; btn.classList.add(r?'hit':'miss');
@@ -55,8 +55,8 @@ function sort(s){ const i=A.st.i, best=(A.st.best||{})[i];
     $$('.sbin',root).forEach(x=>x.addEventListener('click',()=>answer(+x.dataset.b)));
     onKey(e=>{ if(!alive(i,root)) return; const j=s.bins.findIndex(b=>b.k===e.key); if(j>=0){ e.preventDefault(); answer(j); } });
     let tick=null; if(!nt){ const t0=performance.now(); tick=setInterval(()=>{ if(!alive(i,root)){ clearInterval(tick); return; }
-      left=Math.max(0,s.time-(performance.now()-t0)/1000); $('#sgs',root).textContent=Math.ceil(left); $('#sgt',root).style.width=(left/s.time*100)+'%';
-      $('.tm',root).classList.toggle('low',left<10); if(left<=0){ clearInterval(tick); for(let j=k;j<n;j++) wrong.push(order[j]); end(true); } },100); }
+      left=Math.max(0,s.time-(performance.now()-t0)/1000); $('#sgs',root).textContent=Math.ceil(left);
+      $('#sgk',root).classList.toggle('low',left<10); if(left<=0){ clearInterval(tick); for(let j=k;j<n;j++) wrong.push(order[j]); end(true); } },100); }
     function end(timeout){ clearInterval(tick); if(offKey) offKey(); const bst=A.st.best||(A.st.best={}); bst[i]=Math.max(bst[i]||0,score); A.save();
       const pass=score>=s.pass, st3=score>=n-1?3:pass?2:1;
       panel.innerHTML='<div class="sg end"><span class="tag">'+s.tag+'</span>'+stars(st3,3)

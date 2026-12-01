@@ -1471,3 +1471,12 @@ body.wide .sg.sgp:has(.sg-ctx){gap:16px!important}
 @keyframes tmInf{to{background-position:-200% 0}}
 @keyframes tmShine{0%{background-position:-60% 0}60%,100%{background-position:160% 0}}
 @media (prefers-reduced-motion:reduce){.sg-hud .tm.off s,.sg-hud .tm.off i::after{animation:none!important}}
+
+/* v2-30 bar = kemajuan soal (1/8), digabung; kombo dihapus; waktu jadi pil kecil */
+.sg-hud .tm.pg i{display:block!important;position:relative}
+.sg-hud .tm.pg s{width:0;background:linear-gradient(90deg,#B6EE4E,#E4FF72)!important;box-shadow:0 0 10px rgba(200,245,90,.7);transition:width .45s cubic-bezier(.2,.8,.2,1);animation:none!important}
+.sg-hud .tm.pg i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 50%,transparent 70%) -100% 0/50% 100% no-repeat;animation:tmShine 2.6s ease-in-out infinite}
+body.wide .sg-hud .tm.pg{min-width:250px;gap:12px}
+.sg-hud .tm.pg b{font:800 16px/1 var(--f);white-space:nowrap}
+.sg-hud .tclk b{font:800 16px/1 var(--f);min-width:2ch;text-align:right}
+.sg-hud .tclk.low{background:linear-gradient(180deg,#FF8A7F,#E0352B)!important;color:#fff;animation:shk .5s infinite}
