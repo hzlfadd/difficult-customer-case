@@ -120,7 +120,7 @@ function goto(i,force){ if(toV2(i)) return false; if(force){ for(let k=0;k<=i;k+
   /* pindah bagian (beranda, karakter, peta, masuk/keluar tahap): tirai atas-bawah */
   return transit(()=>jump(i),false); }
 function canNext(){ if(window.GS&&shellOf(current)===document.getElementById('mC')) return done.has(current); return done.has(current)||current<unlocked; }
-function step(d){ const sh=shellOf(current); if(d>0&&current===1&&typeof preCta!=="undefined"&&!preCta.hidden&&window.Pretest&&!Pretest.done()){ openPretest(); return; }
+function step(d){ const sh=shellOf(current); if(d>0&&current===1&&typeof passCast==='function') passCast();if(d>0&&current===1&&typeof preCta!=="undefined"&&!preCta.hidden&&window.Pretest&&!Pretest.done()){ openPretest(); return; }
   if(d>0&&!canNext()){ sfx.bad(); toast(sh?'Selesaikan aktivitas di slide ini dulu, lalu lanjut.':'Selesaikan bagian ini dulu untuk melanjutkan.'); return; }
   if(window.GS&&sh&&sh.id==='mC'){ const g=GS.findIndex(a=>a.includes(current)), P=window.PKI, SM=window.SUMI;
     if(d>0){ if(current===sh._sc[0]){ sfx.click(); goto(P,true); return; } if(current===P){ if(GS.every(a=>a.every(x=>done.has(x)))){ sfx.click(); goto(SM,true); } else toast('Selesaikan semua sub-topik dulu.'); return; }
@@ -319,7 +319,10 @@ function curtainFrom(box,swap){ const w=$('#wipe'); if(reduce){ swap(); return; 
   setTimeout(()=>{ document.body.appendChild(w); swap(); },460); setTimeout(()=>w.classList.remove('close'),780); setTimeout(()=>{ w.className=''; busy=false; },1260); }
 $('button',preCta).addEventListener('click',openPretest);
 addEventListener('resize',placePreCta); new ResizeObserver(placePreCta).observe($('#s3 .dlg'));
-onEnter[1]=()=>{ if(window.Pretest&&(Pretest.done()||done.has(1))) showPreCta(); else if(!preCta.hidden) showPreCta(); };
+/* sudah pernah pretest (kunjungan sebelumnya): Kenali Tim dianggap selesai, tombol lanjut langsung aktif */
+function passCast(){ if(!window.Pretest||!Pretest.done()||done.has(1)) return; done.add(1); slides[1].classList.add('done');
+  if(unlocked===1&&N>2){ unlocked++; reveal(unlocked); } save(); ui(); }
+onEnter[1]=()=>{ passCast(); if(window.Pretest&&(Pretest.done()||done.has(1))) showPreCta(); else if(!preCta.hidden) showPreCta(); };
 Object.keys(CAST).forEach(k=>{ const c=CAST[k]; const b=document.createElement('button'); b.type='button'; b.className='pc'; b.style.setProperty('--c',COL[k]);
   b.innerHTML='<span class="hd"><img src="'+c.img+'" alt=""></span><span><strong>'+c.name+'</strong></span><span class="ok"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></span>';
   b.addEventListener('click',()=>{ $$('.pc',cg).forEach(x=>x.classList.remove('sel')); b.classList.add('sel','seen'); sfx.click();
