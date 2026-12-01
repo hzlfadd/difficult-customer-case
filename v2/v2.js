@@ -177,5 +177,10 @@ addEventListener('keydown',e=>{ if(document.body.classList.contains('desk-on')||
   const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return;
   const m={a:0,b:1,c:2,'1':0,'2':1,'3':2}[e.key.toLowerCase()]; if(m==null) return;
   const o=$$('.opt',panel)[m]; if(o&&!o.disabled){ e.preventDefault(); o.click(); o.focus(); } });
+/* keluar ke web utama dengan pudar */
+document.addEventListener('click',e=>{ const a=e.target.closest('a[href^="../index.html"]'); if(!a||e.ctrlKey||e.metaKey||e.shiftKey) return;
+  e.preventDefault(); document.documentElement.classList.add('leaving'); setTimeout(()=>{ location.href=a.href; },260); });
 render();
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
+addEventListener('pageshow',()=>{ document.documentElement.classList.remove('leaving'); document.documentElement.classList.add('ready'); });
 })();

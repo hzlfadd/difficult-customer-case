@@ -1964,3 +1964,9 @@ body[data-ctx] #prev.ib:disabled,body[data-ctx] #next.ib:disabled,body[data-ctx]
 
 /* karakter di slide materi: tepi kiri-kanan memudar supaya potongan gambar tidak terlihat kasar */
 /* (pudaran samping dihapus: ujung lengan karakter harus tetap terlihat) */
+
+/* masuk/keluar halaman: pudar halus, tanpa kilasan halaman pembuka */
+html.boot body{opacity:0}
+body{transition:opacity .35s ease}
+html.leaving body{opacity:0;transition-duration:.25s}
+@media (prefers-reduced-motion:reduce){body{transition:none}}

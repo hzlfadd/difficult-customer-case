@@ -6,7 +6,8 @@ const deck=$('#deck'), slides=$$('.slide').filter(x=>x.id!=='s2'), N=slides.leng
 $$('.card').forEach(c=>{ const tb=$('.ctab',c); if(tb&&window.ttl&&!tb.children.length) tb.innerHTML=ttl(tb.textContent.trim()); const b=document.createElement('div'); b.className='cbody'; [...c.childNodes].forEach(n=>{ if(!(n.nodeType===1&&n.classList.contains('ctab'))) b.appendChild(n); }); c.appendChild(b); const fb=[...b.children].filter(n=>n.matches('[data-ok],.hact,[data-sum]')); if(fb.length){ const ft=document.createElement('div'); ft.className='cfoot'; fb.forEach(n=>ft.appendChild(n)); c.appendChild(ft); } });
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const V2_T1='v2/index.html';
-function toV2(i){ try{ if(stSlides(1).includes(i)){ location.href=V2_T1; return true; } }catch(e){} return false; }
+function leaveTo(u){ document.documentElement.classList.add('leaving'); setTimeout(()=>{ location.href=u; },260); }
+function toV2(i){ try{ if(stSlides(1).includes(i)){ leaveTo(V2_T1); return true; } }catch(e){} return false; }
 let unlocked=0, current=0, soundOn=true, ac=null; const done=new Set(), entered=new Set();
 
 /* ---------- data karakter ---------- */
@@ -186,7 +187,7 @@ function parseHash(h){ const p=(h||'').replace(/^#\/?/,'').split('/').filter(Boo
   return 0; }
 function syncHash(i){ const hh=hashOf(i); if(location.hash===hh) return;
   if(routing||!booted){ history.replaceState(null,'',hh); } else history.pushState(null,'',hh); }
-function routeTo(target){ if(target==null) return; if(typeof target==='object'&&target.stage===1){ location.href=V2_T1; return; }
+function routeTo(target){ if(target==null) return; if(typeof target==='object'&&target.stage===1){ leaveTo(V2_T1); return; }
   if(typeof target==='object'){ if(target.stage>=1&&target.stage<=3) stageGo(target.stage); return; }
   if(target===current) return; routing=true; if(goto(target,true)===false) routing=false; }
 addEventListener('popstate',()=>routeTo(parseHash(location.hash)));
@@ -436,9 +437,9 @@ const stLocked=k=>k>1&&!OPEN_STAGES.includes(k)&&!stFin(k-1)&&!stSlides(k).some(
 /* Tahap 1 memakai tampilan baru (v2/). Saat selesai di sana, tandai semua slide Tahap 1 di sini. */
 function syncV2(){ let f=null; try{ f=JSON.parse(localStorage.getItem('dcc.v2.t1.fin')||'null'); }catch(e){}
   if(!f) return; let ch=false; stSlides(1).forEach(x=>{ if(!done.has(x)){ done.add(x); slides[x].classList.add('done'); entered.add(x); ch=true; } }); if(ch){ save(); ui(); } }
-syncV2(); addEventListener('pageshow',()=>{ syncV2(); if(typeof updateStage==='function') updateStage(); });
+syncV2(); addEventListener('pageshow',()=>{ document.documentElement.classList.remove('leaving','boot'); syncV2(); if(typeof updateStage==='function') updateStage(); });
 function nextStage(){ for(let k=1;k<=3;k++) if(!stLocked(k)&&!stFin(k)) return k; return 1; }
-function stageGo(k){ if(k===1){ sfx.click(); complete(MENU); location.href=V2_T1; return; } if(stLocked(k)){ sfx.bad(); toast('Tahap ini terkunci. Selesaikan Tahap '+(k-1)+' dulu.'); return; }
+function stageGo(k){ if(k===1){ sfx.click(); complete(MENU); leaveTo(V2_T1); return; } if(stLocked(k)){ sfx.bad(); toast('Tahap ini terkunci. Selesaikan Tahap '+(k-1)+' dulu.'); return; }
   sfx.click(); complete(MENU); const sl=stSlides(k); const j=sl.find(x=>!done.has(x)); const t=j===undefined?sl[0]:j; if(k===2&&window.PKI){ goto(done.has(sl[0])&&!stFin(2)?window.PKI:sl[0],true); return; } if(OPEN_STAGES.includes(k)){ goto(t,true); return; } goto(Math.min(t,unlocked),false); }
 function updateStage(){ $$('.stage').forEach((b,j)=>{ const k=j+1, sl=stSlides(k), c=sl.filter(x=>done.has(x)).length, lock=stLocked(k), st=$('.st',b);
   b.classList.toggle('locked',lock); if(lock) b.setAttribute('aria-disabled','true'); else b.removeAttribute('aria-disabled');
@@ -566,6 +567,10 @@ SPECS.forEach(s=>{ const sl=s.el, i=slides.indexOf(sl), say=t=>dlg[i].say('host'
 $$('.mt').forEach(mt=>{ const left=mt.firstElementChild; const upd=()=>{ const n=$$('.chip:not(.placed)',left).length; mt.classList.toggle('few',n>0&&n<=2); }; upd(); new MutationObserver(upd).observe(mt,{childList:true,subtree:true}); });
 restore(); ui();
 /* buka slide dari URL (tautan langsung atau muat ulang) */
-{ const t=parseHash(location.hash); if(t!==0&&t!=null){ routing=true; routeTo(t); } setTimeout(()=>{ booted=true; },1500); }
+{ const t=parseHash(location.hash);
+  if(typeof t==='number'&&t>0&&!toV2(t)){ routing=true; for(let k=0;k<=t;k++) reveal(k); unlocked=Math.max(unlocked,t); jump(t); }
+  else if(t!==0&&t!=null){ routing=true; routeTo(t); }
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('boot')));
+  setTimeout(()=>{ booted=true; },1500); }
 window.deckApi={complete,goto,unlockAll(){for(let i=0;i<N-1;i++)complete(i)}};
 })();

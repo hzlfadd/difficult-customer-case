@@ -571,3 +571,9 @@ body[data-ty=flip] .panel{width:min(900px,100%)}.fc{height:clamp(150px,22.6vh,19
 button.ttl{padding:6px 10px 6px 6px;border-radius:14px;transition:background .15s}
 button.ttl:hover{background:rgba(255,255,255,.7)}
 @media (max-width:900px){.home.map span{display:none}.home.map{padding:0;width:44px;justify-content:center}}
+
+/* v2-13: pudar masuk saat halaman dibuka, pudar keluar saat kembali ke peta */
+body{opacity:0;transition:opacity .35s ease}
+html.ready body{opacity:1}
+html.leaving body{opacity:0;transition-duration:.25s}
+@media (prefers-reduced-motion:reduce){body{transition:none}}
