@@ -25,20 +25,9 @@ let toastT; function toast(t){ let el=document.getElementById('toast'); if(!el){
 
 /* ---------- elemen ---------- */
 const panel=$('#panel'), bub=$('#bub'), who=$('#who'), say=$('#say'), chr=$('#char'), next=$('#next'), prev=$('#prev'), hint=$('#hint'), nextT=$('#nextT');
-let interacted=false, curSay='', curWho='host';
-addEventListener('pointerdown',()=>{ interacted=true; },{once:true,capture:true});
-addEventListener('keydown',()=>{ interacted=true; },{once:true,capture:true});
-
-/* suara karakter ditunda dulu: ubah ke true untuk menyalakan tombol Dengarkan dan speaker lagi */
-const VOICE=false;
-if(!VOICE){ $('#play').hidden=true; $('#snd').hidden=true; }
-function speak(w,t,pop){ curWho=w; curSay=t; who.textContent=CAST[w].n; say.textContent=t;
-  if(pop){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); }
-  if(VOICE&&interacted&&window.Voice) Voice.play(w,t); }
-$('#play').addEventListener('click',()=>{ interacted=true; if(window.Voice){ Voice.on=true; syncSnd(); Voice.play(curWho,curSay); } });
-function syncSnd(){ const on=!window.Voice||Voice.on; $('#snd').setAttribute('aria-pressed',on);
-  $('#sndIc').innerHTML=on?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'; }
-$('#snd').addEventListener('click',()=>{ if(window.Voice){ Voice.on=!Voice.on; syncSnd(); } });
+/* balon bicara karakter (teks saja, tanpa suara) */
+function speak(w,t,pop){ who.textContent=CAST[w].n; say.textContent=t;
+  if(pop){ bub.classList.remove('pop'); void bub.offsetWidth; bub.classList.add('pop'); } }
 
 /* ---------- bar atas: bagian tahap ---------- */
 function drawParts(){ const cur=S[st.i].part;
@@ -188,5 +177,5 @@ addEventListener('keydown',e=>{ if(document.body.classList.contains('desk-on')||
   const t=e.target; if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return;
   const m={a:0,b:1,c:2,'1':0,'2':1,'3':2}[e.key.toLowerCase()]; if(m==null) return;
   const o=$$('.opt',panel)[m]; if(o&&!o.disabled){ e.preventDefault(); o.click(); o.focus(); } });
-syncSnd(); render();
+render();
 })();
