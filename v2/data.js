@@ -57,10 +57,9 @@ window.T1={
    no:'Belum tepat. Lihat lagi: Zoe sedang menerjemahkan bahasa mekanik.'},
 
   {ty:'type', part:'peran', bg:'meja', who:'leia', tag:'Praktik mengetik',
-   t:'Sapa pelanggan lewat chat',
    say:'Permisi, saya mau servis mobil. Bisa dibantu?',
-   tip:'Ketik sapaan di bawah persis seperti contohnya. Huruf yang benar berubah hijau.',
-   target:'Selamat pagi, Bu. Ada yang bisa kami bantu?'},
+   lines:[['Permisi, saya mau servis mobil. Bisa dibantu?','Selamat pagi, Bu. Ada yang bisa kami bantu?'],
+          ['AC mobil saya kurang dingin, Mbak.','Baik, Bu. Sejak kapan AC-nya kurang dingin?']]},
 
   {ty:'cards', part:'ciri', bg:'depan', who:'rian', tag:'Konsep',
    t:'Empat ciri layanan di bengkel',
@@ -91,6 +90,11 @@ window.T1={
    o:['Tidak berwujud','Tidak tahan lama','Bervariasi'], a:2,
    ok:'Betul! Kualitas layanan bisa berbeda tergantung siapa yang melayani.',
    no:'Belum tepat. Perhatikan: yang berbeda adalah petugasnya.'},
+
+  {ty:'text', part:'ciri', bg:'meja', who:'rian', tag:'Jawab dengan kata-katamu',
+   say:'Sekarang coba jelaskan dengan kata-katamu sendiri, ya.',
+   q:'Menurutmu, kenapa ruang tunggu yang bersih penting bagi pelanggan bengkel?',
+   pre:'Ingat ciri layanan "tidak berwujud": pelanggan menilai dari hal yang terlihat.'},
 
   {ty:'summary', part:'ringkas', bg:'ruang', who:'host', tag:'Ringkasan',
    t:'Yang sudah kamu pelajari',

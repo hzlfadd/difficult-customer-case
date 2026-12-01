@@ -233,3 +233,11 @@ svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-lin
 .lead{margin-bottom:14px}
 .prog{margin-bottom:14px}
 .msgs{align-content:start}.m{justify-self:start}.m.me{justify-self:end}
+
+/* ---------- adegan meja SA (latihan mengetik, dari css/typing.css) ---------- */
+:root{--f-body:var(--f);--f-display:var(--f)}
+.desk{position:fixed;inset:0;z-index:3;display:none}
+body.desk-on .desk{display:block}
+body.desk-on .stagearea{display:none}
+.dk{position:absolute;inset:0}
+.bub:has(.play[hidden]) p{margin-bottom:2px}

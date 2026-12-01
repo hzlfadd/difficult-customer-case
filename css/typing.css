@@ -1,0 +1,183 @@
+/* Adegan meja SA untuk latihan mengetik (dipakai web utama dan tampilan v2) */
+/* ===== v60: Latihan Mengetik orang pertama (meja CS Shop & Drive) ===== */
+.ty-slide .dlg{display:none!important}
+.ty{position:absolute;inset:0;overflow:hidden;background:#0E2F63;font-family:var(--f-body)}
+.ty-stage{position:absolute;left:50%;top:50%;width:max(100%,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%);user-select:none;cursor:text}
+.ty-bg{position:absolute;inset:0;width:100%;height:100%}
+/* monitor */
+.ty-mon{position:absolute;left:26.5%;top:10.5%;width:47%;height:39.5%;padding:.9% .9% 1.6%;border-radius:14px;background:linear-gradient(180deg,#1B2A44,#0F1B2E);box-shadow:0 18px 40px rgba(2,10,26,.5),inset 0 0 0 2px #26385A}
+.ty-led{position:absolute;left:50%;bottom:.55%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#2BB673;box-shadow:0 0 8px #2BB673}
+.ty-scr{height:100%;border-radius:6px;overflow:hidden;background:#F4F7FB;transition:box-shadow .2s}
+.ty-scr.sent{box-shadow:inset 0 0 0 4px var(--lime)}
+.ty-app{display:flex;flex-direction:column;height:100%;color:#16294A}
+.ty-app header{flex:none;display:flex;align-items:center;gap:10px;padding:.55em .9em;background:var(--navy);color:#fff;font-size:clamp(12px,.95vw,16px)}
+.ty-app header b{font:800 1.25em/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+.ty-app header span{color:rgba(255,255,255,.72);font-weight:600}
+.ty-app header em{margin-left:auto;font-style:normal;font:800 1em/1 ui-monospace,Consolas,monospace;color:var(--lime);letter-spacing:.06em}
+.ty-chat{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:.6em .9em;font-size:clamp(12px,.92vw,15px);scrollbar-width:none}
+.ty-msg{max-width:78%;margin:0;padding:.45em .75em .5em;border-radius:12px;line-height:1.4}
+.ty-msg span{display:block;margin-bottom:2px;font:800 .72em/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.ty-msg.in{align-self:flex-start;background:#fff;border:1px solid #DCE5F0;border-bottom-left-radius:4px}
+.ty-msg.out{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.ty-msg.out span{color:var(--lime);opacity:1}
+.ty-type{flex:none;margin:0 .9em;padding:.55em .8em .6em;border-radius:12px;background:#fff;border:2px solid #CFDBEC}
+.ty.on .ty-type{border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,108,194,.12)}
+.ty-lab{display:block;margin-bottom:.2em;font:800 clamp(10px,.72vw,12px)/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#5A6E90}
+.ty-txt{margin:0;font:600 clamp(16px,1.42vw,23px)/1.5 var(--f-body);letter-spacing:.01em;color:#9AA8BD;word-break:break-word}
+.ty-txt span{white-space:pre-wrap;border-radius:3px}
+.ty-txt .ok{color:var(--navy)}
+.ty-txt .no{color:#fff;background:#E0332D}
+.ty-txt .cur{color:#16294A;background:rgba(232,244,60,.55);box-shadow:inset 0 -3px 0 var(--blue)}
+@media (prefers-reduced-motion:no-preference){ .ty.on .ty-txt .cur{animation:tyCaret 1s steps(1) infinite} }
+@keyframes tyCaret{50%{box-shadow:inset 0 -3px 0 transparent}}
+.ty-app footer{flex:none;display:flex;align-items:center;gap:1em;padding:.6em .9em .7em;font-size:clamp(11px,.85vw,14px);color:#5A6E90;font-weight:600}
+.ty-app footer b{color:var(--navy);font:800 1.15em/1 ui-monospace,Consolas,monospace}
+.ty-pg{flex:1;height:8px;border-radius:99px;background:#DCE5F0;overflow:hidden}
+.ty-pg i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#2F8CE8,var(--blue));transition:width .2s}
+/* layar selesai */
+.ty-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6em;text-align:center;font-size:clamp(12px,.95vw,16px)}
+.ty-badge{padding:.35em .9em;border-radius:99px;background:var(--lime);color:var(--navy);font-weight:800}
+.ty-done h3{margin:0;font:800 2em/1 var(--f-display);color:var(--navy);text-transform:uppercase;letter-spacing:.02em}
+.ty-big{display:flex;gap:1.6em;margin:.4em 0}
+.ty-big div{display:flex;flex-direction:column;gap:.2em}
+.ty-big b{font:800 2.1em/1 ui-monospace,Consolas,monospace;color:var(--blue)} .ty-big span{font-weight:700;color:#5A6E90}
+.ty-acts{display:flex;gap:.8em}
+.ty-btn{border:0;border-radius:12px;padding:.75em 1.6em;font:800 1em/1 var(--f-body);color:#fff;cursor:pointer;background:linear-gradient(180deg,#2F8CE8,var(--blue) 55%,#0A57A3);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 4px 0 #084C8B;transition:transform .12s,box-shadow .12s}
+.ty-btn:hover{transform:translateY(-2px)} .ty-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #084C8B}
+.ty-btn.ghost{background:#fff;color:var(--navy);border:2px solid #CFDBEC;box-shadow:0 3px 0 #CFDBEC}
+.ty-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* keyboard 3D */
+.ty-kbw{position:absolute;left:21%;top:57%;width:58%;height:31%;perspective:900px;perspective-origin:50% -30%}
+.ty-kb{position:absolute;inset:0;display:flex;flex-direction:column;gap:3.2%;padding:2.2% 2.4% 3%;border-radius:18px;background:linear-gradient(180deg,#22314D,#121C2E);
+  transform:rotateX(44deg);transform-origin:50% 100%;box-shadow:0 26px 0 #0A111E,0 40px 50px rgba(2,8,20,.55)}
+.ty-row{flex:1;display:flex;gap:1.1%}
+.ty-k{flex:var(--w,1) 0 0;display:grid;place-items:center;border-radius:7px;background:linear-gradient(180deg,#F8FAFD,#DCE5F1);color:#1B2A44;
+  font:800 clamp(9px,.95vw,16px)/1 var(--f-body);box-shadow:0 5px 0 #7E8DA6,0 6px 6px rgba(0,0,0,.25);transition:transform .07s,box-shadow .07s,background .12s}
+.ty-k i{font-style:normal}
+.ty-k.nx{background:linear-gradient(180deg,#F8FFB8,#E8F43C);box-shadow:0 5px 0 #A4AE1D,0 0 0 3px rgba(232,244,60,.45)}
+.ty-k.dn{transform:translateY(4px);box-shadow:0 1px 0 #7E8DA6,0 1px 2px rgba(0,0,0,.25);background:linear-gradient(180deg,#D6E5F7,#BCD3EE)}
+.ty-k.nx.dn{background:linear-gradient(180deg,#E8F43C,#CFDA2A)}
+/* tangan */
+.ty-hw{position:absolute;bottom:-9%;width:17.5%;transition:transform .09s cubic-bezier(.2,.8,.3,1);will-change:transform;pointer-events:none}
+.ty-hw.L{left:26%} .ty-hw.R{left:56.5%}
+.ty-hw.back{transition:transform .42s cubic-bezier(.3,.7,.3,1)}
+.ty.fast .ty-hw:not(.back){transition-duration:.06s}
+.ty-hw.R .ty-hi{transform:scaleX(-1)}
+.ty-hsvg{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(2,8,20,.45))}
+@media (prefers-reduced-motion:no-preference){ .ty-hsvg{animation:tyIdle 3.2s ease-in-out infinite} .ty-hw.R .ty-hsvg{animation-delay:-1.6s} .ty.fast .ty-hsvg{animation:none} }
+@keyframes tyIdle{50%{transform:translateY(3px) rotate(.6deg)}}
+.ty-f{transform-box:fill-box;transform-origin:50% 100%;transition:transform .08s}
+.ty-f.p{transform:translateY(-7px) scaleY(.88)}
+.ty-f.p rect:first-child{fill:#E8B08A}
+/* ajakan mulai + input tersembunyi */
+.ty-start{position:absolute;left:50%;top:66%;transform:translate(-50%,-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 28px;border:0;border-radius:18px;cursor:pointer;
+  background:rgba(10,42,90,.92);color:#fff;box-shadow:0 0 0 3px var(--lime),0 18px 40px rgba(2,8,20,.5);font-family:var(--f-body)}
+.ty-start b{font-size:clamp(15px,1.25vw,20px)} .ty-start span{font-size:clamp(12px,.9vw,14px);color:rgba(255,255,255,.75);font-weight:600}
+.ty.on .ty-start{display:none}
+@media (prefers-reduced-motion:no-preference){ .ty:not(.on) .ty-start{animation:tyPulse 2s ease-in-out infinite} }
+@keyframes tyPulse{50%{box-shadow:0 0 0 7px rgba(232,244,60,.5),0 18px 40px rgba(2,8,20,.5)}}
+.ty-in{position:absolute;left:50%;top:40%;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none}
+.ty-note{position:absolute;z-index:2;display:block;padding:.55em .7em;font:800 clamp(9px,.72vw,12px)/1.25 var(--f-body);font-style:normal;color:#0A2A5A;box-shadow:0 6px 10px rgba(2,8,20,.3)}
+.ty-note.a{right:-3.2%;top:-5%;background:var(--lime);transform:rotate(6deg)}
+.ty-note.b{left:-3%;bottom:6%;background:#9FD3FF;transform:rotate(-7deg)}
+.ty-note.b{left:-4.5%;bottom:-7%}
+.ty-note.a{right:-6%;top:10%}
+/* v60b: mode jawaban bebas (pertanyaan terbuka) */
+.ty-msg.ty-ask{max-width:88%;background:#E6F1FC;border-color:#BFD8F5;color:var(--navy);font-weight:700}
+.ty-msg.ty-ask span{color:var(--blue);opacity:1}
+.ty-msg.ty-ctx{max-width:88%}
+.ty-msg.ty-ctx .scr,.ty-msg.ty-ctx p{margin:0;padding:0;border:0;background:none;font-size:inherit;line-height:1.4}
+.ty-type.ty-free{max-height:34%;overflow:auto;scrollbar-width:thin}
+.ty-free .ty-txt{font-size:clamp(14px,1.15vw,19px);color:var(--navy)}
+.ty-free .ty-txt .ty-ph{color:#9AA8BD;font-weight:500}
+.ty-free .ty-txt .cur{display:inline-block;width:2px;margin-left:1px;background:var(--blue);box-shadow:none;border-radius:1px}
+@media (prefers-reduced-motion:no-preference){ .ty.on .ty-free .ty-txt .cur{animation:tyBlink 1s steps(1) infinite} }
+@keyframes tyBlink{50%{opacity:0}}
+.ty:not(.on) .ty-free .ty-txt .cur{opacity:0}
+.ty-msgx{flex:1;color:var(--bad);font-weight:700}
+.ty-btn.ty-send{margin-left:auto;padding:.6em 1.1em;font-size:1em}
+.ty-btn.ty-send:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.ty-quote{max-width:86%;margin:.2em 0;color:#16294A;font-weight:600;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ty-note2{margin:0;color:#5A6E90;font-size:.85em}
+.ty-q{flex:none;margin:0 .9em .45em;padding:.5em .8em;border-radius:10px;background:#E6F1FC;color:var(--navy);font:700 clamp(13px,1.02vw,17px)/1.4 var(--f-body)}
+.ty-q span{display:block;margin-bottom:2px;font:800 .7em/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.ty-type.ty-free{max-height:30%;min-height:3.4em}
+.ty.fin .ty-start{display:none}
+/* v60c: ruang kantor, monitor lebih dekat, teks layar lebih besar */
+.ty{background:#EDE3D2}
+.ty-mon{left:22.5%;top:8.6%;width:55%;height:45.6%;padding:.8% .8% 1.4%;box-shadow:0 22px 46px rgba(40,28,10,.35),inset 0 0 0 2px #2E394C}
+.ty-app header{font-size:clamp(14px,1.15vw,20px);padding:.5em .9em}
+.ty-chat{font-size:clamp(14px,1.12vw,19px);gap:8px}
+.ty-msg{max-width:84%}
+.ty-q{font-size:clamp(16px,1.32vw,23px)}
+.ty-txt{font-size:clamp(19px,1.7vw,29px)}
+.ty-free .ty-txt{font-size:clamp(17px,1.42vw,25px)}
+.ty-lab{font-size:clamp(11px,.82vw,14px)}
+.ty-app footer{font-size:clamp(13px,1vw,17px)}
+.ty-done{font-size:clamp(14px,1.15vw,19px)}
+.ty-start{top:69%}
+
+/* v60d: layar bertema situs, properti lebih nyata, animasi lebih hidup */
+.ty-scr{position:relative;background:linear-gradient(180deg,#F7FAFE,#EEF3F9)}
+.ty-scr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.08) 100%)}
+.ty-app header{background:linear-gradient(180deg,#123A78,var(--navy));box-shadow:inset 0 -2px 0 var(--lime)}
+.ty-dots{display:flex;gap:6px;font-style:normal}
+.ty-dots b{width:.62em;height:.62em;border-radius:50%;background:rgba(255,255,255,.3)}
+.ty-dots b:first-child{background:var(--lime)}
+.ty-app header em{padding:.2em .6em;border-radius:99px;background:rgba(232,244,60,.14)}
+/* mode jawaban */
+.ty-fm .ty-qb{flex:none;margin:.8em .9em .55em;padding:.7em .95em .8em;border-radius:12px;background:#fff;box-shadow:0 1px 0 #DCE5F0,0 6px 16px rgba(10,42,90,.07)}
+.ty-qb span{display:flex;align-items:center;gap:8px;font:800 clamp(10px,.78vw,13px)/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#5A6E90}
+.ty-qb span::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--lime);box-shadow:inset 0 0 0 1px rgba(10,42,90,.25)}
+.ty-qb p{margin:.35em 0 0;font:700 clamp(17px,1.5vw,26px)/1.38 var(--f-body);color:var(--navy)}
+.ty-ctx2{flex:none;margin:0 .9em .55em;padding:.5em .8em;border-radius:10px;background:#E6F1FC;font-size:clamp(12px,.95vw,16px);color:#16294A}
+.ty-ctx2 span{display:block;margin-bottom:2px;font:800 .72em/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.ty-ctx2 .scr,.ty-ctx2 p{margin:0;padding:0;border:0;background:none;font-size:inherit;line-height:1.4}
+.ty-fm .ty-type.ty-free{flex:1;min-height:0;max-height:none;margin:0 .9em;border-radius:12px;background:#fff;transition:border-color .2s,box-shadow .2s}
+.ty.on .ty-fm .ty-free{border-color:var(--blue);box-shadow:0 0 0 4px rgba(11,108,194,.12)}
+.ty-fm footer{gap:.8em;padding:.6em .9em .75em}
+.ty-wc{padding:.35em .8em;border-radius:99px;background:#E6EEF8;color:var(--navy)}
+.ty-wc b{font-family:var(--f-body)!important}
+.ty-btn i{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-left:.45em;border-radius:50%;background:var(--lime);color:var(--navy);font-style:normal;font-weight:900}
+.ty-btn.ty-send{padding:.5em .6em .5em 1.1em;font-size:1.02em}
+.ty-btn.ty-send:disabled{filter:grayscale(.7);opacity:.5}
+/* layar selesai */
+.ty-check{width:3.4em;height:3.4em;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ty-check circle{stroke:var(--good);stroke-width:4;stroke-dasharray:150;stroke-dashoffset:0}
+.ty-check path{stroke:var(--good);stroke-width:5;stroke-dasharray:40;stroke-dashoffset:0}
+.ty-done h3{font-size:1.9em}
+/* keyboard lebih timbul */
+.ty-kb{background:linear-gradient(180deg,#2A3A58,#141E31);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 26px 0 #0A111E,0 44px 50px rgba(30,20,6,.45)}
+.ty-k{position:relative;background:linear-gradient(180deg,#FFFFFF 0%,#EEF2F8 45%,#D2DAE6 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(10,30,60,.1),0 5px 0 #6E7D96,0 7px 8px rgba(0,0,0,.32)}
+.ty-k::after{content:"";position:absolute;inset:-3px;border-radius:9px;border:2px solid var(--lime);opacity:0;pointer-events:none}
+/* tangan lebih bervolume */
+.ty-hsvg{filter:drop-shadow(0 18px 20px rgba(40,24,8,.38))}
+@media (prefers-reduced-motion:no-preference){
+ .ty-txt .nw{display:inline-block;animation:tyPop .18s cubic-bezier(.2,1.6,.4,1)}
+ .ty-k.dn::after{animation:tyRing .32s ease-out}
+ .ty-btn.ty-send.ready{animation:tyGlow 2s 1s ease-in-out infinite} .ty-btn.ty-send.ready.wake{animation:tyWake .5s cubic-bezier(.2,1.5,.4,1),tyGlow 2s 1s ease-in-out infinite}
+ .ty-check circle{animation:tyDraw .6s ease-out both}
+ .ty-check path{animation:tyDraw2 .4s .45s ease-out both}
+ .ty-done>*{animation:tyRise .35s cubic-bezier(.2,.8,.2,1) both} .ty-done>*:nth-child(2){animation-delay:.12s} .ty-done>*:nth-child(3){animation-delay:.2s} .ty-done>*:nth-child(n+4){animation-delay:.28s}
+ .ty-steam path{animation:tySteam 3.4s ease-in-out infinite} .ty-steam path+path{animation-delay:-1.7s}
+ .ty.on .ty-fm .ty-free{animation:tyBreath 2.6s ease-in-out infinite}
+}
+@keyframes tyPop{0%{transform:translateY(-3px) scale(1.45);color:var(--blue)}100%{transform:none}}
+@keyframes tyRing{0%{opacity:.95;transform:scale(.9)}100%{opacity:0;transform:scale(1.18)}}
+@keyframes tyWake{0%{transform:scale(.94)}55%{transform:scale(1.06)}100%{transform:none}}
+@keyframes tyGlow{50%{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.35),0 4px 0 #084C8B,0 0 0 6px rgba(232,244,60,.35)}}
+@keyframes tyDraw{from{stroke-dashoffset:150}}
+@keyframes tyDraw2{from{stroke-dashoffset:40}}
+@keyframes tyRise{from{opacity:0;transform:translateY(8px)}}
+@keyframes tySteam{0%{opacity:0;transform:translateY(6px)}30%{opacity:.6}100%{opacity:0;transform:translateY(-26px)}}
+@keyframes tyBreath{50%{box-shadow:0 0 0 7px rgba(11,108,194,.08)}}
+.ty-f.p>path:first-child{fill:#E9B28C}
+/* v60e: tangan pose mengetik (miring ke dalam, lengan dari sudut bawah) */
+.ty-hw{width:25%;bottom:-27%}
+.ty-hw.L{left:17.5%} .ty-hw.R{left:57.5%}
+.ty-hsvg{overflow:visible}
+.ty-f.p>path:first-child{fill:none} .ty-f.p>path:nth-child(2){fill:#EDB792}
+/* v60f: panah tombol: ikon padat, tepat di tengah lingkaran */
+.ty-btn{display:inline-flex;align-items:center;justify-content:center}
+.ty-btn i{display:grid;place-items:center;width:1.6em;height:1.6em;margin-left:.55em;line-height:0;flex:none}
+.ty-btn i svg{display:block;width:62%;height:62%;fill:currentColor;stroke:none}
