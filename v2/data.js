@@ -32,7 +32,7 @@ window.T1={
 
   {ty:'cards', part:'peran', bg:'ruang', who:'zoe', tag:'Konsep',
    t:'Tiga peran di meja layanan',
-   lead:'Di meja layanan, kamu memegang tiga peran sekaligus. Ketuk tiap kartu.',
+   lead:'Ketuk tiap kartu untuk melihat artinya.',
    say:'Halo, aku Zoe. Ini tiga peran yang kujalani setiap hari di meja layanan.',
    items:[
     {n:'Penyambut', s:'Kesan pertama', ic:IC.smile, img:PX(4269203),
@@ -45,7 +45,7 @@ window.T1={
      say:'Pelanggan tidak paham istilah mekanik. Tugasku menerjemahkannya jadi bahasa sehari-hari.'},
     {n:'Penyelesai', s:'Sampai tuntas', ic:IC.check, img:PX(8101312),
      d:'Kamu mencatat keluhan, mencari solusinya, lalu memastikan pelanggan benar-benar terbantu.',
-     ex:'Setelah servis selesai, kamu menelepon pelanggan untuk memastikan masalahnya tidak muncul lagi.',
+     ex:'Setelah servis, kamu menelepon pelanggan untuk memastikan masalahnya sudah beres.',
      say:'Pekerjaanku belum selesai saat mobil keluar. Aku telepon pelanggan untuk memastikan semuanya beres.'}
    ]},
 
@@ -63,7 +63,7 @@ window.T1={
 
   {ty:'flip', part:'ciri', bg:'depan', who:'rian', tag:'Konsep',
    t:'Empat ciri layanan di bengkel',
-   lead:'Layanan berbeda dengan barang. Ketuk tiap kartu untuk membaliknya.',
+   lead:'Ketuk kartu untuk membaliknya.',
    say:'Aku Rian, mekanik. Layanan servis itu beda dengan jualan barang. Ini empat cirinya.',
    items:[
     {n:'Tidak berwujud', s:'Intangibility', ic:IC.eye, img:PX(8834029),

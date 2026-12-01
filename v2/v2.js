@@ -150,7 +150,7 @@ function deskScreen(s){ const i=st.i;
   sims[i].enter(); }
 
 function summary(s){ const tot=s.cols.reduce((a,c)=>a+c.li.length,0);
-  panel.innerHTML=head(s)+'<div class="rc"><p class="lead" style="margin:0">Tes ingatan: sebutkan artinya dalam hati, lalu ketuk untuk mengecek.</p><span class="rcn"><b id="rn">0</b>/'+tot+'</span><button class="btn ghost sm" id="rall" type="button">Buka semua</button></div>'
+  panel.innerHTML=head(s)+'<div class="rc"><p class="lead" style="margin:0">Ingat artinya dulu, lalu ketuk untuk mengecek.</p><span class="rcn"><b id="rn">0</b>/'+tot+'</span><button class="btn ghost sm" id="rall" type="button">Buka semua</button></div>'
    +'<div class="sum">'+s.cols.map(c=>'<div class="sumc"><h3><span class="ic sm"><svg viewBox="0 0 24 24">'+c.ic+'</svg></span>'+c.h+'</h3><ul>'
    +c.li.map(l=>'<li><button class="rv" type="button" aria-expanded="false"><i>'+CK+'</i><b>'+l[0]+'</b><span class="mn">'+l[1]+'</span></button></li>').join('')+'</ul></div>').join('')+'</div>';
   const cnt=()=>{ $('#rn').textContent=$$('.rv.open',panel).length; };
@@ -178,7 +178,7 @@ function quiz(s){ const Q=st.quiz[st.i]||(st.quiz[st.i]={a:[]}); const n=Q.a.len
 function fin(s){ const qi=S.findIndex(x=>x.ty==='quiz'), Q=st.quiz[qi]||{a:[]}, qs=S[qi].qs, sc=Q.a.filter((x,k)=>x===qs[k].a).length;
   panel.innerHTML='<div class="done"><span class="ic"><svg viewBox="0 0 24 24">'+IC.award+'</svg></span><h1 class="h h1" style="margin-top:16px">Tahap 1 selesai!</h1>'
    +'<div class="score">'+qs.map((q,k)=>'<i class="'+(k<sc?'on':'')+'">'+STAR+'</i>').join('')+'</div>'
-   +'<p class="lead" style="margin:6px auto 0">Kamu sudah mengenal tiga peran CS dan empat ciri layanan. Skor uji pemahaman: '+sc+' dari '+qs.length+'.</p>'
+   +'<p class="lead" style="margin:6px auto 0">Skor uji pemahaman: <b>'+sc+' dari '+qs.length+'</b></p>'
    +'<div class="acts"><button class="btn ghost" id="rs" type="button">Ulangi Tahap 1</button><a class="btn y" href="../index.html#/peta" style="text-decoration:none">Kembali ke peta belajar</a></div></div>';
   $('#rs').addEventListener('click',()=>{ done.clear(); st={i:0,done:[],seen:{},quiz:{}}; save(); render(); }); }
 
