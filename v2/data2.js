@@ -103,7 +103,7 @@ window.T1={
    ok:'Tepat! Cepat menanggapi dan mengakui perasaannya adalah daya tanggap dan empati.',
    no:'Belum tepat. Pelanggan yang kecewa butuh ditanggapi segera, bukan disuruh antre atau dibantah.'},
 
-  {ty:'sort', part:'mutu', bg:'depan', who:'host', tag:'Permainan',
+  {ty:'sort', part:'mutu', wide:1, bg:'depan', who:'host', tag:'Permainan',
    t:'Sortir Kilat: lima dimensi',
    lead:'Masukkan tiap contoh ke dimensi yang tepat. Tekan angka 1–5 atau klik kotaknya.',
    say:'Saatnya main! Setiap contoh layanan masuk ke salah satu dari lima dimensi. Kejar kombonya!',
@@ -178,7 +178,7 @@ window.T1={
    ok:'Tepat! PKB diterbitkan setelah diagnosis selesai dan disetujui pelanggan.',
    no:'Belum tepat. PKB adalah perintah kerja resmi, jadi pelanggan harus paham dan setuju dulu.'},
 
-  {ty:'detect', part:'keluhan', bg:'ruang', who:'leia', tag:'Permainan',
+  {ty:'detect', part:'keluhan', wide:1, bg:'ruang', who:'leia', tag:'Permainan',
    t:'Detektif Keluhan',
    lead:'Ketuk kalimat penting di cerita, lalu pilih kolom PKB yang cocok.',
    say:'Mbak, dengar dulu ya! AC mobil saya bermasalah, saya buru-buru, besok ada acara keluarga!',
@@ -239,7 +239,7 @@ window.T1={
      say:'Tindak lanjut membuat pelanggan tenang menunggu.'}
    ]},
 
-  {ty:'sort', part:'respons', bg:'ruang', who:'zoe', tag:'Permainan',
+  {ty:'sort', part:'respons', wide:1, bg:'ruang', who:'zoe', tag:'Permainan',
    t:'Sortir Kilat: bikin kesal atau menenangkan?',
    lead:'Geser tiap kalimat Zoe: tombol ← kalau bikin kesal, → kalau menenangkan.',
    say:'Kali ini kalimatku yang diuji. Mana yang bikin pelanggan kesal, mana yang menenangkan?',
@@ -258,7 +258,7 @@ window.T1={
     {t:'"Silakan duduk dulu, Bu. Saya ambilkan minum sambil kita cek bersama."', b:1, why:'Menyambut dengan ramah dan mengajak memeriksa bersama.'}
    ]},
 
-  {ty:'branch', part:'respons', bg:'ruang', who:'leia', tag:'Permainan',
+  {ty:'branch', part:'respons', wide:1, bg:'ruang', who:'leia', tag:'Permainan',
    t:'Jaga Emosi Leia',
    lead:'Pilih respons Zoe. Pilihanmu mengubah emosi Leia dan akhir ceritanya.',
    say:'Sudah dua jam saya menunggu, mobil belum selesai juga! Kalian niat kerja nggak sih?',
@@ -281,7 +281,7 @@ window.T1={
    bad:{t:'Leia pergi dengan kecewa', d:'Emosinya masih tinggi. Coba lagi dan perhatikan: empati dulu, lalu solusi yang jelas.'}},
 
   /* ===== 4. PRAKTIK LANGSUNG (mengevaluasi & mencipta) ===== */
-  {ty:'phone', part:'praktik', bg:'meja', who:'leia', tag:'Permainan',
+  {ty:'phone', part:'praktik', wide:1, bg:'meja', who:'leia', tag:'Permainan',
    t:'Telepon Berdering',
    lead:'Angkat sebelum dering ketiga, lalu jawab tiap pertanyaan Leia.',
    say:'Kring... kring...',
@@ -305,7 +305,7 @@ window.T1={
         {t:'"Ya sudah, Bu. Sampai jumpa."',fb:'Tidak ada tindak lanjut dan terkesan terburu-buru.'}]}
    ]},
 
-  {ty:'chat', part:'praktik', bg:'meja', who:'leia', tag:'Tantangan akhir',
+  {ty:'chat', part:'praktik', wide:1, bg:'meja', who:'leia', tag:'Tantangan akhir',
    t:'Chat Bebas: Leia & Rian',
    lead:'Balas chat dengan kalimatmu sendiri. Tidak ada contoh: tenangkan Leia dan terjemahkan istilah Rian.',
    say:'Saya tunggu jawabannya ya, Mbak.'},

@@ -18,9 +18,11 @@ let offKey=null; const onKey=fn=>{ if(offKey) offKey(); document.addEventListene
 const opt=()=>A.st.opt||(A.st.opt={});
 const timerToggle=()=>'<label class="tgl"><input type="checkbox" id="notime"'+(opt().notime?' checked':'')+'><span></span>Tanpa batas waktu</label>';
 const bindToggle=()=>{ const c=$('#notime',panel); if(c) c.addEventListener('change',()=>{ opt().notime=c.checked; A.save(); }); };
+const emoCol=e=>'hsl('+Math.round(140-1.4*e)+' 72% 44%)';
+const emoTxt=e=>e<=35?'Tenang':e<=55?'Mulai reda':e<=78?'Kesal':'Marah';
 const emoFace=e=>e<=35?'🙂':e<=55?'😐':e<=78?'😠':'😡';
-const meter=(e,lb)=>'<div class="emo2"><b>'+(lb||'Emosi Leia')+'</b><span class="tr"><i style="left:'+e+'%">'+emoFace(e)+'</i></span><small id="emot">'+(e<=35?'Tenang':e<=55?'Mulai reda':e<=78?'Kesal':'Marah')+'</small></div>';
-const setMeter=(root,e)=>{ const i=$('.emo2 i',root); if(!i) return; i.style.left=e+'%'; i.textContent=emoFace(e); $('#emot',root).textContent=e<=35?'Tenang':e<=55?'Mulai reda':e<=78?'Kesal':'Marah'; i.parentNode.parentNode.classList.remove('bump'); void i.offsetWidth; i.parentNode.parentNode.classList.add('bump'); };
+const meter=(e,lb)=>'<div class="emo2" style="--ec:'+emoCol(e)+'"><b>'+(lb||'Emosi Leia')+'</b><span class="tr"><i style="left:'+e+'%">'+emoFace(e)+'</i></span><small id="emot">'+(e<=35?'Tenang':e<=55?'Mulai reda':e<=78?'Kesal':'Marah')+'</small></div>';
+const setMeter=(root,e)=>{ root.style.setProperty('--ec',emoCol(e)); $$('.emo2',root).forEach(m=>m.style.setProperty('--ec',emoCol(e))); const fc=$('.lface',root); if(fc){ fc.querySelector('b').textContent=emoFace(e); $('.lemo',root).textContent=emoTxt(e); } const i=$('.emo2 i',root); if(!i) return; i.style.left=e+'%'; i.textContent=emoFace(e); $('#emot',root).textContent=e<=35?'Tenang':e<=55?'Mulai reda':e<=78?'Kesal':'Marah'; i.parentNode.parentNode.classList.remove('bump'); void i.offsetWidth; i.parentNode.parentNode.classList.add('bump'); };
 
 /* =================== SORTIR KILAT =================== */
 function sort(s){ const i=A.st.i, best=(A.st.best||{})[i];
@@ -37,7 +39,7 @@ function sort(s){ const i=A.st.i, best=(A.st.best||{})[i];
     panel.innerHTML='<div class="sg sgp"><div class="sg-hud"><span class="tm'+(nt?' off':'')+'"><i><s id="sgt"></s></i><b id="sgs">'+(nt?'∞':left)+'</b></span><span id="sgn">1 / '+n+'</span><span class="cb" id="sgc">Kombo ×0</span><span id="sgp">⭐ 0</span></div>'
      +(s.ctx?'<p class="sg-ctx">'+esc(s.ctx)+'</p>':'')
      +'<div class="sg-deck"><div class="sg-card b1"></div><div class="sg-card b2"></div><div class="sg-card sgt" id="sgcard"></div></div>'
-     +'<div class="sg-bins n'+s.bins.length+'">'+s.bins.map((b,j)=>'<button class="sbin'+(b.c?' '+b.c:'')+'" data-b="'+j+'" type="button"><kbd>'+(b.k==='ArrowLeft'?'←':b.k==='ArrowRight'?'→':b.k)+'</kbd>'+b.n+'</button>').join('')+'</div>'
+     +'<div class="sg-bins n'+s.bins.length+'">'+s.bins.map((b,j)=>'<button class="sbin'+(b.c?' '+b.c:'')+'" data-b="'+j+'" type="button"><kbd>'+(b.k==='ArrowLeft'?'←':b.k==='ArrowRight'?'→':b.k)+'</kbd>'+b.n+'<em class="bc">0</em></button>').join('')+'</div>'
      +'<div class="sg-fb" id="sgfb" aria-live="polite"></div></div>';
     const root=$('.sg',panel), card=$('#sgcard',root), fb=$('#sgfb',root);
     const show=()=>{ card.className='sg-card sgt in'; card.innerHTML='<q>'+esc(order[k].t)+'</q>'; $('#sgn',root).textContent=(k+1)+' / '+n; };
@@ -45,7 +47,7 @@ function sort(s){ const i=A.st.i, best=(A.st.best||{})[i];
     show();
     const answer=b=>{ if(lock||!alive(i,root)) return; lock=true; const it=order[k], r=b===it.b, btn=$$('.sbin',root)[b];
       btn.classList.remove('hit','miss'); void btn.offsetWidth; btn.classList.add(r?'hit':'miss');
-      if(r){ score++; combo++; top=Math.max(top,combo); fb.className='sg-fb good'; fb.textContent=combo>=3?'Benar! Kombo ×'+combo+' 🔥':'Benar!'; }
+      if(r){ const bc=$('.bc',btn); bc.textContent=+bc.textContent+1; bc.classList.remove('up'); void bc.offsetWidth; bc.classList.add('up'); score++; combo++; top=Math.max(top,combo); fb.className='sg-fb good'; fb.textContent=combo>=3?'Benar! Kombo ×'+combo+' 🔥':'Benar!'; }
       else { combo=0; wrong.push(it); fb.className='sg-fb bad'; fb.innerHTML='<b>Belum tepat.</b> '+esc(it.why); }
       card.className='sg-card sgt '+(r?(two?(b?'go-r':'go-l'):'go-d'):'shake'); hud();
       setTimeout(()=>{ if(!alive(i,root)) return; k++; lock=false; if(k>=n) end(); else show(); },r?420:1500); };
@@ -93,27 +95,31 @@ function detect(s){ const i=A.st.i, was=A.done.has(i), got=new Set(was?s.fields.
     if(got.size===s.fields.length){ ok(i); A.cmdOk('PKB lengkap. Lanjut!'); fb.innerHTML='<b>'+esc(s.done)+'</b>'; A.speak('leia','Iya, betul semua catatannya. Tolong dicek cepat ya, Mbak.',true); } })); }
 
 /* =================== JAGA EMOSI LEIA =================== */
-function branch(s){ const i=A.st.i; let r=0, emo=s.emo, path=[];
+function branch(s){ const i=A.st.i; let r=0, emo=s.emo, path=[], last=s.say;
+  const side=()=>'<aside class="lside"><div class="lface"><i></i><b>'+emoFace(emo)+'</b></div><strong>Bu Leia</strong><span class="lemo">'+emoTxt(emo)+'</span>'
+    +meter(emo,'Emosi')+'<div class="lsay" id="lsay">'+esc(last)+'</div></aside>';
+  const leiaSay=t=>{ last=t; const b=$('#lsay',panel); if(b){ b.textContent=t; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } };
   function round(){ const R=s.rounds[r];
-    panel.innerHTML='<div class="bg2">'+H(s)+(r===0?A.cmd(s.lead,A.done.has(i)):'')
-     +meter(emo)+'<div class="bg-rd">'+s.rounds.map((x,k)=>'<span class="'+(k<r?(path[k].ok?'g':'b'):k===r?'c':'')+'">Ronde '+(k+1)+'</span>').join('')+'</div>'
+    panel.innerHTML='<div class="bg2" style="--ec:'+emoCol(emo)+'">'+side()+'<div class="bmain">'+H(s)+(r===0?A.cmd(s.lead,A.done.has(i)):'')
+     +'<div class="bg-rd">'+s.rounds.map((x,k)=>'<span class="'+(k<r?(path[k].ok?'g':'b'):k===r?'c':'')+'">Ronde '+(k+1)+'</span>').join('')+'</div>'
      +'<p class="q bg-q">'+esc(R.q)+'</p><div class="opts">'+R.o.map((o,k)=>'<button class="opt" data-k="'+k+'" type="button"><span class="k">'+'ABC'[k]+'</span>'+esc(o.t)+'</button>').join('')+'</div>'
-     +'<div id="fb"></div></div>';
-    if(r>0) A.speak('leia',R.q.replace(/^"|"$/g,''),true);
+     +'<div id="fb"></div></div></div>';
+    if(r>0) leiaSay(R.q.replace(/^"|"$/g,''));
     const root=$('.bg2',panel);
     $$('.opt',root).forEach(b=>b.addEventListener('click',()=>{ const o=R.o[+b.dataset.k]; $$('.opt',root).forEach(x=>x.disabled=true);
       b.classList.add(o.ok?'good':'bad'); emo=Math.max(5,Math.min(100,emo+o.d)); path.push({ok:!!o.ok,d:o.d}); setMeter(root,emo);
-      A.speak('leia',o.r,true);
+      root.classList.remove('calm','hot'); void root.offsetWidth; root.classList.add(o.d<0?'calm':'hot'); leiaSay(o.r);
       $('#fb',root).innerHTML='<div class="fb '+(o.ok?'good':'bad')+'"><b>'+(o.d<0?'Emosi Leia turun.':'Emosi Leia naik.')+'</b> '+esc(o.fb)+'</div>'
        +'<button class="btn qnext" id="brn" type="button">'+(r+1<s.rounds.length?'Ronde berikutnya':'Lihat akhir cerita')+'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';
       $('#brn',root).addEventListener('click',()=>{ r++; if(r<s.rounds.length) round(); else end(); }); })); }
   function end(){ A.hideCmd(); const good=emo<=s.goodMax, E=good?s.good:s.bad, firstBad=path.findIndex(p=>!p.ok);
-    panel.innerHTML='<div class="bg2 end">'+meter(emo)
+    last=good?'Terima kasih, Mbak. Saya jadi tenang.':'Saya masih kecewa dengan pelayanannya.';
+    panel.innerHTML='<div class="bg2 end" style="--ec:'+emoCol(emo)+'">'+side()+'<div class="bmain">'
      +'<div class="bg-end '+(good?'gd':'bd')+'"><b>'+E.t+'</b><span>'+E.d+'</span></div>'
      +'<div class="bg-path">'+path.map((p,k)=>'<div class="'+(p.ok?'g':'b')+'"><i>'+(p.ok?'✓':'✕')+'</i><span>Ronde '+(k+1)+'</span><small>'+(p.ok?'Respons menenangkan':'Respons memancing emosi')+'</small></div>').join('')+'</div>'
-     +'<div class="acts">'+(firstBad>=0?'<button class="btn" id="brf" type="button">Ulangi dari ronde '+(firstBad+1)+'</button>':'')+'<button class="btn ghost" id="bra" type="button">Main dari awal</button></div></div>';
-    if(good){ ok(i); A.speak('leia','Terima kasih, Mbak. Saya jadi tenang.',true); } else A.speak('leia','Saya masih kecewa dengan pelayanannya.',true);
-    $('#bra',panel).addEventListener('click',()=>{ r=0; emo=s.emo; path=[]; round(); });
+     +'<div class="acts">'+(firstBad>=0?'<button class="btn" id="brf" type="button">Ulangi dari ronde '+(firstBad+1)+'</button>':'')+'<button class="btn ghost" id="bra" type="button">Main dari awal</button></div></div></div>';
+    if(good) ok(i);
+    $('#bra',panel).addEventListener('click',()=>{ r=0; emo=s.emo; path=[]; last=s.say; round(); });
     const f=$('#brf',panel); if(f) f.addEventListener('click',()=>{ path=path.slice(0,firstBad); emo=s.emo+path.reduce((a,p)=>a+p.d,0); emo=Math.max(5,Math.min(100,emo)); r=firstBad; round(); }); }
   round(); }
 

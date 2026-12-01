@@ -1175,3 +1175,88 @@ body[data-ty=chat] .panel{overflow:hidden}
 .cw.v .clist[style*="--n:5"] .citem .st{position:absolute;top:-6px;right:-6px;width:18px;height:18px;margin:0}
 .cw.v .clist[style*="--n:5"] .citem:not(.seen) .st{display:none}
 .cw.v .clist[style*="--n:5"] .citem b{font-size:14.5px!important}
+
+/* =====================================================================
+   v2-23 LAYAR LEBAR TANPA KARAKTER + WARNA YANG IKUT BEREAKSI
+   ===================================================================== */
+/* layar permainan: tanpa karakter, panel memakai seluruh lebar */
+body.wide .stagearea{grid-template-columns:1fr!important}
+body.wide .cast{display:none}
+body.wide .panel{width:min(1140px,100%)!important}
+/* warna per bagian: garis atas panel, waktu, dan aksen permainan */
+body[data-part=mutu]{--pc:#3A82EA;--pc2:#163E7E}
+body[data-part=keluhan]{--pc:#FF9A4D;--pc2:#D9561A}
+body[data-part=respons]{--pc:#3FD0E8;--pc2:#0B7F9C}
+body[data-part=praktik]{--pc:#FF6B7A;--pc2:#B9243A}
+body[data-part=uji]{--pc:#9B7BFF;--pc2:#5A3CC4}
+body[data-part]:not([data-part=""]) .panel::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;z-index:3;pointer-events:none;
+ background:linear-gradient(90deg,var(--pc),var(--pc2));border-radius:var(--r) var(--r) 0 0}
+.sg-hud .tm{background:linear-gradient(180deg,var(--pc,#173F80),var(--pc2,var(--navy)))}
+.sg-rule .ic{background:linear-gradient(160deg,var(--pc,#3A78DA),var(--pc2,var(--navy)))}
+
+/* ---------- Sortir Kilat lebar: kartu besar, kotak berwarna dengan penghitung ---------- */
+body.wide .sg-deck{width:min(600px,100%);height:170px}
+body.wide .sg-card q{font-size:24px}
+body.wide .sg-rule{max-width:760px}
+.sbin{position:relative}
+.sbin .bc{position:absolute;top:-8px;right:-8px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;display:grid;place-items:center;
+ background:#fff;color:var(--navy);font:800 12px/1 var(--f);font-style:normal;box-shadow:0 3px 8px -2px rgba(10,42,90,.4)}
+.sbin .bc.up{animation:popIn .45s cubic-bezier(.2,.8,.2,1)}
+.sg-bins.n5 .sbin{--bk:#1F5FBF;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--bk) 12%,#fff))}
+.sg-bins.n5 .sbin:nth-child(1){--bk:#2F6FD6}.sg-bins.n5 .sbin:nth-child(2){--bk:#E8611A}.sg-bins.n5 .sbin:nth-child(3){--bk:#0D8BA8}
+.sg-bins.n5 .sbin:nth-child(4){--bk:#C8283F}.sg-bins.n5 .sbin:nth-child(5){--bk:#6D4BD8}
+.sg-bins.n5 .sbin kbd{background:var(--bk);box-shadow:0 2px 0 color-mix(in srgb,var(--bk) 60%,#000)}
+.sg-bins.n5 .sbin .bc{color:var(--bk)}
+.sg-bins.n5 .sbin{border-top:4px solid var(--bk);padding-top:12px}
+.sg-bins.n2 .sbin.bad .bc{color:var(--bad)}.sg-bins.n2 .sbin.good .bc{color:var(--good)}
+body.wide .sbin{padding:16px 10px;font-size:16px}
+.sbin.hit{animation:binHit2 .5s ease}
+@keyframes binHit2{40%{transform:translateY(-6px) scale(1.05);box-shadow:0 0 0 4px color-mix(in srgb,var(--bk,#1E9E5A) 45%,transparent),var(--fl)}}
+
+/* ---------- Detektif Keluhan: warna kolom terlihat sejak awal ---------- */
+.pf.c0{--fc:#F27A21}.pf.c1{--fc:#3C7FD0}.pf.c2{--fc:#1E9E5A}.pf.c3{--fc:#B9243A}
+.pf .pl{color:var(--fc)!important;font-weight:800!important;display:flex!important;align-items:center;gap:6px}
+.pf .pl::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--fc)}
+.pf:not(.got){box-shadow:inset 3px 0 0 color-mix(in srgb,var(--fc) 35%,transparent),inset 0 0 0 1.5px #DCE5F2}
+.pf.got{background:color-mix(in srgb,var(--fc) 7%,#fff)}
+body.wide .dg-wrap{grid-template-columns:1.25fr 1fr;gap:24px}
+body.wide .dstory p{font-size:18.5px}
+
+/* ---------- Jaga Emosi Leia: kartu Leia berwarna sesuai emosi ---------- */
+.bg2{display:grid;grid-template-columns:290px 1fr;gap:24px;align-items:start;--ec:hsl(35 72% 44%)}
+.bmain{min-width:0}
+.lside{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 16px 16px;border-radius:22px;text-align:center;
+ background:linear-gradient(180deg,color-mix(in srgb,var(--ec) 22%,#fff),#fff 70%);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ec) 40%,transparent),0 18px 32px -18px color-mix(in srgb,var(--ec) 80%,#000);
+ transition:background .7s,box-shadow .7s}
+.lface{position:relative;width:118px;height:118px;border-radius:50%;background:#FFD9BC url(../images/leia.webp) 50% 4%/250% auto;
+ box-shadow:0 0 0 5px #fff,0 0 0 9px var(--ec),0 10px 24px -6px color-mix(in srgb,var(--ec) 70%,#000);transition:box-shadow .7s}
+.lface b{position:absolute;right:-6px;bottom:-2px;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.lside strong{margin-top:10px;font:800 18px/1.2 var(--f);color:var(--navy)}
+.lemo{font:800 13px/1 var(--f);color:#fff;background:var(--ec);padding:5px 12px;border-radius:99px;transition:background .7s}
+.lside .emo2{width:100%;margin:8px 0 2px;padding:8px 10px;background:rgba(255,255,255,.7)}
+.lside .emo2 small{display:none}
+.lsay{position:relative;width:100%;margin-top:10px;padding:12px 14px;border-radius:16px;background:linear-gradient(180deg,#F7913F,#CC5512);color:#fff;font:700 15px/1.45 var(--n);text-align:left}
+.lsay::before{content:"";position:absolute;left:50%;top:-9px;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:#F7913F}
+.lsay.pop{animation:bmIn .4s cubic-bezier(.2,.9,.3,1.3)}
+.emo2 .tr i{box-shadow:0 0 0 3px var(--ec,#F2B92E),0 4px 8px rgba(0,0,0,.2)!important;transition:left .7s cubic-bezier(.3,.8,.3,1.2),box-shadow .7s}
+.emo2 b,.emo2 small{color:color-mix(in srgb,var(--ec,#B4500F) 80%,#000)!important}
+.bg2.calm .lside{animation:glowC .9s ease}.bg2.hot .lside{animation:glowH .6s ease}
+@keyframes glowC{40%{box-shadow:inset 0 0 0 2px #2BC27A,0 0 0 8px rgba(43,194,122,.35),0 18px 32px -18px rgba(0,0,0,.4)}}
+@keyframes glowH{20%{transform:translateX(-5px)}40%{transform:translateX(5px);box-shadow:inset 0 0 0 2px #E0332D,0 0 0 8px rgba(224,51,45,.3),0 18px 32px -18px rgba(0,0,0,.4)}60%{transform:translateX(-3px)}80%{transform:none}}
+.bg2 .bg-q{background:color-mix(in srgb,var(--ec) 10%,#fff)!important;color:color-mix(in srgb,var(--ec) 55%,#2a1a0a)!important;transition:background .7s,color .7s}
+.bg2.end .bmain{align-self:center}
+.bg2.end .bg-path{grid-template-columns:repeat(3,1fr)}
+body.wide .bg2 .opt{min-height:0!important;padding:12px 16px}
+
+/* ---------- Telepon & chat lebar ---------- */
+body.wide .pg-wrap{grid-template-columns:300px 1fr;gap:26px}
+.pside .q{background:linear-gradient(180deg,#FFF6EE,#FFEBDB);padding:12px 16px;border-radius:16px;border-bottom-left-radius:4px}
+.pstg span.c{background:linear-gradient(180deg,var(--pc,#173F80),var(--pc2,var(--navy)))!important}
+@media (max-width:900px){.bg2{grid-template-columns:1fr}.lside{flex-direction:row;flex-wrap:wrap}}
+.bg2 #fb{display:flex;align-items:center;gap:12px;margin-top:12px}.bg2 #fb:empty{display:none}.bg2 #fb .fb{flex:1;margin:0!important;padding:10px 14px}.bg2 #fb .qnext{margin:0;flex:none}
+.bmain .h{font-size:clamp(24px,2vw,28px)!important;margin-top:8px}.bmain .u{margin:8px 0 10px!important}.bmain .bg-q{font-size:clamp(17px,1.4vw,19px)!important;margin:8px 0 12px!important}.bmain .opts{gap:9px}
+body[data-part]:not([data-part=""]) .panel{padding-top:24px!important}
+body[data-part][data-ty=chat] .panel{padding-top:20px!important}
+.cg:not(.rep){height:min(560px,calc(100vh - var(--top) - var(--foot) - 80px))}
+.cg:not(.rep){height:min(560px,calc(100vh - var(--top) - var(--foot) - 98px))}
+.pg .h,.dg .h,.sg .h{font-size:clamp(24px,2vw,28px)!important}.pg .u{margin:8px 0 12px!important}.pside{gap:10px!important}.pside .fb{margin-top:2px!important;padding:9px 14px}.pside .opts{gap:8px}.pside .q{padding:10px 14px!important}

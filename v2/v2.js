@@ -82,7 +82,7 @@ function render(){ const s=S[st.i];
   $$('.bgi').forEach(b=>b.classList.toggle('on',b.dataset.bg===s.bg));
   const c=CAST[s.who]; if(chr.getAttribute('src')!==c.img){ chr.classList.add('swap'); setTimeout(()=>{ chr.src=c.img; chr.alt=c.n; chr.classList.remove('swap'); },160); }
   speak(s.who,s.say,true);
-  document.body.dataset.ty=s.ty;
+  document.body.dataset.ty=s.ty; document.body.dataset.part=s.part||''; document.body.classList.toggle('wide',!!s.wide);
   const isDesk=s.ty==='type'||s.ty==='text'; document.body.classList.toggle('desk-on',isDesk); desk.classList.toggle('active',isDesk);
   cmdQ=null; if(isDesk){ hideCmd(); deskScreen(s); drawParts(); foot(); return; }
   panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in'); panel.scrollTop=0;
