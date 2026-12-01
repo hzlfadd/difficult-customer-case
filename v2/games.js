@@ -18,6 +18,35 @@ let offKey=null; const onKey=fn=>{ if(offKey) offKey(); document.addEventListene
 const opt=()=>A.st.opt||(A.st.opt={});
 const timerToggle=()=>'<label class="tgl"><input type="checkbox" id="notime"'+(opt().notime?' checked':'')+'><span></span>Tanpa batas waktu</label>';
 const bindToggle=()=>{ const c=$('#notime',panel); if(c) c.addEventListener('change',()=>{ opt().notime=c.checked; A.save(); }); };
+/* ============ LAYAR HASIL BERSAMA (semua permainan) ============
+   R = {pass,tag,v,of,unit,stars,title,sub,stats:[[nilai,label,g|r|o]],nh,ni,badge,notes:[{q,p,ok}],more,extra,perfect:[judul,teks],again}
+   Hasil disimpan di st.res[i], jadi saat layar dibuka lagi hasil terakhir bisa dilihat kembali. */
+const resOf=i=>(A.st.res||{})[i];
+const saveRes=(i,R)=>{ (A.st.res||(A.st.res={}))[i]=R; A.save(); };
+const RICON='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>', NICON='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+function showRes(i,R,again,fresh,alt){ if(offKey) offKey(); A.hideCmd();
+  const pct=Math.max(0,Math.min(100,Math.round(R.v/R.of*100))), notes=R.notes||[];
+  const side=notes.length
+    ?'<h3><i class="'+(R.ni?'n':'')+'">'+(R.ni||'!')+'</i>'+esc(R.nh)+(R.badge!=null?'<em>'+esc(String(R.badge))+'</em>':'')+'</h3>'
+      +'<div class="sgr-list'+(notes.length>4?' many':'')+'">'+notes.map((n,j)=>'<div class="sgr-it'+(n.ok?' ok':'')+'" style="--d:'+(.45+j*.08).toFixed(2)+'s"><span class="x">'+(n.ok?'✓':'✕')+'</span><div><q>'+esc(n.q)+'</q>'+(n.p?'<p>'+esc(n.p)+'</p>':'')+'</div></div>').join('')+'</div>'
+      +(R.more?'<p class="sgr-more">'+esc(R.more)+'</p>':'')+(R.extra||'')
+    :'<div class="sgr-perfect"><span>🎉</span><h3>'+esc((R.perfect||[])[0]||'Semua benar!')+'</h3><p>'+esc((R.perfect||[])[1]||'')+'</p></div>';
+  panel.innerHTML='<div class="sg sgr '+(R.pass?'pass':'fail')+(fresh?'':' old')+'">'
+   +'<div class="sgr-hero">'+(R.pass&&fresh?'<div class="sgr-cf">'+'<i></i>'.repeat(14)+'</div>':'')
+    +'<span class="sgr-tag">'+esc(R.tag)+(fresh?'':' · hasil terakhir')+'</span>'
+    +'<div class="sgr-ring" style="--p:'+pct+'"><div><b id="sgrn">'+(fresh?0:R.v)+'</b><small>'+esc(R.unit||('dari '+R.of))+'</small></div></div>'
+    +stars(R.stars,3)+'<h2>'+esc(R.title)+'</h2><p>'+esc(R.sub)+'</p>'
+    +'<div class="sgr-stats">'+R.stats.map(x=>'<span class="'+x[2]+(String(x[0]).length>5?' sm':'')+'"><b>'+esc(String(x[0]))+'</b>'+esc(x[1])+'</span>').join('')+'</div></div>'
+   +'<div class="sgr-side">'+side
+    +'<div class="sgr-acts">'+(alt?'<button class="btn ghost" id="sgra" type="button">'+esc(alt[0])+'</button>':'')
+    +'<button class="btn ghost" id="sgr" type="button">'+RICON+esc(R.again||'Main lagi')+'</button>'
+    +(R.pass?'<button class="btn y" id="sgnx" type="button">Lanjut'+NICON+'</button>':'')+'</div>'
+   +'</div></div>';
+  $('#sgr',panel).addEventListener('click',again);
+  if(alt) $('#sgra',panel).addEventListener('click',alt[1]);
+  const nx=$('#sgnx',panel); if(nx) nx.addEventListener('click',()=>A.go(i+1));
+  if(fresh){ const num=$('#sgrn',panel), t1=performance.now(), v=+R.v||0; (function up(t){ if(!panel.contains(num)) return; const q=Math.min(1,(t-t1)/900); num.textContent=Math.round(v*(1-Math.pow(1-q,3))); if(q<1) requestAnimationFrame(up); })(t1); } }
+
 const emoCol=e=>'hsl('+Math.round(140-1.4*e)+' 72% 44%)';
 const emoTxt=e=>e<=35?'Tenang':e<=55?'Mulai reda':e<=78?'Kesal':'Marah';
 const emoFace=e=>e<=35?'🙂':e<=55?'😐':e<=78?'😠':'😡';
@@ -33,8 +62,8 @@ function sort(s){ const i=A.st.i, best=(A.st.best||{})[i];
      +'<div class="sgi-stats"><div><b>'+n+'</b><span>kartu</span></div><div><b>'+s.time+'</b><span>detik</span></div><div><b>'+s.pass+'</b><span>benar untuk lulus</span></div></div>'
      +'<p class="sgi-how">'+(two?'Tekan <kbd>←</kbd> atau <kbd>→</kbd> di keyboard, atau klik kotaknya.':'Tekan angka <kbd>1</kbd>–<kbd>'+s.bins.length+'</kbd> di keyboard, atau klik kotaknya.')+' Benar berturut-turut menambah kombo.</p>'
      +(best!=null?'<p class="sg-best">Skor terbaikmu <b>'+best+' dari '+n+'</b>'+(A.done.has(i)?'<span class="ok">Lulus</span>':'')+'</p>':'')
-     +'<div class="sg-acts">'+timerToggle()+'<button class="btn y sg-go" type="button">'+(best!=null?'Main lagi':'Mulai main')+'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>';
-    bindToggle(); $('.sg-go',panel).addEventListener('click',play);
+     +'<div class="sg-acts">'+timerToggle()+(resOf(i)?'<button class="btn ghost sg-see" type="button">Lihat hasil terakhir</button>':'')+'<button class="btn y sg-go" type="button">'+(best!=null?'Main lagi':'Mulai main')+'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div>';
+    bindToggle(); $('.sg-go',panel).addEventListener('click',play); const see=$('.sg-see',panel); if(see) see.addEventListener('click',()=>showRes(i,resOf(i),intro));
     const root=$('.sg',panel); onKey(e=>{ if(!alive(i,root)) return; if(e.key==='Enter'){ e.preventDefault(); play(); } }); };
   function play(){ A.hideCmd(); const order=shuffle(s.items), nt=!!opt().notime; let k=0, score=0, combo=0, top=0, left=s.time, lock=false; const wrong=[];
     panel.innerHTML='<div class="sg sgp"><div class="sg-hud"><span class="tm pg"><i><s id="sgt"></s></i><b id="sgn">1 / '+n+'</b></span>'+(nt?'':'<span class="tclk" id="sgk">⏱ <b id="sgs">'+left+'</b></span>')+'<span id="sgp">⭐ 0</span></div>'
@@ -59,34 +88,18 @@ function sort(s){ const i=A.st.i, best=(A.st.best||{})[i];
       $('#sgk',root).classList.toggle('low',left<10); if(left<=0){ clearInterval(tick); for(let j=k;j<n;j++) wrong.push(order[j]); end(true); } },100); }
     function end(timeout){ clearInterval(tick); if(offKey) offKey(); const bst=A.st.best||(A.st.best={}); bst[i]=Math.max(bst[i]||0,score); A.save();
       const pass=score>=s.pass, st3=score>=n-1?3:pass?2:1;
-      /* layar hasil: kartu skor berwarna (kiri) + daftar yang perlu diingat (kanan) */
-      const pct=Math.round(score/n*100), miss=n-score, more=wrong.length-3;
-      const ttl=pass?(st3===3?'Luar biasa!':'Mantap, kamu lulus!'):timeout?'Waktu habis!':score>=s.pass-2?'Hampir lulus!':'Ayo coba lagi!';
-      const sub=pass?'Kamu memilah dengan tepat. Lanjut ke materi berikutnya.':'Perlu '+s.pass+' benar untuk lulus. Baca catatannya, lalu coba lagi.';
-      panel.innerHTML='<div class="sg sgr '+(pass?'pass':'fail')+'">'
-       +'<div class="sgr-hero">'+(pass?'<div class="sgr-cf">'+'<i></i>'.repeat(14)+'</div>':'')
-        +'<span class="sgr-tag">'+esc(s.tag)+'</span>'
-        +'<div class="sgr-ring" style="--p:'+pct+'"><div><b id="sgrn">0</b><small>dari '+n+'</small></div></div>'
-        +stars(st3,3)
-        +'<h2>'+ttl+'</h2><p>'+sub+'</p>'
-        +'<div class="sgr-stats"><span class="g"><b>'+score+'</b>Benar</span><span class="r"><b>'+miss+'</b>'+(timeout?'Salah/terlewat':'Salah')+'</span><span class="o"><b>×'+top+'</b>Kombo terbaik</span></div>'
-       +'</div>'
-       +'<div class="sgr-side">'
-        +(wrong.length
-          ?'<h3><i>!</i>Yang perlu diingat<em>'+wrong.length+'</em></h3><div class="sgr-list">'+wrong.slice(0,3).map((w,j)=>'<div class="sgr-it" style="--d:'+(.5+j*.12)+'s"><span class="x">✕</span><div><q>'+esc(w.t)+'</q><p>'+esc(w.why)+'</p></div></div>').join('')+'</div>'
-            +(more>0?'<p class="sgr-more">+'+more+' catatan lain. Main lagi untuk melihatnya.</p>':'')
-          :'<div class="sgr-perfect"><span>🎉</span><h3>Semua jawaban benar!</h3><p>Tidak ada yang salah. Kamu sudah paham materi ini.</p></div>')
-        +'<div class="sgr-acts"><button class="btn ghost" id="sgr" type="button"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>Main lagi</button>'
-        +(pass?'<button class="btn y" id="sgnx" type="button">Lanjut<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>':'')+'</div>'
-       +'</div></div>';
-      $('#sgr',panel).addEventListener('click',play);
-      const nx=$('#sgnx',panel); if(nx) nx.addEventListener('click',()=>A.go(i+1));
-      /* angka skor naik dari 0 */
-      const num=$('#sgrn',panel), t1=performance.now(); (function up(t){ if(!panel.contains(num)) return; const q=Math.min(1,(t-t1)/900); num.textContent=Math.round(score*(1-Math.pow(1-q,3))); if(q<1) requestAnimationFrame(up); })(t1);
+      const miss=n-score, more=wrong.length-3;
+      const R={pass,tag:s.tag,v:score,of:n,stars:st3,
+        title:pass?(st3===3?'Luar biasa!':'Mantap, kamu lulus!'):timeout?'Waktu habis!':score>=s.pass-2?'Hampir lulus!':'Ayo coba lagi!',
+        sub:pass?'Kamu memilah dengan tepat. Lanjut ke materi berikutnya.':'Perlu '+s.pass+' benar untuk lulus. Baca catatannya, lalu coba lagi.',
+        stats:[[score,'Benar','g'],[miss,timeout?'Salah/terlewat':'Salah','r'],['×'+top,'Kombo terbaik','o']],
+        nh:'Yang perlu diingat',badge:wrong.length,notes:wrong.slice(0,3).map(w=>({q:w.t,p:w.why})),
+        more:more>0?'+'+more+' catatan lain. Main lagi untuk melihatnya.':'',perfect:['Semua jawaban benar!','Tidak ada yang salah. Kamu sudah paham materi ini.']};
+      saveRes(i,R); showRes(i,R,play,true);
       if(pass){ ok(i); A.speak(s.who,'Keren, skormu '+score+' dari '+n+'! Lanjut ke materi berikutnya, ya.',true); }
       else A.speak(s.who,'Hampir! Baca alasan yang salah, lalu coba sekali lagi.',true); }
   }
-  intro(); }
+  if(resOf(i)) showRes(i,resOf(i),intro); else intro(); }
 
 /* =================== DETEKTIF KELUHAN =================== */
 function detect(s){ const i=A.st.i, was=A.done.has(i), got=new Set(was?s.fields.map(f=>f.id):(A.st.seen[i]||[]));
@@ -126,21 +139,20 @@ function branch(s){ const i=A.st.i; let r=0, emo=s.emo, path=[], last=s.say;
     if(r>0) leiaSay(R.q.replace(/^"|"$/g,''));
     const root=$('.bg2',panel);
     $$('.opt',root).forEach(b=>b.addEventListener('click',()=>{ const o=R.o[+b.dataset.k]; $$('.opt',root).forEach(x=>x.disabled=true);
-      b.classList.add(o.ok?'good':'bad'); emo=Math.max(5,Math.min(100,emo+o.d)); path.push({ok:!!o.ok,d:o.d}); setMeter(root,emo);
+      b.classList.add(o.ok?'good':'bad'); emo=Math.max(5,Math.min(100,emo+o.d)); path.push({ok:!!o.ok,d:o.d,t:o.t,fb:o.fb}); setMeter(root,emo);
       root.classList.remove('calm','hot'); void root.offsetWidth; root.classList.add(o.d<0?'calm':'hot'); leiaSay(o.r);
       $('#fb',root).innerHTML='<div class="fb '+(o.ok?'good':'bad')+'"><b>'+(o.d<0?'Emosi Leia turun.':'Emosi Leia naik.')+'</b> '+esc(o.fb)+'</div>'
        +'<button class="btn qnext" id="brn" type="button">'+(r+1<s.rounds.length?'Ronde berikutnya':'Lihat akhir cerita')+'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';
       $('#brn',root).addEventListener('click',()=>{ r++; if(r<s.rounds.length) round(); else end(); }); })); }
-  function end(){ A.hideCmd(); const good=emo<=s.goodMax, E=good?s.good:s.bad, firstBad=path.findIndex(p=>!p.ok);
-    last=good?'Terima kasih, Mbak. Saya jadi tenang.':'Saya masih kecewa dengan pelayanannya.';
-    panel.innerHTML='<div class="bg2 end" style="--ec:'+emoCol(emo)+'">'+side()+'<div class="bmain">'
-     +'<div class="bg-end '+(good?'gd':'bd')+'"><b>'+E.t+'</b><span>'+E.d+'</span></div>'
-     +'<div class="bg-path">'+path.map((p,k)=>'<div class="'+(p.ok?'g':'b')+'"><i>'+(p.ok?'✓':'✕')+'</i><span>Ronde '+(k+1)+'</span><small>'+(p.ok?'Respons menenangkan':'Respons memancing emosi')+'</small></div>').join('')+'</div>'
-     +'<div class="acts">'+(firstBad>=0?'<button class="btn" id="brf" type="button">Ulangi dari ronde '+(firstBad+1)+'</button>':'')+'<button class="btn ghost" id="bra" type="button">Main dari awal</button></div></div></div>';
-    if(good) ok(i);
-    $('#bra',panel).addEventListener('click',()=>{ r=0; emo=s.emo; path=[]; last=s.say; round(); });
-    const f=$('#brf',panel); if(f) f.addEventListener('click',()=>{ path=path.slice(0,firstBad); emo=s.emo+path.reduce((a,p)=>a+p.d,0); emo=Math.max(5,Math.min(100,emo)); r=firstBad; round(); }); }
-  round(); }
+  function end(){ A.hideCmd(); const good=emo<=s.goodMax, E=good?s.good:s.bad, firstBad=path.findIndex(p=>!p.ok), nOk=path.filter(p=>p.ok).length, nR=path.length;
+    const R={pass:good,tag:s.tag,v:nOk,of:nR,unit:'dari '+nR+' tepat',stars:good?(nOk===nR?3:2):1,title:E.t,sub:E.d,
+      stats:[[nOk,'Menenangkan','g'],[nR-nOk,'Memancing emosi','r'],[emoFace(emo)+' '+emoTxt(emo),'Emosi akhir','o']],
+      nh:'Jejak responmu',ni:'💬',notes:path.map((p,k)=>({ok:p.ok,q:'Ronde '+(k+1)+': '+(p.t||''),p:p.fb||''})),again:'Main dari awal'};
+    saveRes(i,R); if(good) ok(i);
+    const restart=()=>{ r=0; emo=s.emo; path=[]; last=s.say; round(); };
+    showRes(i,R,restart,true,firstBad>=0?['Ulangi dari ronde '+(firstBad+1),()=>{ path=path.slice(0,firstBad); emo=Math.max(5,Math.min(100,s.emo+path.reduce((a,p)=>a+p.d,0))); r=firstBad; last=s.say; round(); }]:null);
+    A.speak('leia',good?'Terima kasih, Mbak. Saya jadi tenang.':'Saya masih kecewa dengan pelayanannya.',true); }
+  if(resOf(i)) showRes(i,resOf(i),()=>{ r=0; emo=s.emo; path=[]; last=s.say; round(); }); else round(); }
 
 /* =================== TELEPON BERDERING =================== */
 function phone(s){ const i=A.st.i; let ring=0, missed=0, rt=null;
@@ -174,15 +186,17 @@ function phone(s){ const i=A.st.i; let ring=0, missed=0, rt=null;
           $('#fb',root).innerHTML='<div class="fb good"><b>Tepat!</b> '+esc(o.fb)+'</div>'; setTimeout(()=>{ if(!alive(i,root)) return; k++; if(k<s.steps.length) show(); else end(); },1300); }
         else { miss++; b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); b.disabled=true; $('#fb',root).innerHTML='<div class="fb bad"><b>Kurang tepat.</b> '+esc(o.fb)+' Coba lagi.</div>'; } })); }
     function end(){ clearInterval(clk); clearInterval(tt); const n=s.steps.length, fast=at<=2&&!missed, pts=(fast?1:0)+first+(nt?n:ontime), max=1+n*2, st3=pts>=max-1?3:pts>=max*0.6?2:1;
-      panel.innerHTML='<div class="pg end"><span class="tag">'+s.tag+'</span>'+stars(st3,3)+'<h2 class="h">Telepon selesai</h2>'
-       +'<div class="pres"><div class="'+(fast?'g':'b')+'"><i>'+(fast?'✓':'!')+'</i>'+(missed?'Sempat tak terjawab '+missed+'×':'Diangkat di dering ke-'+at)+'<small>Cepat tanggap: angkat sebelum dering ketiga</small></div>'
-       +'<div class="'+(first===n?'g':'b')+'"><i>'+(first===n?'✓':'!')+'</i>'+first+' dari '+n+' tepat pada percobaan pertama<small>Respons yang tepat tanpa coba-coba</small></div>'
-       +(nt?'':'<div class="'+(ontime===n?'g':'b')+'"><i>'+(ontime===n?'✓':'!')+'</i>'+ontime+' dari '+n+' dijawab tepat waktu<small>Pelanggan tidak dibiarkan menunggu</small></div>')+'</div>'
-       +'<div class="acts"><button class="btn ghost" id="pgr" type="button">Ulangi telepon</button></div></div>';
-      $('#pgr',panel).addEventListener('click',()=>{ missed=0; ringing(); });
+      const R={pass:true,tag:s.tag,v:pts,of:max,unit:'dari '+max+' poin',stars:st3,title:st3===3?'Telepon tertangani!':'Telepon selesai',
+        sub:st3===3?'Cepat, tepat, dan tidak membuat pelanggan menunggu.':'Leia terlayani. Masih ada yang bisa lebih cepat atau tepat.',
+        stats:[[missed?missed+'× lewat':'Ke-'+at,'Dering diangkat',fast?'g':'r'],[first+'/'+n,'Tepat pertama',first===n?'g':'r'],[nt?'∞':ontime+'/'+n,'Tepat waktu','o']],
+        nh:'Penilaian telepon',ni:'📞',notes:[
+          {ok:fast,q:missed?'Sempat tak terjawab '+missed+'×':'Diangkat di dering ke-'+at,p:'Cepat tanggap: angkat sebelum dering ketiga.'},
+          {ok:first===n,q:first+' dari '+n+' tepat pada percobaan pertama',p:'Respons yang tepat tanpa coba-coba.'}]
+          .concat(nt?[]:[{ok:ontime===n,q:ontime+' dari '+n+' dijawab tepat waktu',p:'Pelanggan tidak dibiarkan menunggu.'}]),again:'Ulangi telepon'};
+      saveRes(i,R); showRes(i,R,()=>{ missed=0; ringing(); },true);
       ok(i); A.speak('leia','Terima kasih, Mbak Zoe. Saya tunggu teleponnya.',true); }
     show(); }
-  ringing(); }
+  if(resOf(i)) showRes(i,resOf(i),()=>{ missed=0; ringing(); }); else ringing(); }
 
 /* =================== CHAT BEBAS =================== */
 const RX={
@@ -215,7 +229,7 @@ const CHAT=[
   reply:(m,bad)=>bad?['Ya sudah, terserah.',+10]:m.fol?['Siap, saya tunggu kabarnya. Terima kasih, Mbak!',-15]:['Jadi saya harus nunggu kabar dari mana?',+5]}
 ];
 function chat(s){ const i=A.st.i;
-  if(A.done.has(i)&&A.st.chat){ report(A.st.chat); return; }
+  if(A.done.has(i)&&A.st.chat){ report(A.st.chat,false); return; }
   let t=0, emo=70, met={}, badHit=null, log=[], mine=[], busy=false;
   const AV={leia:'../images/leia.webp',rian:'../images/rian.webp'}, NM={leia:'Bu Leia',rian:'Rian · Mekanik'};
   panel.innerHTML='<div class="cg">'
@@ -252,16 +266,16 @@ function chat(s){ const i=A.st.i;
   function finish(){ const score=CRIT.filter(c=>met[c.id]).length, bestI=mine.map(m=>CRIT.filter(c=>c.f(m.toLowerCase())).length).reduce((a,v,k,arr)=>v>arr[a]?k:a,0);
     const res={met,bad:badHit,emo,score,best:mine[bestI]||'',log,t:Date.now()}; A.st.chat=res; A.st.ans=A.st.ans||{}; A.st.ans[i]=mine; A.save();
     add('sys','Percakapan selesai. Menyiapkan rapor…');
-    setTimeout(()=>{ if(!alive(i,root)) return; ok(i); report(res); },1400); }
-  function report(R){ const sc=R.score-(R.bad?1:0), st3=sc>=6?3:sc>=4?2:1, miss=CRIT.filter(c=>!R.met[c.id]), calm=R.emo<=40;
-    panel.innerHTML='<div class="cg rep"><div class="rp-l"><span class="tag">'+s.tag+'</span><h2 class="h">'+(calm?'Leia pulang dengan tenang':'Leia masih ragu')+'</h2>'+stars(st3,3)
-     +CRIT.map(c=>'<div class="rrow '+(R.met[c.id]?'g':'b')+'"><i>'+(R.met[c.id]?'✓':'✕')+'</i>'+c.n+'</div>').join('')
-     +'<div class="rrow '+(R.bad?'b':'g')+'"><i>'+(R.bad?'!':'✓')+'</i>'+(R.bad?'Terdeteksi kalimat menyalahkan: "'+esc(R.bad)+'"':'Tanpa menyalahkan & janji kosong')+'</div></div>'
-     +'<div class="rp-r">'+(R.best?'<div class="rbest"><small>Kalimat terbaikmu</small>"'+esc(R.best)+'"</div>':'')
-     +'<div class="rtip"><small>'+(miss.length?'Coba perbaiki':'Pertahankan')+'</small>'+(miss.length?esc(miss[0].tip):'Semua kriteria terpenuhi. Kamu siap menghadapi Kasus Akhir!')+'</div>'
-     +'<p class="rnote">Penilaian ini perkiraan otomatis berdasarkan kata dan pola kalimat. Balasanmu tersimpan di perangkat ini.</p>'
-     +'<div class="acts" style="justify-content:flex-start"><button class="btn ghost" id="cgr" type="button">Ulangi chat</button></div></div></div>';
-    $('#cgr',panel).addEventListener('click',()=>{ A.st.chat=null; A.save(); chat(s); }); }
+    setTimeout(()=>{ if(!alive(i,root)) return; ok(i); report(res,true); },1400); }
+  function report(C,fresh){ const sc=Math.max(0,C.score-(C.bad?1:0)), st3=sc>=6?3:sc>=4?2:1, miss=CRIT.filter(c=>!C.met[c.id]), calm=C.emo<=40;
+    const R={pass:true,tag:s.tag,v:C.score,of:CRIT.length,unit:'dari '+CRIT.length+' kriteria',stars:st3,
+      title:calm?'Leia pulang dengan tenang':'Leia masih ragu',sub:'Penilaian otomatis dari kata dan pola kalimatmu.',
+      stats:[[C.score+'/'+CRIT.length,'Kriteria','g'],[emoFace(C.emo)+' '+emoTxt(C.emo),'Emosi Leia','o'],[C.bad?'Ada':'Tidak ada','Kalimat menyalahkan',C.bad?'r':'g']],
+      nh:'Lembar nilai',ni:'📝',notes:CRIT.map(c=>({ok:!!C.met[c.id],q:c.n})).concat([{ok:!C.bad,q:C.bad?'Menyalahkan: "'+C.bad+'"':'Tanpa menyalahkan'}]),
+      extra:'<div class="sgr-tips">'+(C.best?'<div class="rbest"><small>Kalimat terbaikmu</small>"'+esc(C.best)+'"</div>':'')
+        +'<div class="rtip"><small>'+(miss.length?'Coba perbaiki':'Pertahankan')+'</small>'+(miss.length?esc(miss[0].tip):'Semua kriteria terpenuhi. Kamu siap menghadapi Kasus Akhir!')+'</div></div>',
+      again:'Ulangi chat'};
+    saveRes(i,R); showRes(i,R,()=>{ A.st.chat=null; A.save(); chat(s); },fresh); }
 }
 
 return {sort,detect,branch,phone,chat};
