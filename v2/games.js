@@ -59,12 +59,30 @@ function sort(s){ const i=A.st.i, best=(A.st.best||{})[i];
       $('#sgk',root).classList.toggle('low',left<10); if(left<=0){ clearInterval(tick); for(let j=k;j<n;j++) wrong.push(order[j]); end(true); } },100); }
     function end(timeout){ clearInterval(tick); if(offKey) offKey(); const bst=A.st.best||(A.st.best={}); bst[i]=Math.max(bst[i]||0,score); A.save();
       const pass=score>=s.pass, st3=score>=n-1?3:pass?2:1;
-      panel.innerHTML='<div class="sg end"><span class="tag">'+s.tag+'</span>'+stars(st3,3)
-       +'<h2 class="h">'+(timeout?'Waktu habis! ':'')+'Skormu '+score+' dari '+n+'</h2>'
-       +'<p class="lead">'+(pass?'Kombo terbaik ×'+top+'. Kamu lulus permainan ini.':'Perlu '+s.pass+' benar untuk lulus. Baca alasannya, lalu coba lagi.')+'</p>'
-       +(wrong.length?'<div class="sg-wrong"><b>Yang perlu diingat</b>'+wrong.slice(0,3).map(w=>'<p><q>'+esc(w.t)+'</q><span>'+esc(w.why)+'</span></p>').join('')+'</div>':'')
-       +'<div class="acts"><button class="btn ghost" id="sgr" type="button">Main lagi</button></div></div>';
+      /* layar hasil: kartu skor berwarna (kiri) + daftar yang perlu diingat (kanan) */
+      const pct=Math.round(score/n*100), miss=n-score, more=wrong.length-3;
+      const ttl=pass?(st3===3?'Luar biasa!':'Mantap, kamu lulus!'):timeout?'Waktu habis!':score>=s.pass-2?'Hampir lulus!':'Ayo coba lagi!';
+      const sub=pass?'Kamu memilah dengan tepat. Lanjut ke materi berikutnya.':'Perlu '+s.pass+' benar untuk lulus. Baca catatannya, lalu coba lagi.';
+      panel.innerHTML='<div class="sg sgr '+(pass?'pass':'fail')+'">'
+       +'<div class="sgr-hero">'+(pass?'<div class="sgr-cf">'+'<i></i>'.repeat(14)+'</div>':'')
+        +'<span class="sgr-tag">'+esc(s.tag)+'</span>'
+        +'<div class="sgr-ring" style="--p:'+pct+'"><div><b id="sgrn">0</b><small>dari '+n+'</small></div></div>'
+        +stars(st3,3)
+        +'<h2>'+ttl+'</h2><p>'+sub+'</p>'
+        +'<div class="sgr-stats"><span class="g"><b>'+score+'</b>Benar</span><span class="r"><b>'+miss+'</b>'+(timeout?'Salah/terlewat':'Salah')+'</span><span class="o"><b>×'+top+'</b>Kombo terbaik</span></div>'
+       +'</div>'
+       +'<div class="sgr-side">'
+        +(wrong.length
+          ?'<h3><i>!</i>Yang perlu diingat<em>'+wrong.length+'</em></h3><div class="sgr-list">'+wrong.slice(0,3).map((w,j)=>'<div class="sgr-it" style="--d:'+(.5+j*.12)+'s"><span class="x">✕</span><div><q>'+esc(w.t)+'</q><p>'+esc(w.why)+'</p></div></div>').join('')+'</div>'
+            +(more>0?'<p class="sgr-more">+'+more+' catatan lain. Main lagi untuk melihatnya.</p>':'')
+          :'<div class="sgr-perfect"><span>🎉</span><h3>Semua jawaban benar!</h3><p>Tidak ada yang salah. Kamu sudah paham materi ini.</p></div>')
+        +'<div class="sgr-acts"><button class="btn ghost" id="sgr" type="button"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>Main lagi</button>'
+        +(pass?'<button class="btn y" id="sgnx" type="button">Lanjut<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>':'')+'</div>'
+       +'</div></div>';
       $('#sgr',panel).addEventListener('click',play);
+      const nx=$('#sgnx',panel); if(nx) nx.addEventListener('click',()=>A.go(i+1));
+      /* angka skor naik dari 0 */
+      const num=$('#sgrn',panel), t1=performance.now(); (function up(t){ if(!panel.contains(num)) return; const q=Math.min(1,(t-t1)/900); num.textContent=Math.round(score*(1-Math.pow(1-q,3))); if(q<1) requestAnimationFrame(up); })(t1);
       if(pass){ ok(i); A.speak(s.who,'Keren, skormu '+score+' dari '+n+'! Lanjut ke materi berikutnya, ya.',true); }
       else A.speak(s.who,'Hampir! Baca alasan yang salah, lalu coba sekali lagi.',true); }
   }
