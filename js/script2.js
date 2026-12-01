@@ -58,6 +58,7 @@ function Dlg(slide){
   let q=[],i=0,timer=null,full='';
   const fin=()=>{clearInterval(timer);timer=null;txt.textContent=full;nx.hidden=i>=q.length-1};
   function show(n){ i=n; const [who,text]=q[n]; el.hidden=false; el.dataset.who=who; if(slide.id==='s5')stg(who); lab.textContent=CAST[who].label; img.src=CAST[who].img; full=text; nx.hidden=true; clearInterval(timer);
+    if(window.Voice){ if(el.getClientRects().length) Voice.play(who,text); else Voice.stop(); }
     if(reduce){fin();return} let k=0; txt.textContent=''; timer=setInterval(()=>{k+=2;txt.textContent=text.slice(0,k);if(k>=text.length)fin()},22); }
   el.addEventListener('click',()=>{ if(timer){fin();return} if(i<q.length-1) show(i+1); });
   return {play(lines){q=lines;show(0)}, say(who,t){q=[[who,t]];show(0)}};
@@ -109,7 +110,7 @@ function jump(i){ const sh=shellOf(i), sm={behavior:'instant'};
   if(sh){ const same=shellOf(current)===sh; sh.hidden=false; setPos(sh,i); if(!same) sh.scrollIntoView(sm); }
   else slides[i].scrollIntoView(sm);
   activate(i); }
-function goto(i,force){ if(force){ for(let k=0;k<=i;k++) reveal(k); unlocked=Math.max(unlocked,i); }
+function goto(i,force){ if(window.Voice) Voice.stop(); if(force){ for(let k=0;k<=i;k++) reveal(k); unlocked=Math.max(unlocked,i); }
   if(i<0||i>Math.min(unlocked,N-1)||i===current) return;
   const sh=shellOf(i);
   /* di dalam materi (tahap yang sama): ganti slide langsung, tanpa tirai atau transisi */
@@ -204,7 +205,7 @@ addEventListener('keydown',e=>{
   if($('#help').open||e.altKey||e.ctrlKey||e.metaKey) return;
   if(shellOf(current)){ if(e.key==='ArrowRight'){e.preventDefault();step(1)} if(e.key==='ArrowLeft'){e.preventDefault();step(-1)} }
   else { if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();step(1)} if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();step(-1)} } });
-$('#snd').addEventListener('click',()=>{ soundOn=!soundOn; $('#snd').setAttribute('aria-pressed',soundOn); $('#sndIc').innerHTML=soundOn?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'; });
+$('#snd').addEventListener('click',()=>{ soundOn=!soundOn; if(window.Voice) Voice.on=soundOn; $('#snd').setAttribute('aria-pressed',soundOn); $('#sndIc').innerHTML=soundOn?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'; });
 
 const hooks={};
 hooks[1]=()=>dlg[1].play([['host','Selamat datang di Shop & Drive'+(getName()?', '+getName().split(' ')[0]:'')+'! Hari ini kamu berperan sebagai Customer Service.'],['host','Kenalan dulu dengan timmu. Ketuk tiap kartu karakter untuk mendengar perkenalannya.']]);
