@@ -19,46 +19,17 @@ window.T1={
  stage:3, title:'Kasus Akhir', key:'dcc.v2.t3',
  sheet:'https://script.google.com/macros/s/AKfycbzdSRv3p6DHfVFEcAgyzKUAhwZxVVxPGmXKlMRYq8Mmf2tB9_fP_9NrlGjEaPvFflwF-g/exec',
  parts:[
-  {id:'mutu', n:'Berkas kasus', ic:IC.doc},
-  {id:'keluhan', n:'Hadapi Leia', ic:IC.angry},
+  {id:'mutu', n:'Hari kerja', ic:IC.car},
   {id:'respons', n:'Pesan penutup', ic:IC.chat},
   {id:'uji', n:'Hasil & kirim', ic:IC.award}
  ],
  screens:[
   {ty:'stage', bg:'depan', who:'host',
-   say:'Ini kasus terakhirmu. Tidak ada petunjuk lagi, dan setiap keputusan dinilai.',
-   lead:'Kamu berperan sebagai Zoe. Baca berkas kasus, hadapi Leia lewat empat keputusan, tulis pesan penutup, lalu kirim hasilmu ke pengajar.'},
+   say:'Ini tahap terakhir. Kamu bekerja satu hari penuh sebagai Zoe, dan setiap keputusan dinilai.',
+   lead:'Jelajahi bengkel dari 08.00 sampai 17.00 dan layani empat pelanggan berbeda. Setelah itu tulis pesan penutup dan kirim hasilmu ke pengajar.'},
 
-  /* ===== 1. BERKAS KASUS (memahami situasi) ===== */
-  {ty:'cards', wide:1, part:'mutu', bg:'ruang', who:'rian', tag:'Berkas kasus · 16.00',
-   t:'Leia datang lagi, dan janji sudah meleset',
-   lead:'Buka kelima bagian berkas. Ingat baik-baik, setelah ini tidak ada petunjuk.', okT:'Berkas sudah dibaca. Saatnya menghadapi Leia!',
-   say:'Zoe, ini bearing roda belakang yang aus. Part standar baru tiba besok jam sepuluh.',
-   items:[
-    {n:'Keluhan', s:'Apa masalahnya', ic:IC.car,
-     d:'**Dengung di roda belakang** saat mobil melaju.',
-     ex:'"Bunyinya makin keras kalau di atas 60 km/jam, Mbak."',
-     say:'Keluhannya dengung di roda belakang. Ini yang membuat Leia datang.'},
-    {n:'Riwayat', s:'Kunjungan ke-2', ic:IC.repeat,
-     d:'Ini **kunjungan kedua** untuk masalah yang sama. Minggu lalu hanya disetel.',
-     ex:'Catatan PKB lama: "Setel roda belakang. Selesai."',
-     say:'Keluhan berulang membuat pelanggan merasa tidak didengar.'},
-    {n:'Janji selesai', s:'Sudah lewat', ic:IC.clock,
-     d:'Dijanjikan selesai **pukul 15.00**. Sekarang sudah pukul 16.00.',
-     ex:'Belum ada yang mengabari Leia soal keterlambatan.',
-     say:'Janji meleset tanpa kabar. Keandalan bengkel sedang dipertaruhkan.'},
-    {n:'Kebutuhan Leia', s:'Besok 06.00', ic:IC.heart,
-     d:'Leia harus **berangkat besok pukul 06.00** untuk perjalanan luar kota.',
-     ex:'Yang paling penting bagi Leia: mobil siap dan aman besok pagi.',
-     say:'Ingat kebutuhan utamanya: mobil siap besok jam enam pagi.'},
-    {n:'Temuan Rian', s:'Bearing aus', ic:IC.wrench,
-     d:'Penyebabnya **bearing roda belakang aus**. Part standar tiba besok 10.00, part express bisa selesai sekitar 21.00.',
-     ex:'"Kalau pakai part express, malam ini bisa beres, Zoe."',
-     say:'Ada pilihan express. Itu bisa jadi solusi untuk kebutuhan Leia.'}
-   ]},
-
-  /* ===== 2. HADAPI LEIA (menerapkan & menganalisis, dinilai) ===== */
-  {ty:'case', wide:1, part:'keluhan', bg:'ruang', who:'leia', tag:'Hadapi Leia', emo:82,
+  /* ===== 1. HARI KERJA DI PETA BENGKEL (semua praktik, dinilai) ===== */
+  {ty:'map', wide:1, part:'mutu', bg:'ruang', who:'host', tag:'Hari kerja', emo:82,
    lead:'Pilih satu jawaban di tiap keputusan. Tidak ada coba lagi, setiap pilihan dinilai.',
    ds:[
     {lb:'Identifikasi masalah', q:'Apa inti masalah yang dirasakan Leia?',
@@ -83,14 +54,14 @@ window.T1={
         {t:'Catat pesanan express, lalu tutup kasus setelah mobil diserahkan.',sc:0,fb:'Service recovery tidak berhenti saat mobil diserahkan.',r:'Ya sudah, terserah.'}]}
    ]},
 
-  /* ===== 3. PESAN PENUTUP (mencipta, dinilai) ===== */
+  /* ===== 2. PESAN PENUTUP (mencipta, dinilai) ===== */
   {ty:'wa', wide:1, part:'respons', bg:'meja', who:'leia', tag:'Pesan penutup',
    t:'Kabari Leia lewat WhatsApp',
    lead:'Pukul 20.45 mobil Leia selesai. Tulis pesan untuknya dengan kalimatmu sendiri.',
    prev:'Mbak, tolong kabari terus ya. Besok jam enam saya sudah harus jalan.',
    facts:[['🕘','20.45','Mobil selesai, lebih cepat dari estimasi 21.00'],['🔧','Bearing diganti','Part express, dengung sudah hilang saat tes jalan'],['🚗','Besok 06.00','Leia berangkat ke luar kota']]},
 
-  /* ===== 4. HASIL & KIRIM ===== */
+  /* ===== 3. HASIL & KIRIM ===== */
   {ty:'final', wide:1, part:'uji', bg:'meja', who:'host', tag:'Hasil Kasus Akhir'},
 
   {ty:'done', bg:'depan', who:'host',

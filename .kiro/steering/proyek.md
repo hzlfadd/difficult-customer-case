@@ -13,7 +13,7 @@ Semua teks yang dilihat siswa memakai Bahasa Indonesia yang sederhana dan jelas.
 
 ## Struktur
 - `index.html`, `js/script2.js`, `css/style.css`: aplikasi utama (beranda, Kenali Tim, Peta Belajar, pretest).
-- `v2/index.html` + `v2/data.js`: Tahap 1. `v2/tahap2.html` + `v2/data2.js`: Tahap 2. `v2/tahap3.html` + `v2/data3.js`: Tahap 3 (Kasus Akhir, mengirim hasil ke Google Sheet pengajar).
+- `v2/index.html` + `v2/data.js`: Tahap 1. `v2/tahap2.html` + `v2/data2.js`: Tahap 2. `v2/tahap3.html` + `v2/data3.js` + `v2/map.js`: Tahap 3 (hari kerja di peta bengkel top-down, lalu pesan penutup dan kirim hasil ke Google Sheet pengajar). `v2/proto-peta.html` adalah prototipe awalnya.
 - `v2/v2.js`: mesin layar bersama (membaca `window.T1` dari file data).
 - `v2/games.js`: permainan Tahap 2 dan 3 (sort, detect, branch, phone, chat, case, wa, final), didaftarkan lewat `window.V2X`. Format kiriman ke pengajar (nama, kelas, jawaban1, jawaban2, skor, maks, percobaan, detail) jangan diubah.
 - `v2/v2.css`: semua gaya v2. Perubahan baru ditambahkan sebagai blok di akhir file dengan komentar `v2-NN`.

@@ -53,9 +53,9 @@ function openPart(p){ const i=D.parts.findIndex(x=>x.id===p), reach=D.parts.slic
 
 /* ---------- navigasi ---------- */
 const LOCK={cards:'Buka semua kartu dulu, ya',flip:'Balik semua kartu dulu, ya',check:'Pilih jawaban yang tepat dulu',type:'Selesaikan ketikanmu dulu',text:'Kirim jawabanmu dulu',quiz:'Jawab semua soal dulu, ya',summary:'Buka semua istilah satu per satu dulu',
- sort:'Selesaikan permainannya dulu',detect:'Lengkapi PKB-nya dulu',branch:'Capai akhir yang baik dulu, ya',phone:'Selesaikan teleponnya dulu',chat:'Selesaikan chat dengan Bu Leia dulu',case:'Selesaikan keempat keputusan dulu',wa:'Kirim pesan penutupmu dulu',final:'Selesaikan kasusnya dulu'};
+ sort:'Selesaikan permainannya dulu',detect:'Lengkapi PKB-nya dulu',branch:'Capai akhir yang baik dulu, ya',phone:'Selesaikan teleponnya dulu',chat:'Selesaikan chat dengan Bu Leia dulu',case:'Selesaikan keempat keputusan dulu',map:'Selesaikan hari kerja dulu, ya',wa:'Kirim pesan penutupmu dulu',final:'Selesaikan kasusnya dulu'};
 const TGT={cards:'.citem:not(.seen)',flip:'.fc:not(.seen)',check:'.opt:not(:disabled)',quiz:'#qn,.opt:not(:disabled)',summary:'.rv2:not(.open)',type:'.dk.active .ty-start,.dk.active .ty-scr',text:'.dk.active [data-send],.dk.active .ty-scr',
- sort:'.sg-go,.sbin',detect:'.dseg.f:not(.got)',branch:'.opt:not(:disabled),#brn',phone:'.pc-ans,.opt:not(:disabled)',chat:'#cin',case:'.opt:not(:disabled),#csn,#csgo',wa:'.dk.active .ty-scr',final:'[data-go]'};
+ sort:'.sg-go,.sbin',detect:'.dseg.f:not(.got)',branch:'.opt:not(:disabled),#brn',phone:'.pc-ans,.opt:not(:disabled)',chat:'#cin',case:'.opt:not(:disabled),#csn,#csgo',map:'.mp-cv,#rvgo',wa:'.dk.active .ty-scr',final:'[data-go]'};
 function nudge(){ const s=S[st.i]; toast(LOCK[s.ty],true);
   next.classList.remove('no'); void next.offsetWidth; next.classList.add('no');
   const t=$$(TGT[s.ty]||'x').filter(e=>e.getClientRects().length).slice(0,4);
@@ -205,11 +205,11 @@ function quiz(s){ const Q=st.quiz[st.i]||(st.quiz[st.i]={a:[]}); const n=Q.a.len
 
 function fin(s){ const qi=S.findIndex(x=>x.ty==='quiz');
   /* Tahap 3 tanpa uji pemahaman: skornya dari empat keputusan kasus */
-  const qs=qi>=0?S[qi].qs:(S.find(x=>x.ty==='case')||{ds:[]}).ds.flatMap(()=>[0,0]), sc=qi>=0?(st.quiz[qi]||{a:[]}).a.filter((x,k)=>x===qs[k].a).length:Object.values((st.case||{log:{}}).log).reduce((a,v)=>a+v,0);
+  const ML=st.map&&st.map.list||[], qs=qi>=0?S[qi].qs:ML.length?ML.flatMap(()=>[0,0]):(S.find(x=>x.ty==='case')||{ds:[]}).ds.flatMap(()=>[0,0]), sc=qi>=0?(st.quiz[qi]||{a:[]}).a.filter((x,k)=>x===qs[k].a).length:ML.length?ML.reduce((a,x)=>a+x.sc,0):Object.values((st.case||{log:{}}).log).reduce((a,v)=>a+v,0);
   try{ localStorage.setItem(D.key+'.fin',JSON.stringify({score:sc,of:qs.length,t:Date.now()})); }catch(e){}
   panel.innerHTML='<div class="done"><span class="ic"><svg viewBox="0 0 24 24">'+IC.award+'</svg></span><h1 class="h h1" style="margin-top:16px">Tahap '+D.stage+' selesai!</h1>'
-   +'<div class="score">'+(qi>=0?qs.map((q,k)=>k<sc):[0,1,2].map(k=>k<(sc>=6?3:sc>=4?2:1))).map(on=>'<i class="'+(on?'on':'')+'">'+STAR+'</i>').join('')+'</div>'
-   +'<p class="lead" style="margin:6px auto 0">'+(qi>=0?'Skor uji pemahaman':'Skor kasus akhir')+': <b>'+sc+' dari '+qs.length+'</b></p>'
+   +'<div class="score">'+(qi>=0?qs.map((q,k)=>k<sc):[0,1,2].map(k=>k<(sc>=qs.length*.75?3:sc>=qs.length*.5?2:1))).map(on=>'<i class="'+(on?'on':'')+'">'+STAR+'</i>').join('')+'</div>'
+   +'<p class="lead" style="margin:6px auto 0">'+(qi>=0?'Skor uji pemahaman':'Skor hari kerja')+': <b>'+sc+' dari '+qs.length+'</b></p>'
    +'<div class="acts"><button class="btn ghost" id="rs" type="button">Ulangi Tahap '+D.stage+'</button><a class="btn y" href="../index.html#/peta" style="text-decoration:none">Kembali ke peta belajar</a></div></div>';
   $('#rs').addEventListener('click',()=>{ done.clear(); st={i:0,done:[],seen:{},quiz:{}}; save(); render(); }); }
 
