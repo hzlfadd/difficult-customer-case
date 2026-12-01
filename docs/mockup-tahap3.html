@@ -286,5 +286,133 @@ h2 .num{width:38px;height:38px;border-radius:12px;display:grid;place-items:cente
 </table>
 <div class="score"><div><b>8</b><span>praktik berbeda dalam satu hari</span></div><div><b>4</b><span>pelanggan dengan sifat berbeda</span></div><div><b>5</b><span>materi lanjutan baru</span></div><div><b>1</b><span>format kiriman ke pengajar, tidak berubah</span></div></div>
 
-<div class="ask"><b>Tinggal pilih:</b> Opsi A, B, C, atau gabungan seperti di bagian 4? Lalu untuk karakter baru: kamu siapkan gambarnya, atau saya buatkan avatar ilustrasi dulu?</div>
+
+<style>
+.opt2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:24px}
+.o2{border-radius:26px;padding:22px;background:linear-gradient(180deg,#132B55,#0F2346);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.08);display:flex;flex-direction:column;gap:14px}
+.o2 .oh{gap:14px}.o2 .ol{width:52px;height:52px;border-radius:16px;font-size:24px}
+.o2 h3{font-size:22px!important}.o2 .oh p{font-size:15px!important}
+.o2 .refs{margin:0}
+.o2 .scr .body{min-height:210px}
+.tagx{display:inline-flex;gap:6px;flex-wrap:wrap}.tagx span{padding:5px 10px;border-radius:99px;font:800 11.5px/1 var(--f);background:rgba(232,244,60,.16);color:var(--lime)}
+/* D: cari kesalahan */
+.scene{position:relative;height:200px;border-radius:14px;overflow:hidden;background:url(../images/background-2.webp) center/cover}
+.scene::after{content:"";position:absolute;inset:0;background:rgba(10,42,90,.12)}
+.hot{position:absolute;z-index:1;width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 4px rgba(214,54,47,.6);display:grid;place-items:center;background:rgba(214,54,47,.85);color:#fff;font:800 13px/1 var(--f)}
+.hot.q{background:rgba(255,255,255,.25);border-style:dashed;box-shadow:none}
+.found{position:absolute;z-index:1;left:10px;bottom:10px;padding:7px 11px;border-radius:10px;background:var(--navy);color:#fff;font:800 12px/1 var(--f)}
+.found b{color:var(--lime)}
+/* E: suara */
+.mic{display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:6px}
+.micb{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:linear-gradient(160deg,#FF6B5E,#D6362F);box-shadow:0 0 0 10px rgba(214,54,47,.18),0 0 0 22px rgba(214,54,47,.08);animation:pp 1.6s ease-in-out infinite}
+.wave{display:flex;gap:4px;align-items:center;height:34px}.wave i{width:6px;border-radius:3px;background:var(--blue);animation:wv 1s ease-in-out infinite}
+.wave i:nth-child(odd){animation-delay:.2s}.wave i:nth-child(3n){animation-delay:.4s}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.trans{width:100%;padding:10px 12px;border-radius:12px;background:#fff;font:600 13px/1.45 var(--f);color:var(--ink)}
+.trans mark{background:#DDF5E7;color:#14532D;border-radius:4px;padding:0 3px}.trans s{color:var(--bad)}
+.rate{display:flex;gap:8px;width:100%}.rate span{flex:1;text-align:center;padding:8px 4px;border-radius:10px;background:#fff;font:800 11.5px/1.25 var(--f);color:var(--mut)}
+.rate b{display:block;font-size:17px;color:var(--navy)}
+/* F: ulasan online */
+.post{padding:12px;border-radius:14px;background:#fff;box-shadow:0 4px 10px -6px rgba(10,42,90,.4)}
+.post .hd{display:flex;align-items:center;gap:8px;font:800 13px/1 var(--f)}.post .hd .s{color:#F2B92E;margin-left:auto}
+.post p{margin:6px 0 0;font:600 12.5px/1.45 var(--f);color:var(--mut)}
+.react{display:flex;gap:12px;margin-top:8px;font:800 11.5px/1 var(--f);color:var(--mut)}.react b{color:var(--bad)}
+.viral{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 12px;border-radius:12px;background:#FDECEC;color:#8E1F1A;font:800 12px/1.3 var(--f)}
+.viral .meter{flex:1;background:#F8CFCB}
+/* G: jadi pak bima */
+.rec{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:var(--navy);color:#fff;font:800 12.5px/1 var(--f)}
+.rec .pl{width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--navy);display:grid;place-items:center}
+.rec .tl{flex:1;height:6px;border-radius:6px;background:rgba(255,255,255,.2);position:relative}
+.rec .tl i{position:absolute;top:-4px;width:4px;height:14px;border-radius:2px;background:#FF6B5E}
+.rub{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin-top:10px;font:700 12.5px/1.3 var(--f);color:var(--ink);align-items:center}
+.stars{color:#F2B92E;letter-spacing:2px;font-size:14px}.stars s{color:#D3DCEA;text-decoration:none}
+/* H: escape room */
+.locks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.lk{border-radius:14px;padding:12px 8px;text-align:center;background:#fff;box-shadow:0 4px 10px -6px rgba(10,42,90,.4);font:800 12px/1.3 var(--f);color:var(--navy)}
+.lk i{display:block;font-style:normal;font-size:26px;margin-bottom:6px}.lk.open{background:#E8F7EE}.lk.cur{box-shadow:0 0 0 3px var(--yel)}
+.code{display:flex;gap:8px;justify-content:center;margin-top:14px}
+.code span{width:42px;height:50px;border-radius:10px;background:var(--navy);color:var(--lime);display:grid;place-items:center;font:800 22px/1 var(--f)}
+.code span.e{background:#C9D4E4;color:transparent}
+/* I: papan */
+.brd{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tl2{height:44px;border-radius:9px;display:grid;place-items:center;font:800 15px/1;color:#fff;position:relative}
+.tok{position:absolute;top:-8px;right:-6px;width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:var(--bad);box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.dice{display:flex;align-items:center;gap:12px;margin-top:12px}
+.dc{width:48px;height:48px;border-radius:12px;background:#fff;display:grid;place-items:center;font:800 24px/1 var(--f);color:var(--navy);box-shadow:0 5px 0 #C9D4E4;transform:rotate(-8deg)}
+.evc{flex:1;padding:10px 12px;border-radius:12px;background:linear-gradient(160deg,#FFB36B,#D9561A);color:#fff;font:700 12.5px/1.4 var(--f)}
+.evc b{display:block;font:800 13px/1.2 var(--f)}
+.combo{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cmb{background:#fff;border-radius:20px;padding:18px}
+.cmb h4{margin:0 0 6px;font:800 17px/1.25 var(--f);color:var(--navy)}.cmb p{margin:0;font:500 14px/1.5 var(--f);color:var(--mut)}
+.cmb .tg{display:flex;gap:6px;margin-bottom:10px}.cmb .tg b{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font:800 14px/1 var(--f);color:var(--navy);background:var(--lime)}
+@media (max-width:980px){.opt2,.combo{grid-template-columns:1fr}}
+</style>
+
+<h2><span class="num">5</span>Opsi tambahan: referensi yang lebih unik</h2>
+<p class="h2s">Enam ide lain dari sumber yang berbeda: game teka-teki, aplikasi belajar bicara, media sosial, sampai permainan papan. Masing-masing bisa berdiri sendiri, atau dicampur dengan opsi A–C.</p>
+<div class="opt2">
+
+ <div class="o2"><div class="oh"><span class="ol" style="--c:#FF8FA3">D</span><div><h3>Inspeksi Pagi: cari kesalahan layanan</h3><p>Satu adegan bengkel penuh detail. Siswa mencari 8 kesalahan pelayanan yang tersembunyi: staf main HP saat pelanggan datang, estimasi tanpa tanda tangan, papan antrean mati, dan lain-lain.</p></div></div>
+  <div class="refs"><span><b>Where's Waldo / Hidden Folks</b> cari di gambar</span><span><b>Spot the difference</b></span></div>
+  <div class="scr"><div class="bar">Ruang tunggu · 07.55<em>Waktu 01:20</em></div><div class="body"><div class="scene">
+   <span class="hot" style="left:16%;top:30%">1</span><span class="hot" style="left:62%;top:52%">2</span><span class="hot q" style="left:40%;top:18%"></span><span class="hot q" style="left:80%;top:24%"></span>
+   <span class="found">Ditemukan <b>2 / 8</b> · ketuk untuk memperbesar</span></div></div>
+   <div class="cap"><b>Praktik mengamati:</b> setiap kesalahan yang ditemukan membuka kartu "kenapa ini salah" dan cara memperbaikinya.</div></div>
+  <div class="tagx"><span>Pemanasan cepat</span><span>Sangat visual</span><span>Mudah dibuat</span></div></div>
+
+ <div class="o2"><div class="oh"><span class="ol" style="--c:#FF7A70">E</span><div><h3>Suara Asli: bicara langsung ke pelanggan</h3><p>Siswa menjawab dengan <b>suara</b> lewat mikrofon laptop, seperti latihan bicara di aplikasi bahasa. Ucapan diubah jadi teks, lalu dinilai: sapaan, empati, kata terlarang, dan kecepatan bicara.</p></div></div>
+  <div class="refs"><span><b>Duolingo</b> latihan bicara</span><span><b>Simulator call center</b></span><span><b>Karaoke</b> skor suara</span></div>
+  <div class="scr"><div class="bar">Telepon Pak Darto<em>Bicara sekarang</em></div><div class="body"><div class="mic">
+   <span class="micb">🎤</span><div class="wave"><i style="height:30%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:35%"></i></div>
+   <div class="trans">"<mark>Selamat pagi, Pak Darto</mark>, <mark>mohon maaf</mark> mobilnya belum selesai, <s>nanti saya tanya mekanik</s>..."</div>
+   <div class="rate"><span><b>✓</b>Sapaan</span><span><b>✓</b>Empati</span><span><b>!</b>Janji kosong</span><span><b>Pas</b>Tempo</span></div></div></div>
+   <div class="cap"><b>Praktik bicara:</b> paling dekat dengan dunia kerja. Kalau mikrofon tidak tersedia, otomatis beralih ke mengetik.</div></div>
+  <div class="tagx"><span>Paling baru</span><span>Butuh Chrome + internet</span><span>Ada cadangan mengetik</span></div></div>
+
+ <div class="o2"><div class="oh"><span class="ol" style="--c:#7FB6FF">F</span><div><h3>Krisis Ulasan Online</h3><p>Leia menulis ulasan bintang 1 dan mulai ramai dikomentari. Siswa harus membalas secara publik, sopan, dan menawarkan penyelesaian lewat jalur pribadi, sebelum "viral" makin besar.</p></div></div>
+  <div class="refs"><span><b>Ulasan Google Maps</b></span><span><b>Linimasa media sosial</b></span><span><b>Game simulasi PR</b></span></div>
+  <div class="scr"><div class="bar">Ulasan · Bengkel Shop & Drive<em>12 komentar baru</em></div><div class="body">
+   <div class="post"><div class="hd"><span class="mini" style="--c:#F27A21">BL</span>Bu Leia <span class="s">★☆☆☆☆</span></div><p>"Sudah 2x datang masalahnya sama, janji jam 3 molor tanpa kabar. Kecewa!"</p><div class="react"><span>👍 <b>48</b></span><span>💬 12</span><span>↗ 9 dibagikan</span></div></div>
+   <div class="viral">🔥 Tingkat viral<div class="meter"><i style="width:62%;background:var(--bad)"></i></div>62%</div>
+   <div class="post" style="margin-top:10px;border:2px dashed #C9D6EA"><div class="hd">Balasan pemilik bengkel</div><p>Ketik balasanmu… (jangan membela diri, tawarkan jalur pribadi)</p></div></div>
+   <div class="cap"><b>Praktik menulis publik:</b> materi baru tentang menjaga reputasi online, sangat dekat dengan keseharian siswa.</div></div>
+  <div class="tagx"><span>Materi baru</span><span>Dekat dengan siswa</span><span>Mencipta</span></div></div>
+
+ <div class="o2"><div class="oh"><span class="ol" style="--c:#C9A7FF">G</span><div><h3>Jadi Pak Bima: menilai SA baru</h3><p>Peran dibalik. Siswa menjadi kepala bengkel yang memutar rekaman percakapan SA magang, menandai detik saat ia berbuat salah, memberi bintang per kriteria, lalu menulis saran perbaikan.</p></div></div>
+  <div class="refs"><span><b>Mode juri</b> acara pencarian bakat</span><span><b>Papers, Please</b> menilai cepat</span><span><b>Replay</b> dalam game olahraga</span></div>
+  <div class="scr"><div class="bar">Rekaman · Dimas (SA magang)<em>02:14</em></div><div class="body">
+   <div class="rec"><span class="pl">▶</span><div class="tl"><i style="left:28%"></i><i style="left:63%"></i></div>02:14</div>
+   <div class="rub"><span>Sapa & sebut nama</span><span class="stars">★★★<s>★★</s></span><span>Empati di detik 0:41</span><span class="stars">★<s>★★★★</s></span><span>Solusi & waktu jelas</span><span class="stars">★★★★<s>★</s></span><span>Tindak lanjut</span><span class="stars">★★<s>★★★</s></span></div>
+   <div class="post" style="margin-top:10px"><p><b style="color:var(--navy)">Saranmu untuk Dimas:</b> "Di detik 0:41 jangan menyuruh pelanggan tenang..."</p></div></div>
+   <div class="cap"><b>Praktik mengevaluasi:</b> level kognitif paling tinggi. Siswa yang bisa menilai orang lain biasanya sudah benar-benar paham.</div></div>
+  <div class="tagx"><span>Peran dibalik</span><span>Mengevaluasi</span><span>Karakter baru: Dimas</span></div></div>
+
+ <div class="o2"><div class="oh"><span class="ol" style="--c:#FFD166">H</span><div><h3>Escape Room: buka gembok bengkel</h3><p>Bengkel "terkunci" sampai semua keluhan hari ini tertangani. Tiap gembok berisi teka-teki layanan; jawaban yang benar memberi satu angka kode. Kode lengkap membuka pintu ke kasus Leia.</p></div></div>
+  <div class="refs"><span><b>Escape room</b></span><span><b>The Room</b> teka-teki bertahap</span><span><b>Breakout EDU</b> kelas</span></div>
+  <div class="scr"><div class="bar">Gembok 3 dari 5<em>Kode pintu</em></div><div class="body">
+   <div class="locks"><div class="lk open"><i>🔓</i>Urutkan antrean</div><div class="lk open"><i>🔓</i>Cek estimasi</div><div class="lk cur"><i>🔒</i>Kalimat untuk Mbak Sari</div><div class="lk"><i>🔒</i>Eskalasi</div><div class="lk"><i>🔒</i>Telepon H+3</div><div class="lk"><i>🚪</i>Pintu Leia</div></div>
+   <div class="code"><span>4</span><span>7</span><span class="e">0</span><span class="e">0</span><span class="e">0</span></div></div>
+   <div class="cap"><b>Praktik teka-teki:</b> rasa penasaran mendorong siswa menyelesaikan semua praktik. Cocok juga untuk dimainkan berkelompok di kelas.</div></div>
+  <div class="tagx"><span>Seru berkelompok</span><span>Rasa penasaran</span><span>Bisa digabung opsi A</span></div></div>
+
+ <div class="o2"><div class="oh"><span class="ol" style="--c:#7FE0B0">I</span><div><h3>Papan Petualangan: lempar dadu</h3><p>Papan berbentuk denah bengkel. Siswa melempar dadu dan mendarat di petak acara: pelanggan datang, telepon masuk, part terlambat, bonus bintang. Tiap petak adalah tantangan singkat.</p></div></div>
+  <div class="refs"><span><b>Ular tangga / Monopoli</b></span><span><b>Mario Party</b> acara di petak</span></div>
+  <div class="scr"><div class="bar">Putaran 4<em>⭐ 11</em></div><div class="body">
+   <div class="brd">
+    <span class="tl2" style="background:#2F6FD6">🛎️</span><span class="tl2" style="background:#E8611A">📞</span><span class="tl2" style="background:#0D8BA8">🧾</span><span class="tl2" style="background:#C8283F">⚠️<span class="tok"></span></span><span class="tl2" style="background:#6D4BD8">⭐</span><span class="tl2" style="background:#1E9E5A">🔧</span>
+    <span class="tl2" style="background:#1E9E5A">🔧</span><span class="tl2" style="background:#6D4BD8">⭐</span><span class="tl2" style="background:#2F6FD6">🛎️</span><span class="tl2" style="background:#E8611A">📞</span><span class="tl2" style="background:#0D8BA8">🧾</span><span class="tl2" style="background:#0A2A5A">🏁</span></div>
+   <div class="dice"><span class="dc">4</span><div class="evc"><b>⚠️ Part terlambat!</b>Kabari Pak Darto bahwa mobilnya mundur 2 jam. Pilih kalimatmu.</div></div></div>
+   <div class="cap"><b>Praktik acak:</b> urutan tantangan berbeda tiap main, jadi enak diulang. Bisa juga mode 2 pemain bergantian di satu laptop.</div></div>
+  <div class="tagx"><span>Bisa diulang</span><span>Mode 2 pemain</span><span>Santai</span></div></div>
+</div>
+
+<h2><span class="num">6</span>Contoh racikan</h2>
+<p class="h2s">Beberapa kombinasi yang menurut saya paling cocok untuk tahap akhir:</p>
+<div class="combo">
+ <div class="cmb"><div class="tg"><b>A</b><b>D</b><b>F</b></div><h4>Hari kerja + reputasi</h4><p>Hari kerja di peta bengkel, dibuka dengan inspeksi pagi, ditutup dengan krisis ulasan online dari Leia. Paling dekat dengan dunia nyata.</p></div>
+ <div class="cmb"><div class="tg"><b>H</b><b>E</b><b>G</b></div><h4>Escape room + suara + juri</h4><p>Gembok berisi praktik bicara lewat mikrofon, lalu pintu terakhir: menilai rekaman SA magang. Paling baru dan menantang.</p></div>
+ <div class="cmb"><div class="tg"><b>I</b><b>C</b><b>F</b></div><h4>Papan + kartu kilat</h4><p>Lempar dadu, petak acara berupa kartu geser dengan empat meteran, finis di krisis ulasan. Paling santai dan bisa dimainkan berdua.</p></div>
+</div>
+
+<div class="ask"><b>Tinggal pilih:</b> satu opsi (A sampai I), gabungan di bagian 4, salah satu racikan di bagian 6, atau racikanmu sendiri? Lalu untuk karakter baru: kamu siapkan gambarnya, atau saya buatkan avatar ilustrasi dulu?</div>
 </div></body></html>
