@@ -1462,3 +1462,12 @@ body.wide .sg-card.in{animation:sgIn2 .38s cubic-bezier(.2,.9,.3,1.15)}
 body.wide .sg.sgp:has(.sg-ctx) .sg-deck{height:150px!important}
 body.wide .sg.sgp:has(.sg-ctx) .sg-bins{margin-top:34px!important}
 body.wide .sg.sgp:has(.sg-ctx){gap:16px!important}
+
+/* v2-29 mode tanpa waktu (∞): bar tetap menyala penuh dengan kilau berjalan */
+.sg-hud .tm.off i{display:block!important;position:relative}
+.sg-hud .tm.off s{width:100%!important;background:linear-gradient(90deg,#9BE15D,#C8F56A,#9BE15D)!important;background-size:200% 100%!important;animation:tmInf 2.4s linear infinite}
+.sg-hud .tm.off i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.75) 50%,transparent 70%) -100% 0/50% 100% no-repeat;animation:tmShine 2.2s ease-in-out infinite}
+.sg-hud .tm.off b{font-size:19px;line-height:.8}
+@keyframes tmInf{to{background-position:-200% 0}}
+@keyframes tmShine{0%{background-position:-60% 0}60%,100%{background-position:160% 0}}
+@media (prefers-reduced-motion:reduce){.sg-hud .tm.off s,.sg-hud .tm.off i::after{animation:none!important}}
