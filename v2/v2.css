@@ -880,3 +880,29 @@ mark.hl{background:linear-gradient(transparent 52%,rgba(242,216,46,.75) 52%) no-
 @media (max-width:900px){.steps li{font-size:13px}}
 .rv2{padding:8px 12px!important}.sumc ul{gap:6px!important}.steps{margin-bottom:10px!important}.rprog{margin-bottom:12px!important}body[data-ty=summary] .u{margin:8px 0 12px!important}
 body[data-ty=summary] .panel{overflow-x:hidden}
+
+/* v2-20 PERINTAH SEBAGAI NOTIFIKASI */
+.cmd{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:0 0 14px;padding:7px 16px 7px 7px;border-radius:999px;
+ background:linear-gradient(180deg,#173F80,var(--navy));color:#fff;font:700 15px/1.35 var(--f);
+ box-shadow:0 0 0 3px rgba(242,216,46,.0),0 10px 22px -10px rgba(10,42,90,.7);position:relative;overflow:hidden}
+.cmd i{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#FBF59A,#E7D21E);color:var(--navy)}
+.cmd i svg{width:17px;height:17px;stroke-width:2.4}
+.cmd::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%) -120% 0/60% 100% no-repeat;pointer-events:none}
+.cmd.ok{background:linear-gradient(180deg,#25B26C,#178A51)}
+.cmd.ok i{background:#fff;color:var(--good)}
+.cmd.ok i svg{stroke:var(--good);stroke-width:3.2;width:15px;height:15px}
+@media (prefers-reduced-motion:no-preference){
+ .panel.in .cmd{animation:cmdIn .55s cubic-bezier(.2,.9,.3,1.3) .15s both,cmdRing 1.6s ease .8s 2}
+ .cmd:not(.ok)::after{animation:cmdShine 3.5s ease-in-out 1.2s infinite}
+ .cmd:not(.ok) i svg{animation:tapWig 1.8s ease-in-out 1s infinite;transform-origin:50% 80%}
+ .cmd.flash{animation:cmdOkIn .5s cubic-bezier(.2,.9,.3,1.4)}
+ .cmd.flash i{animation:popIn .45s cubic-bezier(.2,.8,.2,1)}
+}
+@keyframes cmdIn{from{opacity:0;transform:translateY(-10px) scale(.92)}to{opacity:1;transform:none}}
+@keyframes cmdRing{0%{box-shadow:0 0 0 0 rgba(242,216,46,.7),0 10px 22px -10px rgba(10,42,90,.7)}100%{box-shadow:0 0 0 12px rgba(242,216,46,0),0 10px 22px -10px rgba(10,42,90,.7)}}
+@keyframes cmdShine{0%,60%{background-position:-120% 0}100%{background-position:240% 0}}
+@keyframes tapWig{0%,70%,100%{transform:none}80%{transform:translateY(2px) scale(.9)}90%{transform:translateY(-1px)}}
+@keyframes cmdOkIn{0%{transform:scale(.94)}60%{transform:scale(1.04)}100%{transform:none}}
+.cmd{margin-bottom:10px!important;padding:5px 14px 5px 5px!important;font-size:14.5px!important}.cmd i{width:26px!important;height:26px!important}.cmd i svg{width:15px!important;height:15px!important}
+.fc{height:clamp(144px,21.6vh,184px)!important}
+body[data-ty=summary] .rv2{padding:7px 12px!important}

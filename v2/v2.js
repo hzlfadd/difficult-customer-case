@@ -10,6 +10,10 @@ const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 
 const esc=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 /* kata kunci materi ditandai **seperti ini** di data.js, tampil sebagai stabilo */
 const hl=t=>String(t).replace(/\*\*(.+?)\*\*/g,'<mark class="hl">$1</mark>');
+/* perintah tampil sebagai notifikasi; berubah hijau saat tugasnya selesai */
+const TAP='<svg viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 1 1 4 0v5M13 10a2 2 0 1 1 4 0v3M17 12a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4 15a2 2 0 0 1 3.4-2L9 15"/></svg>';
+const cmd=(t,ok)=>'<div class="cmd'+(ok?' ok':'')+'" role="status"><i>'+(ok?CK:TAP)+'</i><span>'+(ok||t)+'</span></div>';
+function cmdOk(t){ const c=$('.cmd',panel); if(!c) return; c.classList.add('ok','flash'); $('i',c).innerHTML=CK; $('span',c).textContent=t; }
 
 /* ---------- status tersimpan ---------- */
 let st={i:0,done:[],seen:{},quiz:{}};
@@ -92,7 +96,7 @@ function stage(s){ const curP=(D.parts.find(p=>!partDone(p.id))||{}).id;
   $$('.pitem',panel).forEach(b=>b.addEventListener('click',()=>openPart(b.dataset.p))); }
 
 function cards(s){ const seen=new Set(st.seen[st.i]||[]);
-  panel.innerHTML=head(s)+'<p class="lead">'+s.lead+'</p><div class="prog"><span id="pn"></span><i><b id="pb"></b></i></div>'
+  panel.innerHTML=head(s)+cmd(s.lead,done.has(st.i)&&s.okT)+'<div class="prog"><span id="pn"></span><i><b id="pb"></b></i></div>'
    +'<div class="cw v"><div class="clist" style="--n:'+s.items.length+'">'+s.items.map((it,k)=>'<button class="citem'+(seen.has(k)?' seen':'')+'" data-k="'+k+'" type="button" aria-pressed="false"><span class="ic sm"><svg viewBox="0 0 24 24">'+it.ic+'</svg></span><span><b>'+it.n+'</b><small>'+it.s+'</small></span><span class="st">'+CK+'</span></button>').join('')+'</div>'
    +'<div class="detail" id="det"><div class="empty"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 11V6a2 2 0 1 1 4 0v5M13 10a2 2 0 1 1 4 0v3M17 12a2 2 0 1 1 4 0v3a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3.4L4 15a2 2 0 0 1 3.4-2L9 15"/></svg></span><span>Ketuk salah satu kartu di atas untuk melihat penjelasan dan contohnya.</span></div></div></div>';
   const upd=()=>{ $('#pn').textContent=seen.size+' dari '+s.items.length+' dibuka'; $('#pb').style.width=(seen.size/s.items.length*100)+'%'; };
@@ -106,12 +110,12 @@ function cards(s){ const seen=new Set(st.seen[st.i]||[]);
       :'<div class="sched"><div><span>08.00</span><span>09.00</span><span class="x">10.00</span><span>11.00</span></div></div><div class="db">'+hd+ex+'</div>';
     seen.add(k); st.seen[st.i]=[...seen]; upd();
     speak(s.who,it.say,true); bump(b);
-    if(seen.size===s.items.length) markDone(st.i);
+    if(seen.size===s.items.length){ markDone(st.i); cmdOk(s.okT); }
     save(); drawParts(); foot(); })); }
 
 /* ---------- kartu bolak-balik ---------- */
 function flip(s){ const seen=new Set(st.seen[st.i]||[]);
-  panel.innerHTML=head(s)+'<p class="lead">'+s.lead+'</p><div class="prog"><span id="pn"></span><i><b id="pb"></b></i></div><div class="fgrid">'
+  panel.innerHTML=head(s)+cmd(s.lead,done.has(st.i)&&s.okT)+'<div class="prog"><span id="pn"></span><i><b id="pb"></b></i></div><div class="fgrid">'
    +s.items.map((it,k)=>'<button class="fc'+(seen.has(k)?' seen':'')+'" data-k="'+k+'" type="button" aria-pressed="false"><span class="fi">'
      +'<span class="ff">'+(it.img?'<span class="fph" style="background-image:url('+it.img+')"></span>':'<span class="fph sch"><span>09.00</span><span class="x">10.00</span><span>11.00</span></span>')
        +'<span class="fbd"><span class="ic sm"><svg viewBox="0 0 24 24">'+it.ic+'</svg></span><span><b>'+it.n+'</b><small>'+it.s+'</small></span><span class="fl"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg></span></span></span>'
@@ -122,7 +126,7 @@ function flip(s){ const seen=new Set(st.seen[st.i]||[]);
   $$('.fc',panel).forEach(b=>b.addEventListener('click',()=>{ const k=+b.dataset.k, it=s.items[k], on=!b.classList.contains('flip');
     b.classList.toggle('flip',on); b.setAttribute('aria-pressed',on); if(!on) return;
     b.classList.add('seen'); seen.add(k); st.seen[st.i]=[...seen]; upd(); speak(s.who,it.say,true); bump(b);
-    if(seen.size===s.items.length) markDone(st.i);
+    if(seen.size===s.items.length){ markDone(st.i); cmdOk(s.okT); }
     save(); drawParts(); foot(); })); }
 
 function check(s){ panel.innerHTML='<span class="tag">'+s.tag+'</span><p class="q">'+s.q+'</p><div class="opts">'
@@ -152,7 +156,7 @@ function deskScreen(s){ const i=st.i;
 const EYE='<svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
 function summary(s){ const tot=s.cols.reduce((a,c)=>a+c.li.length,0), was=done.has(st.i), seen=new Set(was?[...Array(tot).keys()]:(st.seen[st.i]||[])); let n=0;
   panel.innerHTML=head(s)
-   +'<ol class="steps"><li><b>1</b>Tebak artinya dalam hati</li><li><b>2</b>Ketuk istilah satu per satu</li><li><b>3</b>Cocokkan dengan tebakanmu</li></ol>'
+   +cmd('Tebak artinya dalam hati, lalu ketuk istilah satu per satu untuk mengecek.',was&&'Semua istilah sudah dicek. Lanjut ke uji pemahaman!')
    +'<div class="rprog"><i><b id="rb"></b></i><span><b id="rn">0</b> dari '+tot+' istilah dicek</span></div>'
    +'<div class="sum">'+s.cols.map(c=>'<div class="sumc"><h3><span class="ic sm"><svg viewBox="0 0 24 24">'+c.ic+'</svg></span>'+c.h+'<small>'+c.li.length+' istilah</small></h3><ul>'
    +c.li.map(l=>{ const k=n++; return '<li><button class="rv2'+(seen.has(k)?' open':'')+'" data-k="'+k+'" type="button" aria-expanded="'+seen.has(k)+'"><i class="rk"><span class="no">'+(k+1)+'</span>'+CK+'</i>'
@@ -161,7 +165,7 @@ function summary(s){ const tot=s.cols.reduce((a,c)=>a+c.li.length,0), was=done.h
   cnt();
   $$('.rv2',panel).forEach(b=>b.addEventListener('click',()=>{ if(b.classList.contains('open')) return; const k=+b.dataset.k;
     b.classList.add('open','just'); b.setAttribute('aria-expanded','true'); seen.add(k); st.seen[st.i]=[...seen]; cnt(); save();
-    if(seen.size===tot){ markDone(st.i); speak(s.who,'Hebat, semua istilah sudah kamu cek. Sekarang coba uji pemahamanmu.',true); bump($('.rprog',panel)); drawParts(); foot(); } })); }
+    if(seen.size===tot){ markDone(st.i); cmdOk('Semua istilah sudah dicek. Lanjut ke uji pemahaman!'); speak(s.who,'Hebat, semua istilah sudah kamu cek. Sekarang coba uji pemahamanmu.',true); bump($('.rprog',panel)); drawParts(); foot(); } })); }
 
 function quiz(s){ const Q=st.quiz[st.i]||(st.quiz[st.i]={a:[]}); const n=Q.a.length;
   if(n>=s.qs.length){ const sc=Q.a.filter((x,k)=>x===s.qs[k].a).length;

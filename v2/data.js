@@ -32,7 +32,7 @@ window.T1={
 
   {ty:'cards', part:'peran', bg:'ruang', who:'zoe', tag:'Konsep',
    t:'Tiga peran di meja layanan',
-   lead:'Ketuk tiap kartu untuk melihat artinya. Kata kunci ditandai kuning.',
+   lead:'Ketuk tiap kartu untuk melihat artinya. Kata kunci ditandai kuning.', okT:'Semua kartu sudah dibuka. Lanjut!',
    say:'Halo, aku Zoe. Ini tiga peran yang kujalani setiap hari di meja layanan.',
    items:[
     {n:'Penyambut', s:'Kesan pertama', ic:IC.smile, img:PX(4269203),
@@ -63,7 +63,7 @@ window.T1={
 
   {ty:'flip', part:'ciri', bg:'depan', who:'rian', tag:'Konsep',
    t:'Empat ciri layanan di bengkel',
-   lead:'Ketuk kartu untuk membaliknya. Perhatikan kata yang ditandai kuning.',
+   lead:'Ketuk kartu untuk membaliknya. Perhatikan kata yang ditandai kuning.', okT:'Semua kartu sudah dibalik. Lanjut!',
    say:'Aku Rian, mekanik. Layanan servis itu beda dengan jualan barang. Ini empat cirinya.',
    items:[
     {n:'Tidak berwujud', s:'Intangibility', ic:IC.eye, img:PX(8834029),
