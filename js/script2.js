@@ -5,11 +5,11 @@ const deck=$('#deck'), slides=$$('.slide').filter(x=>x.id!=='s2'), N=slides.leng
 /* isi kartu dibungkus .cbody agar konten panjang bisa di-scroll tanpa memotong tab judul */
 $$('.card').forEach(c=>{ const tb=$('.ctab',c); if(tb&&window.ttl&&!tb.children.length) tb.innerHTML=ttl(tb.textContent.trim()); const b=document.createElement('div'); b.className='cbody'; [...c.childNodes].forEach(n=>{ if(!(n.nodeType===1&&n.classList.contains('ctab'))) b.appendChild(n); }); c.appendChild(b); const fb=[...b.children].filter(n=>n.matches('[data-ok],.hact,[data-sum]')); if(fb.length){ const ft=document.createElement('div'); ft.className='cfoot'; fb.forEach(n=>ft.appendChild(n)); c.appendChild(ft); } });
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const V2_T1='v2/index.html', V2_T2='v2/tahap2.html';
-/* Tahap 1 dan 2 memakai tampilan baru (folder v2) */
-const V2_URL={1:V2_T1,2:V2_T2};
+const V2_T1='v2/index.html', V2_T2='v2/tahap2.html', V2_T3='v2/tahap3.html';
+/* Tahap 1, 2, dan 3 memakai tampilan baru (folder v2) */
+const V2_URL={1:V2_T1,2:V2_T2,3:V2_T3};
 function leaveTo(u){ document.documentElement.classList.add('leaving'); setTimeout(()=>{ location.href=u; },260); }
-function toV2(i){ try{ for(const k of [1,2]){ if(stSlides(k).includes(i)){ leaveTo(V2_URL[k]); return true; } } }catch(e){} return false; }
+function toV2(i){ try{ for(const k of [1,2,3]){ if(stSlides(k).includes(i)){ leaveTo(V2_URL[k]); return true; } } }catch(e){} return false; }
 let unlocked=0, current=0, soundOn=true, ac=null; const done=new Set(), entered=new Set();
 
 /* ---------- data karakter ---------- */
@@ -445,7 +445,7 @@ const OPEN_STAGES=[2,3];
 const stLocked=k=>k>1&&!OPEN_STAGES.includes(k)&&!stFin(k-1)&&!stSlides(k).some(x=>done.has(x));
 /* Tahap 1 memakai tampilan baru (v2/). Saat selesai di sana, tandai semua slide Tahap 1 di sini. */
 function syncV2(){ let ch=false;
-  [1,2].forEach(k=>{ let f=null; try{ f=JSON.parse(localStorage.getItem('dcc.v2.t'+k+'.fin')||'null'); }catch(e){}
+  [1,2,3].forEach(k=>{ let f=null; try{ f=JSON.parse(localStorage.getItem('dcc.v2.t'+k+'.fin')||'null'); }catch(e){}
     if(f) stSlides(k).forEach(x=>{ if(!done.has(x)){ done.add(x); slides[x].classList.add('done'); entered.add(x); ch=true; } }); });
   if(ch){ save(); ui(); } }
 syncV2(); addEventListener('pageshow',()=>{ document.documentElement.classList.remove('leaving','boot'); syncV2(); if(typeof updateStage==='function') updateStage(); if(typeof heroCont==='function') heroCont(); });

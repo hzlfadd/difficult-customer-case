@@ -1788,3 +1788,91 @@ body.wide .fk .fd{font-size:17px!important;line-height:1.55!important;-webkit-li
  .cx-dk .cxr{gap:9px!important}
  .cx-dk .cxr .cr2{padding:8px 11px!important}
 }
+
+/* =====================================================================
+   v2-37 TAHAP 3 · KASUS AKHIR: keputusan bernilai, pesan WhatsApp, hasil & kirim
+   ===================================================================== */
+/* keputusan: opsi berupa kalimat panjang -> satu kolom, teks rata kiri */
+.bg2.cs .bmain .tag{display:inline-block}
+.bg2.cs .cs-h{font-size:clamp(22px,1.8vw,26px)!important;line-height:1.3!important;margin:10px 0 12px!important}
+.cs-rd{flex-wrap:wrap;gap:8px!important;margin:0 0 16px!important}
+.cs-rd span{padding:7px 12px!important;font-size:13px!important}
+.cs-rd span.s2{background:#DDF5E7;color:#14532D}.cs-rd span.s1{background:#FFF1D2;color:#7A4E00}.cs-rd span.s0{background:#FDE1DF;color:#7A1D1D}
+body.wide .bg2.cs .opts{grid-template-columns:1fr!important;gap:10px!important}
+body.wide .bg2.cs .opts .opt{min-height:0!important;padding:13px 16px 13px 14px!important;flex-direction:row!important;align-items:flex-start!important;justify-content:flex-start!important;
+ text-align:left!important;gap:12px!important;font:700 16px/1.45 var(--f)!important}
+body.wide .bg2.cs .opts .opt .k{flex:none;margin:0!important}
+body.wide .bg2.cs .opts .opt.mid{--oc:#E59A0B!important}
+body.wide .bg2.cs .opts .opt:disabled:not(.good):not(.mid):not(.bad){opacity:.5}
+.cs-fb{display:flex;gap:14px;align-items:flex-start;margin-top:14px;padding:12px 16px!important;border-radius:16px}
+.cs-fb em{flex:none;min-width:46px;height:34px;padding:0 10px;border-radius:12px;display:grid;place-items:center;font:800 18px/1 var(--f);font-style:normal;color:#fff}
+.cs-fb.s2{background:#E8F7EE}.cs-fb.s2 em{background:var(--good)}
+.cs-fb.s1{background:#FFF6E0;color:#5A3A00}.cs-fb.s1 em{background:#E59A0B}
+.cs-fb.s0{background:#FDECEC}.cs-fb.s0 em{background:var(--bad)}
+.bg2.cs #fb{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+/* ringkasan empat keputusan */
+.cs-sum{display:grid;grid-template-columns:170px 1fr;gap:18px;align-items:stretch;margin-top:6px}
+.cs-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:16px;border-radius:22px;color:#fff;
+ background:linear-gradient(165deg,#5B9BF0,#1F5FBF);box-shadow:0 6px 0 #173F80,0 18px 30px -18px rgba(23,63,128,.8);animation:sgrIn .5s cubic-bezier(.2,.9,.3,1.15) both}
+.cs-big b{font:800 56px/1 var(--f)}.cs-big span{font:700 14px/1.2 var(--f);opacity:.95}
+.cs-list{display:flex;flex-direction:column;gap:9px}
+.cs-list div{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:15px;background:#fff;box-shadow:0 3px 0 #E3E9F3;font:700 16px/1.3 var(--f);color:var(--navy);animation:sgrSlide .4s cubic-bezier(.2,.9,.3,1.1) both}
+.cs-list div:nth-child(2){animation-delay:.08s}.cs-list div:nth-child(3){animation-delay:.16s}.cs-list div:nth-child(4){animation-delay:.24s}
+.cs-list i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 14px/1 var(--f);font-style:normal;color:#fff}
+.cs-list em{margin-left:auto;font:800 13px/1 var(--f);font-style:normal;padding:5px 10px;border-radius:99px}
+.cs-list .s2 i{background:var(--good)}.cs-list .s2 em{background:#DDF5E7;color:#14532D}
+.cs-list .s1 i{background:#E59A0B}.cs-list .s1 em{background:#FFF1D2;color:#7A4E00}
+.cs-list .s0 i{background:var(--bad)}.cs-list .s0 em{background:#FDE1DF;color:#7A1D1D}
+.cs-note{margin:14px 0 0;font:600 15px/1.5 var(--f);color:#4C5D78}
+/* pesan penutup (meja SA) */
+.wa-file{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.wa-file div{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:13px;background:#F1F6FD}
+.wa-file i{font-style:normal;font-size:18px;line-height:1.2}
+.wa-file b{display:block;font:800 clamp(14px,1vw,16px)/1.2 var(--f);color:var(--navy)}
+.wa-file span{font:600 clamp(12.5px,.88vw,14px)/1.35 var(--f);color:#4C5D78}
+.cx.wa header{background:linear-gradient(90deg,#128C5E,#0E6E4A)!important}
+.cx.wa .ty-msg.out{background:linear-gradient(180deg,#2BB673,#1A9158)!important;box-shadow:0 8px 16px -8px rgba(26,145,88,.6)!important}
+.wa-res{margin-top:6px;display:flex;flex-direction:column;gap:10px;animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+.wa-sc{display:flex;align-items:baseline;gap:10px;padding:12px 14px;border-radius:15px;color:#fff}
+.wa-sc b{font:800 34px/1 var(--f)}.wa-sc span{font:700 14px/1.2 var(--f)}
+.wa-sc.s2{background:linear-gradient(160deg,#3CC983,#178A51)}.wa-sc.s1{background:linear-gradient(160deg,#FFC24D,#E08A00)}.wa-sc.s0{background:linear-gradient(160deg,#FF7A70,#D6362F)}
+.wa-res .btn{justify-content:center;min-height:46px}
+@media (max-height:860px){.wa-file div{padding:8px 10px}.wa-file{gap:6px}}
+/* hasil belum lengkap */
+.fin-miss{max-width:640px}
+.fin-todo{display:flex;flex-direction:column;gap:12px;margin-top:18px}
+.fin-todo button{display:flex;align-items:center;gap:14px;padding:16px 18px;border:0;border-radius:18px;background:#fff;cursor:pointer;text-align:left;font:800 18px/1.2 var(--f);color:var(--navy);box-shadow:0 4px 0 #E3E9F3,0 14px 24px -18px rgba(10,42,90,.5);transition:transform .15s}
+.fin-todo button:hover{transform:translateY(-3px)}
+.fin-todo i{flex:none;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;color:#fff;background:linear-gradient(180deg,#FFA45C,#E8611A)}
+.fin-todo .ok i{background:linear-gradient(180deg,#3CC983,#178A51)}
+.fin-todo em{margin-left:auto;font:700 14px/1 var(--f);font-style:normal;color:var(--mut)}
+/* kotak kirim ke pengajar di halaman hasil */
+.snd{margin-top:14px;padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,#F3F7FE,#E9F0FB);box-shadow:inset 0 0 0 1.5px #D3E0F4}
+.snd-st{font:600 15px/1.45 var(--f);color:#3A4E70;margin-bottom:12px}
+.snd-st.ok{color:#14532D}.snd-st.ok b:first-child{color:var(--good)}
+.snd-st.err{color:#8E1F1A}
+.snd-acts{display:flex;gap:10px;flex-wrap:wrap}
+.snd-acts .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* dialog nama */
+.wdlg{border:0;padding:0;border-radius:26px;width:min(480px,92vw);box-shadow:0 30px 70px -20px rgba(6,20,50,.6);animation:sgrIn .35s cubic-bezier(.2,.9,.3,1.15)}
+.wdlg::backdrop{background:rgba(8,24,56,.5);backdrop-filter:blur(3px)}
+.wdlg form{display:flex;flex-direction:column;gap:8px;padding:28px 28px 24px}
+.wdlg .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(160deg,#5B9BF0,#1F5FBF);color:#fff;margin-bottom:4px}
+.wdlg .ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.wdlg h3{margin:0;font:800 24px/1.2 var(--f);color:var(--navy)}
+.wdlg .sub{margin:0;font:600 16px/1.45 var(--f);color:#3A4E70}
+.wdlg .priv{margin:4px 0 6px;padding:11px 13px;border-radius:13px;background:#F3F6FB;font:500 13.5px/1.5 var(--f);color:#4C5D78}
+.wdlg label{margin-top:6px;font:800 14px/1.2 var(--f);color:var(--navy)}
+.wdlg input{height:46px;padding:0 14px;border:2px solid #D3DEEE;border-radius:13px;font:600 16px/1 var(--f);color:var(--navy);outline:none;transition:border-color .2s,box-shadow .2s}
+.wdlg input:focus{border-color:#2F6FD6;box-shadow:0 0 0 4px rgba(47,111,214,.15)}
+.wdlg .acts{display:flex;gap:10px;margin-top:14px}
+.wdlg .acts .btn{min-height:48px;flex:1;justify-content:center}
+/* keputusan panjang: opsi & umpan balik lebih ringkas supaya tetap muat */
+body.wide .panel:has(.bg2.cs){padding:24px 32px 22px!important}
+body.wide .bg2.cs .opts .opt{padding:11px 14px 11px 12px!important;font-size:15.5px!important;line-height:1.4!important}
+.bg2.cs .cs-h{margin:8px 0 10px!important}
+.cs-rd{margin-bottom:12px!important}
+.cs-fb{margin-top:10px!important;padding:10px 14px!important}
+.bg2.cs #fb{flex-direction:row!important;align-items:center!important}
+.bg2.cs #fb .cs-fb{flex:1;margin-top:10px}
+.bg2.cs #fb .qnext{flex:none;margin-top:10px}

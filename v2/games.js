@@ -303,6 +303,147 @@ function chat(s){ const i=A.st.i;
     saveRes(i,R); showRes(i,R,()=>{ A.st.chat=null; A.save(); chat(s); },fresh); }
 }
 
-return {sort,detect,branch,phone,chat};
+/* =================== KASUS AKHIR (Tahap 3) =================== */
+/* empat keputusan bernilai 0-2, tanpa coba lagi; suasana Leia berubah tiap pilihan */
+const SCL=['Kurang tepat','Cukup','Sangat tepat'];
+function caseG(s){ const i=A.st.i, N=s.ds.length;
+  const C=A.st.case||(A.st.case={pick:{},log:{},emo:s.emo});
+  let last=s.ds[0].say;
+  const side=()=>'<aside class="lside"><div class="lface"><i></i><b>'+emoFace(C.emo)+'</b></div><strong>Bu Leia</strong><span class="lemo">'+emoTxt(C.emo)+'</span>'
+    +meter(C.emo,'Emosi')+'<div class="lsay" id="lsay">'+esc(last)+'</div></aside>';
+  const leiaSay=t=>{ last=t; const b=$('#lsay',panel); if(b){ b.textContent=t; b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); } };
+  const total=()=>Object.values(C.log).reduce((a,v)=>a+v,0);
+  const rd=k=>'<div class="bg-rd cs-rd">'+s.ds.map((d,j)=>{ const g=C.log[j]; return '<span class="'+(g!=null?'s'+g:j===k?'c':'')+'">'+(j+1)+'. '+d.lb+'</span>'; }).join('')+'</div>';
+  function round(){ const k=s.ds.findIndex((d,j)=>C.log[j]==null); if(k<0) return summary(); const d=s.ds[k]; last=d.say;
+    panel.innerHTML='<div class="bg2 cs" style="--ec:'+emoCol(C.emo)+'">'+side()+'<div class="bmain">'
+     +'<span class="tag">'+esc(s.tag)+' · Keputusan '+(k+1)+' dari '+N+'</span><h2 class="h cs-h">'+esc(d.q)+'</h2>'+rd(k)
+     +'<div class="opts">'+d.o.map((o,j)=>'<button class="opt" data-k="'+j+'" type="button"><span class="k">'+'ABC'[j]+'</span>'+esc(o.t)+'</button>').join('')+'</div>'
+     +'<div id="fb"></div></div></div>';
+    if(k===0) A.cmd(s.lead,false); A.speak('leia',d.say.replace(/^“|”$/g,''),true);
+    const root=$('.bg2',panel);
+    $$('.opt',root).forEach(b=>b.addEventListener('click',()=>{ if(C.log[k]!=null) return; const o=d.o[+b.dataset.k];
+      C.pick[k]=+b.dataset.k; C.log[k]=o.sc; C.emo=Math.max(5,Math.min(100,C.emo+(o.sc===2?-22:o.sc===1?-6:12))); A.save(); A.hideCmd();
+      $$('.opt',root).forEach(x=>x.disabled=true); b.classList.add(o.sc===2?'good':o.sc===1?'mid':'bad');
+      setMeter(root,C.emo); root.classList.remove('calm','hot'); void root.offsetWidth; root.classList.add(o.sc?'calm':'hot'); leiaSay(o.r);
+      $('.cs-rd',root).outerHTML=rd(k+1);
+      $('#fb',root).innerHTML='<div class="fb cs-fb s'+o.sc+'"><em>'+(o.sc===2?'+2':o.sc===1?'+1':'0')+'</em><div><b>'+SCL[o.sc]+'.</b> '+esc(o.fb)+'</div></div>'
+       +'<button class="btn qnext" id="csn" type="button">'+(k+1<N?'Keputusan berikutnya':'Lihat ringkasan kasus')+'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';
+      $('#csn',root).addEventListener('click',round); })); }
+  function summary(){ const t=total(); last=t>=6?'Terima kasih, Mbak. Saya lega mobilnya bisa dipakai besok.':t>=4?'Baik, saya tunggu kabarnya ya.':'Saya masih kecewa, tapi ya sudah.';
+    A.markDone(i); A.drawParts(); A.foot();
+    panel.innerHTML='<div class="bg2 cs end" style="--ec:'+emoCol(C.emo)+'">'+side()+'<div class="bmain">'
+     +'<span class="tag">'+esc(s.tag)+' · Ringkasan</span><h2 class="h cs-h">Empat keputusan selesai</h2>'
+     +'<div class="cs-sum"><div class="cs-big"><b>'+t+'</b><span>dari '+(N*2)+' poin</span></div><div class="cs-list">'
+     +s.ds.map((d,j)=>{ const g=C.log[j]; return '<div class="s'+g+'"><i>'+(g===2?'✓':g===1?'~':'✕')+'</i><span>'+esc(d.lb)+'</span><em>'+SCL[g]+'</em></div>'; }).join('')+'</div></div>'
+     +'<p class="cs-note">Hasil lengkap dan pengiriman ke pengajar ada di bagian akhir. Kasus bisa diulang dari halaman hasil.</p>'
+     +'<div class="acts" style="justify-content:flex-start;margin-top:16px"><button class="btn y" id="csgo" type="button">Lanjut: pesan penutup<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button></div></div></div>';
+    $('#csgo',panel).addEventListener('click',()=>A.go(i+1)); }
+  round(); }
+
+/* pesan penutup lewat WhatsApp di meja SA: satu pesan, dinilai lima kriteria */
+const WCRIT=[
+ {id:'sapa',n:'Sapa & sebut nama',f:t=>RX.greet.test(t)&&RX.name.test(t)},
+ {id:'info',n:'Kabar mobil sudah selesai',f:t=>/(selesai|sudah siap|siap diambil|bisa diambil|sudah beres|sudah jadi|sudah bisa)/.test(t)},
+ {id:'jelas',n:'Jelaskan perbaikannya',f:t=>/(bearing|laher|roda belakang|dengung|diganti|ganti|perbaik)/.test(t)},
+ {id:'maaf',n:'Maaf atau terima kasih',f:t=>/(maaf|terima kasih|makasih|kesabaran|sabar menunggu)/.test(t)},
+ {id:'lanjut',n:'Tindak lanjut / garansi',f:t=>/(garansi|cek lagi|dicek lagi|hubungi|kabari|jangan ragu|kalau masih|bila masih|jika masih|hati-hati|selamat jalan|perjalanan)/.test(t)}
+];
+const waScore=n=>n>=4?2:n>=2?1:0;
+function wa(s){ const i=A.st.i; let sim=null, box=null, txt=null, busy=false;
+  const W=A.st.wa||null;
+  const DOTS='<em class="ty-tdots" aria-hidden="true"><i></i><i></i><i></i></em>';
+  const hold=A.deskOn(i);
+  hold.innerHTML='<div class="ty"></div>'
+   +'<aside class="cxs cxl"><span class="tag">'+esc(s.tag)+'</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.lead)+'</p>'
+   +'<div class="wa-file">'+s.facts.map(f=>'<div><i>'+f[0]+'</i><span><b>'+esc(f[1])+'</b>'+esc(f[2])+'</span></div>').join('')+'</div>'
+   +'<p class="cx-how1">Ketik pesanmu, lalu tekan <kbd>Enter</kbd> untuk kirim</p></aside>'
+   +'<aside class="cxs cxr crub"><h3>Yang dinilai</h3><p>Menyala setelah pesanmu dikirim. Hanya satu kali kirim.</p>'
+   +WCRIT.map(c=>'<div class="cr2" data-c="'+c.id+'"><span class="ck"></span>'+c.n+'</div>').join('')
+   +'<div class="wa-res" id="wares" hidden></div></aside>';
+  const live=()=>A.st.i===i&&hold.isConnected&&!hold.hidden;
+  const screen=(scr,typed)=>{ if(!box||!scr.contains(box)){
+      scr.innerHTML='<div class="ty-app cx wa"><header><i class="ty-dots"><b></b><b></b><b></b></i><span>WhatsApp · Bu Leia</span><em>Pesan penutup</em></header>'
+       +'<div class="ty-chat cx-chat"></div><div class="ty-type ty-free cx-in"><span class="ty-lab">Pesanmu sebagai Zoe · Enter untuk kirim</span><p class="ty-txt"></p></div></div>';
+      box=$('.cx-chat',scr); txt=$('.cx-in .ty-txt',scr); }
+    txt.innerHTML=(typed?esc(typed):'<span class="ty-ph">'+(busy||A.st.wa?'Pesan sudah terkirim.':'Ketik pesan WhatsApp untuk Leia…')+'</span>')+'<span class="cur"> </span>'; };
+  const add=(w,t2,anim)=>{ const p=document.createElement('p');
+    if(w==='me'){ p.className='ty-msg out'+(anim?' ty-new':''); p.innerHTML='<span>Zoe (kamu)</span>'+esc(t2); }
+    else if(w==='sys'){ p.className='cx-sys'; p.textContent=t2; }
+    else { p.className='ty-msg in'+(anim?' ty-new':''); p.innerHTML=(anim?DOTS:'')+'<span class="tx"><span>Bu Leia</span>'+esc(t2)+'</span>'; }
+    box.appendChild(p); box.scrollTop=box.scrollHeight; setTimeout(()=>{ if(box) box.scrollTop=box.scrollHeight; },900); };
+  const reply=sc=>sc===2?'Wah, terima kasih banyak, Mbak! Penjelasannya jelas. Saya ambil sekarang ya.':sc===1?'Oke, makasih. Jadi sudah bisa diambil ya, Mbak?':'Hmm, maksudnya gimana, Mbak? Mobil saya sudah bisa diambil belum?';
+  const waRes=(R,anim)=>{ WCRIT.forEach(c=>{ const el=$('[data-c="'+c.id+'"]',hold); el.classList.toggle('ok',!!R.met[c.id]); if(anim&&R.met[c.id]){ el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } });
+    const r=$('#wares',hold); r.hidden=false;
+    r.innerHTML='<div class="wa-sc s'+R.sc+'"><b>'+R.sc+'</b><span>dari 2 poin · '+SCL[R.sc]+'</span></div><button class="btn y" id="wago" type="button">Lanjut ke hasil<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>';
+    $('#wago',hold).addEventListener('click',()=>A.go(i+1)); };
+  sim=TypingSim.mount(hold,{ty:'ext'},{screen,send:raw=>{ if(busy||A.st.wa) return false; const v=raw.replace(/\s+/g,' ').trim();
+    if(v.length<15){ A.toast('Tulis pesan yang lengkap dulu, ya',true); return false; }
+    const low=v.toLowerCase(), met={}; WCRIT.forEach(c=>{ if(c.f(low)) met[c.id]=1; }); const sc=waScore(Object.keys(met).length);
+    busy=true; sim.lock(true); add('me',v,true); A.st.wa={text:v,met,sc,t:Date.now()}; A.save();
+    setTimeout(()=>{ if(!live()) return; add('leia',reply(sc),true); A.speak('leia',reply(sc),true); waRes(A.st.wa,true); A.markDone(i); A.drawParts(); A.foot(); },900);
+    return true; }});
+  add('sys','17.10'); add('leia',s.prev,false); add('sys','20.45 · Rian: mobil Bu Leia selesai, bearing sudah diganti');
+  if(W){ add('me',W.text,false); add('leia',reply(W.sc),false); busy=true; sim.lock(true); waRes(W,false); }
+  sim.enter(); }
+
+/* hasil akhir + kirim ke pengajar (format sama dengan web utama: nama, kelas, jawaban1, jawaban2, skor, maks, percobaan, detail) */
+const WK='dcc.who';
+const who=()=>{ try{ const w=JSON.parse(localStorage.getItem(WK)||'null'); if(w&&w.nama) return w; }catch(e){} return {nama:'',kelas:''}; };
+function askWho(cb){ let d=document.getElementById('whoV2');
+  if(!d){ document.body.insertAdjacentHTML('beforeend','<dialog class="wdlg" id="whoV2" aria-labelledby="whoV2t"><form method="dialog" id="whoV2f"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></span>'
+    +'<h3 id="whoV2t">Kirim hasil ke pengajar</h3><p class="sub">Isi namamu supaya hasilmu bisa diterima pengajar.</p>'
+    +'<p class="priv"><b>Data yang dikirim:</b> nama, kelas/NIM (jika diisi), jawaban tertulis, skor, dan jumlah percobaan. Data ini hanya untuk penilaian oleh pengajar dan disimpan di lembar kerja pengajar (Google Sheets). Kalau tidak mau mengirim, pilih "Tidak kirim" lalu simpan hasilmu lewat Unduh hasil.</p>'
+    +'<label for="whoV2n">Nama</label><input id="whoV2n" autocomplete="name" required minlength="2" maxlength="60"><label for="whoV2k">Kelas / NIM (boleh dikosongkan)</label><input id="whoV2k" maxlength="30">'
+    +'<div class="acts"><button class="btn y" type="submit">Kirim hasil</button><button class="btn ghost" id="whoV2x" type="button">Tidak kirim</button></div></form></dialog>');
+    d=document.getElementById('whoV2');
+    $('#whoV2x',d).addEventListener('click',()=>{ d._cb=null; d.close(); });
+    $('#whoV2f',d).addEventListener('submit',e=>{ e.preventDefault(); const n=$('#whoV2n',d).value.trim(); if(n.length<2) return; const w={nama:n,kelas:$('#whoV2k',d).value.trim()};
+      try{ localStorage.setItem(WK,JSON.stringify(w)); }catch(x){} const cb=d._cb; d._cb=null; d.close(); if(cb) cb(w); }); }
+  const w=who(); $('#whoV2n',d).value=w.nama||localStorage.getItem('dcc.name')||''; $('#whoV2k',d).value=w.kelas||''; d._cb=cb; d.showModal(); setTimeout(()=>$('#whoV2n',d).focus(),50); }
+function readJ(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+function payload(cs,w){ const C=A.st.case, W=A.st.wa, t1=readJ('dcc.v2.t1'), t2=readJ('dcc.v2.t2'), pre=readJ('dcc.pre');
+  const a1=t1&&t1.ans?Object.values(t1.ans).find(v=>typeof v==='string'&&v.trim()):'';
+  const ch=t2&&t2.chat?'Chat Bebas Tahap 2: '+t2.chat.score+'/6':'';
+  const t=Object.values(C.log).reduce((a,v)=>a+v,0);
+  return {nama:w.nama,kelas:w.kelas,jawaban1:a1||'',jawaban2:W?W.text:'',skor:t,maks:cs.ds.length*2,percobaan:A.st.att||1,
+    detail:[pre?'Pretest: '+pre.skor+'/'+pre.maks:'',ch].concat(cs.ds.map((d,j)=>d.lb+': '+(C.log[j]!=null?C.log[j]:'-'))).concat([W?'Pesan penutup: '+W.sc+'/2':'']).filter(Boolean).join('; ')}; }
+function downloadCSV(p){ const keys=['waktu','nama','kelas','jawaban1','jawaban2','skor','maks','percobaan','detail'], row=Object.assign({waktu:new Date().toLocaleString('id-ID')},p);
+  const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"', csv='﻿'+keys.join(',')+'\r\n'+keys.map(k=>q(row[k])).join(',');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'})); a.download='hasil-'+(p.nama||'siswa').replace(/[^\w-]+/g,'_')+'.csv'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1500); }
+function final(s){ const i=A.st.i, ci=A.S.findIndex(x=>x.ty==='case'), wi=A.S.findIndex(x=>x.ty==='wa'), cs=A.S[ci];
+  const C=A.st.case, W=A.st.wa, nDec=C?Object.keys(C.log).length:0;
+  if(nDec<cs.ds.length||!W){
+    panel.innerHTML='<div class="fin-miss"><span class="tag">'+esc(s.tag)+'</span><h2 class="h">Kasus belum lengkap</h2><p class="lead">Selesaikan dulu bagian yang belum, lalu kembali ke sini untuk melihat skor dan mengirim hasil.</p>'
+     +'<div class="fin-todo"><button type="button" class="'+(nDec<cs.ds.length?'':'ok')+'" data-go="'+ci+'"><i>'+(nDec<cs.ds.length?'1':'✓')+'</i>Empat keputusan<em>'+nDec+' dari '+cs.ds.length+'</em></button>'
+     +'<button type="button" class="'+(W?'ok':'')+'" data-go="'+wi+'"><i>'+(W?'✓':'2')+'</i>Pesan penutup<em>'+(W?'Terkirim':'Belum')+'</em></button></div></div>';
+    $$('[data-go]',panel).forEach(b=>b.addEventListener('click',()=>A.go(+b.dataset.go))); return; }
+  const t=Object.values(C.log).reduce((a,v)=>a+v,0), st3=t>=6?3:t>=4?2:1, fresh=!A.st.finSeen; A.st.finSeen=1; A.st.att=A.st.att||1; A.save();
+  const R={pass:true,tag:s.tag,v:t,of:cs.ds.length*2,unit:'dari '+(cs.ds.length*2)+' poin',stars:st3,
+    title:t>=6?'Pelanggan terkesan':t>=4?'Pelanggan puas':'Pelanggan masih kecewa',
+    sub:t>=6?'Layananmu melebihi harapan Leia. Ia akan kembali dan merekomendasikan bengkel ini.':t>=4?'Layananmu memenuhi harapan Leia. Sedikit lagi untuk membuatnya terkesan.':'Ulangi kasus dan pakai rumus Dengar, Empati, Solusi, Tindak Lanjut.',
+    stats:[[t+'/'+(cs.ds.length*2),'Keputusan',t>=6?'g':t>=4?'o':'r'],[W.sc+'/2','Pesan penutup',W.sc===2?'g':W.sc===1?'o':'r'],[A.st.att,'Percobaan','o']],
+    nh:'Rincian penilaian',ni:'📋',notes:cs.ds.map((d,j)=>({ok:C.log[j]===2,q:d.lb+' · '+SCL[C.log[j]]})).concat([{ok:W.sc===2,q:'Pesan penutup · '+SCL[W.sc]}]),
+    extra:'<div class="snd" id="snd"><div class="snd-st" id="sndst"></div><div class="snd-acts"><button class="btn y" id="sndgo" type="button">Kirim ke pengajar</button><button class="btn ghost" id="sndl" type="button">Unduh hasil</button></div></div>',
+    again:'Ulangi kasus'};
+  A.markDone(i); A.drawParts(); A.foot();
+  const redo=()=>{ A.st.case=null; A.st.wa=null; A.st.finSeen=0; A.st.sent=null; A.st.att=(A.st.att||1)+1; [ci,wi,i].forEach(k=>A.done.delete(k)); A.save(); A.drawParts(); A.go(ci); };
+  showRes(i,R,redo,fresh);
+  const stEl=$('#sndst',panel), btn=$('#sndgo',panel);
+  const status=(m,c)=>{ stEl.className='snd-st '+(c||''); stEl.innerHTML=m; };
+  const sig=w=>[A.st.att,w.nama,t,W.sc].join('|');
+  const sent=A.st.sent; if(sent&&sent.att===A.st.att) status('<b>✓</b> Hasilmu sudah dikirim ke pengajar atas nama <b>'+esc(sent.nama)+'</b>.','ok'); else status('Hasil belum dikirim. Tekan <b>Kirim ke pengajar</b>.','');
+  const send=w=>{ const p=payload(cs,w); status('Mengirim hasil ke pengajar…','');
+    if(navigator.onLine===false){ status('Belum terkirim karena tidak ada internet. Coba lagi, atau Unduh hasil lalu serahkan ke pengajar.','err'); return; }
+    btn.disabled=true;
+    fetch(A.D.sheet,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)})
+      .then(()=>{ A.st.sent={att:A.st.att,nama:w.nama,sig:sig(w),t:Date.now()}; A.save(); status('<b>✓</b> Hasilmu sudah dikirim ke pengajar atas nama <b>'+esc(w.nama)+'</b>.','ok'); btn.textContent='Kirim ulang'; })
+      .catch(()=>status('Belum terkirim. Periksa internet lalu tekan Kirim ulang, atau Unduh hasil dan serahkan ke pengajar.','err'))
+      .finally(()=>{ btn.disabled=false; }); };
+  if(sent&&sent.att===A.st.att) btn.textContent='Kirim ulang';
+  btn.addEventListener('click',()=>askWho(send));
+  $('#sndl',panel).addEventListener('click',()=>{ const w=who(); downloadCSV(payload(cs,w.nama?w:{nama:localStorage.getItem('dcc.name')||'',kelas:''})); });
+  if(fresh&&!(sent&&sent.att===A.st.att)) setTimeout(()=>{ if(A.st.i===i) askWho(send); },1400); }
+
+return {sort,detect,branch,phone,chat,case:caseG,wa,final};
 };
 })();
