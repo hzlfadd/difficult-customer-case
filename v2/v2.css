@@ -1385,3 +1385,52 @@ body.wide .sg-ctx{margin-top:-6px}
 body.wide .dg-wrap{margin-top:6px}
 body.wide .pg-wrap{margin-top:4px}
 @media (max-width:900px){.sgi-stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.sgi-stats b{font-size:28px}.sgi .sg-acts{flex-direction:column;gap:14px}}
+
+/* =====================================================================
+   v2-26 RAPI SEPERTI TAHAP 1 + WARNA/ANIMASI LEBIH HIDUP
+   ===================================================================== */
+/* garis warna di atas panel dihapus */
+body[data-part]:not([data-part=""]) .panel::before{display:none!important}
+
+/* sortir: kotak jawaban turun, ada jarak dari kartu soal */
+body.wide .sg-bins{margin-top:20px!important}
+body.wide .sg.sgp{gap:18px!important}
+
+/* label kartu bolak-balik: lebih lega di semua sisi */
+.fbd{height:auto!important;min-height:74px;padding:14px 16px 14px 18px!important;gap:14px!important;border-radius:18px!important}
+.fph{inset:0 0 62px 0!important}
+.fbd .ic{margin-top:-30px!important}
+.fbd b{font-size:16.5px!important;line-height:1.25!important}
+.fbd small{font-size:13px!important;margin-top:4px!important}
+.fbd>span:nth-child(2){flex:1;min-width:0}
+.fl{width:34px!important;height:34px!important;flex:none}
+.fgrid.n3{gap:18px!important}
+.fgrid.n3 .fc{height:clamp(210px,33vh,270px)!important}
+.fgrid.n3 .fbd b{font-size:17px!important}
+.fgrid.n3 .fk{padding:18px 20px!important;gap:10px!important}
+.fgrid.n3 .fk b{font-size:19px!important}
+.fgrid.n3 .fd{font-size:16px!important;line-height:1.55!important}
+
+/* ilustrasi kartu: gelembung warna yang bergerak pelan + kilau saat disorot */
+.art{isolation:isolate}
+.art::after{content:"";position:absolute;width:46%;aspect-ratio:1;left:-12%;bottom:-38%;border-radius:50%;background:rgba(255,255,255,.14);z-index:0;animation:artFloat 7s ease-in-out infinite}
+.art::before{animation:artFloat 9s ease-in-out -3s infinite reverse}
+@keyframes artFloat{50%{transform:translate(10%,-8%) scale(1.08)}}
+.art svg{animation:artIcon 4s ease-in-out infinite}
+@keyframes artIcon{50%{transform:translateY(-4px) rotate(-3deg)}}
+.art b{transition:transform .5s cubic-bezier(.2,.9,.3,1.4)}
+.fc:hover:not(.flip) .art b{transform:translateY(-50%) scale(1.15) rotate(-6deg)}
+.fc:hover:not(.flip) .art svg{animation-duration:1.2s}
+.fc .ff{transition:box-shadow .25s}
+.fc:not(.flip) .ff::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) -150% 0/60% 100% no-repeat;transition:background-position 0s}
+.fc:hover:not(.flip) .ff::after{background-position:250% 0;transition:background-position .9s ease}
+/* kartu yang sudah dibalik: tanda hijau berdenyut sekali */
+.fc.seen .fl{box-shadow:0 0 0 0 rgba(30,158,90,.5);animation:seenPulse 1.2s ease 1}
+@keyframes seenPulse{0%{box-shadow:0 0 0 0 rgba(30,158,90,.55)}100%{box-shadow:0 0 0 12px rgba(30,158,90,0)}}
+/* sisi belakang kartu: aksen warna sesuai kartu */
+.fgrid .fc:nth-child(4n+1) .fk{box-shadow:inset 0 5px 0 #3A78DA,var(--fl)!important}
+.fgrid .fc:nth-child(4n+2) .fk{box-shadow:inset 0 5px 0 #F27A21,var(--fl)!important}
+.fgrid .fc:nth-child(4n+3) .fk{box-shadow:inset 0 5px 0 #17B3D4,var(--fl)!important}
+.fgrid .fc:nth-child(4n+4) .fk{box-shadow:inset 0 5px 0 #E0335A,var(--fl)!important}
+@media (prefers-reduced-motion:reduce){.art::after,.art::before,.art svg{animation:none!important}}
