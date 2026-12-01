@@ -96,7 +96,7 @@ window.T1={
      say:'Empati membuat pelanggan merasa diperhatikan, bukan sekadar nomor antrean.'}
    ]},
 
-  {ty:'check', part:'mutu', bg:'depan', who:'host', tag:'Cek cepat',
+  {ty:'check', wide:1, part:'mutu', bg:'depan', who:'host', tag:'Cek cepat',
    say:'Satu soal dulu. Pikirkan daya tanggap dan empati.',
    q:'Pelanggan datang marah karena ban yang kemarin diservis masih oleng. Antrean sedang penuh. Apa tindakan paling tepat?',
    o:['Menyuruhnya mengambil nomor antrean dari awal seperti pelanggan lain.','Segera mendengarkan keluhannya, minta maaf, lalu mengatur pengecekan secepatnya.','Menjelaskan bahwa itu bukan kesalahan mekanik yang bertugas kemarin.'], a:1,
@@ -171,7 +171,7 @@ window.T1={
      say:'Ingat: PKB baru ditulis setelah pelanggan paham dan setuju.'}
    ]},
 
-  {ty:'check', part:'keluhan', bg:'ruang', who:'zoe', tag:'Cek cepat',
+  {ty:'check', wide:1, part:'keluhan', bg:'ruang', who:'zoe', tag:'Cek cepat',
    say:'Coba ingat urutannya, ya.',
    q:'Kapan PKB (Perintah Kerja Bengkel) ditulis?',
    o:['Begitu pelanggan datang, sebelum ia bercerita.','Setelah diagnosis dijelaskan dan pelanggan setuju.','Saat mekanik mulai membongkar mobil.'], a:1,
@@ -319,7 +319,7 @@ window.T1={
     {h:'Merespons', ic:IC.chat, li:[['Hindari','abai, menyalahkan, berkelit, melempar'],['Dengar & empati','akui perasaan sebelum hal teknis'],['Solusi','langkah nyata dengan waktu yang jelas'],['Tindak lanjut','kapan dan lewat apa dikabari']]}
    ]},
 
-  {ty:'quiz', part:'uji', bg:'meja', who:'host', tag:'Uji pemahaman',
+  {ty:'quiz', wide:1, part:'uji', bg:'meja', who:'host', tag:'Uji pemahaman',
    say:'Empat soal. Kalau salah, kamu langsung lihat jawaban yang benar.',
    qs:[
     {q:'Mobil selesai tepat waktu, biayanya sesuai estimasi, dan dikembalikan dalam keadaan bersih. Pelanggan kemungkinan merasa...', o:['Kecewa','Puas saja','Terkesan dan ingin kembali'], a:2,
