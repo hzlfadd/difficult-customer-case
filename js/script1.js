@@ -159,6 +159,8 @@ function note(s){ return '<div class="nt"><p class="nt-k">'+s.kx+'</p>'
   +(s.role?'<p class="nt-r">Kamu berperan sebagai <b>'+s.role+'</b></p>':'')+'</div>'; }
 /* latar mengikuti materi: mekanik di bengkel, soal di latar yang diburamkan supaya fokus */
 function bgFor(s){ if(s.c==='rian') return '#s3'; return s.bg; }
+/* judul: awalan "Tahap 1" / "Sub-topik 2" jadi label pil kuning di atas judul */
+function ttl(t){ const m=/^((?:Tahap|Sub-topik) \d+) · (.+)$/.exec(t); return m?'<span class="eyb">'+m[1]+'</span><span class="ttx">'+m[2]+'</span>':'<span class="ttx">'+t+'</span>'; }
 function mk(s,id){ const e=document.createElement('section'); e.className='slide sq'; e.id=id; e.setAttribute('aria-label',s.t);
   if(s.ty==='type'||s.ty==='text'){ e.classList.add('ty-slide'); e.innerHTML='<div class="ty"></div>'; return e; }
   const w=s.ty==='ch'||s.ty==='key'||s.ty==='match'||s.ty==='sub', ok=(x,hid,hd)=>'<button class="btn" data-ok type="button" style="margin-top:12px"'+(hid?' hidden':'')+(hd?' data-hide':'')+'>'+x+'</button>'; let b='';
@@ -177,7 +179,7 @@ function mk(s,id){ const e=document.createElement('section'); e.className='slide
   if(s.ty==='dec') b='<div class="mood"><span>Suasana Leia</span><div class="mbar"><i></i></div><em class="ml">Marah</em></div><p class="q"><span class="who" style="font:800 11px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#B45A0E;display:block;margin-bottom:3px">Leia berkata</span>'+s.say+'</p><div class="ol"></div><div class="fb" hidden></div>';
   if(s.ty==='result') b='<div class="res"><div class="stars"></div><h3 class="rt"></h3><div class="sc"></div><p class="rs"></p><ul class="rl"></ul></div><div class="hact" style="margin-top:12px;justify-content:center"><button class="btn ghost" data-redo type="button">Ulangi</button><button class="btn" data-fin type="button" hidden>Kembali ke menu tahap</button></div>';
   if(w) e.classList.add('focus'); if(s.ty==='info'&&s.kx) e.classList.add('is-note'); if(s.tone) e.dataset.tone=s.tone;
-  e.innerHTML='<img class="bg" data-bg="'+bgFor(s)+'" alt=""><div class="shade soft"></div>'+(w?'':'<div class="char"><img data-c="'+s.c+'" alt=""></div>')+'<div class="card '+(w?'choices':'pick')+'"'+(s.ty==='match'?' style="top:9%;--ct:.09"':s.ty==='cards'?' style="--ct:.05"':(s.ty==='dec'||s.ty==='result')?' style="top:7%;--ct:0"':'')+'><span class="tab ctab">'+s.t+'</span>'+b+(s.fin&&s.ty!=='result'?'<button class="btn" data-fin type="button" hidden style="margin-top:14px">Kembali ke menu tahap</button>':'')+'</div>';
+  e.innerHTML='<img class="bg" data-bg="'+bgFor(s)+'" alt=""><div class="shade soft"></div>'+(w?'':'<div class="char"><img data-c="'+s.c+'" alt=""></div>')+'<div class="card '+(w?'choices':'pick')+'"'+(s.ty==='match'?' style="top:9%;--ct:.09"':s.ty==='cards'?' style="--ct:.05"':(s.ty==='dec'||s.ty==='result')?' style="top:7%;--ct:0"':'')+'><span class="tab ctab">'+ttl(s.t)+'</span>'+b+(s.fin&&s.ty!=='result'?'<button class="btn" data-fin type="button" hidden style="margin-top:14px">Kembali ke menu tahap</button>':'')+'</div>';
   return e; }
 function fill(M,list,pre,st){ list.forEach((s,k)=>{ if(s.ty==='static'){ M.appendChild(document.getElementById(s.id)); return; }
   const e=mk(s,s.id||pre+(st+k)); s.el=e; M.appendChild(e); SPECS.push(s); }); }

@@ -3,7 +3,7 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const deck=$('#deck'), slides=$$('.slide').filter(x=>x.id!=='s2'), N=slides.length;
 /* isi kartu dibungkus .cbody agar konten panjang bisa di-scroll tanpa memotong tab judul */
-$$('.card').forEach(c=>{ const b=document.createElement('div'); b.className='cbody'; [...c.childNodes].forEach(n=>{ if(!(n.nodeType===1&&n.classList.contains('ctab'))) b.appendChild(n); }); c.appendChild(b); });
+$$('.card').forEach(c=>{ const tb=$('.ctab',c); if(tb&&window.ttl&&!tb.children.length) tb.innerHTML=ttl(tb.textContent.trim()); const b=document.createElement('div'); b.className='cbody'; [...c.childNodes].forEach(n=>{ if(!(n.nodeType===1&&n.classList.contains('ctab'))) b.appendChild(n); }); c.appendChild(b); });
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let unlocked=0, current=0, soundOn=true, ac=null; const done=new Set(), entered=new Set();
 

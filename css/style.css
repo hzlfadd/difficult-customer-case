@@ -2036,3 +2036,34 @@ dialog.pre::after{content:"";position:absolute;inset:0;z-index:-1;background:lin
 .hz .card .pk-wrap .pc .ic,.hz .card .pk-ic{background:var(--mist)!important;color:var(--navy)!important}
 .hz .card .pk-wrap .info{background:#F6F9FD!important;border:1.5px solid #E3EAF4!important}
 .hz .card .nt-p li b{background:var(--navy)!important;color:#fff!important}
+
+/* ===================================================================
+   v81 KEDALAMAN ALA REFERENSI: lengkung biru lembut di kartu, coretan kuning,
+   label pil, kotak & ikon bergradasi dengan bayangan.
+   =================================================================== */
+.hz .card{background:
+  radial-gradient(120% 90% at 108% -10%,#DCE8FA 0 38%,transparent 38.2%),
+  radial-gradient(70% 60% at 112% -6%,#C9DBF6 0 30%,transparent 30.3%),
+  #fff!important}
+/* coretan kuning di pojok kanan atas */
+.hz .card::before{content:"";position:absolute;top:14px;right:18px;width:46px;height:40px;pointer-events:none;z-index:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 40'%3E%3Cg stroke='%23F2D82E' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M8 30l9-6'/%3E%3Cpath d='M20 16l3-11'/%3E%3Cpath d='M30 22l11-5'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+/* label pil + judul */
+.hz .card>.ctab .eyb{display:table;margin:0 0 8px;padding:5px 12px;border-radius:999px;background:var(--lime);color:var(--navy);
+  font:800 13px/1 var(--f-body);letter-spacing:0;box-shadow:0 2px 0 rgba(10,42,90,.18)}
+.hz .card>.ctab .ttx{display:block;padding-right:56px}
+/* poin pelajaran jadi kotak kecil berbayang */
+.hz .card .learn{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px!important}
+.hz .card .learn li{background:#fff!important;border:1.5px solid #DCE5F2!important;border-radius:14px!important;padding:12px 14px!important;
+  box-shadow:0 3px 0 #E6EDF7,0 8px 16px -10px rgba(10,42,90,.35)!important}
+/* alur */
+.hz .card .flow li{background:#fff!important;border:1.5px solid #DCE5F2!important;box-shadow:0 2px 0 #E6EDF7}
+/* ikon pilihan bergradasi navy */
+.hz .card .pk-wrap .pc .ic,.hz .card .pk-ic{background:linear-gradient(160deg,#2C5FB8,var(--navy))!important;color:#fff!important;
+  box-shadow:0 3px 0 rgba(242,216,46,.9),0 6px 12px -6px rgba(10,42,90,.6)!important}
+.hz .card .pk-wrap .pc .ic svg,.hz .card .pk-ic svg{stroke:#fff!important}
+.hz .card .pk-wrap .pc{box-shadow:0 3px 0 #E6EDF7,0 8px 16px -12px rgba(10,42,90,.4)!important;border-radius:16px!important}
+.hz .card .pk-wrap .info{background:linear-gradient(180deg,#F4F8FE,#fff)!important}
+/* poin penjelasan */
+.hz .card .nt-p li{background:#fff!important;border:1.5px solid #DCE5F2!important;box-shadow:0 3px 0 #E6EDF7!important;border-radius:14px!important}
+.hz .card .opt{border-radius:14px!important;box-shadow:0 3px 0 #E6EDF7!important}
