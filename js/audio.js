@@ -10,7 +10,7 @@ const KEY='dcc.audio';
 let S={sfx:true,music:true}; try{ const o=JSON.parse(localStorage.getItem(KEY)||'{}'); if(o.sfx===false) S.sfx=false; sessionStorage.removeItem(KEY+'.music'); }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({sfx:S.sfx})); }catch(e){} };
 let meter=null, ac=null, master=null, sfxBus=null, musBus=null, verbIn=null, started=false;
-const SFXV=2.1, MUSV=1.7; /* volume efek dan musik: musik cukup jelas terdengar di volume laptop 20-30% */
+const SFXV=2.8, MUSV=1.7; /* volume efek dan musik: musik cukup jelas terdengar di volume laptop 20-30% */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function ctx(){ if(ac) return ac; try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; }
@@ -20,7 +20,7 @@ function ctx(){ if(ac) return ac; try{ ac=new (window.AudioContext||window.webki
   const lim=ac.createDynamicsCompressor(); lim.threshold.value=-1.5; lim.knee.value=0; lim.ratio.value=20; lim.attack.value=.001; lim.release.value=.12;
   comp.connect(make); make.connect(lim); lim.connect(ac.destination);
   master=ac.createGain(); master.gain.value=1; master.connect(comp); meter=ac.createAnalyser(); meter.fftSize=2048; lim.connect(meter);
-  sfxBus=ac.createGain(); sfxBus.gain.value=S.sfx?SFXV:0; const sfxLp=ac.createBiquadFilter(); sfxLp.type='lowpass'; sfxLp.frequency.value=4200; sfxLp.Q.value=.5; sfxBus.connect(sfxLp); sfxLp.connect(master);
+  sfxBus=ac.createGain(); sfxBus.gain.value=S.sfx?SFXV:0; const sfxLp=ac.createBiquadFilter(); sfxLp.type='lowpass'; sfxLp.frequency.value=6500; sfxLp.Q.value=.5; sfxBus.connect(sfxLp); sfxLp.connect(master);
   musBus=ac.createGain(); musBus.gain.value=0; const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3200; musBus.connect(lp); lp.connect(master);
   /* gema sederhana untuk musik */
   verbIn=ac.createGain(); const d=ac.createDelay(1); d.delayTime.value=.33; const fb=ac.createGain(); fb.gain.value=.32; const wet=ac.createGain(); wet.gain.value=.35;
@@ -30,34 +30,34 @@ function ctx(){ if(ac) return ac; try{ ac=new (window.AudioContext||window.webki
 /* ---------- blok pembuat suara ---------- */
 function osc(f,dur,o){ o=o||{}; const c=ac, t=c.currentTime+(o.at||0), g=c.createGain(), n=c.createOscillator();
   n.type=o.type||'sine'; n.frequency.setValueAtTime(f,t); if(o.to) n.frequency.exponentialRampToValueAtTime(o.to,t+dur);
-  const v=o.v==null?.2:o.v; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+(o.a||.016)); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  const v=o.v==null?.2:o.v; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+(o.a||.008)); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   n.connect(g); g.connect(o.bus||sfxBus); if(o.send) g.connect(verbIn); n.start(t); n.stop(t+dur+.05); }
 function noise(dur,o){ o=o||{}; const c=ac, t=c.currentTime+(o.at||0), len=Math.ceil(c.sampleRate*dur), b=c.createBuffer(1,len,c.sampleRate), d=b.getChannelData(0);
   for(let i=0;i<len;i++) d[i]=Math.random()*2-1; const s=c.createBufferSource(); s.buffer=b; const f=c.createBiquadFilter(); f.type=o.ft||'bandpass'; f.frequency.value=o.f||1500; f.Q.value=o.q||1;
   if(o.to) f.frequency.exponentialRampToValueAtTime(o.to,t+dur); const g=c.createGain(); const v=o.v==null?.15:o.v; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.02,dur*.3)); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   s.connect(f); f.connect(g); g.connect(o.bus||sfxBus); s.start(t); s.stop(t+dur+.02); }
 
-/* nada lembut ala kalimba/marimba: dua sinus (dasar + oktaf tipis), serangan halus, peluruhan panjang */
-function bell(f,dur,v,at){ osc(f,dur,{type:'sine',v:v,at:at||0,a:.012}); osc(f*2,dur*.5,{type:'sine',v:v*.22,at:at||0,a:.012}); }
 
 /* ---------- efek suara (dipetakan ke animasi & interaksi) ---------- */
 const SFX={
- tap:()=>{ bell(988,.12,.05); },                                   /* klik tombol biasa */
- click:()=>{ bell(784,.22,.08); },                                   /* pilih kartu/opsi */
- flip:()=>{ noise(.11,{f:850,q:.5,v:.07,ft:'lowpass'}); osc(392,.16,{type:'sine',v:.035,a:.02}); }, /* kartu dibalik */
- pop:()=>{ bell(523,.3,.08); bell(784,.32,.055,.06); },                                         /* kartu/dialog muncul */
+ /* nada: dikembalikan ke versi awal */
+ tap:()=>{ osc(1800,.05,{type:'triangle',v:.09,to:1200}); },                                   /* klik tombol biasa */
+ click:()=>{ osc(900,.07,{type:'triangle',v:.12,to:620}); },                                   /* pilih kartu/opsi */
+ pop:()=>{ osc(420,.12,{type:'sine',v:.16,to:980}); },                                         /* kartu/dialog muncul */
  good:()=>{ osc(784,.16,{type:'triangle',v:.13}); osc(1175,.28,{type:'sine',v:.11,at:.09}); },   /* jawaban benar */
- bad:()=>{ osc(240,.22,{type:'triangle',v:.09,to:170}); osc(185,.26,{type:'sine',v:.08,at:.05,to:120}); }, /* jawaban salah */
+ bad:()=>{ osc(220,.22,{type:'square',v:.05,to:150}); osc(185,.26,{type:'sine',v:.08,at:.05,to:120}); }, /* jawaban salah */
  notify:()=>{ osc(988,.12,{type:'sine',v:.1}); osc(1319,.22,{type:'sine',v:.08,at:.08}); },     /* notifikasi/perintah */
  success:()=>{ [523,659,784,1047].forEach((f,i)=>osc(f,.32,{type:'triangle',v:.1,at:i*.075})); }, /* layar/tugas selesai */
- whoosh:()=>{ noise(.32,{f:400,to:1800,q:.7,v:.09}); },                                        /* pindah layar */
- key:()=>{ noise(.04,{f:2400,q:1.5,v:.05}); osc(160+Math.random()*30,.045,{type:'triangle',v:.03}); }, /* tombol keyboard */
- step:()=>{ noise(.07,{f:480+Math.random()*100,q:1,v:.08,ft:'lowpass'}); },                /* langkah di peta */
- coin:()=>{ osc(1319,.1,{type:'triangle',v:.1}); osc(1760,.24,{type:'sine',v:.09,at:.07}); },  /* reputasi naik */
- ring:()=>{ [0,.18,.5,.68].forEach(a=>osc(a%0.5<.1?1320:1100,.13,{type:'triangle',v:.1,at:a})); }, /* telepon berdering */
- send:()=>{ osc(600,.14,{type:'sine',v:.1,to:1400}); noise(.12,{f:2500,q:1,v:.04,at:.02}); },    /* pesan terkirim */
- stamp:()=>{ noise(.12,{f:220,q:.7,v:.16,ft:'lowpass'}); osc(110,.16,{type:'sine',v:.14,to:60}); }, /* cap dokumen */
- start:()=>{ osc(523,.12,{type:'triangle',v:.1}); osc(784,.14,{type:'triangle',v:.1,at:.09}); osc(1046,.3,{type:'triangle',v:.1,at:.2}); }
+ coin:()=>{ osc(1319,.09,{type:'square',v:.08}); osc(1760,.22,{type:'square',v:.07,at:.07}); },  /* reputasi naik */
+ ring:()=>{ [0,.18,.5,.68].forEach(a=>osc(a%0.5<.1?1320:1100,.13,{type:'square',v:.09,at:a})); }, /* telepon berdering */
+ start:()=>{ osc(523,.12,{type:'triangle',v:.1}); osc(784,.14,{type:'triangle',v:.1,at:.09}); osc(1046,.3,{type:'triangle',v:.1,at:.2}); },
+ /* suara berbasis desis: dibuat ulang supaya tidak "cetar", disesuaikan dengan bendanya */
+ flip:()=>{ noise(.12,{f:900,q:.5,v:.07,ft:'lowpass'}); osc(330,.07,{type:'triangle',v:.035,at:.09}); },   /* kartu dibalik: kibasan kertas + ketuk pelan di meja */
+ whoosh:()=>{ noise(.3,{f:320,to:1200,q:.6,v:.14,ft:'lowpass'}); },                                 /* pindah layar: desir udara lembut */
+ key:()=>{ noise(.03,{f:1700,q:.7,v:.045,ft:'lowpass'}); osc(170+Math.random()*30,.035,{type:'triangle',v:.03}); }, /* tombol keyboard: ketukan redup */
+ step:()=>{ noise(.06,{f:430+Math.random()*80,q:.8,v:.08,ft:'lowpass'}); },                         /* langkah di peta */
+ send:()=>{ osc(600,.14,{type:'sine',v:.1,to:1400}); noise(.1,{f:1300,q:.7,v:.022,ft:'lowpass',at:.02}); }, /* pesan terkirim */
+ stamp:()=>{ noise(.1,{f:200,q:.6,v:.15,ft:'lowpass'}); osc(110,.15,{type:'sine',v:.15,to:60}); }   /* cap dokumen: hentakan berlapis bantalan */
 };
 let lastPlay={};
 function play(n){ if(!S.sfx||reduce&&n==='step') return; if(!ctx()||ac.state!=='running') return; const f=SFX[n]; if(!f) return;
