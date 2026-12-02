@@ -237,7 +237,6 @@ function resetAll(){ try{ Object.keys(localStorage).filter(k=>k.startsWith('dcc.
 const askReset=()=>{ const d=$('#rst'); if(!d) return; if($('#help').open) $('#help').close(); sfx.click(); d.showModal(); };
 $('#resetBtn').addEventListener('click',askReset);
 { const d=$('#rst'); if(d){ $('#rstGo').addEventListener('click',resetAll); $('#rstX').addEventListener('click',()=>d.close()); d.addEventListener('click',e=>{ if(e.target===d) d.close(); }); } }
-if(OPEN_STAGES_LOCAL){ const r=$('#rstRow'); if(r){ r.hidden=false; $('#rstBtn').addEventListener('click',askReset); } }
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 /* Pindah halaman hanya lewat tombol (dan panah keyboard). Gulir touchpad/mouse dan geser layar
    tidak lagi memindahkan halaman; gulir hanya menggulir isi kartu yang panjang. */
