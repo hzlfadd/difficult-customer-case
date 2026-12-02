@@ -6,7 +6,7 @@ Siswa berperan sebagai Zoe, *Service Advisor* di sebuah bengkel. Mereka belajar 
 
 **▶ Coba sekarang: [hzlfadd.github.io/difficult-customer-case](https://hzlfadd.github.io/difficult-customer-case/)**
 
-![Layar pembuka The Difficult Customer Case](docs/screenshots/01-pembuka.jpg)
+![Layar pembuka The Difficult Customer Case](docs/screenshots/01-pembuka-baru.jpg)
 
 ---
 
