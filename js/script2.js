@@ -10,9 +10,9 @@ const V2_T1='v2/index.html', V2_T2='v2/tahap2.html', V2_T3='v2/tahap3.html';
 const V2_URL={1:V2_T1,2:V2_T2,3:V2_T3};
 function leaveTo(u){ document.documentElement.classList.add('leaving'); setTimeout(()=>{ location.href=u; },260); }
 function toV2(i){ try{ for(const k of [1,2,3]){ if(stSlides(k).includes(i)){ leaveTo(V2_URL[k]); return true; } } }catch(e){} return false; }
-/* mode buka tahap: di web live tahap terbuka berurutan. Di localhost semua terbuka, kecuali dibuka dengan ?mode=live (pratinjau aturan web live; ?mode=open mengembalikan) */
+/* mode buka tahap: tahap terbuka berurutan di mana pun (tes awal -> Tahap 1 -> 2 -> 3). Khusus pengujian di localhost: ?mode=open membuka semua tahap, ?mode=live mengembalikan */
 const DCC_MODE=(()=>{ try{ const q=new URLSearchParams(location.search).get('mode'); if(q==='live'||q==='open') sessionStorage.setItem('dcc.mode',q); return sessionStorage.getItem('dcc.mode')||''; }catch(e){ return ''; } })();
-const DCC_LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&DCC_MODE!=='live';
+const DCC_LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&DCC_MODE==='open';
 const OPEN_STAGES_LOCAL=DCC_LOCAL;
 let unlocked=0, current=0, soundOn=!(window.DCC_AUDIO&&!DCC_AUDIO.state.sfx), ac=null; const done=new Set(), entered=new Set();
 

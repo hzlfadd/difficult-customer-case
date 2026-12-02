@@ -3,9 +3,9 @@
    Jenis layar tambahan (permainan) didaftarkan oleh games.js lewat window.V2X. */
 (function(){
 const D=window.T1, S=D.screens, IC=window.T1_IC;
-/* mode buka tahap: di web live tahap terbuka berurutan. Di localhost semua terbuka, kecuali dibuka dengan ?mode=live (pratinjau aturan web live; ?mode=open mengembalikan) */
+/* mode buka tahap: tahap terbuka berurutan di mana pun (tes awal -> Tahap 1 -> 2 -> 3). Khusus pengujian di localhost: ?mode=open membuka semua tahap, ?mode=live mengembalikan */
 const DCC_MODE=(()=>{ try{ const q=new URLSearchParams(location.search).get('mode'); if(q==='live'||q==='open') sessionStorage.setItem('dcc.mode',q); return sessionStorage.getItem('dcc.mode')||''; }catch(e){ return ''; } })();
-const DCC_LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&DCC_MODE!=='live';
+const DCC_LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&DCC_MODE==='open';
 
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const CAST={host:{n:'Host',img:'../images/host.webp'},zoe:{n:'Zoe · Service Advisor',img:'../images/zoe.webp'},
