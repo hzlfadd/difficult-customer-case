@@ -1990,7 +1990,7 @@ body.desk-on .mp-dk ~ *{}
 .crub .cr2.lv:not(.ok) .ck{border-color:#F2B21B;background:#FFF4CF;animation:lvP 1.1s ease-in-out infinite}
 @keyframes lvP{50%{box-shadow:0 0 0 5px rgba(242,178,27,.25)}}
 .wa-help{margin-top:12px}
-#mphelp{display:flex;align-self:center}#mphelp .co-help{padding:10px 14px;background:rgba(255,255,255,.92);box-shadow:0 6px 14px -8px rgba(4,16,40,.6);pointer-events:auto}
+.mp-quest h4{display:flex;align-items:center}#mphelp{margin-left:auto}#mphelp .co-help{padding:5px 10px;font-size:12px;text-transform:none;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){.crub .ws-c,.crub .cr2.lv .ck{animation:none}}
 
 /* v2-42 kartu balik Tahap 1 (4 kartu): lebih lega, isi tidak terpotong */
@@ -2008,3 +2008,7 @@ body:not(.wide) .fgrid.n4 .fk{padding:16px 20px 14px!important;gap:7px!important
 body:not(.wide) .fgrid.n4 .fk .fd{line-height:1.45!important}
 body:not(.wide) .fgrid.n4 .fk .fx{padding:6px 12px!important}
 body:not(.wide) .fgrid.n4 .fk{gap:6px!important;padding-bottom:14px!important}body:not(.wide) .fgrid.n4 .fk .fd{line-height:1.42!important}
+
+/* v2-43 panel HUD peta menjadi transparan saat Zoe lewat di bawahnya */
+.mp-card{transition:opacity .25s ease}
+.mp-card.thru,.mp-top.thru{opacity:.18;pointer-events:none}

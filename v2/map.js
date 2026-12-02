@@ -61,8 +61,8 @@ function map(s){ const i=A.st.i;
   const hold=A.deskOn(i); hold.classList.add('mp-dk');
   hold.innerHTML='<canvas class="mp-cv"></canvas>'
    +'<div class="mp-top"><div class="mp-card mp-clock"><b id="mpclk"></b><span>Senin<br>Hari kerja</span></div><div class="mp-card mp-rep"><small>Reputasi bengkel <b id="mprv"></b></small><div class="mp-bar"><i id="mprb"></i></div></div>'
-   +'<span id="mphelp"></span><button class="mp-card mp-jump" id="mpjump" type="button" hidden></button></div>'
-   +'<div class="mp-card mp-quest"><h4>📋 Misi hari ini</h4><div id="mpql"></div></div>'
+   +'<button class="mp-card mp-jump" id="mpjump" type="button" hidden></button></div>'
+   +'<div class="mp-card mp-quest"><h4>📋 Misi hari ini<span id="mphelp"></span></h4><div id="mpql"></div></div>'
    +'<div class="mp-card mp-mini"><canvas id="mpmc" width="200" height="128"></canvas><span>PETA BENGKEL</span></div>'
    +'<div class="mp-card mp-obj" id="mpobj"><i>🎯</i><span id="mpobjt"></span></div>'
    +'<div class="mp-card mp-prompt" id="mppr"><kbd>E</kbd><span id="mpptx"></span></div>'
@@ -327,13 +327,22 @@ function map(s){ const i=A.st.i;
   function label(x,y,t){ ctx.save(); ctx.font='800 12px Plus Jakarta Sans,sans-serif'; const w=ctx.measureText(t).width+14; rr(x-w/2,y,w,20,10,'rgba(10,42,90,.85)'); ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.fillText(t,x,y+14); ctx.restore(); }
   function roomLabel(x,y,t){ ctx.save(); ctx.font='800 15px Plus Jakarta Sans,sans-serif'; ctx.fillStyle='rgba(10,42,90,.3)'; ctx.fillText(t,x,y); ctx.restore(); }
   const cam={x:0,y:0};
+  /* panel HUD (misi, jam, peta mini) tidak boleh menutupi ruangan: kamera boleh bergeser melewati tepi peta
+     sejauh lebar panel, dan panel jadi transparan bila Zoe berada di bawahnya */
+  const HUD={l:0,r:0,t:0,b:0,els:[],n:0};
+  function hudMeasure(){ const hr=hold.getBoundingClientRect(); if(!hr.width) return; const R=el=>{ const r=el&&el.getClientRects().length?el.getBoundingClientRect():null; return r?{x:r.left-hr.left,y:r.top-hr.top,w:r.width,h:r.height,el}:null; };
+    const q=R($('.mp-quest',hold)), tp=R($('.mp-top',hold)), mn=R($('.mp-mini',hold)), ky=R($('.mp-keys',hold)), ob=R($('#mpobj',hold));
+    HUD.l=Math.max(q?q.x+q.w:0,tp?tp.x+tp.w:0)+16; HUD.r=mn?hr.width-mn.x+16:0; HUD.t=Math.max(tp?tp.y+tp.h:0,mn?mn.y+mn.h:0,ob?ob.y+ob.h:0)*0.6; HUD.b=24;
+    HUD.els=[q,tp,mn,ky,ob].filter(Boolean); }
   function move(dt){ if(pause){ P.mv=false; return; }
     let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0), dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
     P.mv=!!(dx||dy); if(P.mv){ const l=Math.hypot(dx,dy), sp=230*dt; dx=dx/l*sp; dy=dy/l*sp; if(Math.abs(dx)>Math.abs(dy)) P.dir=dx>0?'right':'left'; else P.dir=dy>0?'down':'up';
       if(!hit(P.x+dx,P.y)) P.x+=dx; if(!hit(P.x,P.y+dy)) P.y+=dy; P.t+=dt; P.st=(P.st||0)+dt; if(P.st>.3){ P.st=0; AU('step'); } }
     acc+=dt; while(acc>=1){ acc-=1; if(M.min<1020){ M.min++; tick(); } } }
   function frame(nw){ if(!live()){ off(); return; } const dt=Math.min(.05,(nw-last)/1000); last=nw; move(dt);
-    cam.x=Math.max(0,Math.min(WW-VW,P.x-VW/2)); cam.y=Math.max(0,Math.min(WH-VH,P.y-VH*0.55)); if(VW>WW) cam.x=(WW-VW)/2; if(VH>WH) cam.y=(WH-VH)/2;
+    if(HUD.n--<=0){ HUD.n=30; hudMeasure(); }
+    cam.x=Math.max(-HUD.l,Math.min(WW-VW+HUD.r,P.x-VW/2)); cam.y=Math.max(-HUD.t,Math.min(WH-VH+HUD.b,P.y-VH*0.55)); if(VW>WW+HUD.l+HUD.r) cam.x=(WW-VW)/2; if(VH>WH+HUD.t+HUD.b) cam.y=(WH-VH)/2;
+    { const sx=P.x-cam.x, sy=P.y-28-cam.y, pd=36; for(const h of HUD.els){ const on=sx>h.x-pd&&sx<h.x+h.w+pd&&sy>h.y-pd&&sy<h.y+h.h+pd; if(h.el.classList.contains('thru')!==on) h.el.classList.toggle('thru',on); } }
     ctx.setTransform(DPR,0,0,DPR,0,0); ctx.fillStyle='#0B1D3D'; ctx.fillRect(0,0,VW,VH); ctx.translate(-Math.round(cam.x),-Math.round(cam.y));
     for(const fl of floors){ pat[fl.k]=pat[fl.k]||mkPat(fl.k); ctx.fillStyle=pat[fl.k]; ctx.fillRect(fl.x,fl.y,fl.w,fl.h); }
     ctx.fillStyle='rgba(242,216,46,.75)'; for(let x=930;x<1740;x+=270) ctx.fillRect(x,440,4,420); ctx.fillStyle='rgba(255,255,255,.75)'; for(let x=60;x<1760;x+=230) ctx.fillRect(x,940,4,130);
