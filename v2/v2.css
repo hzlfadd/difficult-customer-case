@@ -1992,3 +1992,19 @@ body.desk-on .mp-dk ~ *{}
 .wa-help{margin-top:12px}
 #mphelp{display:flex;align-self:center}#mphelp .co-help{padding:10px 14px;background:rgba(255,255,255,.92);box-shadow:0 6px 14px -8px rgba(4,16,40,.6);pointer-events:auto}
 @media (prefers-reduced-motion:reduce){.crub .ws-c,.crub .cr2.lv .ck{animation:none}}
+
+/* v2-42 kartu balik Tahap 1 (4 kartu): lebih lega, isi tidak terpotong */
+body[data-ty=flip]:not(.wide) .panel{width:min(960px,100%)!important}
+body:not(.wide) .fgrid.n4{gap:16px 18px!important}
+body:not(.wide) .fgrid.n4 .fc{height:clamp(176px,27.6vh,214px)!important}
+body:not(.wide) .fgrid.n4 .fk{padding:18px 20px 16px!important;gap:9px!important;justify-content:flex-start}
+body:not(.wide) .fgrid.n4 .fk .fd{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;line-height:1.5!important}
+body:not(.wide) .fgrid.n4 .fk .fx{padding:8px 12px!important;margin-top:auto;line-height:1.4!important}
+body[data-ty=flip]:not(.wide) .panel{position:relative;padding-bottom:16px!important}
+body[data-ty=flip]:not(.wide) .panel>.prog{position:absolute;top:28px;right:28px;margin:0!important}
+body:not(.wide) .fgrid.n4{gap:12px 18px!important}
+body:not(.wide) .fgrid.n4 .fc{height:clamp(176px,26vh,200px)!important}
+body:not(.wide) .fgrid.n4 .fk{padding:16px 20px 14px!important;gap:7px!important}
+body:not(.wide) .fgrid.n4 .fk .fd{line-height:1.45!important}
+body:not(.wide) .fgrid.n4 .fk .fx{padding:6px 12px!important}
+body:not(.wide) .fgrid.n4 .fk{gap:6px!important;padding-bottom:14px!important}body:not(.wide) .fgrid.n4 .fk .fd{line-height:1.42!important}
