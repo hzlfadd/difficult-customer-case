@@ -14,13 +14,13 @@ const floors=[
 const walls=[]; const wall=(x,y,w,h)=>walls.push({x,y,w,h});
 wall(40,40,1720,16); wall(40,40,16,860); wall(1744,40,16,860);
 wall(40,884,400,16); wall(560,884,560,16); wall(1480,884,280,16);
-wall(40,360,180,16); wall(290,360,350,16); wall(710,360,190,16);
+wall(40,360,180,16); wall(290,360,340,16); wall(720,360,180,16);
 wall(460,40,16,320); wall(900,40,16,520); wall(900,700,16,184);
 const objs=[]; const ob=(x,y,w,h,k,o)=>{ const it=Object.assign({x,y,w,h,k,solid:true},o||{}); objs.push(it); return it; };
 ob(400,560,300,46,'counter'); ob(400,606,46,90,'counter');
 [90,150,210,270].forEach(x=>{ ob(x,450,48,44,'chair'); ob(x,600,48,44,'chair'); });
 ob(80,770,240,60,'sofa'); const oWater=ob(330,400,40,40,'water'); ob(64,378,30,30,'plant'); ob(850,378,30,30,'plant'); ob(64,840,30,30,'plant');
-const oTable=ob(140,520,180,40,'table'); const oBoard=ob(860,600,26,90,'board'); const oTv=ob(560,372,120,20,'tv');
+const oTable=ob(140,520,180,40,'table'); const oBoard=ob(860,600,26,90,'board'); const oTv=ob(460,372,120,20,'tv');
 ob(150,150,180,70,'desk'); ob(70,64,140,30,'shelf'); ob(340,64,100,30,'shelf'); ob(80,250,40,40,'plant'); ob(360,250,80,60,'sofa2');
 ob(560,130,200,62,'desk2'); ob(800,64,80,40,'cabinet'); ob(800,120,80,40,'cabinet'); ob(490,64,40,40,'plant');
 ob(960,120,190,300,'lift',{solid:false}); ob(1230,120,190,300,'lift',{solid:false}); ob(1500,120,190,300,'lift',{solid:false});
@@ -30,7 +30,7 @@ ob(80,960,180,90,'carH',{c:'#C8283F'}); ob(300,960,180,90,'carH',{c:'#F4F4F7'});
 const PHONE={x:660,y:150};
 const SPOTS=[{id:'cup',x:230,y:540,o:oTable,t:'Gelas plastik bekas berserakan di meja tamu.',fix:'Kamu membuang gelas bekas dan mengelap meja. Ruang tunggu yang bersih termasuk bukti fisik yang pertama dilihat pelanggan.'},
  {id:'gal',x:350,y:420,o:oWater,t:'Galon air minum kosong.',fix:'Kamu mengganti galon. Hal kecil seperti air minum membuat pelanggan merasa diperhatikan saat menunggu.'},
- {id:'tv',x:620,y:382,o:oTv,t:'Televisi menyala terlalu keras.',fix:'Kamu mengecilkan volume TV. Ruang tunggu yang nyaman membuat waktu menunggu terasa lebih singkat.'},
+ {id:'tv',x:520,y:382,o:oTv,t:'Televisi menyala terlalu keras.',fix:'Kamu mengecilkan volume TV. Ruang tunggu yang nyaman membuat waktu menunggu terasa lebih singkat.'},
  {id:'promo',x:873,y:645,o:oBoard,t:'Papan promo masih menampilkan promo bulan lalu.',fix:'Kamu mencopot promo kedaluwarsa. Informasi yang salah bisa memicu keluhan soal harga.'}];
 
 /* ---------------- karakter ---------------- */
