@@ -1,6 +1,6 @@
 # The Difficult Customer Case
 
-**Media pembelajaran interaktif untuk melatih *Customer Service* bengkel otomotif menghadapi pelanggan sulit.**
+**Multimedia interaktif untuk melatih *Customer Service* bengkel otomotif menghadapi pelanggan sulit.**
 
 Siswa berperan sebagai Zoe, *Service Advisor* di sebuah bengkel. Mereka belajar bersama empat karakter, berlatih lewat permainan singkat dan simulasi mengetik, lalu menjalani satu hari kerja penuh di peta bengkel yang bisa dijelajahi. Tampilannya bergaya *visual novel*: latar ilustrasi, karakter setengah badan, kartu materi, dan kotak dialog.
 
