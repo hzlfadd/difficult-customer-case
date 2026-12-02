@@ -350,23 +350,28 @@ const WCRIT=[
 ];
 const waScore=n=>n>=4?2:n>=2?1:0;
 function wa(s){ const i=A.st.i; let sim=null, box=null, txt=null, busy=false;
-  const WC=s.crit?s.crit.map(c=>({id:c[0],n:c[1],f:t=>new RegExp(c[2]).test(t)&&(!c[3]||new RegExp(c[3]).test(t))})):WCRIT, WHO2=s.who2||'Bu Leia';
+  const WC=s.crit?s.crit.map(c=>({id:c[0],n:c[1],sg:c[4]||'',f:t=>new RegExp(c[2]).test(t)&&(!c[3]||new RegExp(c[3]).test(t))})):WCRIT, WHO2=s.who2||'Bu Leia';
   const W=A.st.wa||null;
   const DOTS='<em class="ty-tdots" aria-hidden="true"><i></i><i></i><i></i></em>';
   const hold=A.deskOn(i);
   hold.innerHTML='<div class="ty"></div>'
    +'<aside class="cxs cxl"><span class="tag">'+esc(s.tag)+'</span><h3>'+esc(s.t)+'</h3><p>'+esc(s.lead)+'</p>'
    +'<div class="wa-file">'+s.facts.map(f=>'<div><i>'+f[0]+'</i><span><b>'+esc(f[1])+'</b>'+esc(f[2])+'</span></div>').join('')+'</div>'
-   +'<p class="cx-how1">Ketik pesanmu, lalu tekan <kbd>Enter</kbd> untuk kirim</p></aside>'
-   +'<aside class="cxs cxr crub"><h3>Yang dinilai</h3><p>Menyala setelah pesanmu dikirim. Hanya satu kali kirim.</p>'
-   +WC.map(c=>'<div class="cr2" data-c="'+c.id+'"><span class="ck"></span>'+c.n+'</div>').join('')
+   +'<p class="cx-how1">Ketik pesanmu, lalu tekan <kbd>Enter</kbd> untuk kirim</p><div class="wa-help" id="wahelp"></div></aside>'
+   +'<aside class="cxs cxr crub"><h3>Yang dinilai</h3><p id="wahint">Klik 💡 saran kata untuk menambahkannya, lalu ubah dengan gayamu. Satu kali kirim.</p>'
+   +WC.map((c,j)=>'<div class="cr2" data-c="'+c.id+'" style="--c:'+['#2F6FD6','#0D8BA8','#F27A21','#E0332D','#7A4BD8'][j%5]+'"><span class="ck"></span><span class="cn">'+c.n+'</span>'+(c.sg?'<button type="button" class="ws-c" data-c="'+c.id+'"><i>💡</i>'+esc(c.sg)+'</button>':'')+'</div>').join('')
    +'<div class="wa-res" id="wares" hidden></div></aside>';
   const live=()=>A.st.i===i&&hold.isConnected&&!hold.hidden;
   const screen=(scr,typed)=>{ if(!box||!scr.contains(box)){
       scr.innerHTML='<div class="ty-app cx wa"><header><i class="ty-dots"><b></b><b></b><b></b></i><span>'+esc(s.chat||'WhatsApp · Bu Leia')+'</span><em>'+esc(s.badge||'Pesan penutup')+'</em></header>'
        +'<div class="ty-chat cx-chat"></div><div class="ty-type ty-free cx-in"><span class="ty-lab">Pesanmu sebagai Zoe · Enter untuk kirim</span><p class="ty-txt"></p></div></div>';
       box=$('.cx-chat',scr); txt=$('.cx-in .ty-txt',scr); }
-    txt.innerHTML=(typed?esc(typed):'<span class="ty-ph">'+(busy||A.st.wa?'Pesan sudah terkirim.':'Ketik pesan WhatsApp untuk '+WHO2+'…')+'</span>')+'<span class="cur"> </span>'; };
+    txt.innerHTML=(typed?esc(typed):'<span class="ty-ph">'+(busy||A.st.wa?'Pesan sudah terkirim.':'Ketik pesan WhatsApp untuk '+WHO2+'…')+'</span>')+'<span class="cur"> </span>'; wsug(scr,typed); };
+  /* saran kata di bawah tiap kriteria: tampil bila kriteria belum termuat; klik untuk menambahkan. Kriteria yang sudah termuat berkedip */
+  function wsug(scr,typed){ const low=(typed||'').toLowerCase(), sent=busy||!!A.st.wa;
+    let one=false; WC.forEach(c=>{ const r=$('[data-c="'+c.id+'"]',hold); if(!r) return; const has=!!typed&&c.f(low), show=!sent&&!has&&!!c.sg&&!one; if(show) one=true; r.classList.toggle('lv',!sent&&has); r.classList.toggle('sg',show); });
+    const h=$('#wahint',hold); if(h) h.textContent=sent?'Nilai sudah dikunci setelah pesan dikirim.':'Klik 💡 saran kata untuk menambahkannya, lalu ubah dengan gayamu. Satu kali kirim.'; }
+  hold.addEventListener('click',e=>{ const b=e.target.closest('.ws-c'); if(!b||busy||A.st.wa) return; const c=WC.find(x=>x.id===b.dataset.c); if(c&&sim&&sim.insert) sim.insert(c.sg); });
   const add=(w,t2,anim)=>{ const p=document.createElement('p');
     if(w==='me'){ p.className='ty-msg out'+(anim?' ty-new':''); p.innerHTML='<span>Zoe (kamu)</span>'+esc(t2); }
     else if(w==='sys'){ p.className='cx-sys'; p.textContent=t2; }
@@ -385,7 +390,17 @@ function wa(s){ const i=A.st.i; let sim=null, box=null, txt=null, busy=false;
     return true; }});
   const SY=s.sys||['17.10','20.45 · Rian: mobil Bu Leia selesai, bearing sudah diganti']; add('sys',SY[0]); add('leia',s.prev,false); if(SY[1]) add('sys',SY[1]);
   if(W){ add('me',W.text,false); add('leia',reply(W.sc),false); busy=true; sim.lock(true); waRes(W,false); }
-  sim.enter(); }
+  sim.enter();
+  const tour=force=>{ if(!window.Coach||!live()) return; Coach.run([
+    {el:()=>$('.cxl',hold),ic:'📌',t:'Misi kamu',d:'Baca dulu situasinya di sini: siapa yang mengirim pesan dan apa yang ia butuhkan.'},
+    {el:()=>$('.wa-file',hold),ic:'🗂️',t:'Fakta penting',d:'Tiga fakta ini sebaiknya ada di balasanmu: jadwal, lama servis, dan batas waktu pelanggan.'},
+    {el:()=>$('.dk.active .cx-chat'),ic:'💬',t:'Pesan pelanggan',d:'Pesan '+esc(WHO2)+' dan catatan admin muncul di layar WhatsApp ini.'},
+    {el:()=>$('.crub .cr2.sg .ws-c',hold),ic:'💡',t:'Saran kata',d:'Bingung mulai dari mana? Klik saran ini untuk menambahkannya ke pesan, lalu ubah dengan kata-katamu sendiri. Saran berikutnya muncul di kriteria yang belum ada.'},
+    {el:()=>$('.dk.active .cx-in'),ic:'⌨️',t:'Ketik di sini',d:'Langsung ketik dengan keyboard, tangan di layar ikut bergerak. Tekan <kbd>Enter</kbd> untuk kirim. Hanya satu kali kirim.'},
+    {el:()=>$('.crub',hold),ic:'✅',t:'Yang dinilai',d:'Lima kriteria ini dinilai. Saat kalimatmu sudah memuatnya, sarannya hilang dan titiknya berkedip kuning. Nilai terkunci setelah dikirim.'}
+  ],{key:force?null:'wa-'+i,force,doneT:'Mulai mengetik',onEnd:()=>{ if(live()&&sim&&!busy&&!A.st.wa) sim.focus(); }}); };
+  const hb=$('#wahelp',hold); if(hb&&window.Coach){ hb.appendChild(Coach.button('Lihat tutorial',()=>tour(true))); }
+  if(!W) setTimeout(()=>tour(false),700); }
 
 /* hasil akhir + kirim ke pengajar (format sama dengan web utama: nama, kelas, jawaban1, jawaban2, skor, maks, percobaan, detail) */
 const WK='dcc.who';

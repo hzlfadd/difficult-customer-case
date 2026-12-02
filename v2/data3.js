@@ -69,11 +69,11 @@ window.T1={
    prev:'Mbak, saya booking jam 8 ya, servis berkala. Tapi jam 11 mobil harus sudah siap, saya jemput rombongan. Bisa?',
    sys:['07.30','Catatan admin: servis berkala sekitar 2 jam, slot jam 8 kosong'],
    facts:[['🕗','Jam 08.00','Slot servis untuk Pak Darto masih kosong'],['🔧','Servis berkala','Biasanya selesai sekitar 2 jam'],['🚐','Jam 11.00','Mobil harus siap untuk jemput rombongan']],
-   crit:[['sapa','Sapa & sebut nama','(selamat (pagi|siang|malam)|halo|hai|assalamualaikum|permisi)','(pak|bapak|darto)'],
-    ['jadwal','Konfirmasi jadwal','(jam 8|jam delapan|08[.:]?00|pukul 8|pukul delapan|terjadwal|booking|dicatat|kami catat|saya catat|konfirmasi|bisa)'],
-    ['waktu','Kepastian waktu selesai','(jam 10|jam 11|jam sepuluh|pukul 10|pukul 11|sebelum jam|selesai sekitar|selesai jam|perkiraan|estimasi|2 jam|dua jam|siap jam|siap sebelum)'],
-    ['sopan','Terima kasih atau maaf','(terima kasih|makasih|mohon maaf|maaf)'],
-    ['lanjut','Tindak lanjut','(kabari|kabarin|hubungi|info|telepon|telpon|kalau ada|jika ada|ditunggu|sampai jumpa)']],
+   crit:[['sapa','Sapa & sebut nama','(selamat (pagi|siang|malam)|halo|hai|assalamualaikum|permisi)','(pak|bapak|darto)','Selamat pagi, Pak Darto.'],
+    ['jadwal','Konfirmasi jadwal','(jam 8|jam delapan|08[.:]?00|pukul 8|pukul delapan|terjadwal|booking|dicatat|kami catat|saya catat|konfirmasi|bisa)','','Jam 8 untuk servis berkala sudah kami catat ya, Pak.'],
+    ['waktu','Kepastian waktu selesai','(jam 10|jam 11|jam sepuluh|pukul 10|pukul 11|sebelum jam|selesai sekitar|selesai jam|perkiraan|estimasi|2 jam|dua jam|siap jam|siap sebelum)','','Servisnya sekitar 2 jam, jadi mobil siap sekitar jam 10, sebelum jam 11.'],
+    ['sopan','Terima kasih atau maaf','(terima kasih|makasih|mohon maaf|maaf)','','Terima kasih sudah booking, Pak.'],
+    ['lanjut','Tindak lanjut','(kabari|kabarin|hubungi|info|telepon|telpon|kalau ada|jika ada|ditunggu|sampai jumpa)','','Kalau ada perubahan, saya kabari ya, Pak.']],
    replies:['Hmm, jadi bisa atau nggak, Mbak? Saya butuh kepastian.','Oke, makasih. Tapi beneran jam 11 sudah siap ya?','Siap, jelas. Saya datang jam 8. Makasih, Mbak!']},
 
   /* ===== 3. HARI KERJA DI PETA BENGKEL (semua praktik, dinilai) ===== */

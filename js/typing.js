@@ -262,7 +262,10 @@ function mount(sl,spec,opt){
   $('.ty-start',root).addEventListener('click',focus);
   addEventListener('resize',()=>{ if(sl.classList.contains('active')) calibrate(); });
   render();
-  return { lock(v){ S.lock=!!v; root.classList.toggle('lock',S.lock); render(); }, refresh(){ render(); }, focus,
+  /* sisipkan frasa saran ke ketikan (mode ext); spasi otomatis bila perlu */
+  function insert(str){ if(!ext||S.lock||S.fin||!str) return; const cur=S.typed.join(''), pre=cur&&!/\s$/.test(cur)?' ':''; for(const ch of pre+str){ if(S.typed.length>=400) break; S.typed.push(ch); }
+    S.keys+=str.length; press('Space'); render(); focus(); }
+  return { insert, lock(v){ S.lock=!!v; root.classList.toggle('lock',S.lock); render(); }, refresh(){ render(); }, focus,
     enter(){ requestAnimationFrame(()=>requestAnimationFrame(()=>{ if(!S.fin&&!S.typed.length&&!S.t0) S.at=performance.now(); calibrate(); render(); focus(); })); } };
 }
 window.TypingSim={mount};

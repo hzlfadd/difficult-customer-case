@@ -61,7 +61,7 @@ function map(s){ const i=A.st.i;
   const hold=A.deskOn(i); hold.classList.add('mp-dk');
   hold.innerHTML='<canvas class="mp-cv"></canvas>'
    +'<div class="mp-top"><div class="mp-card mp-clock"><b id="mpclk"></b><span>Senin<br>Hari kerja</span></div><div class="mp-card mp-rep"><small>Reputasi bengkel <b id="mprv"></b></small><div class="mp-bar"><i id="mprb"></i></div></div>'
-   +'<button class="mp-card mp-jump" id="mpjump" type="button" hidden></button></div>'
+   +'<span id="mphelp"></span><button class="mp-card mp-jump" id="mpjump" type="button" hidden></button></div>'
    +'<div class="mp-card mp-quest"><h4>📋 Misi hari ini</h4><div id="mpql"></div></div>'
    +'<div class="mp-card mp-mini"><canvas id="mpmc" width="200" height="128"></canvas><span>PETA BENGKEL</span></div>'
    +'<div class="mp-card mp-obj" id="mpobj"><i>🎯</i><span id="mpobjt"></span></div>'
@@ -366,7 +366,19 @@ function map(s){ const i=A.st.i;
     mx.strokeStyle='rgba(255,255,255,.7)'; mx.lineWidth=1; mx.strokeRect(cam.x*sc,cam.y*sc,VW*sc,VH*sc); }
 
   tick(true); quest(); raf=requestAnimationFrame(frame);
-  if(!f.brief) setTimeout(()=>{ if(live()&&!D.open) toast('Temui Pak Bima di kantor (kiri atas)'); },600);
+  /* tutorial pemakaian: menyorot tiap bagian layar; jam berhenti selama tutorial */
+  const tour=force=>{ if(!window.Coach||!live()) return; const was=pause; Coach.run([
+    {el:()=>$('.mp-keys',hold),ic:'🎮',t:'Cara bergerak',d:'Jalan dengan <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau tombol panah. Dekati orang lalu tekan <kbd>E</kbd> untuk bicara, dan <kbd>1</kbd>–<kbd>3</kbd> untuk memilih jawaban.'},
+    {el:()=>$('#mpobj',hold),ic:'🎯',t:'Tujuan sekarang',d:'Selalu lihat banner ini. Ikuti lingkaran dan panah kuning di peta untuk menuju orang atau tempat berikutnya.'},
+    {el:()=>$('.mp-quest',hold),ic:'📋',t:'Misi hari ini',d:'Daftar tugasmu. Yang selesai dicentang, yang mendesak diberi tanda. Ada misi sampingan yang muncul di jam tertentu.'},
+    {el:()=>$('.mp-clock',hold),ic:'🕗',t:'Jam kerja',d:'Hari kerja 08.00 sampai 17.00. Satu detik sama dengan satu menit, dan jam berhenti saat kamu sedang bicara.'},
+    {el:()=>$('.mp-rep',hold),ic:'⭐',t:'Reputasi bengkel',d:'Naik saat jawabanmu tepat, turun saat kurang tepat atau pelanggan menunggu tanpa kabar.'},
+    {el:()=>$('.mp-mini',hold),ic:'🗺️',t:'Peta mini',d:'Titik kuning adalah kamu. Titik merah berkedip menandai orang yang perlu kamu temui.'},
+    {el:()=>$('#mpjump',hold),ic:'⏩',t:'Lompat waktu',d:'Kalau tidak ada tugas, tombol ini melompat ke jadwal berikutnya.'}
+  ],{key:force?null:'map',force,doneT:'Mulai bekerja',onStart:()=>{ pause=true; for(const k in keys) keys[k]=false; },onEnd:()=>{ pause=was||D.open||!$('#mpov',hold).hidden; if(!f.brief&&live()&&!D.open) toast('Temui Pak Bima di kantor (kiri atas)'); }}); };
+  { const hb=$('#mphelp',hold); if(hb&&window.Coach) hb.appendChild(Coach.button('Tutorial',()=>tour(true))); }
+  if(window.Coach&&!Coach.seen('map')&&!f.end) setTimeout(()=>tour(false),500);
+  else if(!f.brief) setTimeout(()=>{ if(live()&&!D.open) toast('Temui Pak Bima di kantor (kiri atas)'); },600);
   window.__mapT={M,P,CH,hit,move,interact,near,keys,now,tick,dlg:D,hold};
 
   /* --- ulasan akhir hari --- */
