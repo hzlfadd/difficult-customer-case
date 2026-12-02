@@ -218,7 +218,12 @@ $('#snd').addEventListener('click',()=>{ if(window.DCC_AUDIO&&DCC_AUDIO.fresh&&s
 
 const hooks={};
 hooks[1]=()=>dlg[1].play([['host','Selamat datang di Shop & Drive'+(getName()?', '+getName().split(' ')[0]:'')+'! Hari ini kamu berperan sebagai Customer Service.'],['host','Kenalan dulu dengan timmu. Ketuk tiap kartu karakter untuk mendengar perkenalannya.']]);
-hooks[MENU]=()=>dlg[MENU].play([['host','Kamu sudah mengenal timmu. Sekarang pilih tahap belajarmu.'],['host','Mulai dari Tahap 1. Tahap berikutnya terbuka setelah tahap sebelumnya selesai.']]);
+/* kembali ke Peta Belajar setelah menyelesaikan tahap: beri tahu sekali bahwa tahap berikutnya terbuka */
+function annStage(){ let a=[]; try{ a=JSON.parse(localStorage.getItem('dcc.ann')||'[]'); }catch(e){} let k=0; for(let n=1;n<=3;n++) if(stFin(n)&&!a.includes(n)){ k=n; a.push(n); }
+  if(k) try{ localStorage.setItem('dcc.ann',JSON.stringify(a)); }catch(e){} return k; }
+hooks[MENU]=()=>{ updateStage(); const k=annStage();
+  if(k){ toast(k<3?'Tahap '+k+' selesai! Tahap '+(k+1)+' sudah terbuka.':'Selamat! Semua tahap sudah selesai.'); dlg[MENU].play([['host',k<3?'Selamat, Tahap '+k+' selesai! Tahap '+(k+1)+' sekarang terbuka. Yuk lanjut.':'Hebat, kamu sudah menyelesaikan semua tahap! Boleh mengulang tahap mana pun untuk memperkuat pemahaman.']]); return; }
+  dlg[MENU].play([['host','Kamu sudah mengenal timmu. Sekarang pilih tahap belajarmu.'],['host','Mulai dari Tahap 1. Tahap berikutnya terbuka setelah tahap sebelumnya selesai.']]); };
 hooks[PH]=()=>{ dlg[PH].play([['host','Saatnya praktik! Telepon berdering. Ingat rumusnya: Dengar, Empati, Solusi, Tindak Lanjut.']]); startRing(); };
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting&&e.intersectionRatio>.55){ const i=e.target.classList.contains('hz')?+e.target.dataset.cur:slides.indexOf(e.target); if(i!==current||!entered.has(i)) activate(i); } }),{root:deck,threshold:[.55,.8]});
 slides.forEach((x,k)=>{ if(!shellOf(k)) io.observe(x); }); shells.forEach(sh=>io.observe(sh));
@@ -465,8 +470,8 @@ syncV2(); addEventListener('pageshow',()=>{ document.documentElement.classList.r
 function nextStage(){ for(let k=1;k<=3;k++) if(!stLocked(k)&&!stFin(k)) return k; return 1; }
 function stageGo(k){ if(k===1&&preNeed()){ toast('Kerjakan tes awal (pretest) dulu, ya.'); openPretest(); return; } if(V2_URL[k]&&!stLocked(k)){ sfx.click(); complete(MENU); leaveTo(V2_URL[k]); return; } if(stLocked(k)){ sfx.bad(); toast('Tahap ini terkunci. Selesaikan Tahap '+(k-1)+' dulu.'); return; }
   sfx.click(); complete(MENU); const sl=stSlides(k); const j=sl.find(x=>!done.has(x)); const t=j===undefined?sl[0]:j; if(k===2&&window.PKI){ goto(done.has(sl[0])&&!stFin(2)?window.PKI:sl[0],true); return; } if(OPEN_STAGES.includes(k)){ goto(t,true); return; } goto(Math.min(t,unlocked),false); }
-function updateStage(){ $$('.stage').forEach((b,j)=>{ const k=j+1, sl=stSlides(k), c=sl.filter(x=>done.has(x)).length, lock=stLocked(k), st=$('.st',b);
-  b.classList.toggle('locked',lock); if(lock) b.setAttribute('aria-disabled','true'); else b.removeAttribute('aria-disabled');
+function updateStage(){ const nx=nextStage(); $$('.stage').forEach((b,j)=>{ const k=j+1, sl=stSlides(k), c=sl.filter(x=>done.has(x)).length, lock=stLocked(k), st=$('.st',b);
+  b.classList.toggle('locked',lock); b.classList.toggle('nx',k===nx&&!lock&&!stFin(k)); if(lock) b.setAttribute('aria-disabled','true'); else b.removeAttribute('aria-disabled');
   st.innerHTML=lock?LCK+(k===1?'Kerjakan tes awal dulu':'Selesaikan Tahap '+(k-1)):CHK+(stFin(k)?'Selesai':(c?'Dilanjutkan · '+c+' dari '+sl.length+' slide':'Terbuka')); }); }
 function finishStage(k){ sfx.good(); updateStage(); toast(k<3?'Tahap '+k+' selesai! Tahap '+(k+1)+' terbuka.':'Selamat! Semua tahap sudah kamu selesaikan.'); goto(MENU);
   setTimeout(()=>dlg[MENU].say('host',k<3?'Bagus! Tahap '+k+' selesai. Pilih Tahap '+(k+1)+' untuk lanjut.':'Kamu sudah menyelesaikan semuanya. Boleh mengulang tahap mana pun untuk memperkuat pemahaman.'),1500); }

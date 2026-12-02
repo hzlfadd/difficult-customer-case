@@ -2088,3 +2088,9 @@ dialog.help .rst-go{background:#E0332D;color:#fff}dialog.help .rst-go:hover{back
 .dev-p .dev-ph{align-self:stretch;flex:none}
 .dev-p .dev-ph img{transform:scale(1.32);transform-origin:50% 8%}.dev-p:hover .dev-ph img{transform:scale(1.4)}
 dialog.dev .dev-team{margin-top:26px}
+
+/* v109 judul dialog Tim Pengembang + tahap berikutnya disorot */
+dialog.help .dev-hero h3{font-size:36px}
+.stage.nx{border-color:#E8F43C!important;box-shadow:0 0 0 4px rgba(232,244,60,.55),0 18px 30px -16px rgba(4,16,40,.6)!important;animation:stNx 1.8s ease-in-out infinite}
+@keyframes stNx{50%{box-shadow:0 0 0 9px rgba(232,244,60,.18),0 18px 30px -16px rgba(4,16,40,.6)}}
+@media (prefers-reduced-motion:reduce){.stage.nx{animation:none}}

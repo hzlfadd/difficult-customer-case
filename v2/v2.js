@@ -236,8 +236,9 @@ function fin(s){ const qi=S.findIndex(x=>x.ty==='quiz');
   panel.innerHTML='<div class="done"><span class="ic"><svg viewBox="0 0 24 24">'+IC.award+'</svg></span><h1 class="h h1" style="margin-top:16px">Tahap '+D.stage+' selesai!</h1>'
    +'<div class="score">'+(qi>=0?qs.map((q,k)=>k<sc):[0,1,2].map(k=>k<(sc>=qs.length*.75?3:sc>=qs.length*.5?2:1))).map(on=>'<i class="'+(on?'on':'')+'">'+STAR+'</i>').join('')+'</div>'
    +'<p class="lead" style="margin:6px auto 0">'+(qi>=0?'Skor uji pemahaman':'Skor hari kerja')+': <b>'+sc+' dari '+qs.length+'</b></p>'
-   +'<div class="acts"><button class="btn ghost" id="rs" type="button">Ulangi Tahap '+D.stage+'</button><a class="btn y" href="../index.html#/peta" style="text-decoration:none">Kembali ke peta belajar</a></div></div>';
-  $('#rs').addEventListener('click',()=>{ done.clear(); st={i:0,done:[],seen:{},quiz:{}}; save(); render(); }); }
+   +'<div class="acts">'+(D.stage<3?'<a class="btn y" href="tahap'+(D.stage+1)+'.html" style="text-decoration:none">Lanjut ke Tahap '+(D.stage+1)+'</a><a class="btn ghost" href="../index.html#/peta" style="text-decoration:none">Peta Belajar</a>'
+     :'<a class="btn y" href="../index.html#/peta" style="text-decoration:none">Kembali ke Peta Belajar</a>')+'<button class="btn ghost" id="rs" type="button">Ulangi Tahap '+D.stage+'</button></div></div>';
+  $('#rs').addEventListener('click',()=>{ if(!confirm('Ulangi Tahap '+D.stage+' dari awal? Jawabanmu di tahap ini akan dihapus, tahap yang sudah terbuka tetap terbuka.')) return; done.clear(); st={i:0,done:[],seen:{},quiz:{}}; save(); render(); }); }
 
 addEventListener('keydown',e=>{ if(document.body.classList.contains('desk-on')||e.ctrlKey||e.metaKey||e.altKey) return;
   if(['sort','chat','detect'].includes(document.body.dataset.ty)) return;
