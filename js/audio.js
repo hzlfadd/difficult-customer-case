@@ -12,14 +12,14 @@ let S={sfx:true,music:true}; try{ const o=JSON.parse(localStorage.getItem(KEY)||
 try{ const nv=(performance.getEntriesByType('navigation')[0]||{}).type; if(nv==='reload') sessionStorage.removeItem(KEY+'.music'); else if(sessionStorage.getItem(KEY+'.music')==='0') S.music=false; }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({sfx:S.sfx})); sessionStorage.setItem(KEY+'.music',S.music?'1':'0'); }catch(e){} };
 let meter=null, ac=null, master=null, sfxBus=null, musBus=null, verbIn=null, started=false;
-const SFXV=2.6, MUSV=.72; /* volume efek dan musik (musik sengaja lebih pelan) */
+const SFXV=3.6, MUSV=2.1; /* volume efek dan musik: musik cukup jelas terdengar di volume laptop 20-30% */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function ctx(){ if(ac) return ac; try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; }
-  const lim=ac.createDynamicsCompressor(); lim.threshold.value=-12; lim.knee.value=8; lim.ratio.value=6; lim.attack.value=.003; lim.release.value=.2; lim.connect(ac.destination);
+  const lim=ac.createDynamicsCompressor(); lim.threshold.value=-5; lim.knee.value=6; lim.ratio.value=8; lim.attack.value=.003; lim.release.value=.2; lim.connect(ac.destination);
   master=ac.createGain(); master.gain.value=1; master.connect(lim); meter=ac.createAnalyser(); meter.fftSize=2048; master.connect(meter);
   sfxBus=ac.createGain(); sfxBus.gain.value=S.sfx?SFXV:0; sfxBus.connect(master);
-  musBus=ac.createGain(); musBus.gain.value=0; const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2200; musBus.connect(lp); lp.connect(master);
+  musBus=ac.createGain(); musBus.gain.value=0; const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3200; musBus.connect(lp); lp.connect(master);
   /* gema sederhana untuk musik */
   verbIn=ac.createGain(); const d=ac.createDelay(1); d.delayTime.value=.33; const fb=ac.createGain(); fb.gain.value=.32; const wet=ac.createGain(); wet.gain.value=.35;
   verbIn.connect(d); d.connect(fb); fb.connect(d); d.connect(wet); wet.connect(musBus);
