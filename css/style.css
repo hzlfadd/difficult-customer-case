@@ -2018,3 +2018,36 @@ dialog.dev{width:min(620px,92vw)}
 .mus-wrap{position:fixed;z-index:60}
 .mainau button{border-radius:50%!important;background:rgba(10,42,90,.88)!important;color:#fff!important;box-shadow:0 6px 14px -6px rgba(4,16,40,.6)}
 .mainau button:hover{background:#12407f!important}
+
+/* v106 dialog Pengembang: lebar, hero berwarna, kartu anggota hidup */
+dialog.help.dev{width:min(980px,calc(100% - 48px));max-width:none;padding:0;overflow:hidden;border-radius:26px}
+dialog.dev[open]{animation:devIn .42s cubic-bezier(.2,.9,.3,1.15) both}
+dialog.dev[open]::backdrop{animation:devFade .3s ease both}
+@keyframes devIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes devFade{from{opacity:0}}
+.dev-hero{position:relative;display:flex;align-items:center;gap:20px;padding:30px 36px 28px;color:#fff;overflow:hidden;
+ background:linear-gradient(120deg,#0A2A5A 0%,#1F5FBF 55%,#6D4BD8 100%);background-size:180% 180%;animation:devBg 9s ease-in-out infinite alternate}
+.dev-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% -20%,rgba(255,255,255,.22),transparent 45%),radial-gradient(circle at 10% 130%,rgba(255,255,255,.12),transparent 40%);pointer-events:none}
+@keyframes devBg{to{background-position:100% 100%}}
+.dev-hero .dev-ic{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);animation:devFloat 3.6s ease-in-out infinite}
+.dev-hero .dev-ic svg{width:34px;height:34px}
+@keyframes devFloat{50%{transform:translateY(-4px) rotate(-4deg)}}
+.dev-kick{display:block;font:800 12.5px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#BFD6FF;margin-bottom:6px}
+dialog.help .dev-hero h3{margin:0;color:#fff;font-size:38px}
+dialog.help .dev-hero p.sub{margin:8px 0 0;color:#DCE7FA;font-size:16px}
+.dev-tag{margin-left:auto;flex:none;align-self:flex-start;padding:8px 14px;border-radius:999px;background:#fff;color:#0A2A5A;font:800 14px/1 var(--f-body);box-shadow:0 8px 18px -8px rgba(0,0,0,.5)}
+dialog.dev .dev-by{margin:24px 36px 14px;font-size:17px}
+.dev-team{grid-template-columns:repeat(4,1fr)!important;gap:16px!important;padding:0 36px}
+.dev-p{position:relative;flex-direction:column;align-items:flex-start!important;gap:0!important;padding:20px 20px 18px!important;border-radius:20px!important;background:#fff!important;
+ box-shadow:0 0 0 1.5px #E3EAF5,0 10px 24px -16px rgba(10,42,90,.5)!important;overflow:hidden;transition:transform .22s ease,box-shadow .22s ease;
+ animation:devCard .5s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:calc(.12s + var(--d)*.08s)}
+.dev-p::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--c),var(--c2))}
+.dev-p:hover{transform:translateY(-5px);box-shadow:0 0 0 1.5px var(--c),0 18px 30px -16px var(--c)!important}
+.dev-p>span{width:58px!important;height:58px!important;font-size:19px!important;margin-bottom:14px;background:linear-gradient(145deg,var(--c2),var(--c))!important;box-shadow:0 8px 16px -8px var(--c);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.dev-p:hover>span{transform:scale(1.08) rotate(-6deg)}
+.dev-p b{font-size:17.5px;line-height:1.3!important}
+.dev-p small{margin-top:8px!important;padding:5px 10px;border-radius:8px;background:color-mix(in srgb,var(--c) 10%,#fff);color:var(--c)!important;font-size:13px;font-variant-numeric:tabular-nums}
+@keyframes devCard{from{opacity:0;transform:translateY(16px) scale(.94)}}
+dialog.dev .hact{justify-content:flex-end;padding:22px 36px 28px;margin:0}
+@media (prefers-reduced-motion:reduce){dialog.dev[open],.dev-p,.dev-hero,.dev-hero .dev-ic{animation:none}}
+@media (max-width:860px){.dev-team{grid-template-columns:1fr 1fr!important}}
