@@ -37,12 +37,15 @@ function noise(dur,o){ o=o||{}; const c=ac, t=c.currentTime+(o.at||0), len=Math.
   if(o.to) f.frequency.exponentialRampToValueAtTime(o.to,t+dur); const g=c.createGain(); const v=o.v==null?.15:o.v; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+Math.min(.02,dur*.3)); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
   s.connect(f); f.connect(g); g.connect(o.bus||sfxBus); s.start(t); s.stop(t+dur+.02); }
 
+/* nada lembut ala kalimba/marimba: dua sinus (dasar + oktaf tipis), serangan halus, peluruhan panjang */
+function bell(f,dur,v,at){ osc(f,dur,{type:'sine',v:v,at:at||0,a:.012}); osc(f*2.003,dur*.6,{type:'sine',v:v*.22,at:at||0,a:.012}); }
+
 /* ---------- efek suara (dipetakan ke animasi & interaksi) ---------- */
 const SFX={
- tap:()=>{ osc(1200,.06,{type:'sine',v:.08,to:900}); },                                   /* klik tombol biasa */
- click:()=>{ osc(900,.07,{type:'triangle',v:.12,to:620}); },                                   /* pilih kartu/opsi */
- flip:()=>{ noise(.18,{f:1000,to:2600,q:.8,v:.07}); osc(520,.12,{type:'sine',v:.05,to:780,at:.04}); }, /* kartu dibalik */
- pop:()=>{ osc(420,.12,{type:'sine',v:.16,to:980}); },                                         /* kartu/dialog muncul */
+ tap:()=>{ bell(988,.12,.05); },                                   /* klik tombol biasa */
+ click:()=>{ bell(784,.22,.08); },                                   /* pilih kartu/opsi */
+ flip:()=>{ bell(659,.38,.09); bell(988,.42,.06,.08); }, /* kartu dibalik */
+ pop:()=>{ bell(523,.3,.08); bell(784,.32,.055,.06); },                                         /* kartu/dialog muncul */
  good:()=>{ osc(784,.16,{type:'triangle',v:.13}); osc(1175,.28,{type:'sine',v:.11,at:.09}); },   /* jawaban benar */
  bad:()=>{ osc(240,.22,{type:'triangle',v:.09,to:170}); osc(185,.26,{type:'sine',v:.08,at:.05,to:120}); }, /* jawaban salah */
  notify:()=>{ osc(988,.12,{type:'sine',v:.1}); osc(1319,.22,{type:'sine',v:.08,at:.08}); },     /* notifikasi/perintah */
