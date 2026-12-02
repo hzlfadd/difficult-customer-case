@@ -6,13 +6,11 @@
 (function(){
 if(window.DCC_AUDIO) return;
 const KEY='dcc.audio';
-/* efek suara: diingat permanen. Musik: selalu menyala saat web dibuka atau di-refresh.
-   "Mati" hanya terbawa saat pindah halaman lewat tautan di tab yang sama (misalnya web utama -> Tahap 2), bukan saat refresh. */
-let S={sfx:true,music:true}; try{ const o=JSON.parse(localStorage.getItem(KEY)||'{}'); if(o.sfx===false) S.sfx=false; }catch(e){}
-try{ const nv=(performance.getEntriesByType('navigation')[0]||{}).type; if(nv==='reload') sessionStorage.removeItem(KEY+'.music'); else if(sessionStorage.getItem(KEY+'.music')==='0') S.music=false; }catch(e){}
-const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({sfx:S.sfx})); sessionStorage.setItem(KEY+'.music',S.music?'1':'0'); }catch(e){} };
+/* efek suara: diingat permanen. Musik: SELALU menyala setiap halaman dibuka; tombol musik hanya berlaku di halaman itu. */
+let S={sfx:true,music:true}; try{ const o=JSON.parse(localStorage.getItem(KEY)||'{}'); if(o.sfx===false) S.sfx=false; sessionStorage.removeItem(KEY+'.music'); }catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({sfx:S.sfx})); }catch(e){} };
 let meter=null, ac=null, master=null, sfxBus=null, musBus=null, verbIn=null, started=false;
-const SFXV=3.6, MUSV=1.7; /* volume efek dan musik: musik cukup jelas terdengar di volume laptop 20-30% */
+const SFXV=6, MUSV=1.7; /* volume efek dan musik: musik cukup jelas terdengar di volume laptop 20-30% */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function ctx(){ if(ac) return ac; try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; }
@@ -110,11 +108,12 @@ function musicOff(){ if(!ac) return; musBus.gain.cancelScheduledValues(ac.curren
 let startedAt=0;
 function begin(){ if(started) return; started=true; startedAt=performance.now(); boxes.forEach(b=>{ b.classList.remove('wait'); b.title=''; }); if(S.music) musicOn(); }
 let gestAt=0;
-function unlock(e){ if(e&&!gestAt&&!started) gestAt=performance.now(); if(!ctx()) return; if(ac.state!=='running') ac.resume().then(()=>{ if(ac.state==='running') begin(); }).catch(()=>{}); else begin(); }
+function ensure(){ if(ac.state!=='running') return; begin(); if(S.music&&!timer) musicOn(); }
+function unlock(e){ if(e&&!gestAt&&!started) gestAt=performance.now(); if(!ctx()) return; if(ac.state!=='running') ac.resume().then(ensure).catch(()=>{}); else ensure(); }
 ['pointerdown','pointerup','click','keydown','touchend'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
 /* klik pertama yang baru saja menyalakan suara tidak ikut mematikan tombolnya */
 const fresh=()=>{ const t=performance.now(); return (gestAt&&t-gestAt<700)||(gestAt&&t-startedAt<700); };
-document.addEventListener('visibilitychange',()=>{ if(!ac) return; if(document.hidden) ac.suspend(); else if(started) ac.resume(); });
+document.addEventListener('visibilitychange',()=>{ if(!ac) return; if(document.hidden) ac.suspend(); else if(started) ac.resume().then(ensure).catch(()=>{}); });
 
 /* ---------- tombol pengaturan suara ---------- */
 const IC={sfx:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>',sfxOff:'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>',
