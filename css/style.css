@@ -2087,3 +2087,4 @@ dialog.help .rst-go{background:#E0332D;color:#fff}dialog.help .rst-go:hover{back
 @media (prefers-reduced-motion:reduce){.dev-p .dev-ph img{transition:none}}
 .dev-p .dev-ph{align-self:stretch;flex:none}
 .dev-p .dev-ph img{transform:scale(1.32);transform-origin:50% 8%}.dev-p:hover .dev-ph img{transform:scale(1.4)}
+dialog.dev .dev-team{margin-top:26px}
