@@ -2026,3 +2026,6 @@ body:not(.wide) .fgrid.n4 .fk{gap:6px!important;padding-bottom:14px!important}bo
 .gate-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:20px;margin-bottom:16px;color:#fff;background:linear-gradient(150deg,#7E8DA8,#3A4E70);box-shadow:0 10px 22px -12px rgba(10,42,90,.6)}
 .gate-ic svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .gate .acts{margin-top:20px}
+
+/* v2-46 label (tag) selebar teksnya, tidak melar di wadah flex */
+.panel .tag{width:max-content;max-width:100%;align-self:flex-start}

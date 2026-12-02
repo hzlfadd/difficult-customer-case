@@ -1,26 +1,35 @@
 # Panduan Pengajar
 
-Panduan untuk guru, dosen, atau pelatih yang memakai **The Difficult Customer Case** di kelas.
+Panduan untuk guru yang memakai **The Difficult Customer Case** di kelas.
 
 ---
 
 ## Persiapan kelas
 
-1. Bagikan tautan situs kepada peserta.
-2. Minta peserta memakai browser terbaru (Chrome, Edge, Firefox, atau Safari) di laptop, tablet, atau ponsel.
-3. Sarankan memakai headphone bila kelas ramai. Suara bisa dimatikan lewat tombol speaker di kanan bawah.
-4. Perkiraan durasi: Tahap 1 sekitar 10 menit, Tahap 2 sekitar 60–90 menit untuk semua sub-topik, dan Tahap 3 sekitar 10 menit.
+1. Bagikan tautan situs: [hzlfadd.github.io/difficult-customer-case](https://hzlfadd.github.io/difficult-customer-case/).
+2. Minta siswa memakai **laptop** dengan browser terbaru (Chrome atau Edge). Tahap 2 dan 3 memakai keyboard untuk mengetik dan berjalan di peta.
+3. Sarankan memakai *headphone* bila kelas ramai. Musik dan efek suara bisa dimatikan lewat dua tombol di kanan atas.
+4. Perkiraan durasi: tes awal 5 menit, Tahap 1 sekitar 15 menit, Tahap 2 sekitar 40–60 menit, Tahap 3 sekitar 20–30 menit.
 
-## Cara peserta mengerjakan
+## Alur yang dikerjakan siswa
 
-- Progres tersimpan di browser yang dipakai. Peserta yang berganti perangkat atau membuka mode penyamaran akan mulai dari awal.
-- Jawaban tertulis disimpan sementara selama halaman terbuka, lalu ikut terkirim setelah Kasus Akhir. **Jika halaman di-refresh sebelum Kasus Akhir, jawaban tertulis yang sudah diisi tidak ikut terkirim.**
-- Di Kasus Akhir tidak ada kesempatan mencoba lagi di tengah jalan, tetapi kasus bisa diulang dari awal setelah skor muncul. Setiap pengulangan menambah angka `percobaan`.
-- Progres bisa dihapus lewat menu **Bantuan → Hapus progres**.
+1. **Pembuka dan Kenali Karakter.** Siswa berkenalan dengan Host, Zoe, Rian, dan Leia.
+2. **Tes awal (*pretest*).** Sepuluh soal pilihan ganda. Skornya ikut terkirim di akhir.
+3. **Tahap 1 → Tahap 2 → Tahap 3, berurutan.** Tahap berikutnya baru terbuka setelah tahap sebelumnya selesai. Di dalam tahap, tombol **Lanjut** baru aktif setelah latihan di layar itu dikerjakan.
+4. **Hasil dan kirim.** Di akhir Tahap 3 siswa melihat skor, lalu mengirim hasil ke pengajar atau mengunduhnya.
+
+Bagian yang lebih sulit (mengetik, *Sortir Kilat*, *Detektif Keluhan*, *Jaga Emosi Leia*, WhatsApp, dan peta bengkel) dibuka dengan **tutorial** yang menyorot setiap bagian layar. Tutorial bisa dilewati dan diputar ulang.
+
+## Hal yang perlu diketahui
+
+- **Progres tersimpan di browser yang dipakai.** Siswa yang berganti perangkat atau membuka mode penyamaran akan mulai dari awal.
+- **Jawaban salah boleh dicoba lagi** di Tahap 1 dan 2, dan Host menjelaskan alasannya. Di Tahap 3 setiap keputusan langsung dinilai.
+- **Tahap bisa diulang** lewat tombol **Ulangi Tahap** di layar selesai. Tahap yang sudah terbuka tetap terbuka.
+- **Menghapus semua progres:** **Bantuan → Hapus progres**. Pengaturan suara tetap tersimpan.
 
 ## Menyiapkan Google Sheets
 
-Hasil peserta dikirim ke Google Sheets melalui Google Apps Script. Langkah memasang lembar kerja sendiri:
+Hasil siswa dikirim ke Google Sheets melalui Google Apps Script. Langkah memasang lembar kerja sendiri:
 
 1. Buat Google Sheets baru. Di baris pertama, isi judul kolom berikut:
 
@@ -51,31 +60,26 @@ Hasil peserta dikirim ke Google Sheets melalui Google Apps Script. Langkah memas
    - *Execute as:* **Me**
    - *Who has access:* **Anyone**
 4. Klik **Deploy**, izinkan aksesnya, lalu salin **Web app URL** yang berakhiran `/exec`.
-5. Di [js/script1.js](../js/script1.js), ganti nilai `SHEET_URL` dengan URL tersebut, lalu commit dan push.
+5. Di [v2/data3.js](../v2/data3.js), ganti nilai `sheet` dengan URL tersebut, lalu *commit* dan *push*.
 
-> Halaman mengirim data dengan mode `no-cors`, sehingga browser tidak bisa membaca balasan dari server. Pesan "Hasilmu sudah dikirim" berarti permintaan sudah terkirim. Pastikan baris baru benar-benar muncul di Google Sheets saat uji coba pertama.
+> Halaman mengirim data dengan mode `no-cors`, sehingga browser tidak bisa membaca balasan dari server. Pesan bahwa hasil sudah dikirim berarti permintaan sudah terkirim. Pastikan baris baru benar-benar muncul di Google Sheets saat uji coba pertama.
 
 ## Membaca hasil
 
 | Kolom | Arti |
 |---|---|
-| `skor` / `maks` | Skor Kasus Akhir dari 8 (empat keputusan, masing-masing 0–2) |
-| `detail` | Skor per keputusan, misalnya `Identifikasi masalah: 2; Pilih respons: 1; ...` |
-| `percobaan` | Berapa kali peserta mengerjakan Kasus Akhir sebelum hasil ini terkirim |
-| `jawaban1`, `jawaban2` | Dua jawaban tertulis pertama yang diisi peserta, untuk penilaian kualitatif |
+| `skor` / `maks` | Skor hari kerja di Tahap 3. Setiap keputusan bernilai 0–2 (0 kurang tepat, 1 cukup, 2 sangat tepat). |
+| `detail` | Skor tes awal, skor *Chat Bebas* Tahap 2 (dari 6), reputasi akhir bengkel (dari 100), skor per keputusan di peta, dan nilai pesan WhatsApp (dari 2) |
+| `percobaan` | Berapa kali siswa mengerjakan Tahap 3 sebelum hasil ini terkirim |
+| `jawaban1` | Jawaban tertulis siswa di Tahap 1, untuk penilaian kualitatif |
+| `jawaban2` | Pesan WhatsApp yang ditulis siswa di Tahap 3 |
 
-Peserta yang memilih **Tidak kirim** atau sedang tidak terhubung internet bisa menekan **Unduh hasil**. Mereka akan mendapat file CSV dengan kolom yang sama, yang bisa diserahkan langsung kepada pengajar.
+Siswa yang memilih **Tidak kirim** atau sedang tidak terhubung internet bisa menekan **Unduh hasil** untuk mendapat file CSV dengan kolom yang sama.
 
-## Privasi peserta
+## Privasi siswa
 
-Sebelum mengirim, peserta melihat penjelasan data apa saja yang dikirim dan untuk apa. Mereka boleh menolak. Simpan Google Sheets hasil di akun pengajar dan jangan dibagikan secara publik.
+Sebelum mengirim, siswa melihat penjelasan data apa saja yang dikirim dan untuk apa, dan boleh menolak. Simpan Google Sheets hasil di akun pengajar dan jangan dibagikan secara publik.
 
-## Mengatur tahap yang terbuka
+## Menguji tanpa mengerjakan semua tahap
 
-Secara bawaan, ketiga tahap bisa dibuka langsung. Jika ingin peserta mengerjakan tahap secara berurutan, ubah baris ini di [js/script2.js](../js/script2.js):
-
-```javascript
-const OPEN_STAGES=[2,3];   // semua tahap terbuka
-const OPEN_STAGES=[];      // Tahap 2 terbuka setelah Tahap 1 selesai, Tahap 3 setelah Tahap 2
-const OPEN_STAGES=[3];     // hanya Kasus Akhir yang selalu terbuka
-```
+Saat menjalankan situs di komputer sendiri (`http://localhost:5500`), buka `http://localhost:5500/?mode=open` untuk membuka semua tahap sekaligus. `?mode=live` mengembalikan aturan berurutan. Pengaturan ini tidak berlaku di situs yang sudah online.

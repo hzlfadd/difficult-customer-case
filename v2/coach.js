@@ -38,10 +38,13 @@ const css=`
 .co-help:hover{background:rgba(31,95,191,.18)}.co-help i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#1F5FBF;color:#fff;font-size:12px}
 @media (prefers-reduced-motion:reduce){.coach .co-spot,.coach .co-card,.coach .co-arrow{transition:none}.coach .co-spot::after,.coach .co-card.in{animation:none}}`;
 let styled=false, active=null;
+/* gaya dipasang saat file dimuat, supaya tombol "Lihat tutorial" tetap rapi walau tutorial sudah pernah dilihat */
+function addStyle(){ if(styled) return; const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s); styled=true; }
+addStyle();
 function run(steps,opt){ opt=opt||{};
   if(active) active.end(false);
   if(opt.key&&!opt.force&&seen(opt.key)) return false;
-  if(!styled){ const s=document.createElement('style'); s.textContent=css; document.head.appendChild(s); styled=true; }
+  addStyle();
   const vis=el=>el&&el.isConnected&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden';
   const get=st=>{ const e=typeof st.el==='function'?st.el():document.querySelector(st.el); return vis(e)?e:null; };
   const list=steps.filter(st=>get(st)); if(!list.length) return false;

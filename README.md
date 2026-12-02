@@ -1,8 +1,8 @@
 # The Difficult Customer Case
 
-**Media pembelajaran interaktif untuk melatih Customer Service bengkel otomotif menghadapi pelanggan sulit.**
+**Media pembelajaran interaktif untuk melatih *Customer Service* bengkel otomotif menghadapi pelanggan sulit.**
 
-Peserta berperan sebagai Customer Service atau Service Advisor di sebuah bengkel. Mereka belajar bersama empat karakter, berlatih memilih respons yang tepat, lalu menghadapi satu kasus pelanggan kecewa dari awal sampai akhir. Tampilannya bergaya *visual novel*: latar ilustrasi, karakter setengah badan, kartu materi, dan kotak dialog.
+Siswa berperan sebagai Zoe, *Service Advisor* di sebuah bengkel. Mereka belajar bersama empat karakter, berlatih lewat permainan singkat dan simulasi mengetik, lalu menjalani satu hari kerja penuh di peta bengkel yang bisa dijelajahi. Tampilannya bergaya *visual novel*: latar ilustrasi, karakter setengah badan, kartu materi, dan kotak dialog.
 
 **▶ Coba sekarang: [hzlfadd.github.io/difficult-customer-case](https://hzlfadd.github.io/difficult-customer-case/)**
 
@@ -23,157 +23,164 @@ Peserta berperan sebagai Customer Service atau Service Advisor di sebuah bengkel
 - [Struktur proyek](#struktur-proyek)
 - [Teknologi](#teknologi)
 - [Menjalankan di komputer sendiri](#menjalankan-di-komputer-sendiri)
-- [Publikasi lewat GitHub Pages](#publikasi-lewat-github-pages)
+- [Tim pengembang](#tim-pengembang)
 - [Lisensi](#lisensi)
 
 ---
 
 ## Untuk siapa
 
-- **Siswa SMK dan mahasiswa** jurusan otomotif atau pelayanan pelanggan yang perlu berlatih komunikasi di meja layanan bengkel.
-- **Guru dan dosen** yang butuh media latihan siap pakai, lengkap dengan pengumpulan nilai otomatis ke Google Sheets.
-- **Pelatih internal bengkel** yang ingin membekali Service Advisor baru.
+- **Siswa SMK** jurusan otomotif atau layanan pelanggan yang perlu berlatih komunikasi di meja layanan bengkel.
+- **Guru** yang butuh media latihan siap pakai, lengkap dengan pengumpulan nilai otomatis ke Google Sheets.
+
+Tampilan dirancang untuk **laptop** (acuan 1366×768).
 
 ## Yang dipelajari
 
-| Topik | Isi |
+| Tahap | Topik |
 |---|---|
-| Peran Customer Service | Penyambut, Penghubung, Penyelesai |
-| Karakteristik layanan | Intangibility, Inseparability, Variability, Perishability |
-| Service quality | Harapan vs kenyataan, lima dimensi (Tangibles, Reliability, Responsiveness, Assurance, Empathy) |
-| Responsiveness dan Competence | Menyambut, menggali keluhan, mencatat, merangkum dan mengonfirmasi |
-| Identifikasi masalah dan keluhan | Empat bentuk pelanggan sulit, lima langkah menerima keluhan, ILSR dan PKB |
-| Complaint handling | Pelanggan kesal, bingung, dan terburu-buru |
-| Bad vs Good Response | Empat respons yang harus dihindari, empat langkah respons yang baik (Dengar, Empati, Solusi, Tindak Lanjut) |
-| Penerapan | Studi kasus tagihan servis, praktik telepon, dan kasus akhir yang dinilai |
+| Tahap 1 · Kenali Dasarnya | Tiga peran *Customer Service* (Penyambut, Penghubung, Penyelesai) dan empat ciri layanan (tidak berwujud, tak terpisahkan, bervariasi, tidak tahan lama) |
+| Tahap 2 · Latih Responmu | Harapan vs kenyataan, lima dimensi kualitas layanan, empat bentuk pelanggan sulit, lima langkah menerima keluhan, respons yang bikin kesal vs menenangkan (Dengar, Empati, Solusi, Tindak lanjut) |
+| Tahap 3 · Kasus Akhir | Persona pelanggan, prioritas antrean, biaya tambahan, eskalasi ke atasan, dan tindak lanjut, dipraktikkan dalam satu hari kerja |
 
-Rincian materi per slide ada di [docs/MATERI.md](docs/MATERI.md).
+Rincian setiap layar ada di [docs/MATERI.md](docs/MATERI.md).
 
 ## Alur belajar
 
 ```
-Pembuka ─► Kenali Karakter ─► Peta Belajar
-                                 │
-          ┌──────────────────────┼──────────────────────┐
-          ▼                      ▼                      ▼
-   Tahap 1                Tahap 2                 Tahap 3
-   Kenali Dasarnya        Latih Responmu          Kasus Akhir
-   5 slide                63 slide, 9 sub-topik   7 slide, dinilai
+Pembuka ─► Kenali Karakter ─► Tes awal (pretest) ─► Peta Belajar
+                                                        │
+                    ┌───────────────────────────────────┼───────────────────────────────────┐
+                    ▼                                   ▼                                   ▼
+             Tahap 1                             Tahap 2                             Tahap 3
+             Kenali Dasarnya          ─►         Latih Responmu           ─►         Kasus Akhir
+             8 layar                             16 layar                            hari kerja, dinilai
 ```
 
-Setiap tahap mengikuti pola yang sama: **penjelasan → contoh → latihan**.
+Belajar dibuat **berurutan** supaya siswa tidak melompat:
 
-1. **Tahap 1 · Kenali Dasarnya.** Tiga peran Customer Service dan empat karakteristik layanan otomotif, ditutup tiga soal uji pemahaman.
-2. **Tahap 2 · Latih Responmu.** Sembilan sub-topik yang boleh dikerjakan dengan urutan bebas. Ringkasan tahap terbuka setelah semua sub-topik selesai.
-3. **Tahap 3 · Kasus Akhir.** Peserta menjadi Zoe dan menghadapi Leia yang kecewa karena janji selesai meleset. Ada empat keputusan, masing-masing bernilai 0–2, lalu skor akhir dan umpan balik.
-
-Semua tahap bisa dibuka langsung dari Peta Belajar. Untuk mengunci tahap lagi, ubah daftar `OPEN_STAGES` di [js/script2.js](js/script2.js).
+- Tahap 1 terbuka setelah tes awal selesai, Tahap 2 setelah Tahap 1 selesai, Tahap 3 setelah Tahap 2 selesai. Tahap yang belum terbuka juga terkunci bila dibuka langsung lewat alamat.
+- Di dalam tahap, bagian berikutnya terbuka setelah bagian sebelumnya selesai, dan tombol **Lanjut** aktif setelah latihan di layar itu dikerjakan.
+- Setelah tahap selesai, siswa langsung diarahkan ke tahap berikutnya, dan Peta Belajar menyorot tahap yang baru terbuka.
 
 ## Karakter
 
 | Karakter | Peran | Fungsi dalam materi |
 |---|---|---|
 | **Host** | Pemandu belajar | Menjelaskan konsep dan alasan di balik setiap jawaban |
-| **Zoe** | Service Advisor | Memperagakan tindakan Customer Service |
+| **Zoe** | *Service Advisor* | Tokoh yang diperankan siswa |
 | **Rian** | Mekanik | Menjelaskan pemeriksaan teknis kendaraan |
 | **Leia** | Pelanggan | Menunjukkan kebutuhan dan emosi pelanggan |
 
+Di Tahap 3 ada tokoh tambahan di peta bengkel: Pak Bima (kepala bengkel), Mbak Sari, Pak Darto, Pak Yanto, dan Koh Hendra.
+
 ## Fitur
 
-- **Aktivitas beragam:** pilihan ganda, seret-dan-lepas untuk mencocokkan dan mengurutkan, kartu yang dibuka satu per satu, slider perbandingan, isian jawaban tertulis, dan simulasi telepon.
-- **Umpan balik langsung:** jawaban salah boleh dicoba lagi, dan Host menjelaskan alasannya. Di Kasus Akhir setiap keputusan dinilai dan memengaruhi indikator suasana hati Leia.
-- **Progres tersimpan otomatis** di browser (`localStorage`), sehingga peserta bisa melanjutkan dari posisi terakhir. Progres bisa dihapus lewat menu Bantuan.
+- **Kartu materi interaktif:** kartu dibuka atau dibalik satu per satu, kata kunci ditandai.
+- **Permainan singkat di Tahap 2:** *Sortir Kilat* (memilah contoh ke kotak yang tepat, berwaktu atau santai), *Detektif Keluhan* (menandai informasi penting dan mengisi PKB), *Jaga Emosi Leia* (percakapan bercabang dengan meteran emosi), *Telepon Berdering*, dan *Chat Bebas* dengan Leia dan Rian.
+- **Simulasi mengetik di meja kerja:** layar monitor, keyboard, dan tangan yang ikut bergerak. Jawaban bebas dinilai otomatis dari kata dan pola kalimat, dengan **saran kata** yang bisa diklik.
+- **Hari kerja di peta bengkel (Tahap 3):** jelajahi bengkel dengan keyboard, layani pelanggan sesuai jam, jaga reputasi bengkel, lalu dapat ulasan di akhir hari.
+- **Tutorial di bagian yang sulit:** bagian layar disorot satu per satu dengan tombol Lanjut, Kembali, dan Lewati, serta bisa diputar ulang.
+- **Musik latar dan efek suara** dibuat langsung di browser (Web Audio API), tanpa file audio. Bisa dimatikan dari kanan atas.
+- **Istilah bahasa Inggris dicetak miring** secara otomatis di semua halaman.
+- **Hasil bisa dilihat lagi:** setiap permainan menyimpan hasil terakhir.
+- **Progres tersimpan otomatis** di browser (`localStorage`). Bisa dihapus lewat **Bantuan → Hapus progres**.
 - **Kirim hasil ke pengajar** melalui Google Apps Script ke Google Sheets, atau **unduh hasil** sebagai file CSV.
-- **Efek suara** dibuat langsung di browser (Web Audio API), tanpa file audio. Bisa dimatikan.
-- **Navigasi** dengan tombol, panah keyboard, gulir mouse, atau geser layar sentuh.
-- **Responsif** untuk laptop, tablet, dan ponsel.
-- **Aksesibel:** label ARIA, fokus keyboard yang terlihat, dan dukungan *reduced motion* untuk pengguna yang sensitif terhadap animasi.
-- **Tanpa instalasi:** cukup HTML, CSS, dan JavaScript murni, tanpa framework atau proses build.
+- **Tanpa instalasi:** HTML, CSS, dan JavaScript murni, tanpa *framework* atau proses *build*.
 
 ## Tampilan
 
 | | |
 |---|---|
-| ![Kenali karakter](docs/screenshots/02-karakter.jpg) | ![Peta belajar](docs/screenshots/03-peta-belajar.jpg) |
-| **Kenali karakter.** Ketuk kartu untuk mendengar perkenalan. | **Peta Belajar.** Pilih salah satu dari tiga tahap. |
-| ![Tahap 1](docs/screenshots/04-tahap1-peran-cs.jpg) | ![Tahap 2](docs/screenshots/05-tahap2-sub-topik.jpg) |
-| **Tahap 1.** Kartu peran beserta contoh di bengkel. | **Tahap 2.** Sembilan sub-topik dengan urutan bebas. |
-| ![Berkas kasus](docs/screenshots/06-tahap3-berkas-kasus.jpg) | ![Keputusan](docs/screenshots/07-tahap3-keputusan.jpg) |
-| **Tahap 3.** Berkas kasus sebelum menghadapi Leia. | **Tahap 3.** Empat keputusan yang dinilai. |
+| ![Peta Belajar](docs/screenshots/02-peta-belajar.jpg) | ![Tahap 1](docs/screenshots/03-tahap1-kartu.jpg) |
+| **Peta Belajar.** Tahap terbuka berurutan; tahap berikutnya disorot. | **Tahap 1.** Kartu dibalik untuk melihat penjelasan dan contoh di bengkel. |
+| ![Tutorial Tahap 2](docs/screenshots/04-tahap2-tutorial.jpg) | ![WhatsApp Tahap 3](docs/screenshots/05-tahap3-whatsapp.jpg) |
+| **Tahap 2.** Tutorial menyorot cara main sebelum *Sortir Kilat*. | **Tahap 3.** Membalas WhatsApp pelanggan dengan saran kata. |
+| ![Peta bengkel](docs/screenshots/06-tahap3-peta.jpg) | ![Tim pengembang](docs/screenshots/07-tim-pengembang.jpg) |
+| **Tahap 3.** Hari kerja di peta bengkel. | **Tim Pengembang.** Kelompok 5. |
 
 ## Cara memakai
 
-1. Buka halaman situs, lalu tekan **MULAI**.
-2. Ketuk keempat kartu karakter untuk berkenalan, lalu buka **Peta Belajar**.
-3. Pilih tahap. Di dalam tahap, gunakan tombol **Lanjut** dan **Kembali** di bagian bawah, atau panah kiri dan kanan di keyboard.
-4. Kembali ke daftar tahap kapan saja lewat **Daftar Materi** di kiri bawah.
-5. Setelah Kasus Akhir, isi nama dan kelas atau NIM untuk mengirim hasil ke pengajar, atau pilih **Tidak kirim** lalu **Unduh hasil**.
+1. Buka situs, lalu tekan **MULAI**.
+2. Kenali keempat karakter, lalu kerjakan **tes awal** (10 soal).
+3. Di **Peta Belajar**, mulai dari Tahap 1. Ikuti petunjuk di bagian bawah layar, lalu tekan **Lanjut** di kanan bawah.
+4. Kembali ke Peta Belajar kapan saja lewat tombol **Peta Belajar** di kiri atas.
+5. Di akhir Tahap 3, isi nama dan kelas atau NIM untuk mengirim hasil ke pengajar, atau pilih **Tidak kirim** lalu **Unduh hasil**.
 
-Panduan lengkap untuk guru dan dosen ada di [docs/PANDUAN-PENGAJAR.md](docs/PANDUAN-PENGAJAR.md).
+Panduan untuk guru ada di [docs/PANDUAN-PENGAJAR.md](docs/PANDUAN-PENGAJAR.md).
 
 ## Pengiriman hasil ke pengajar
 
-Di akhir Kasus Akhir, hasil peserta dikirim ke Google Sheets milik pengajar melalui Google Apps Script. Data yang dikirim:
+Di akhir Tahap 3, hasil siswa dikirim ke Google Sheets milik pengajar melalui Google Apps Script:
 
 | Kolom | Isi |
 |---|---|
-| `nama` | Nama peserta |
+| `nama` | Nama siswa |
 | `kelas` | Kelas atau NIM (opsional) |
-| `jawaban1`, `jawaban2` | Dua jawaban tertulis pertama yang diisi peserta |
-| `skor`, `maks` | Skor Kasus Akhir dan skor maksimal (8) |
-| `percobaan` | Berapa kali Kasus Akhir dikerjakan |
-| `detail` | Skor per keputusan |
+| `jawaban1` | Jawaban tertulis dari Tahap 1 |
+| `jawaban2` | Pesan WhatsApp yang ditulis siswa di Tahap 3 |
+| `skor`, `maks` | Skor hari kerja di Tahap 3 dan skor maksimal (tiap keputusan bernilai 0–2) |
+| `percobaan` | Berapa kali Tahap 3 dikerjakan |
+| `detail` | Skor tes awal, skor *Chat Bebas* Tahap 2, reputasi akhir, skor per keputusan, dan nilai pesan WhatsApp |
 
-Peserta diberi tahu data apa saja yang dikirim, dan boleh memilih untuk tidak mengirim. Alamat Apps Script diatur di konstanta `SHEET_URL` dalam [js/script1.js](js/script1.js). Contoh skrip penerima dan cara memasangnya ada di [docs/PANDUAN-PENGAJAR.md](docs/PANDUAN-PENGAJAR.md#menyiapkan-google-sheets).
+Siswa diberi tahu data apa saja yang dikirim dan boleh memilih untuk tidak mengirim. Alamat Apps Script diatur di `sheet` pada [v2/data3.js](v2/data3.js). Cara memasang lembar kerja sendiri ada di [docs/PANDUAN-PENGAJAR.md](docs/PANDUAN-PENGAJAR.md#menyiapkan-google-sheets).
 
 ## Struktur proyek
 
 ```
 .
-├── index.html            Kerangka halaman: navigasi, slide pembuka, menu tahap, dialog
-├── css/
-│   └── style.css         Seluruh tampilan, animasi, dan tata letak responsif
+├── index.html            Pembuka, kenali karakter, tes awal, Peta Belajar, Bantuan, Tim Pengembang
+├── css/style.css         Tampilan halaman utama
 ├── js/
-│   ├── script1.js        Data materi Tahap 1–3, pembuat slide, pengiriman hasil
-│   └── script2.js        Navigasi, dialog karakter, kuis, progres, suara
-├── images/               Latar dan ilustrasi karakter (.webp)
-├── docs/
-│   ├── MATERI.md         Rincian materi per tahap dan sub-topik
-│   ├── PANDUAN-PENGAJAR.md
-│   └── screenshots/      Gambar untuk dokumentasi
-├── .nojekyll             Agar GitHub Pages menyajikan file apa adanya
+│   ├── script1.js        Data dan pembuat slide halaman utama
+│   ├── script2.js        Navigasi halaman utama, kunci tahap, Peta Belajar
+│   ├── pretest.js        Tes awal (10 soal)
+│   ├── audio.js          Musik latar dan efek suara (Web Audio API)
+│   ├── typing.js         Simulasi mengetik di meja kerja
+│   └── en.js             Cetak miring istilah bahasa Inggris
+├── v2/
+│   ├── index.html        Tahap 1 · Kenali Dasarnya   (data.js)
+│   ├── tahap2.html       Tahap 2 · Latih Responmu    (data2.js)
+│   ├── tahap3.html       Tahap 3 · Kasus Akhir       (data3.js)
+│   ├── v2.js, v2.css     Mesin tampilan tahap: kartu, kuis, navigasi, progres
+│   ├── games.js          Permainan Tahap 2, WhatsApp, hasil akhir dan pengiriman
+│   ├── map.js            Hari kerja di peta bengkel
+│   └── coach.js          Tutorial pemakaian
+├── images/               Latar, karakter, dan foto tim (.webp)
+├── docs/                 Rincian materi, panduan pengajar, tangkapan layar
 ├── LICENSE
 └── README.md
 ```
 
 ## Teknologi
 
-- HTML5, CSS3, dan JavaScript (ES2020) murni, tanpa library
-- Web Audio API untuk efek suara
+- HTML5, CSS3, dan JavaScript murni, tanpa *library*
+- Canvas 2D untuk peta bengkel
+- Web Audio API untuk musik dan efek suara
 - `localStorage` untuk menyimpan progres
-- Google Fonts: Barlow Condensed dan Plus Jakarta Sans
 - Google Apps Script dan Google Sheets untuk pengumpulan nilai
-- GitHub Pages untuk hosting
+- GitHub Pages untuk *hosting*
 
 ## Menjalankan di komputer sendiri
 
-Karena halaman memuat file CSS, JS, dan gambar terpisah, jalankan lewat server lokal, jangan dengan membuka `index.html` langsung dari folder. Pilih salah satu:
+Jalankan lewat server lokal, jangan membuka `index.html` langsung dari folder:
 
 ```bash
-# Python
 python -m http.server 5500
-
-# Node.js
-npx serve -l 5500
 ```
 
-Lalu buka `http://localhost:5500`. Ekstensi **Live Server** di VS Code juga bisa dipakai.
+Lalu buka `http://localhost:5500`. Untuk menguji tanpa harus menyelesaikan tahap satu per satu, buka `http://localhost:5500/?mode=open` (semua tahap terbuka, hanya berlaku di *localhost*). `?mode=live` mengembalikan aturan berurutan.
 
-## Publikasi lewat GitHub Pages
+## Tim pengembang
 
-1. Buka **Settings → Pages** di repo ini.
-2. Pada **Source**, pilih **Deploy from a branch**, branch `main`, folder `/ (root)`.
-3. Simpan. Situs akan tersedia di `https://<username>.github.io/<nama-repo>/` dalam satu sampai dua menit.
+Disusun oleh **Kelompok 5**:
+
+| Nama | NIM |
+|---|---|
+| Meyliana Permatasari | 1101624026 |
+| Muhammad Fadhli | 1101624083 |
+| Nandra Sabilla Putri | 1101624024 |
+| Rezza Fahlefi | 1101624084 |
 
 ## Lisensi
 

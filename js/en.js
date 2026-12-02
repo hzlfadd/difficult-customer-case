@@ -1,6 +1,6 @@
 /* Istilah bahasa Inggris dicetak miring (sesuai kaidah penulisan istilah asing).
    Berjalan di semua halaman: memindai teks yang tampil, termasuk yang muncul belakangan (dialog, kartu, hasil),
-   lalu membungkus istilah dengan <i class="en">. Tidak menyentuh kolom ketik, tombol keyboard virtual, atau teks yang sedang diketik. */
+   lalu membungkus istilah dengan elemen <en-term> (bukan <i> atau <span>, supaya tidak tertukar dengan gaya ikon atau teks lain). Tidak menyentuh kolom ketik, tombol keyboard virtual, atau teks yang sedang diketik. */
 (function(){
 if(window.__enItalic) return; window.__enItalic=1;
 const TERMS=['customer service','service advisor','service quality','service recovery','front office','first impression','body language','soft skill','hard skill',
@@ -9,10 +9,10 @@ const TERMS=['customer service','service advisor','service quality','service rec
  'queue','tools','pretest','posttest','smartphone','email','upselling','deadline','checklist','reminder','developer'];
 const L='A-Za-zÀ-ÿ';
 const RX=new RegExp('(?<!['+L+'])('+TERMS.slice().sort((a,b)=>b.length-a.length).map(t=>t.replace(/[-]/g,'\\-')).join('|')+')(?!['+L+'])','gi');
-const SKIP='script,style,textarea,input,select,code,kbd,i,em,svg,canvas,title,.en,.ty-txt,.ty-type,.ty-kb,.ty-in,[contenteditable],[data-noen]';
+const SKIP='script,style,textarea,input,select,code,kbd,i,em,svg,canvas,title,en-term,.en,.ty-txt,.ty-type,.ty-kb,.ty-in,[contenteditable],[data-noen]';
 function wrapText(n){ const s=n.nodeValue; if(!s||s.length<4) return; RX.lastIndex=0; if(!RX.test(s)) return; RX.lastIndex=0;
   const f=document.createDocumentFragment(); let last=0, m;
-  while((m=RX.exec(s))){ if(m.index>last) f.appendChild(document.createTextNode(s.slice(last,m.index))); const i=document.createElement('i'); i.className='en'; i.textContent=m[0]; f.appendChild(i); last=m.index+m[0].length; }
+  while((m=RX.exec(s))){ if(m.index>last) f.appendChild(document.createTextNode(s.slice(last,m.index))); const i=document.createElement('en-term'); i.className='en'; i.textContent=m[0]; f.appendChild(i); last=m.index+m[0].length; }
   if(last<s.length) f.appendChild(document.createTextNode(s.slice(last)));
   n.parentNode.replaceChild(f,n); }
 /* gelembung bicara: tiap kata ada di <span class="w"> sendiri, jadi istilah dua kata dicocokkan per urutan kata */
@@ -28,6 +28,6 @@ let q=new Set(), raf=0;
 const flush=()=>{ raf=0; const items=[...q]; q.clear(); items.forEach(n=>{ if(n.isConnected) scan(n); }); };
 const mo=new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='characterData') q.add(m.target); else m.addedNodes.forEach(n=>{ if(!(n.nodeType===1&&n.classList&&n.classList.contains('en'))) q.add(n); }); } if(!raf) raf=requestAnimationFrame(flush); });
 function start(){ scan(document.body); mo.observe(document.body,{childList:true,subtree:true,characterData:true}); }
-const st=document.createElement('style'); st.textContent='i.en,.w.en{font-style:italic}'; document.head.appendChild(st);
+const st=document.createElement('style'); st.textContent='en-term,.w.en{font-style:italic}'; document.head.appendChild(st);
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
