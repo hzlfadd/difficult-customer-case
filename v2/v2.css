@@ -2012,3 +2012,11 @@ body:not(.wide) .fgrid.n4 .fk{gap:6px!important;padding-bottom:14px!important}bo
 /* v2-43 panel HUD peta menjadi transparan saat Zoe lewat di bawahnya */
 .mp-card{transition:opacity .25s ease}
 .mp-card.thru,.mp-top.thru{opacity:.18;pointer-events:none}
+
+/* v2-44 kartu balik: putaran halus tanpa getar (tanpa goyang ikon, denyut, atau loncatan hover) */
+.fc,.fc:hover:not(.flip){transform:none!important}
+.fc .fi{transition:transform .55s cubic-bezier(.45,0,.25,1)!important}
+.fc.bump .ic,.fc:hover .ic,.fc.seen .fl,.fc:hover:not(.flip) .fl svg{animation:none!important}
+.fc:hover:not(.flip) .art b{transform:translateY(-50%)!important}
+.fc.seen .fl{box-shadow:none!important}
+.fc .ff{transition:box-shadow .25s ease}
