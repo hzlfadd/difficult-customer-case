@@ -10,6 +10,7 @@ const V2_T1='v2/index.html', V2_T2='v2/tahap2.html', V2_T3='v2/tahap3.html';
 const V2_URL={1:V2_T1,2:V2_T2,3:V2_T3};
 function leaveTo(u){ document.documentElement.classList.add('leaving'); setTimeout(()=>{ location.href=u; },260); }
 function toV2(i){ try{ for(const k of [1,2,3]){ if(stSlides(k).includes(i)){ leaveTo(V2_URL[k]); return true; } } }catch(e){} return false; }
+const OPEN_STAGES_LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 let unlocked=0, current=0, soundOn=!(window.DCC_AUDIO&&!DCC_AUDIO.state.sfx), ac=null; const done=new Set(), entered=new Set();
 
 /* ---------- data karakter ---------- */
@@ -229,7 +230,14 @@ $$('[data-go]',$('#nav')).forEach(b=>b.addEventListener('click',()=>{ closeMenu(
 $('#helpBtn').addEventListener('click',()=>{closeMenu();$('#help').showModal()});
 $('#helpX').addEventListener('click',()=>$('#help').close());
 
-$('#resetBtn').addEventListener('click',()=>{ try{localStorage.removeItem(LS); localStorage.removeItem(LS_OLD); localStorage.removeItem('dcc.who'); localStorage.removeItem('dcc.name'); localStorage.removeItem('dcc.pre')}catch(e){} location.reload(); });
+/* reset progres: hapus semua data dcc.* (Tahap 1-3, tes awal, hasil, nama, tutorial); pengaturan suara tetap */
+function resetAll(){ try{ Object.keys(localStorage).filter(k=>k.startsWith('dcc.')&&k!=='dcc.audio').forEach(k=>localStorage.removeItem(k));
+    Object.keys(sessionStorage).filter(k=>k.startsWith('dcc.')&&k!=='dcc.audio.music').forEach(k=>sessionStorage.removeItem(k)); }catch(e){}
+  location.replace(location.pathname); }
+const askReset=()=>{ const d=$('#rst'); if(!d) return; if($('#help').open) $('#help').close(); sfx.click(); d.showModal(); };
+$('#resetBtn').addEventListener('click',askReset);
+{ const d=$('#rst'); if(d){ $('#rstGo').addEventListener('click',resetAll); $('#rstX').addEventListener('click',()=>d.close()); d.addEventListener('click',e=>{ if(e.target===d) d.close(); }); } }
+if(OPEN_STAGES_LOCAL){ const r=$('#rstRow'); if(r){ r.hidden=false; $('#rstBtn').addEventListener('click',askReset); } }
 addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
 /* Pindah halaman hanya lewat tombol (dan panah keyboard). Gulir touchpad/mouse dan geser layar
    tidak lagi memindahkan halaman; gulir hanya menggulir isi kartu yang panjang. */
@@ -442,7 +450,7 @@ const STG=[['mA'],['mC'],['mD']].map(a=>a.map(id=>document.getElementById(id)));
 const stSlides=k=>STG[k-1].flatMap(sh=>sh._sc);
 const stFin=k=>done.has(stSlides(k).slice(-1)[0]);
 /* tahap terbuka berurutan: Tahap 2 setelah Tahap 1 selesai, Tahap 3 setelah Tahap 2. Isi nomor tahap di sini untuk membukanya tanpa syarat. */
-const OPEN_STAGES=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)?[2,3]:[];
+const OPEN_STAGES=OPEN_STAGES_LOCAL?[2,3]:[];
 const stLocked=k=>k>1&&!OPEN_STAGES.includes(k)&&!stFin(k-1)&&!stSlides(k).some(x=>done.has(x));
 /* Tahap 1 memakai tampilan baru (v2/). Saat selesai di sana, tandai semua slide Tahap 1 di sini. */
 function syncV2(){ let ch=false;
