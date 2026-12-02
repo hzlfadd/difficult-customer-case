@@ -210,7 +210,7 @@ addEventListener('keydown',e=>{
   if($('#help').open||e.altKey||e.ctrlKey||e.metaKey) return;
   if(shellOf(current)){ if(e.key==='ArrowRight'){e.preventDefault();step(1)} if(e.key==='ArrowLeft'){e.preventDefault();step(-1)} }
   else { if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();step(1)} if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();step(-1)} } });
-$('#snd').addEventListener('click',()=>{ soundOn=!soundOn; if(window.DCC_AUDIO) DCC_AUDIO.setSfx(soundOn); $('#snd').setAttribute('aria-pressed',soundOn); $('#sndIc').innerHTML=soundOn?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'; });
+$('#snd').addEventListener('click',()=>{ if(window.DCC_AUDIO&&DCC_AUDIO.fresh&&soundOn) return; soundOn=!soundOn; if(window.DCC_AUDIO) DCC_AUDIO.setSfx(soundOn); $('#snd').setAttribute('aria-pressed',soundOn); $('#sndIc').innerHTML=soundOn?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'; });
 
 const hooks={};
 hooks[1]=()=>dlg[1].play([['host','Selamat datang di Shop & Drive'+(getName()?', '+getName().split(' ')[0]:'')+'! Hari ini kamu berperan sebagai Customer Service.'],['host','Kenalan dulu dengan timmu. Ketuk tiap kartu karakter untuk mendengar perkenalannya.']]);

@@ -6,8 +6,10 @@
 (function(){
 if(window.DCC_AUDIO) return;
 const KEY='dcc.audio';
-let S={sfx:true,music:true}; try{ Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}')); }catch(e){}
-const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} };
+/* efek suara: diingat permanen. Musik: selalu menyala tiap kali web dibuka; "mati" hanya diingat selama tab ini (sessionStorage). */
+let S={sfx:true,music:true}; try{ const o=JSON.parse(localStorage.getItem(KEY)||'{}'); if(o.sfx===false) S.sfx=false; }catch(e){}
+try{ if(sessionStorage.getItem(KEY+'.music')==='0') S.music=false; }catch(e){}
+const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({sfx:S.sfx})); sessionStorage.setItem(KEY+'.music',S.music?'1':'0'); }catch(e){} };
 let meter=null, ac=null, master=null, sfxBus=null, musBus=null, verbIn=null, started=false;
 const SFXV=2.6, MUSV=.72; /* volume efek dan musik (musik sengaja lebih pelan) */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -100,8 +102,13 @@ function musicOn(){ if(!ctx()) return; if(!timer){ nextT=Math.max(nextT,ac.curre
 function musicOff(){ if(!ac) return; musBus.gain.cancelScheduledValues(ac.currentTime); musBus.gain.setTargetAtTime(0,ac.currentTime,.4); setTimeout(()=>{ if(!S.music){ clearInterval(timer); timer=0; } },1500); }
 
 /* ---------- mulai setelah interaksi pertama (aturan autoplay browser) ---------- */
-function unlock(){ if(!ctx()) return; if(ac.state!=='running') ac.resume(); if(!started){ started=true; boxes.forEach(b=>b.classList.remove('wait')); if(S.music) musicOn(); } }
-['pointerdown','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+let startedAt=0;
+function begin(){ if(started) return; started=true; startedAt=performance.now(); boxes.forEach(b=>{ b.classList.remove('wait'); b.title=''; }); if(S.music) musicOn(); }
+let gestAt=0;
+function unlock(e){ if(e&&!gestAt&&!started) gestAt=performance.now(); if(!ctx()) return; if(ac.state!=='running') ac.resume().then(()=>{ if(ac.state==='running') begin(); }).catch(()=>{}); else begin(); }
+['pointerdown','pointerup','click','keydown','touchend'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
+/* klik pertama yang baru saja menyalakan suara tidak ikut mematikan tombolnya */
+const fresh=()=>{ const t=performance.now(); return (gestAt&&t-gestAt<700)||(gestAt&&t-startedAt<700); };
 document.addEventListener('visibilitychange',()=>{ if(!ac) return; if(document.hidden) ac.suspend(); else if(started) ac.resume(); });
 
 /* ---------- tombol pengaturan suara ---------- */
@@ -114,8 +121,8 @@ function paint(){ boxes.forEach(b=>{ const s=b.querySelector('[data-a=sfx]'), m=
 function setSfx(on){ S.sfx=!!on; save(); if(sfxBus) sfxBus.gain.value=S.sfx?SFXV:0; paint(); }
 function setMusic(on){ S.music=!!on; save(); if(S.music){ unlock(); musicOn(); } else musicOff(); paint(); }
 function mount(parent,cls){ const b=document.createElement('div'); b.className='dcc-au '+(cls||''); b.innerHTML='<button type="button" data-a="sfx" aria-label="Efek suara"></button><button type="button" data-a="music" aria-label="Musik latar"></button>';
-  b.querySelector('[data-a=sfx]').addEventListener('click',()=>{ setSfx(!S.sfx); if(S.sfx){ unlock(); play('pop'); } });
-  b.querySelector('[data-a=music]').addEventListener('click',()=>setMusic(!S.music));
+  b.querySelector('[data-a=sfx]').addEventListener('click',()=>{ if(fresh()&&S.sfx) return; setSfx(!S.sfx); if(S.sfx){ unlock(); play('pop'); } });
+  b.querySelector('[data-a=music]').addEventListener('click',()=>{ if(fresh()&&S.music) return; setMusic(!S.music); });
   if(!started){ b.classList.add('wait'); b.title='Klik di mana saja untuk menyalakan suara'; } parent.appendChild(b); boxes.push(b); paint(); return b; }
 const st=document.createElement('style');
 st.textContent='.dcc-au{display:inline-flex;gap:6px;align-items:center}.dcc-au button{width:38px;height:38px;border:0;border-radius:12px;display:grid;place-items:center;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;transition:background .2s,transform .15s}'
@@ -124,5 +131,7 @@ st.textContent='.dcc-au{display:inline-flex;gap:6px;align-items:center}.dcc-au b
  +'.dcc-au.light button{background:rgba(10,42,90,.08);color:#0A2A5A}.dcc-au.light button:hover{background:rgba(10,42,90,.16)}';
 document.head.appendChild(st);
 
-window.DCC_AUDIO={play,mount,setSfx,setMusic,level(){ if(!meter) return 0; const a=new Float32Array(meter.fftSize); meter.getFloatTimeDomainData(a); let p=0; for(const x of a) p=Math.max(p,Math.abs(x)); return +p.toFixed(3); },get state(){ return Object.assign({},S); },get running(){ return !!ac&&ac.state==='running'; }};
+window.DCC_AUDIO={play,mount,setSfx,setMusic,get fresh(){ return fresh(); },level(){ if(!meter) return 0; const a=new Float32Array(meter.fftSize); meter.getFloatTimeDomainData(a); let p=0; for(const x of a) p=Math.max(p,Math.abs(x)); return +p.toFixed(3); },get state(){ return Object.assign({},S); },get running(){ return !!ac&&ac.state==='running'; }};
+/* coba langsung menyala saat halaman dibuka (kalau browser mengizinkan autoplay); kalau tidak, menyala pada klik/tombol pertama */
+if(ctx()){ if(ac.state==='running') begin(); else ac.resume().then(()=>{ if(ac.state==='running') begin(); }).catch(()=>{}); }
 })();
