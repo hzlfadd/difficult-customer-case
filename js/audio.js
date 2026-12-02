@@ -12,12 +12,16 @@ let S={sfx:true,music:true}; try{ const o=JSON.parse(localStorage.getItem(KEY)||
 try{ const nv=(performance.getEntriesByType('navigation')[0]||{}).type; if(nv==='reload') sessionStorage.removeItem(KEY+'.music'); else if(sessionStorage.getItem(KEY+'.music')==='0') S.music=false; }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({sfx:S.sfx})); sessionStorage.setItem(KEY+'.music',S.music?'1':'0'); }catch(e){} };
 let meter=null, ac=null, master=null, sfxBus=null, musBus=null, verbIn=null, started=false;
-const SFXV=3.6, MUSV=2.1; /* volume efek dan musik: musik cukup jelas terdengar di volume laptop 20-30% */
+const SFXV=3.6, MUSV=1.7; /* volume efek dan musik: musik cukup jelas terdengar di volume laptop 20-30% */
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function ctx(){ if(ac) return ac; try{ ac=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; }
-  const lim=ac.createDynamicsCompressor(); lim.threshold.value=-5; lim.knee.value=6; lim.ratio.value=8; lim.attack.value=.003; lim.release.value=.2; lim.connect(ac.destination);
-  master=ac.createGain(); master.gain.value=1; master.connect(lim); meter=ac.createAnalyser(); meter.fftSize=2048; master.connect(meter);
+  /* rantai keluaran: kompresor (meratakan) -> penguat (lebih keras) -> limiter (tidak pecah). meter membaca keluaran akhir */
+  const comp=ac.createDynamicsCompressor(); comp.threshold.value=-20; comp.knee.value=10; comp.ratio.value=4; comp.attack.value=.005; comp.release.value=.25;
+  const make=ac.createGain(); make.gain.value=1.35;
+  const lim=ac.createDynamicsCompressor(); lim.threshold.value=-1.5; lim.knee.value=0; lim.ratio.value=20; lim.attack.value=.001; lim.release.value=.12;
+  comp.connect(make); make.connect(lim); lim.connect(ac.destination);
+  master=ac.createGain(); master.gain.value=1; master.connect(comp); meter=ac.createAnalyser(); meter.fftSize=2048; lim.connect(meter);
   sfxBus=ac.createGain(); sfxBus.gain.value=S.sfx?SFXV:0; sfxBus.connect(master);
   musBus=ac.createGain(); musBus.gain.value=0; const lp=ac.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=3200; musBus.connect(lp); lp.connect(master);
   /* gema sederhana untuk musik */
