@@ -6,9 +6,10 @@
 (function(){
 if(window.DCC_AUDIO) return;
 const KEY='dcc.audio';
-/* efek suara: diingat permanen. Musik: selalu menyala tiap kali web dibuka; "mati" hanya diingat selama tab ini (sessionStorage). */
+/* efek suara: diingat permanen. Musik: selalu menyala saat web dibuka atau di-refresh.
+   "Mati" hanya terbawa saat pindah halaman lewat tautan di tab yang sama (misalnya web utama -> Tahap 2), bukan saat refresh. */
 let S={sfx:true,music:true}; try{ const o=JSON.parse(localStorage.getItem(KEY)||'{}'); if(o.sfx===false) S.sfx=false; }catch(e){}
-try{ if(sessionStorage.getItem(KEY+'.music')==='0') S.music=false; }catch(e){}
+try{ const nv=(performance.getEntriesByType('navigation')[0]||{}).type; if(nv==='reload') sessionStorage.removeItem(KEY+'.music'); else if(sessionStorage.getItem(KEY+'.music')==='0') S.music=false; }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify({sfx:S.sfx})); sessionStorage.setItem(KEY+'.music',S.music?'1':'0'); }catch(e){} };
 let meter=null, ac=null, master=null, sfxBus=null, musBus=null, verbIn=null, started=false;
 const SFXV=2.6, MUSV=.72; /* volume efek dan musik (musik sengaja lebih pelan) */
