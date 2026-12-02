@@ -3,6 +3,10 @@
    Jenis layar tambahan (permainan) didaftarkan oleh games.js lewat window.V2X. */
 (function(){
 const D=window.T1, S=D.screens, IC=window.T1_IC;
+/* mode buka tahap: di web live tahap terbuka berurutan. Di localhost semua terbuka, kecuali dibuka dengan ?mode=live (pratinjau aturan web live; ?mode=open mengembalikan) */
+const DCC_MODE=(()=>{ try{ const q=new URLSearchParams(location.search).get('mode'); if(q==='live'||q==='open') sessionStorage.setItem('dcc.mode',q); return sessionStorage.getItem('dcc.mode')||''; }catch(e){ return ''; } })();
+const DCC_LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&DCC_MODE!=='live';
+
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const CAST={host:{n:'Host',img:'../images/host.webp'},zoe:{n:'Zoe · Service Advisor',img:'../images/zoe.webp'},
  rian:{n:'Rian · Mekanik',img:'../images/rian.webp'},leia:{n:'Leia · Pelanggan',img:'../images/leia.webp'}};
@@ -85,13 +89,34 @@ function render(){ const s=S[st.i];
   speak(s.who,s.say,true);
   document.body.dataset.ty=s.ty; document.body.dataset.part=s.part||''; document.body.classList.toggle('wide',!!s.wide);
   const isDesk=s.ty==='type'||s.ty==='text'; document.body.classList.toggle('desk-on',isDesk); desk.classList.toggle('active',isDesk);
-  cmdQ=null; if(isDesk){ hideCmd(); deskScreen(s); drawParts(); foot(); return; }
+  cmdQ=null; if(isDesk){ hideCmd(); deskScreen(s); drawParts(); foot(); tourFor(s); return; }
   panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in'); panel.scrollTop=0;
-  renderers()[s.ty](s);
+  renderers()[s.ty](s); tourFor(s);
   if(cmdQ){ const q=cmdQ, at=st.i; hideCmd(); setTimeout(()=>{ if(st.i===at&&!done.has(at)) showCmd(q); },350); } else hideCmd();
   drawParts(); foot(); }
 
 /* jenis layar: bawaan + permainan dari games.js */
+/* tutorial pemakaian untuk bagian yang perlu penjelasan (muncul sekali saat pertama dibuka, bisa dilewati) */
+const TOURS={
+ type:[{el:'.dk.active .ty-mon,.dk.active .ty-scr',ic:'🖥️',t:'Layar latihan',d:'Kalimat yang harus kamu ketik muncul di layar ini. Huruf berubah warna saat diketik benar.'},
+  {el:'.dk.active .ty-kb',ic:'⌨️',t:'Keyboard di layar',d:'Ketik dengan keyboard laptopmu. Tombol di layar ikut menyala, dan tombol berikutnya diberi tanda.'},
+  {el:'.dk.active .ty-start',ic:'👆',t:'Mulai mengetik',d:'Klik di sini atau langsung tekan tombol mana saja untuk mulai.'}],
+ text:[{el:'.dk.active .ty-mon,.dk.active .ty-scr',ic:'✍️',t:'Jawab dengan kalimatmu',d:'Tulis jawabanmu sendiri di layar ini, lalu klik <b>Kirim</b>. Tidak ada jawaban yang persis sama, yang penting isinya.'}],
+ sort:[{el:'.sgi-stats',ic:'📊',t:'Aturan main',d:'Jumlah kartu, batas waktu, dan berapa yang harus benar supaya lulus.'},
+  {el:'.sgi-how',ic:'⌨️',t:'Cara main',d:'Masukkan setiap kartu ke kotak yang tepat dengan tombol keyboard atau klik kotaknya.'},
+  {el:'.sg-acts .tgl',ic:'⏱️',t:'Tanpa batas waktu',d:'Kalau ingin berlatih santai dulu, centang ini supaya waktunya tidak dihitung.'},
+  {el:'.sg-go',ic:'▶️',t:'Mulai permainan',d:'Siap? Klik tombol ini. Boleh diulang sampai lulus.'}],
+ detect:[{el:'.dstory',ic:'🔎',t:'Cerita pelanggan',d:'Baca cerita Bu Leia, lalu ketuk kalimat yang berisi informasi penting untuk bengkel.'},
+  {el:'.pkb2',ic:'📋',t:'Perintah Kerja Bengkel (PKB)',d:'Setiap kalimat penting yang kamu temukan otomatis mengisi kolom PKB di sini.'},
+  {el:'#dgfb',ic:'💬',t:'Petunjuk',d:'Di sini muncul tanda benar atau salah setiap kali kamu mengetuk kalimat.'}],
+ branch:[{el:'.lside',ic:'😠',t:'Emosi Bu Leia',d:'Meteran ini turun kalau responsmu tepat dan naik kalau kurang tepat. Usahakan Bu Leia tenang.'},
+  {el:'.bg-rd',ic:'🔢',t:'Ronde percakapan',d:'Percakapan berjalan beberapa ronde. Pilihanmu di tiap ronde menentukan akhir ceritanya.'},
+  {el:'.bmain .opts,.bmain .opt',ic:'💡',t:'Pilih responsmu',d:'Klik salah satu jawaban atau tekan <kbd>A</kbd>, <kbd>B</kbd>, <kbd>C</kbd>.'}]
+};
+function tourFor(s){ const T=TOURS[s.ty]; if(!T||!window.Coach||done.has(st.i)) return; const i=st.i, key='v2-'+D.stage+'-'+i; if(Coach.seen(key)) return;
+  setTimeout(()=>{ if(st.i!==i) return; const steps=T.map(x=>Object.assign({},x,{el:()=>{ for(const q of x.el.split(',')){ const e=document.querySelector(q.trim()); if(e&&e.getClientRects().length) return e; } return null; }}));
+    Coach.run(steps,{key,doneT:'Mengerti'}); },650); }
+
 let RR=null; function renderers(){ if(RR) return RR; RR={stage,cards,flip,check,summary,quiz,done:fin};
   if(window.V2X) Object.assign(RR,window.V2X({panel,$,$$,get st(){ return st; },done,markDone,speak,cmd,cmdOk,showCmd,hideCmd,drawParts,foot,save,toast,esc,hl,CK,STAR,bump,go,CAST,D,S,deskOn,deskOff}));
   return RR; }
@@ -232,7 +257,18 @@ new MutationObserver(ms=>{ for(const m of ms){ const el=m.target, old=m.oldValue
  .observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 document.addEventListener('click',e=>{ const b=e.target.closest('button,a.btn,.home'); if(!b||b.disabled) return; if(b.matches('.opt,.sbin,.fc,.rv2,.dcc-au button')) return; AU(b.matches('.citem,.pc,.qc,.el')?'click':'tap'); },true);
 if(window.DCC_AUDIO){ const top=document.querySelector('.top'); if(top) DCC_AUDIO.mount(top,'v2au'); }
-render();
+/* tahap ini baru terbuka bila tahap sebelumnya selesai (Tahap 1: setelah tes awal). Progres yang sudah ada tetap boleh dilanjutkan */
+function gateLocked(){ if(DCC_LOCAL||done.size) return false;
+  const has=k=>{ try{ return !!localStorage.getItem(k); }catch(e){ return true; } };
+  const ok=D.stage===1?has('dcc.pre'):has('dcc.v2.t'+(D.stage-1)+'.fin'); if(ok) return false;
+  const need=D.stage===1?'tes awal (pretest)':'Tahap '+(D.stage-1);
+  document.body.dataset.ty='stage'; document.body.classList.add('wide'); prev.style.visibility='hidden'; next.hidden=true; $('#parts').innerHTML=''; $('#dots').innerHTML='';
+  panel.innerHTML='<div class="gate"><span class="gate-ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>'
+   +'<span class="eyb">Tahap '+D.stage+'</span><h1 class="h h1">Tahap ini belum terbuka</h1><div class="u"></div>'
+   +'<p class="lead">Belajar di sini berurutan. Selesaikan <b>'+need+'</b> dulu, nanti Tahap '+D.stage+' terbuka otomatis.</p>'
+   +'<div class="acts"><a class="btn y" href="../index.html#/peta" style="text-decoration:none">Kembali ke Peta Belajar</a></div></div>';
+  speak('host','Tahap ini belum terbuka. Selesaikan '+need+' dulu, ya.',true); return true; }
+if(!gateLocked()) render();
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
 addEventListener('pageshow',()=>{ document.documentElement.classList.remove('leaving'); document.documentElement.classList.add('ready'); });
 })();

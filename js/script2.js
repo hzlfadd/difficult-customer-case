@@ -10,7 +10,10 @@ const V2_T1='v2/index.html', V2_T2='v2/tahap2.html', V2_T3='v2/tahap3.html';
 const V2_URL={1:V2_T1,2:V2_T2,3:V2_T3};
 function leaveTo(u){ document.documentElement.classList.add('leaving'); setTimeout(()=>{ location.href=u; },260); }
 function toV2(i){ try{ for(const k of [1,2,3]){ if(stSlides(k).includes(i)){ leaveTo(V2_URL[k]); return true; } } }catch(e){} return false; }
-const OPEN_STAGES_LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+/* mode buka tahap: di web live tahap terbuka berurutan. Di localhost semua terbuka, kecuali dibuka dengan ?mode=live (pratinjau aturan web live; ?mode=open mengembalikan) */
+const DCC_MODE=(()=>{ try{ const q=new URLSearchParams(location.search).get('mode'); if(q==='live'||q==='open') sessionStorage.setItem('dcc.mode',q); return sessionStorage.getItem('dcc.mode')||''; }catch(e){ return ''; } })();
+const DCC_LOCAL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)&&DCC_MODE!=='live';
+const OPEN_STAGES_LOCAL=DCC_LOCAL;
 let unlocked=0, current=0, soundOn=!(window.DCC_AUDIO&&!DCC_AUDIO.state.sfx), ac=null; const done=new Set(), entered=new Set();
 
 /* ---------- data karakter ---------- */
@@ -450,7 +453,9 @@ const stSlides=k=>STG[k-1].flatMap(sh=>sh._sc);
 const stFin=k=>done.has(stSlides(k).slice(-1)[0]);
 /* tahap terbuka berurutan: Tahap 2 setelah Tahap 1 selesai, Tahap 3 setelah Tahap 2. Isi nomor tahap di sini untuk membukanya tanpa syarat. */
 const OPEN_STAGES=OPEN_STAGES_LOCAL?[2,3]:[];
-const stLocked=k=>k>1&&!OPEN_STAGES.includes(k)&&!stFin(k-1)&&!stSlides(k).some(x=>done.has(x));
+/* Tahap 1 baru terbuka setelah tes awal (pretest); tahap berikutnya setelah tahap sebelumnya selesai. Di localhost semua terbuka */
+const preNeed=()=>{ if(DCC_LOCAL||!window.Pretest||Pretest.done()) return false; try{ return !localStorage.getItem('dcc.v2.t1'); }catch(e){ return false; } };
+const stLocked=k=>k===1?preNeed():k>1&&!OPEN_STAGES.includes(k)&&!stFin(k-1)&&!stSlides(k).some(x=>done.has(x));
 /* Tahap 1 memakai tampilan baru (v2/). Saat selesai di sana, tandai semua slide Tahap 1 di sini. */
 function syncV2(){ let ch=false;
   [1,2,3].forEach(k=>{ let f=null; try{ f=JSON.parse(localStorage.getItem('dcc.v2.t'+k+'.fin')||'null'); }catch(e){}
@@ -458,11 +463,11 @@ function syncV2(){ let ch=false;
   if(ch){ save(); ui(); } }
 syncV2(); addEventListener('pageshow',()=>{ document.documentElement.classList.remove('leaving','boot'); syncV2(); if(typeof updateStage==='function') updateStage(); if(typeof heroCont==='function') heroCont(); });
 function nextStage(){ for(let k=1;k<=3;k++) if(!stLocked(k)&&!stFin(k)) return k; return 1; }
-function stageGo(k){ if(V2_URL[k]&&!stLocked(k)){ sfx.click(); complete(MENU); leaveTo(V2_URL[k]); return; } if(stLocked(k)){ sfx.bad(); toast('Tahap ini terkunci. Selesaikan Tahap '+(k-1)+' dulu.'); return; }
+function stageGo(k){ if(k===1&&preNeed()){ toast('Kerjakan tes awal (pretest) dulu, ya.'); openPretest(); return; } if(V2_URL[k]&&!stLocked(k)){ sfx.click(); complete(MENU); leaveTo(V2_URL[k]); return; } if(stLocked(k)){ sfx.bad(); toast('Tahap ini terkunci. Selesaikan Tahap '+(k-1)+' dulu.'); return; }
   sfx.click(); complete(MENU); const sl=stSlides(k); const j=sl.find(x=>!done.has(x)); const t=j===undefined?sl[0]:j; if(k===2&&window.PKI){ goto(done.has(sl[0])&&!stFin(2)?window.PKI:sl[0],true); return; } if(OPEN_STAGES.includes(k)){ goto(t,true); return; } goto(Math.min(t,unlocked),false); }
 function updateStage(){ $$('.stage').forEach((b,j)=>{ const k=j+1, sl=stSlides(k), c=sl.filter(x=>done.has(x)).length, lock=stLocked(k), st=$('.st',b);
   b.classList.toggle('locked',lock); if(lock) b.setAttribute('aria-disabled','true'); else b.removeAttribute('aria-disabled');
-  st.innerHTML=lock?LCK+'Selesaikan Tahap '+(k-1):CHK+(stFin(k)?'Selesai':(c?'Dilanjutkan · '+c+' dari '+sl.length+' slide':'Terbuka')); }); }
+  st.innerHTML=lock?LCK+(k===1?'Kerjakan tes awal dulu':'Selesaikan Tahap '+(k-1)):CHK+(stFin(k)?'Selesai':(c?'Dilanjutkan · '+c+' dari '+sl.length+' slide':'Terbuka')); }); }
 function finishStage(k){ sfx.good(); updateStage(); toast(k<3?'Tahap '+k+' selesai! Tahap '+(k+1)+' terbuka.':'Selamat! Semua tahap sudah kamu selesaikan.'); goto(MENU);
   setTimeout(()=>dlg[MENU].say('host',k<3?'Bagus! Tahap '+k+' selesai. Pilih Tahap '+(k+1)+' untuk lanjut.':'Kamu sudah menyelesaikan semuanya. Boleh mengulang tahap mana pun untuk memperkuat pemahaman.'),1500); }
 hooks[IDX('s7')]=()=>dlg[IDX('s7')].play([['host','Pertama, kita kenalan dulu sama tiga peran yang kamu pegang di meja layanan.']]);
