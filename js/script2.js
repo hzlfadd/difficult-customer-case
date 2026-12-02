@@ -454,8 +454,8 @@ const stFin=k=>done.has(stSlides(k).slice(-1)[0]);
 /* tahap terbuka berurutan: Tahap 2 setelah Tahap 1 selesai, Tahap 3 setelah Tahap 2. Isi nomor tahap di sini untuk membukanya tanpa syarat. */
 const OPEN_STAGES=OPEN_STAGES_LOCAL?[2,3]:[];
 /* Tahap 1 baru terbuka setelah tes awal (pretest); tahap berikutnya setelah tahap sebelumnya selesai. Di localhost semua terbuka */
-const preNeed=()=>{ if(DCC_LOCAL||!window.Pretest||Pretest.done()) return false; try{ return !localStorage.getItem('dcc.v2.t1'); }catch(e){ return false; } };
-const stLocked=k=>k===1?preNeed():k>1&&!OPEN_STAGES.includes(k)&&!stFin(k-1)&&!stSlides(k).some(x=>done.has(x));
+const preNeed=()=>!DCC_LOCAL&&!!window.Pretest&&!Pretest.done();
+const stLocked=k=>k===1?preNeed():k>1&&!OPEN_STAGES.includes(k)&&!stFin(k-1);
 /* Tahap 1 memakai tampilan baru (v2/). Saat selesai di sana, tandai semua slide Tahap 1 di sini. */
 function syncV2(){ let ch=false;
   [1,2,3].forEach(k=>{ let f=null; try{ f=JSON.parse(localStorage.getItem('dcc.v2.t'+k+'.fin')||'null'); }catch(e){}

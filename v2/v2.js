@@ -257,8 +257,8 @@ new MutationObserver(ms=>{ for(const m of ms){ const el=m.target, old=m.oldValue
  .observe(document.body,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
 document.addEventListener('click',e=>{ const b=e.target.closest('button,a.btn,.home'); if(!b||b.disabled) return; if(b.matches('.opt,.sbin,.fc,.rv2,.dcc-au button')) return; AU(b.matches('.citem,.pc,.qc,.el')?'click':'tap'); },true);
 if(window.DCC_AUDIO){ const top=document.querySelector('.top'); if(top) DCC_AUDIO.mount(top,'v2au'); }
-/* tahap ini baru terbuka bila tahap sebelumnya selesai (Tahap 1: setelah tes awal). Progres yang sudah ada tetap boleh dilanjutkan */
-function gateLocked(){ if(DCC_LOCAL||done.size) return false;
+/* tahap ini baru terbuka bila tahap sebelumnya selesai (Tahap 1: setelah tes awal), walaupun sudah pernah dibuka sebelumnya */
+function gateLocked(){ if(DCC_LOCAL) return false;
   const has=k=>{ try{ return !!localStorage.getItem(k); }catch(e){ return true; } };
   const ok=D.stage===1?has('dcc.pre'):has('dcc.v2.t'+(D.stage-1)+'.fin'); if(ok) return false;
   const need=D.stage===1?'tes awal (pretest)':'Tahap '+(D.stage-1);
