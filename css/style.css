@@ -2094,3 +2094,6 @@ dialog.help .dev-hero h3{font-size:36px}
 .stage.nx{border-color:#E8F43C!important;box-shadow:0 0 0 4px rgba(232,244,60,.55),0 18px 30px -16px rgba(4,16,40,.6)!important;animation:stNx 1.8s ease-in-out infinite}
 @keyframes stNx{50%{box-shadow:0 0 0 9px rgba(232,244,60,.18),0 18px 30px -16px rgba(4,16,40,.6)}}
 @media (prefers-reduced-motion:reduce){.stage.nx{animation:none}}
+
+/* v110 pemberitahuan aktivitas terlihat pengajar (hanya tampil bila pelacakan aktif) */
+.wl-priv{margin:2px 0 0;font-size:12.5px;line-height:1.45;color:#5B6B85}

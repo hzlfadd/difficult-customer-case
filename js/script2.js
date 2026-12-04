@@ -301,13 +301,14 @@ function stg(who){ [['#chHost','host','fly-l'],['#chLeia','leia','fly-r']].forEa
   if(who===w){ el.hidden=false; el.classList.remove('dim','fly-l','fly-r'); void el.offsetWidth; el.classList.add(c); } else el.classList.add('dim'); }); }
 
 /* ---------- 1. mulai ---------- */
-/* pop-up Selamat Datang: nama hanya disimpan di perangkat ini (dcc.name) untuk sapaan; tidak dikirim ke mana pun */
+/* pop-up Selamat Datang: nama disimpan di perangkat ini (dcc.name) untuk sapaan. Bila pelacakan aktif (js/firebase-config.js diisi),
+   nama dan aktivitas belajar ikut dikirim ke aplikasi pantau pengajar, dan pop-up menampilkan pemberitahuannya. */
 const NK='dcc.name', welc=$('#welc'), welIn=$('#welNama'), welErr=$('#welErr');
 const getName=()=>{ try{ return localStorage.getItem(NK)||''; }catch(e){ return ''; } };
 function welBad(m){ welErr.textContent=m; const w=welIn.parentNode; w.classList.remove('bad'); void w.offsetWidth; w.classList.add('bad'); sfx.bad(); welIn.focus(); }
 function welClose(cb){ if(!welc.open||welc.classList.contains('closing')) return; const end=()=>{ welc.classList.remove('closing'); welc.close(); if(cb) cb(); }; if(reduce){ end(); return; } welc.classList.add('closing'); setTimeout(end,200); }
-function welGo(name){ if(welc.classList.contains('closing')) return; try{ localStorage.setItem(NK,name); }catch(e){} sfx.start(); welClose(()=>{ complete(0); const again=entered.has(1); goto(1); if(again) hooks[1](); }); }
-$('#startBtn').addEventListener('click',()=>{ initAudio(); sfx.click(); if(welc.open) return; welc.classList.remove('closing'); welIn.value=getName(); welErr.textContent=''; welIn.parentNode.classList.remove('bad'); welc.showModal(); setTimeout(()=>welIn.focus(),60); });
+function welGo(name){ if(welc.classList.contains('closing')) return; try{ localStorage.setItem(NK,name); }catch(e){} if(window.DCC_TRACK) DCC_TRACK('masuk',name?'Mulai belajar':'Mulai belajar sebagai Tamu'); sfx.start(); welClose(()=>{ complete(0); const again=entered.has(1); goto(1); if(again) hooks[1](); }); }
+$('#startBtn').addEventListener('click',()=>{ initAudio(); sfx.click(); if(welc.open) return; welc.classList.remove('closing'); welIn.value=getName(); welErr.textContent=''; { const pv=$('#welPriv'); if(pv) pv.hidden=!(window.DCC_TRACK&&DCC_TRACK.enabled); } welIn.parentNode.classList.remove('bad'); welc.showModal(); setTimeout(()=>welIn.focus(),60); });
 $('#welForm').addEventListener('submit',e=>{ e.preventDefault(); const n=welIn.value.replace(/\s+/g,' ').trim(); if(!n) return welBad('Tulis namamu dulu, atau pilih masuk sebagai Tamu.'); if(n.length<2) return welBad('Nama minimal 2 huruf.'); welGo(n); });
 welIn.addEventListener('input',()=>{ if(welErr.textContent){ welErr.textContent=''; welIn.parentNode.classList.remove('bad'); } });
 $('#welGuest').addEventListener('click',()=>welGo(''));

@@ -25,6 +25,7 @@ const resOf=i=>(A.st.res||{})[i];
 const saveRes=(i,R)=>{ (A.st.res||(A.st.res={}))[i]=R; A.save(); };
 const RICON='<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg>', NICON='<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
 function showRes(i,R,again,fresh,alt){ if(offKey) offKey(); A.hideCmd();
+  if(fresh&&window.DCC_TRACK){ const s=A.S[i]; DCC_TRACK('permainan','Hasil '+String(s.t||s.tag||s.ty).replace(/<[^>]+>/g,''),{tahap:A.D.stage,layar:i,skor:R.v,maks:R.of}); }
   const pct=Math.max(0,Math.min(100,Math.round(R.v/R.of*100))), notes=R.notes||[];
   const side=notes.length
     ?'<h3><i class="'+(R.ni?'n':'')+'">'+(R.ni||'!')+'</i>'+esc(R.nh)+(R.badge!=null?'<em>'+esc(String(R.badge))+'</em>':'')+'</h3>'
@@ -458,7 +459,7 @@ function final(s){ const i=A.st.i, mi=A.S.findIndex(x=>x.ty==='map'||x.ty==='cas
     if(navigator.onLine===false){ status('Belum terkirim karena tidak ada internet. Coba lagi, atau Unduh hasil lalu serahkan ke pengajar.','err'); return; }
     btn.disabled=true;
     fetch(A.D.sheet,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)})
-      .then(()=>{ A.st.sent={att:A.st.att,nama:w.nama,t:Date.now()}; A.save(); status('<b>✓</b> Hasilmu sudah dikirim ke pengajar atas nama <b>'+esc(w.nama)+'</b>.','ok'); btn.textContent='Kirim ulang'; })
+      .then(()=>{ A.st.sent={att:A.st.att,nama:w.nama,t:Date.now()}; A.save(); if(window.DCC_TRACK) DCC_TRACK('kirim','Mengirim hasil Tahap 3 ke pengajar',{tahap:3,skor:p.skor,maks:p.maks}); status('<b>✓</b> Hasilmu sudah dikirim ke pengajar atas nama <b>'+esc(w.nama)+'</b>.','ok'); btn.textContent='Kirim ulang'; })
       .catch(()=>status('Belum terkirim. Periksa internet lalu tekan Kirim ulang, atau Unduh hasil dan serahkan ke pengajar.','err'))
       .finally(()=>{ btn.disabled=false; }); };
   if(sent&&sent.att===A.st.att) btn.textContent='Kirim ulang';

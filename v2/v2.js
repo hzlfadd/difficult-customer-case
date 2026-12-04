@@ -32,7 +32,7 @@ const save=()=>{ st.done=[...done]; try{ localStorage.setItem(D.key,JSON.stringi
 const partScreens=p=>S.map((s,k)=>s.part===p?k:-1).filter(k=>k>=0);
 const partDone=p=>partScreens(p).every(k=>done.has(k));
 function bump(el){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
-function markDone(i){ if(done.has(i)) return; AU('success'); const p=S[i].part, was=p&&partDone(p); done.add(i); save();
+function markDone(i){ if(done.has(i)) return; AU('success'); const p=S[i].part, was=p&&partDone(p); done.add(i); save(); trackScreen(i);
   if(p&&!was&&partDone(p)) toast((D.parts.find(x=>x.id===p)||{}).n+' selesai'); }
 const WARN='<svg viewBox="0 0 24 24"><path d="M12 7v6"/><path d="M12 17h.01"/></svg>';
 let toastT; function toast(t,warn){ AU(warn?'bad':'notify'); let el=document.getElementById('toast'); if(!el){ el=document.createElement('div'); el.id='toast'; el.setAttribute('role','status'); document.body.appendChild(el); }
@@ -232,13 +232,15 @@ function quiz(s){ const Q=st.quiz[st.i]||(st.quiz[st.i]={a:[]}); const n=Q.a.len
 function fin(s){ const qi=S.findIndex(x=>x.ty==='quiz');
   /* Tahap 3 tanpa uji pemahaman: skornya dari empat keputusan kasus */
   const ML=st.map&&st.map.list||[], qs=qi>=0?S[qi].qs:ML.length?ML.flatMap(()=>[0,0]):(S.find(x=>x.ty==='case')||{ds:[]}).ds.flatMap(()=>[0,0]), sc=qi>=0?(st.quiz[qi]||{a:[]}).a.filter((x,k)=>x===qs[k].a).length:ML.length?ML.reduce((a,x)=>a+x.sc,0):Object.values((st.case||{log:{}}).log).reduce((a,v)=>a+v,0);
+  const wasFin=(()=>{ try{ return !!localStorage.getItem(D.key+'.fin'); }catch(e){ return true; } })();
   try{ localStorage.setItem(D.key+'.fin',JSON.stringify({score:sc,of:qs.length,t:Date.now()})); }catch(e){}
+  if(window.DCC_TRACK&&!st.finTracked){ st.finTracked=1; save(); DCC_TRACK('tahap',(wasFin?'Mengulang dan menyelesaikan':'Menyelesaikan')+' Tahap '+D.stage,{tahap:D.stage,skor:sc,maks:qs.length}); trackProgress({fin:1,skor:sc,maks:qs.length}); }
   panel.innerHTML='<div class="done"><span class="ic"><svg viewBox="0 0 24 24">'+IC.award+'</svg></span><h1 class="h h1" style="margin-top:16px">Tahap '+D.stage+' selesai!</h1>'
    +'<div class="score">'+(qi>=0?qs.map((q,k)=>k<sc):[0,1,2].map(k=>k<(sc>=qs.length*.75?3:sc>=qs.length*.5?2:1))).map(on=>'<i class="'+(on?'on':'')+'">'+STAR+'</i>').join('')+'</div>'
    +'<p class="lead" style="margin:6px auto 0">'+(qi>=0?'Skor uji pemahaman':'Skor hari kerja')+': <b>'+sc+' dari '+qs.length+'</b></p>'
    +'<div class="acts">'+(D.stage<3?'<a class="btn y" href="tahap'+(D.stage+1)+'.html" style="text-decoration:none">Lanjut ke Tahap '+(D.stage+1)+'</a><a class="btn ghost" href="../index.html#/peta" style="text-decoration:none">Peta Belajar</a>'
      :'<a class="btn y" href="../index.html#/peta" style="text-decoration:none">Kembali ke Peta Belajar</a>')+'<button class="btn ghost" id="rs" type="button">Ulangi Tahap '+D.stage+'</button></div></div>';
-  $('#rs').addEventListener('click',()=>{ if(!confirm('Ulangi Tahap '+D.stage+' dari awal? Jawabanmu di tahap ini akan dihapus, tahap yang sudah terbuka tetap terbuka.')) return; done.clear(); st={i:0,done:[],seen:{},quiz:{}}; save(); render(); }); }
+  $('#rs').addEventListener('click',()=>{ if(!confirm('Ulangi Tahap '+D.stage+' dari awal? Jawabanmu di tahap ini akan dihapus, tahap yang sudah terbuka tetap terbuka.')) return; done.clear(); st={i:0,done:[],seen:{},quiz:{}}; save(); render(); if(window.DCC_TRACK){ DCC_TRACK('ulang','Mengulang Tahap '+D.stage+' dari awal',{tahap:D.stage}); trackProgress(); } }); }
 
 addEventListener('keydown',e=>{ if(document.body.classList.contains('desk-on')||e.ctrlKey||e.metaKey||e.altKey) return;
   if(['sort','chat','detect'].includes(document.body.dataset.ty)) return;
@@ -269,7 +271,11 @@ function gateLocked(){ if(DCC_LOCAL) return false;
    +'<p class="lead">Belajar di sini berurutan. Selesaikan <b>'+need+'</b> dulu, nanti Tahap '+D.stage+' terbuka otomatis.</p>'
    +'<div class="acts"><a class="btn y" href="../index.html#/peta" style="text-decoration:none">Kembali ke Peta Belajar</a></div></div>';
   speak('host','Tahap ini belum terbuka. Selesaikan '+need+' dulu, ya.',true); return true; }
-if(!gateLocked()) render();
+/* aktivitas untuk aplikasi pantau pengajar (aktif hanya bila Firebase dikonfigurasi) */
+const CONTENT=S.map((x,k)=>x.ty!=='stage'&&x.ty!=='done'?k:-1).filter(k=>k>=0);
+function trackProgress(extra){ if(!window.DCC_TRACK) return; DCC_TRACK.progress(D.stage,Object.assign({selesai:CONTENT.filter(k=>done.has(k)).length,total:CONTENT.length},extra||{})); }
+function trackScreen(i){ if(!window.DCC_TRACK) return; const s=S[i]; DCC_TRACK('layar','Selesai: '+String(s.t||s.tag||s.ty).replace(/<[^>]+>/g,''),{tahap:D.stage,layar:i}); trackProgress(); }
+if(!gateLocked()){ render(); if(window.DCC_TRACK){ DCC_TRACK('buka','Membuka Tahap '+D.stage+' · '+D.title,{tahap:D.stage}); trackProgress(); } }
 requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.add('ready')));
 addEventListener('pageshow',()=>{ document.documentElement.classList.remove('leaving'); document.documentElement.classList.add('ready'); });
 })();

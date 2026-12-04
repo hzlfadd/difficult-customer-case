@@ -68,7 +68,7 @@ function pick(j){ ans[qi]=j; snd('click'); dlg.querySelectorAll('.pr-opt').forEa
   const d=dlg.querySelectorAll('.pr-dots li')[qi]; if(d) d.classList.add('ans'); }
 function next(){ if(ans[qi]==null) return; snd('click'); if(qi<QS.length-1) show(qi+1); else finish(); }
 
-function finish(){ const s=score(ans); try{ localStorage.setItem(PRE_KEY,JSON.stringify({v:1,ans:ans.slice(),skor:s,maks:QS.length,t:Date.now()})); }catch(e){} result(s); }
+function finish(){ const s=score(ans); try{ localStorage.setItem(PRE_KEY,JSON.stringify({v:1,ans:ans.slice(),skor:s,maks:QS.length,t:Date.now()})); }catch(e){} if(window.DCC_TRACK){ DCC_TRACK('pretest','Menyelesaikan tes awal',{skor:s,maks:QS.length}); DCC_TRACK.pretest(s,QS.length); } result(s); }
 function result(s,rev){ view='res'; top(QS.length,QS.length);
   const msg=s>=8?'Dasarmu sudah kuat. Materi nanti akan mempertajam caramu merespons pelanggan sulit.':s>=5?'Awal yang bagus. Beberapa hal masih baru, dan itu yang akan kita pelajari bersama.':'Tidak apa-apa, justru ini titik awal yang jujur. Semua soal ini akan dibahas di materi.';
   card('is-res','<div class="pr-res"><span class="pr-badge">Hasil Pre-Test</span><h2 id="preT">Skormu <em>'+s+'</em><small>/ '+QS.length+'</small></h2><div class="pr-meter" aria-hidden="true"><i style="width:'+(s/QS.length*100)+'%"></i></div><p class="pr-lead">'+msg+'</p>'
