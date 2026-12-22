@@ -211,7 +211,7 @@ $('#prev').addEventListener('click',()=>step(-1)); $('#next').addEventListener('
 $('#toMenu').addEventListener('click',()=>{ sfx.click(); goto(MENU); });
 addEventListener('keydown',e=>{
   if(e.target&&e.target.closest&&e.target.closest('input,textarea,select,[contenteditable=true]')) return;
-  if($('#help').open||e.altKey||e.ctrlKey||e.metaKey) return;
+  if(document.querySelector('dialog[open]')||e.altKey||e.ctrlKey||e.metaKey) return;
   if(shellOf(current)){ if(e.key==='ArrowRight'){e.preventDefault();step(1)} if(e.key==='ArrowLeft'){e.preventDefault();step(-1)} }
   else { if(['ArrowDown','PageDown'].includes(e.key)){e.preventDefault();step(1)} if(['ArrowUp','PageUp'].includes(e.key)){e.preventDefault();step(-1)} } });
 $('#snd').addEventListener('click',()=>{ if(window.DCC_AUDIO&&DCC_AUDIO.fresh&&soundOn) return; soundOn=!soundOn; if(window.DCC_AUDIO) DCC_AUDIO.setSfx(soundOn); $('#snd').setAttribute('aria-pressed',soundOn); $('#sndIc').innerHTML=soundOn?'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/>':'<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>'; });
@@ -307,7 +307,11 @@ const NK='dcc.name', welc=$('#welc'), welIn=$('#welNama'), welErr=$('#welErr');
 const getName=()=>{ try{ return localStorage.getItem(NK)||''; }catch(e){ return ''; } };
 function welBad(m){ welErr.textContent=m; const w=welIn.parentNode; w.classList.remove('bad'); void w.offsetWidth; w.classList.add('bad'); sfx.bad(); welIn.focus(); }
 function welClose(cb){ if(!welc.open||welc.classList.contains('closing')) return; const end=()=>{ welc.classList.remove('closing'); welc.close(); if(cb) cb(); }; if(reduce){ end(); return; } welc.classList.add('closing'); setTimeout(end,200); }
-function welGo(name){ if(welc.classList.contains('closing')) return; try{ localStorage.setItem(NK,name); }catch(e){} if(window.DCC_TRACK) DCC_TRACK('masuk',name?'Mulai belajar':'Mulai belajar sebagai Tamu'); sfx.start(); welClose(()=>{ complete(0); const again=entered.has(1); goto(1); if(again) hooks[1](); }); }
+function welGo(name){ if(welc.classList.contains('closing')) return; try{ localStorage.setItem(NK,name); }catch(e){} if(window.DCC_TRACK) DCC_TRACK('masuk',name?'Mulai belajar':'Mulai belajar sebagai Tamu'); sfx.start(); welClose(()=>openTujuan(()=>{ complete(0); const again=entered.has(1); goto(1); if(again) hooks[1](); })); }
+/* Tujuan Pembelajaran: tab di menu atas, dan muncul sekali setelah nama diisi (next = lanjut ke Kenali Karakter, dipanggil dengan cara apa pun dialog ditutup) */
+function openTujuan(next){ const d=$('#tuj'); if(!d||d.open){ if(next) next(); return; } $('#tujX').textContent=next?'Mulai belajar':'Tutup'; d._next=next||null; d.showModal(); d.scrollTop=0; $('#tujX').focus({preventScroll:true}); }
+{ const d=$('#tuj'), b=$('#tujBtn'); if(d&&b){ b.addEventListener('click',()=>{ closeMenu(); sfx.click(); openTujuan(); }); $('#tujX').addEventListener('click',()=>{ sfx.click(); d.close(); });
+  d.addEventListener('click',e=>{ if(e.target===d) d.close(); }); d.addEventListener('close',()=>{ const f=d._next; d._next=null; if(f) f(); }); } }
 $('#startBtn').addEventListener('click',()=>{ initAudio(); sfx.click(); if(welc.open) return; welc.classList.remove('closing'); welIn.value=getName(); welErr.textContent=''; { const pv=$('#welPriv'); if(pv) pv.hidden=!(window.DCC_TRACK&&DCC_TRACK.enabled); } welIn.parentNode.classList.remove('bad'); welc.showModal(); setTimeout(()=>welIn.focus(),60); });
 $('#welForm').addEventListener('submit',e=>{ e.preventDefault(); const n=welIn.value.replace(/\s+/g,' ').trim(); if(!n) return welBad('Tulis namamu dulu, atau pilih masuk sebagai Tamu.'); if(n.length<2) return welBad('Nama minimal 2 huruf.'); welGo(n); });
 welIn.addEventListener('input',()=>{ if(welErr.textContent){ welErr.textContent=''; welIn.parentNode.classList.remove('bad'); } });
