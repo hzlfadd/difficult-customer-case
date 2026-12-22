@@ -2115,8 +2115,8 @@ dialog.help .tj-list{list-style:none;margin:0;padding:22px 34px 0;display:grid;g
 dialog.help .tj-list p{margin:0;font-size:16.5px;line-height:1.45;font-weight:600;color:#12233F}
 dialog.tuj .hact{justify-content:flex-end;padding:18px 34px 24px;margin:0}
 @media (prefers-reduced-motion:reduce){dialog.tuj[open],.tj-list li{animation:none}}
-.tj-x{position:relative;z-index:1;flex:none;align-self:flex-start;margin-left:auto;width:44px;height:44px;border:0;border-radius:14px;display:grid;place-items:center;cursor:pointer;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35);transition:background .2s,transform .2s}
-.tj-x:hover{background:rgba(255,255,255,.3);transform:rotate(90deg)}
+.tj-x{position:relative;z-index:1;flex:none;align-self:flex-start;margin-left:auto;width:44px;height:44px;border:0;border-radius:14px;display:grid;place-items:center;cursor:pointer;color:#fff;background:linear-gradient(180deg,#F0504A,#D42A25);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #9E1B17,0 8px 14px -6px rgba(0,0,0,.5);transition:filter .2s,transform .15s}
+.tj-x:hover{filter:brightness(1.1);transform:translateY(-1px)}.tj-x:active{transform:translateY(2px)}
 .tj-x svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
 dialog.help .tj-x:focus-visible{outline:3px solid #E8F43C;outline-offset:2px}
 dialog.tuj .hact[hidden]{display:none}
